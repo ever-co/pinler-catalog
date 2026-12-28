@@ -1,0 +1,39 @@
+kind: tool
+version: 1
+id: tinyfish.news-search
+does: search.news
+title: Search the news
+about: Searches recent news articles in one country and language and gives each with its publisher, date and a short passage. Free on the Hobby plan.
+docs: https://docs.tinyfish.ai/tinysearch/api/search
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, maxLength: 2000, examples: [electric delivery vans] }
+    since: { type: string, format: date }
+    until: { type: string, format: date }
+    country: { type: string, pattern: "^[A-Z]{2}$", description: "Two-letter country code, in capitals", examples: [US] }
+    language: { type: string, pattern: "^[a-z]{2}$", description: Two-letter language code, examples: [en] }
+request:
+  method: GET
+  path: /
+  query:
+    query: "${input.query}"
+    domain_type: news
+    location: "${input.country}"
+    language: "${input.language}"
+    after_date: "${input.since}"
+    before_date: "${input.until}"
+answer:
+  form: json
+  rows: results
+  job:
+    title: title
+    url: url
+    source: publisher
+    publishedAt: date
+    snippet: snippet
+price: { per: free, plan: "Hobby, free up to 500 searches an hour", source: https://www.tinyfish.ai/pricing, checked: 2026-12-21, note: "The Builder plan has higher limits and no free allowance, at 0.005 USD a search from a prepaid wallet." }
+example: examples/tinyfish/news-search.json
+checked: 2026-12-21

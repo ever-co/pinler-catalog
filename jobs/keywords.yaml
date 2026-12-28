@@ -1,0 +1,359 @@
+kind: jobs
+version: 1
+area: keywords
+title: Keywords and competitors
+about: "What people search for, how often, how hard it is to rank, and who else does."
+jobs:
+  - id: keyword.ideas
+    title: Suggest queries around a topic
+    about: "Suggests queries people use around a topic, with how often they are searched."
+    words: [ keyword research, related keywords, long tail ]
+    asks: [ What do people search for around standing desks? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ query ]
+      properties:
+        query: { type: string, examples: [ standing desk ] }
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        language: { type: string, description: Two-letter language code, examples: [ en ] }
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+    output:
+      type: object
+      required: [ query ]
+      properties:
+        query: { type: string }
+        volume: { type: number, description: Searches per month }
+        clickPriceUsd: { type: number }
+        competition:
+          type: number
+          description: How many advertisers want it
+          minimum: 0
+          maximum: 1
+        difficulty:
+          type: number
+          description: How hard it is to rank without ads
+          minimum: 0
+          maximum: 100
+        intent: { type: string }
+        trend:
+          type: array
+          items:
+            type: object
+            properties:
+              month: { type: string }
+              volume: { type: number }
+  - id: keyword.volume
+    title: Give the monthly searches of queries
+    about: "Gives for each query how often it is searched in a month, with the trend and the click price."
+    words: [ search volume, cpc ]
+    asks: [ How many people search for crm software each month? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ queries ]
+      properties:
+        queries:
+          type: array
+          description: Up to a thousand queries
+          items: { type: string }
+          minItems: 1
+          maxItems: 1000
+          examples: [ &a1 [ standing desk, desk lamp ] ]
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        language: { type: string, description: Two-letter language code, examples: [ en ] }
+    output:
+      type: object
+      required: [ query ]
+      properties:
+        query: { type: string }
+        volume: { type: number, description: Searches per month }
+        clickPriceUsd: { type: number }
+        competition:
+          type: number
+          description: How many advertisers want it
+          minimum: 0
+          maximum: 1
+        difficulty:
+          type: number
+          description: How hard it is to rank without ads
+          minimum: 0
+          maximum: 100
+        intent: { type: string }
+        trend:
+          type: array
+          items:
+            type: object
+            properties:
+              month: { type: string }
+              volume: { type: number }
+  - id: keyword.difficulty
+    title: Estimate how hard it is to rank
+    about: Gives a figure from 0 to 100 for how hard it is to reach the first page for a query.
+    words: [ keyword difficulty, kd ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ queries ]
+      properties:
+        queries:
+          type: array
+          description: Up to a thousand queries
+          items: { type: string }
+          minItems: 1
+          maxItems: 1000
+          examples: [ *a1 ]
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        language: { type: string, description: Two-letter language code, examples: [ en ] }
+    output:
+      type: object
+      required: [ query ]
+      properties:
+        query: { type: string }
+        volume: { type: number, description: Searches per month }
+        clickPriceUsd: { type: number }
+        competition:
+          type: number
+          description: How many advertisers want it
+          minimum: 0
+          maximum: 1
+        difficulty:
+          type: number
+          description: How hard it is to rank without ads
+          minimum: 0
+          maximum: 100
+        intent: { type: string }
+        trend:
+          type: array
+          items:
+            type: object
+            properties:
+              month: { type: string }
+              volume: { type: number }
+  - id: keyword.trend
+    title: Show how interest in a query moves
+    about: Shows interest in a query over time in one place.
+    words: [ google trends, seasonality, interest over time ]
+    asks: [ Is interest in heat pumps growing? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ query ]
+      properties:
+        query: { type: string, examples: [ heat pump ] }
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        since: { type: string, format: date }
+        until: { type: string, format: date }
+    output:
+      type: object
+      required: [ date, interest ]
+      properties: { date: { type: string }, interest: { type: number }, query: { type: string } }
+  - id: keyword.trending
+    title: See what is searched a lot right now
+    about: Lists the queries whose searches jumped in the last hours or days.
+    words: [ trending searches, hot topics ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      properties:
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        language: { type: string, description: Two-letter language code, examples: [ en ] }
+        limit: { type: integer, minimum: 1, maximum: 200, default: 20 }
+    output:
+      type: object
+      required: [ query ]
+      properties:
+        query: { type: string }
+        volume: { type: number }
+        startedAt: { type: string }
+        growth: { type: number }
+        related: { type: array, items: { type: string } }
+  - id: keyword.suggest
+    title: List the suggestions of a search box
+    about: Gives what a search box offers while somebody types the beginning of a query.
+    words: [ autocomplete, autosuggest ]
+    asks: [ What does Google suggest after how to cancel? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ query ]
+      properties:
+        query: { type: string, examples: [ how to choose a ] }
+        engine:
+          type: string
+          enum: [ google, bing, youtube, amazon, duckduckgo ]
+          default: google
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        language: { type: string, description: Two-letter language code, examples: [ en ] }
+    output:
+      type: object
+      required: [ query ]
+      properties: { query: { type: string }, volume: { type: number } }
+  - id: keyword.questions
+    title: List the questions people ask
+    about: Lists the questions a search engine shows or people type around a topic.
+    words: [ people also ask, faq ideas ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ query ]
+      properties:
+        query: { type: string, examples: [ heat pump ] }
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        language: { type: string, description: Two-letter language code, examples: [ en ] }
+        limit: { type: integer, minimum: 1, maximum: 200, default: 20 }
+    output:
+      type: object
+      required: [ question ]
+      properties:
+        question: { type: string }
+        answer: { type: string }
+        url: { type: string }
+        volume: { type: number }
+  - id: keyword.site
+    title: List the queries a site ranks for
+    about: "Lists the queries for which a site stands in the unpaid results, with position and page."
+    words: [ organic keywords, ranked keywords, competitor keywords ]
+    asks: [ Which keywords does example.com rank for? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ domain ]
+      properties:
+        domain: { type: string, format: hostname, examples: [ example.com ] }
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        language: { type: string, description: Two-letter language code, examples: [ en ] }
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+    output:
+      type: object
+      required: [ query ]
+      properties:
+        query: { type: string }
+        position: { type: integer }
+        previousPosition: { type: integer }
+        url: { type: string }
+        volume: { type: number }
+        clickPriceUsd: { type: number }
+        difficulty: { type: number }
+        visits: { type: number, description: Estimated visits per month from this query }
+        share:
+          type: number
+          description: Share of the search visits of the site in percent
+  - id: keyword.site.paid
+    title: List the queries a site pays for
+    about: "Lists the queries for which a site runs search ads, with the text of the ad when known."
+    words: [ ppc keywords, competitor ads, adwords history ]
+    asks: [ Which keywords does our competitor buy? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ domain ]
+      properties:
+        domain: { type: string, format: hostname, examples: [ example.com ] }
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+    output:
+      type: object
+      required: [ query ]
+      properties:
+        query: { type: string }
+        position: { type: integer }
+        url: { type: string }
+        adTitle: { type: string }
+        adText: { type: string }
+        volume: { type: number }
+        clickPriceUsd: { type: number }
+        costUsd: { type: number, description: Estimated cost per month }
+        lastSeen: { type: string }
+  - id: keyword.gap
+    title: Find queries where others rank and we do not
+    about: Compares two sites and gives the queries one of them ranks for and the other does not.
+    words: [ content gap, keyword gap, keyword intersection ]
+    asks: [ What do competitors rank for that we do not? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ domain, competitor ]
+      properties:
+        domain:
+          type: string
+          description: Our site
+          format: hostname
+          examples: [ example.com ]
+        competitor: { type: string, format: hostname, examples: [ example.org ] }
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        language: { type: string, description: Two-letter language code, examples: [ en ] }
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+    output:
+      type: object
+      required: [ query ]
+      properties:
+        query: { type: string }
+        position:
+          type: integer
+          description: "Our position, left out when we are not there"
+        competitorPosition: { type: integer }
+        volume: { type: number }
+        clickPriceUsd: { type: number }
+        difficulty: { type: number }
+        url: { type: string }
+  - id: keyword.cluster
+    title: Group queries that one page can answer
+    about: Puts queries into groups that belong on the same page.
+    words: [ keyword clustering, topic clusters ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ queries ]
+      properties:
+        queries:
+          type: array
+          description: Up to a thousand queries
+          items: { type: string }
+          minItems: 2
+          maxItems: 5000
+          examples: [ *a1 ]
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        language: { type: string, description: Two-letter language code, examples: [ en ] }
+    output:
+      type: object
+      required: [ lead, queries ]
+      properties:
+        lead: { type: string }
+        queries: { type: array, items: { type: string } }
+        pageKind: { type: string }
+  - id: competitor.search
+    title: Find the sites that compete for the same queries
+    about: Finds sites that stand in the results for the same queries as a given site.
+    words: [ seo competitors, organic competitors, serp overlap ]
+    asks: [ Who are our competitors on Google? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ domain ]
+      properties:
+        domain: { type: string, format: hostname, examples: [ example.com ] }
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        language: { type: string, description: Two-letter language code, examples: [ en ] }
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 20 }
+    output:
+      type: object
+      required: [ domain ]
+      properties:
+        domain: { type: string }
+        sharedKeywords: { type: integer }
+        keywords: { type: integer }
+        visits: { type: number }
+        overlap: { type: number }

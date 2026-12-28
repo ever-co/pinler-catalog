@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:freeware-base-de",
+  "kind": "directory",
+  "name": "Freeware-base.de",
+  "url": "https://www.freeware-base.de/software-eintragen",
+  "topics": [
+    "free software",
+    "downloads"
+  ],
+  "accepts": [
+    "desktop-app"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.freeware-base.de/software-eintragen",
+    "botCheck": true
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free.",
+      "Their badge or a link to them is optional. Add it only if you want what it brings.",
+      "The site is in German and lists free, open source, freemium and ad-supported software.",
+      "Freemium and ad-supported programs need a link back to them.",
+      "The webmaster checks each entry.",
+      "A bot check protects the form, so a person sends it."
+    ]
+  },
+  "cost": "free",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    }
+  ],
+  "backlink": {
+    "required": "optional",
+    "kind": "either"
+  },
+  "verifiedAt": "2026-12-20"
+}

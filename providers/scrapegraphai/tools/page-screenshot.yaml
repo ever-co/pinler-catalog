@@ -1,0 +1,35 @@
+kind: tool
+version: 1
+id: scrapegraphai.page-screenshot
+does: page.screenshot
+title: Take a picture of a page
+about: Opens one page in a browser and gives a link to a picture of the visible part or of the whole page. The link works for one hour.
+docs: https://docs.scrapegraphai.com/api-reference/endpoint/scrape
+effect: read
+input:
+  type: object
+  required: [url]
+  properties:
+    url: { type: string, format: uri, examples: [https://example.com] }
+    fullPage: { type: boolean, default: false }
+    width: { type: integer, minimum: 200, maximum: 4000, description: Width of the picture in pixels }
+    height: { type: integer, minimum: 200, maximum: 4000, description: Height of the picture in pixels }
+    country: { type: string, description: Two-letter country code to open the page from, examples: [US] }
+request:
+  method: POST
+  path: /api/scrape
+  atMost: 1m
+  body:
+    url: "${input.url}"
+    formats: [{ type: screenshot, fullPage: "${input.fullPage}", width: "${input.width}", height: "${input.height}" }]
+    fetchConfig:
+      mode: js
+      country: "${input.country}"
+answer:
+  form: json
+  empty: "!(results.screenshot.data.url)"
+  job:
+    image: results.screenshot.data.url
+price: { per: call, amount: 2, unit: credit, usd: 0.0034, plan: "Starter, 10,000 credits a month for 17 USD", source: https://docs.scrapegraphai.com/knowledge-base/account/pricing, checked: 2026-12-20, note: "Two credits for a picture; failed calls are not charged." }
+example: examples/scrapegraphai/page-screenshot.json
+checked: 2026-12-20

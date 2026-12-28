@@ -1,0 +1,52 @@
+{
+  "input": {
+    "domains": [
+      "example.com"
+    ]
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.tomba.io/v1/similar?domain=example.com&page=1"
+  },
+  "answer": {
+    "data": [
+      {
+        "website_url": "sample.test",
+        "name": "Sample Labs",
+        "industries": "software"
+      },
+      {
+        "website_url": "example.org",
+        "name": "Example Group",
+        "industries": "accounting"
+      }
+    ],
+    "meta": {
+      "total": 30,
+      "pageSize": 25,
+      "current": 1,
+      "total_pages": 2,
+      "params": {
+        "domain": "",
+        "company": "",
+        "page": 0,
+        "limit": 0,
+        "type": "",
+        "live": false
+      }
+    }
+  },
+  "job": [
+    {
+      "name": "Sample Labs",
+      "domain": "sample.test",
+      "industry": "software"
+    },
+    {
+      "name": "Example Group",
+      "domain": "example.org",
+      "industry": "accounting"
+    }
+  ],
+  "total": 30
+}

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:prunderground",
+  "kind": "directory",
+  "name": "PR Underground",
+  "url": "https://www.prunderground.com",
+  "description": "A press release service with a basic plan and national distribution in the United States.",
+  "topics": [
+    "press release",
+    "united states"
+  ],
+  "accepts": [
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.prunderground.com/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://www.prunderground.com/pricing/",
+    "checklist": [
+      "No profanity, affiliate spam or inaccurate claims."
+    ]
+  },
+  "cost": "paid",
+  "plans": [
+    {
+      "name": "Basic",
+      "price": 74.99,
+      "currency": "USD",
+      "period": "once"
+    },
+    {
+      "name": "US National",
+      "price": 419.99,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "review": {
+    "days": 1,
+    "unit": "business-days",
+    "source": "https://www.prunderground.com/pricing/",
+    "readAt": "2026-12-22"
+  },
+  "verifiedAt": "2026-12-22"
+}

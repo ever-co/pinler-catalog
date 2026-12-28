@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:listbulb",
+  "kind": "directory",
+  "name": "ListBulb",
+  "url": "https://listbulb.com/submit",
+  "topics": [
+    "software directory",
+    "saas"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "mobile-app",
+    "desktop-app",
+    "ai-agent",
+    "developer-tool",
+    "api"
+  ],
+  "method": "agent-api",
+  "automation": "prepared",
+  "form": {
+    "url": "https://listbulb.com/submit"
+  },
+  "agents": [
+    {
+      "kind": "mcp",
+      "docs": "https://www.listbulb.com/api/mcp",
+      "url": "https://www.listbulb.com/api/mcp",
+      "draftOnly": true
+    }
+  ],
+  "eligibility": [],
+  "steps": [
+    {
+      "kind": "vote",
+      "count": 3
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free, or $15 once.",
+      "Their badge or a link to them is optional. Add it only if you want what it brings.",
+      "Their link to your site is followed after their badge is found.",
+      "Vote for 3 products in the same week to open the free route.",
+      "An agent can prepare a private draft over MCP. A person claims it and sends it.",
+      "The route for agents is described at https://www.listbulb.com/api/mcp"
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    },
+    {
+      "name": "$15 once",
+      "price": 15,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "linkKind": "followed-if",
+  "backlink": {
+    "required": "optional",
+    "kind": "either"
+  },
+  "review": {
+    "days": 2,
+    "source": "https://listbulb.com/pricing",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

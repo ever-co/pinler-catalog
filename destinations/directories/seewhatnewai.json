@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:seewhatnewai",
+  "kind": "directory",
+  "name": "SeeWhatNewAI",
+  "url": "https://www.seewhatnewai.com/submit",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.seewhatnewai.com/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free in a line, free with a link back, or $10 once.",
+      "Their badge or a link to them is optional. Add it only if you want what it brings.",
+      "Their link to your site is followed.",
+      "The directory is for AI tools. Say what the product does with AI.",
+      "The review time is for paid entries and entries with a link back. The free line has no date."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free in a line",
+      "price": 0
+    },
+    {
+      "name": "Free with a link back",
+      "price": 0
+    },
+    {
+      "name": "$10 once",
+      "price": 10,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "linkKind": "followed",
+  "backlink": {
+    "required": "optional",
+    "kind": "either"
+  },
+  "review": {
+    "days": 5,
+    "source": "https://www.seewhatnewai.com/pricing",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

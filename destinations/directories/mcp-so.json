@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:mcp-so",
+  "kind": "directory",
+  "name": "MCP.so",
+  "url": "https://mcp.so/submit",
+  "topics": [
+    "mcp",
+    "mcp servers",
+    "agent skills"
+  ],
+  "accepts": [
+    "mcp-server",
+    "ai-agent",
+    "cli",
+    "saas",
+    "web-app"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://mcp.so/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free, or $69 or $99 to publish at once.",
+      "Their link to your site is followed on the paid route.",
+      "Give a public GitHub repository. They read the description and the install settings from the README."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    },
+    {
+      "name": "$69 once",
+      "price": 69,
+      "currency": "USD",
+      "period": "once",
+      "linkKind": "followed"
+    },
+    {
+      "name": "$99 once",
+      "price": 99,
+      "currency": "USD",
+      "period": "once",
+      "linkKind": "followed"
+    }
+  ],
+  "linkKind": "followed-if",
+  "backlink": {
+    "required": "no"
+  },
+  "verifiedAt": "2026-12-20"
+}

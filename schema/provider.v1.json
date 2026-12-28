@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "provider.v1.json",
+  "title": "Provider: one outside service",
+  "type": "object",
+  "required": ["kind", "version", "id", "title", "about", "home", "docs", "areas", "origin", "access", "terms", "checked"],
+  "additionalProperties": false,
+  "properties": {
+    "kind": { "const": "provider" },
+    "version": { "const": 1 },
+    "id": { "$ref": "parts.v1.json#/$defs/name" },
+    "title": { "$ref": "parts.v1.json#/$defs/title" },
+    "about": { "$ref": "parts.v1.json#/$defs/about" },
+    "home": { "$ref": "parts.v1.json#/$defs/page" },
+    "docs": { "$ref": "parts.v1.json#/$defs/page" },
+    "openapi": { "$ref": "parts.v1.json#/$defs/page" },
+    "areas": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z]+$" } },
+    "origin": { "$ref": "#/$defs/origin" },
+    "extraOrigins": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/extraOrigin" } },
+    "access": { "$ref": "#/$defs/access" },
+    "headers": { "$ref": "parts.v1.json#/$defs/flatValues" },
+    "errors": { "$ref": "parts.v1.json#/$defs/errors" },
+    "words": {
+      "title": "Lists that several tools translate with, such as countries into the codes of the service",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "$ref": "parts.v1.json#/$defs/wordList" },
+      "additionalProperties": { "type": "object", "minProperties": 1, "additionalProperties": { "type": ["string", "number", "boolean"] } }
+    },
+    "pace": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "perSecond": { "type": "number", "exclusiveMinimum": 0 },
+        "perMinute": { "type": "number", "exclusiveMinimum": 0 },
+        "perDay": { "type": "number", "exclusiveMinimum": 0 },
+        "atOnce": { "type": "integer", "minimum": 1 },
+        "note": { "$ref": "parts.v1.json#/$defs/note" }
+      }
+    },
+    "terms": {
+      "type": "object",
+      "required": ["resale", "source", "checked"],
+      "additionalProperties": false,
+      "properties": {
+        "resale": { "enum": ["allowed", "ownKeyOnly", "unclear"] },
+        "source": { "$ref": "parts.v1.json#/$defs/page" },
+        "checked": { "$ref": "parts.v1.json#/$defs/day" },
+        "note": { "$ref": "parts.v1.json#/$defs/note" },
+        "credit": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "keepDays": { "type": "integer", "minimum": 0, "maximum": 3650 }
+      }
+    },
+    "probe": {
+      "type": "object",
+      "required": ["tool"],
+      "additionalProperties": false,
+      "properties": {
+        "tool": { "$ref": "parts.v1.json#/$defs/toolId" },
+        "input": { "type": "object" }
+      }
+    },
+    "checked": { "$ref": "parts.v1.json#/$defs/day" }
+  },
+  "$defs": {
+    "origin": {
+      "type": "string",
+      "pattern": "^(https://[a-z0-9$][A-Za-z0-9.${}-]*(:\\d+)?(/[A-Za-z0-9._~/-]*[A-Za-z0-9_~-])?|\\$\\{access\\.[A-Za-z]+\\})$"
+    },
+    "extraOrigin": {
+      "type": "string",
+      "pattern": "^https://[a-z0-9*][a-z0-9.*-]*[a-z0-9]$"
+    },
+    "access": {
+      "type": "object",
+      "required": ["way"],
+      "additionalProperties": false,
+      "properties": {
+        "way": { "enum": ["none", "key", "basic", "oauth"] },
+        "optional": { "type": "boolean" },
+        "fields": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/accessField" } },
+        "send": {
+          "anyOf": [
+            { "$ref": "#/$defs/send" },
+            { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/send" } }
+          ]
+        },
+        "oauth": {
+          "anyOf": [
+            {
+              "title": "A person signs in and allows the scopes",
+              "type": "object",
+              "required": ["authorize", "token", "scopes", "pkce", "clientHelp"],
+              "additionalProperties": false,
+              "properties": {
+                "grant": { "const": "person" },
+                "authorize": { "$ref": "parts.v1.json#/$defs/page" },
+                "token": { "$ref": "parts.v1.json#/$defs/page" },
+                "scopes": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+                "pkce": { "type": "boolean" },
+                "clientHelp": { "$ref": "parts.v1.json#/$defs/page" }
+              }
+            },
+            {
+              "title": "The engine trades the fields clientId and clientSecret for a token itself",
+              "type": "object",
+              "required": ["grant", "token", "send"],
+              "additionalProperties": false,
+              "properties": {
+                "grant": { "const": "account" },
+                "token": { "$ref": "parts.v1.json#/$defs/page" },
+                "send": { "enum": ["form", "json", "basic"] },
+                "scopes": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+              }
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "way": { "const": "none" } } },
+          "then": { "properties": { "fields": false, "send": false, "oauth": false, "optional": false } }
+        },
+        {
+          "if": { "properties": { "way": { "enum": ["key", "basic"] } } },
+          "then": { "required": ["fields", "send"], "properties": { "oauth": false } }
+        },
+        {
+          "if": { "properties": { "way": { "const": "oauth" } } },
+          "then": { "required": ["oauth", "send"] }
+        }
+      ]
+    },
+    "accessField": {
+      "type": "object",
+      "required": ["id", "label", "secret"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$", "maxLength": 40 },
+        "label": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "secret": { "type": "boolean" },
+        "optional": { "type": "boolean" },
+        "help": { "type": "string", "minLength": 3, "maxLength": 300 },
+        "pattern": { "type": "string", "maxLength": 200 },
+        "format": { "enum": ["origin", "email"] },
+        "options": { "type": "array", "minItems": 2, "uniqueItems": true, "items": { "type": "string" } },
+        "default": { "type": "string" }
+      }
+    },
+    "send": {
+      "type": "object",
+      "oneOf": [
+        { "required": ["header", "as"], "additionalProperties": false, "properties": { "header": { "type": "string" }, "as": { "type": "string" } } },
+        { "required": ["query", "as"], "additionalProperties": false, "properties": { "query": { "type": "string" }, "as": { "type": "string" } } },
+        { "required": ["body", "as"], "additionalProperties": false, "properties": { "body": { "type": "string" }, "as": { "type": "string" } } },
+        { "required": ["user", "password"], "additionalProperties": false, "properties": { "user": { "type": "string" }, "password": { "type": "string" } } }
+      ]
+    }
+  }
+}

@@ -1,0 +1,37 @@
+kind: provider
+version: 1
+id: instagram
+title: Instagram
+about: >-
+  Meta's photo and video network. The Instagram API with Instagram Login gives a professional account's own profile
+  figures and its posts with likes and comments. The person signs in with the Instagram business or creator account.
+home: https://www.instagram.com/
+docs: https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login
+areas: [own]
+origin: https://graph.instagram.com/v27.0
+access:
+  way: oauth
+  oauth:
+    grant: person
+    authorize: https://www.instagram.com/oauth/authorize
+    token: https://api.instagram.com/oauth/access_token
+    scopes: [instagram_business_basic]
+    pkce: false
+    clientHelp: https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/business-login
+  send: { query: access_token, as: "${token}" }
+# The Graph API puts its own code and sentence under error: 190 is a refused token, 200 a missing permission,
+# 4 and 613 too many calls.
+errors:
+  - { when: "contains([`190`, `200`], error.code)", is: keyRefused, say: error.message }
+  - { when: "contains([`4`, `613`], error.code)", is: tooManyRequests, say: error.message }
+  - { when: "error.code == `100`", is: inputRefused, say: error.message }
+terms:
+  resale: ownKeyOnly
+  source: https://developers.facebook.com/terms/
+  checked: 2026-12-21
+  note: >-
+    Each customer signs in with its own professional Instagram account through our app and reads only that account.
+    Meta's platform terms forbid selling or licensing the data and let a provider work with it only for and on behalf
+    of its client.
+probe: { tool: instagram.account-read }
+checked: 2026-12-21

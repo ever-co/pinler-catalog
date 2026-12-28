@@ -1,0 +1,31 @@
+kind: tool
+version: 1
+id: predictleads.company-profile
+does: company.profile
+title: Tell what a company is and does
+about: Gives the name, a short description and the head office of a company from its domain. One credit per call.
+docs: https://docs.predictleads.com/v3/api_endpoints/companies_dataset/get_company
+effect: read
+input:
+  type: object
+  required: [domain]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+request:
+  method: GET
+  path: "/api/v3/companies/${input.domain}"
+answer:
+  form: json
+  emptyStatus: [404]
+  job:
+    name: "data[0].attributes.friendly_company_name || data[0].attributes.company_name"
+    domain: "data[0].attributes.domain"
+    website: "data[0].attributes.domain && join('', ['https://', data[0].attributes.domain])"
+    description: "data[0].attributes.description_short"
+    city: "data[0].attributes.location_data[0].city"
+    region: "data[0].attributes.location_data[0].state"
+    country: "data[0].attributes.location_data[0].country"
+    id: "data[0].id"
+price: { per: call, amount: 1, unit: credit, usd: 0.04, plan: "Top up from 10 USD, 0.04 USD a credit below 150 USD", source: https://predictleads.com/pricing, checked: 2026-12-21, note: Credits last twelve months and get cheaper with larger top ups. }
+example: examples/predictleads/company-profile.json
+checked: 2026-12-21

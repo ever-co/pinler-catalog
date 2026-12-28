@@ -1,0 +1,61 @@
+{
+  "input": {
+    "firstName": "Jane",
+    "lastName": "Roe",
+    "domain": "example.com"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.hunter.io/v2/email-finder?domain=example.com&first_name=Jane&last_name=Roe"
+  },
+  "answer": {
+    "data": {
+      "first_name": "Jane",
+      "last_name": "Roe",
+      "email": "jane.roe@example.com",
+      "score": 94,
+      "domain": "example.com",
+      "accept_all": false,
+      "position": "Head of Marketing",
+      "twitter": null,
+      "linkedin_url": "https://www.linkedin.com/in/example-person",
+      "phone_number": null,
+      "company": "Example Corp",
+      "source_type": "found",
+      "provenance": "found",
+      "sources": [
+        {
+          "domain": "blog.example.com",
+          "uri": "https://blog.example.com/team",
+          "extracted_on": "2026-10-02",
+          "last_seen_on": "2026-12-01",
+          "still_on_page": true
+        }
+      ],
+      "verification": {
+        "date": "2026-12-10",
+        "status": "valid"
+      }
+    },
+    "meta": {
+      "params": {
+        "first_name": "Jane",
+        "last_name": "Roe",
+        "full_name": null,
+        "domain": "example.com",
+        "company": null,
+        "max_duration": null
+      }
+    }
+  },
+  "job": {
+    "email": "jane.roe@example.com",
+    "status": "valid",
+    "confidence": 0.94,
+    "fullName": "Jane Roe",
+    "title": "Head of Marketing",
+    "company": "Example Corp",
+    "domain": "example.com",
+    "linkedin": "https://www.linkedin.com/in/example-person"
+  }
+}

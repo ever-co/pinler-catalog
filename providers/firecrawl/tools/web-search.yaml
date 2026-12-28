@@ -1,0 +1,40 @@
+kind: tool
+version: 1
+id: firecrawl.web-search
+does: search.web
+title: Search the web
+about: Searches the web and gives up to 100 results, each with its title and the short description shown in the results.
+docs: https://docs.firecrawl.dev/api-reference/endpoint/search
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, maxLength: 500, examples: [how do buyers choose a crm] }
+    limit: { type: integer, enum: [10, 20, 30, 40, 50, 60, 70, 80, 90, 100], default: 10, description: "In steps of ten, because each ten results are billed together" }
+    country: { type: string, pattern: "^[A-Z]{2}$", description: "Two-letter country code, in capitals", examples: [US] }
+    since: { type: string, format: date, description: Only pages from this day on }
+    until: { type: string, format: date, description: Only pages up to this day }
+    includeDomains: { type: array, items: { type: string }, description: Only results from these sites, examples: [[example.com]] }
+    excludeDomains: { type: array, items: { type: string }, description: No results from these sites }
+request:
+  method: POST
+  path: /search
+  body:
+    query: "${input.query}"
+    sources: [{ type: web }]
+    limit: "${input.limit}"
+    country: "${input.country}"
+    includeDomains: "${input.includeDomains}"
+    excludeDomains: "${input.excludeDomains}"
+    date: { from: "${input.since}", to: "${input.until}" }
+answer:
+  form: json
+  rows: "data.web"
+  job:
+    url: url
+    title: title
+    text: description
+price: { per: unit, amount: 0.2, unit: credit, usd: 0.00076, most: input.limit, plan: "Hobby, 5,000 credits a month for 19 USD", source: https://docs.firecrawl.dev/billing, checked: 2026-12-21, note: "Two credits for each ten results, counted in whole tens. Dollars from firecrawl.dev/pricing." }
+example: examples/firecrawl/web-search.json
+checked: 2026-12-21

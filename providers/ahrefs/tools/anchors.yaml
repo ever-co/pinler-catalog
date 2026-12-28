@@ -1,0 +1,49 @@
+kind: tool
+version: 1
+id: ahrefs.anchors
+does: link.texts
+title: List the words others use to link to a site
+about: >-
+  Lists the link texts that point to a site or page, with how many links and how many linking sites use each, the most
+  used first.
+docs: https://docs.ahrefs.com/reference/site-explorer.json
+effect: read
+input:
+  type: object
+  required: [ target ]
+  properties:
+    target:
+      type: string
+      description: A domain or the address of a page or folder
+      examples: [ example.com ]
+    scope:
+      type: string
+      description: "subdomains: the domain with all its subdomains; domain: that host only; prefix: every page under the address; exact: that page only"
+      enum: [ subdomains, domain, prefix, exact ]
+      default: subdomains
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+request:
+  method: GET
+  path: /site-explorer/anchors
+  query:
+    target: "${input.target}"
+    mode: "${input.scope}"
+    select: anchor,links_to_target,refdomains
+    order_by: refdomains:desc
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: anchors
+  job:
+    text: anchor
+    links: links_to_target
+    linkingSites: refdomains
+price:
+  per: plan
+  source: https://ahrefs.com/pricing
+  checked: 2026-12-21
+  note: >-
+    7 API units for each text given and at least 50 a call, from the units of a paid plan with API access; the cheapest,
+    Lite, costs 119 EUR a month.
+example: examples/ahrefs/anchors.json
+checked: 2026-12-21

@@ -1,0 +1,100 @@
+{
+  "input": {
+    "query": "standing desk",
+    "sort": "newest"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/tiktok/search/keyword?query=standing+desk&sort_by=date-posted"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24991,
+    "credits_charged": 1,
+    "search_item_list": [
+      {
+        "aweme_id": "7400000000000000021",
+        "desc": "Is a standing desk worth it? My honest take",
+        "create_time": 1765900000,
+        "url": "https://www.tiktok.com/@deskreviews.example/video/7400000000000000021",
+        "statistics": {
+          "aweme_id": "7400000000000000021",
+          "comment_count": 55,
+          "digg_count": 3100,
+          "play_count": 88000,
+          "share_count": 40
+        },
+        "video": {
+          "cover": {
+            "url_list": [
+              "https://p16-sign.tiktokcdn-us.com/tos-useast5-p-0068-tx/example-cover-21"
+            ]
+          }
+        },
+        "author": {
+          "uid": "7000000000000000003",
+          "unique_id": "deskreviews.example",
+          "nickname": "Desk Reviews Example",
+          "follower_count": 830
+        }
+      },
+      {
+        "aweme_id": "7400000000000000001",
+        "desc": "Our new standing desk in two minutes #office",
+        "create_time": 1765800000,
+        "url": "https://www.tiktok.com/@examplecorp/video/7400000000000000001",
+        "statistics": {
+          "aweme_id": "7400000000000000001",
+          "comment_count": 8,
+          "digg_count": 240,
+          "play_count": 5100,
+          "share_count": 6
+        },
+        "video": {
+          "cover": {
+            "url_list": [
+              "https://p16-sign.tiktokcdn-us.com/tos-useast5-p-0068-tx/example-cover-1"
+            ]
+          }
+        },
+        "author": {
+          "uid": "7000000000000000001",
+          "unique_id": "examplecorp",
+          "nickname": "Example Corp",
+          "follower_count": 12500
+        }
+      }
+    ],
+    "cursor": 30
+  },
+  "job": [
+    {
+      "url": "https://www.tiktok.com/@deskreviews.example/video/7400000000000000021",
+      "text": "Is a standing desk worth it? My honest take",
+      "author": "deskreviews.example",
+      "postedAt": "2025-12-16T15:46:40Z",
+      "likes": 3100,
+      "comments": 55,
+      "shares": 40,
+      "views": 88000,
+      "media": [
+        "https://p16-sign.tiktokcdn-us.com/tos-useast5-p-0068-tx/example-cover-21"
+      ],
+      "id": "7400000000000000021"
+    },
+    {
+      "url": "https://www.tiktok.com/@examplecorp/video/7400000000000000001",
+      "text": "Our new standing desk in two minutes #office",
+      "author": "examplecorp",
+      "postedAt": "2025-12-15T12:00:00Z",
+      "likes": 240,
+      "comments": 8,
+      "shares": 6,
+      "views": 5100,
+      "media": [
+        "https://p16-sign.tiktokcdn-us.com/tos-useast5-p-0068-tx/example-cover-1"
+      ],
+      "id": "7400000000000000001"
+    }
+  ]
+}

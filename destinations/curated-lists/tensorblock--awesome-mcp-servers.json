@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:tensorblock/awesome-mcp-servers",
+  "kind": "curated-list",
+  "name": "Awesome MCP Servers (TensorBlock)",
+  "url": "https://github.com/TensorBlock/awesome-mcp-servers",
+  "topics": [
+    "mcp",
+    "mcp servers",
+    "model context protocol"
+  ],
+  "accepts": [
+    "mcp-server"
+  ],
+  "method": "github-issue",
+  "automation": "prepared",
+  "issue": {
+    "repository": "TensorBlock/awesome-mcp-servers",
+    "title": "Add {{name}}",
+    "form": ".github/ISSUE_TEMPLATE/add-mcp-server.yml",
+    "body": "Server: {{name}}\n\nRepository: {{repositoryUrl}}\n\nDescription: {{summary}}"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/TensorBlock/awesome-mcp-servers/blob/main/README.md",
+    "checklist": [
+      "Search the list for your URL and name first to avoid a duplicate.",
+      "Say what the server lets an agent do, and give its install command.",
+      "A workflow turns the issue into a draft pull request."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 4229,
+    "openPullRequests": 79,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

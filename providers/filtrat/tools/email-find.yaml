@@ -1,0 +1,41 @@
+kind: tool
+version: 1
+id: filtrat.email-find
+does: email.find
+title: Find the work address of a person
+about: Finds a person's work address from the name and the company domain, and gives it only when the mail server confirms it. The company name helps when the domain takes no mail. Twenty credits when found, 25 when a server that takes every address had to be settled, nothing when not found.
+docs: https://filtrat.io/v1/docs
+effect: read
+personal: true
+input:
+  type: object
+  anyOf:
+    - required: [fullName, domain]
+    - required: [firstName, lastName, domain]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+    company: { type: string, examples: [Example Corp] }
+    fullName: { type: string, maxLength: 200, examples: [Jane Roe] }
+    firstName: { type: string, maxLength: 100, examples: [Jane] }
+    lastName: { type: string, maxLength: 100, examples: [Roe] }
+request:
+  method: POST
+  path: /finder/search
+  body:
+    domain: "${input.domain}"
+    company_name: "${input.company}"
+    full_name: "${input.fullName}"
+    first_name: "${input.firstName}"
+    last_name: "${input.lastName}"
+  atMost: 3m
+answer:
+  form: json
+  empty: "status == 'not_found'"
+  job:
+    email: found_email
+    status: { $from: verification.result, $words: { valid: valid, "*": unknown } }
+    domain: domain
+price: { per: hit, amount: 20, unit: credit, usd: 0.008, plan: "Starter, 25,000 credits a month for 10 USD", actual: credits_used, source: https://filtrat.io/v1/docs, checked: 2026-12-21, note: "25 credits when a server that takes every address had to be settled; nothing when not found." }
+example: examples/filtrat/email-find.json
+emptyExample: examples/filtrat/email-find-empty.json
+checked: 2026-12-21

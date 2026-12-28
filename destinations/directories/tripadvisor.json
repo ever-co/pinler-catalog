@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:tripadvisor",
+  "kind": "directory",
+  "name": "Tripadvisor for Business",
+  "url": "https://www.tripadvisor.com",
+  "description": "Reviews of places to stay, eat and visit. The owner claims the free listing of the place.",
+  "topics": [
+    "local business",
+    "travel",
+    "reviews",
+    "worldwide"
+  ],
+  "accepts": [
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.tripadvisor.com/Owners"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Claim the free listing of the place, then sign in to manage it."
+    ]
+  },
+  "cost": "free",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    }
+  ],
+  "verifiedAt": "2026-12-22"
+}

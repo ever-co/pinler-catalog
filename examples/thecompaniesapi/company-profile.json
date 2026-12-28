@@ -1,0 +1,107 @@
+{
+  "input": {
+    "domain": "example.com"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.thecompaniesapi.com/v2/companies/example.com"
+  },
+  "answer": {
+    "id": "6421",
+    "about": {
+      "businessType": "privately-held",
+      "industries": [
+        "software"
+      ],
+      "industry": "software",
+      "name": "Example Corp",
+      "totalEmployees": "50-200",
+      "totalEmployeesExact": 120,
+      "yearFounded": 2014
+    },
+    "domain": {
+      "domain": "example.com",
+      "domainName": "example"
+    },
+    "descriptions": {
+      "primary": "Example Corp makes accounting software for small shops.",
+      "tagline": "Books in minutes"
+    },
+    "finances": {
+      "revenue": "10m-50m"
+    },
+    "locations": {
+      "headquarters": {
+        "city": {
+          "code": "lisbon",
+          "name": "Lisbon"
+        },
+        "state": {
+          "code": "lisboa",
+          "name": "Lisbon"
+        },
+        "country": {
+          "code": "pt",
+          "name": "Portugal"
+        }
+      }
+    },
+    "contacts": {
+      "emails": [
+        {
+          "category": "sales",
+          "value": "sales@example.com"
+        },
+        {
+          "category": "general",
+          "value": "hello@example.com"
+        }
+      ]
+    },
+    "socials": {
+      "linkedin": {
+        "url": "https://www.linkedin.com/company/example",
+        "followers": 3100
+      }
+    },
+    "assets": {
+      "logoSquare": {
+        "src": "https://assets.example.com/logo.png",
+        "width": 256,
+        "height": 256
+      }
+    },
+    "technologies": {
+      "active": [
+        "stripe",
+        "react"
+      ]
+    },
+    "urls": {
+      "website": "https://example.com"
+    }
+  },
+  "job": {
+    "name": "Example Corp",
+    "domain": "example.com",
+    "website": "https://example.com",
+    "description": "Example Corp makes accounting software for small shops.",
+    "industry": "software",
+    "employees": 120,
+    "employeesRange": "50-200",
+    "revenueRange": "10m-50m",
+    "founded": 2014,
+    "kind": "privately-held",
+    "city": "Lisbon",
+    "region": "Lisbon",
+    "country": "PT",
+    "email": "hello@example.com",
+    "linkedin": "https://www.linkedin.com/company/example",
+    "logo": "https://assets.example.com/logo.png",
+    "technologies": [
+      "stripe",
+      "react"
+    ],
+    "id": "6421"
+  }
+}

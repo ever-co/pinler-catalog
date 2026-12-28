@@ -1,0 +1,25 @@
+{
+  "input": {
+    "email": "jane.roe@example.com",
+    "firstName": "Jane",
+    "lastName": "Roe"
+  },
+  "call": {
+    "method": "PUT",
+    "url": "https://app.loops.so/api/v1/contacts/update",
+    "body": {
+      "email": "jane.roe@example.com",
+      "firstName": "Jane",
+      "lastName": "Roe",
+      "source": "Pinler"
+    }
+  },
+  "answer": {
+    "success": true,
+    "id": "clh3k9m2p4q6r8s0t2v4x6z8"
+  },
+  "job": {
+    "id": "clh3k9m2p4q6r8s0t2v4x6z8",
+    "state": "saved"
+  }
+}

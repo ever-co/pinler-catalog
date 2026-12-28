@@ -1,0 +1,33 @@
+{
+  "input": {
+    "query": "example corp opening hours",
+    "country": "US"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.cloro.dev/v1/monitor/google",
+    "body": {
+      "query": "example corp opening hours",
+      "country": "US",
+      "device": "desktop",
+      "include": {
+        "aioverview": {
+          "markdown": false
+        }
+      }
+    }
+  },
+  "answer": {
+    "success": true,
+    "result": {
+      "organicResults": [
+        {
+          "position": 1,
+          "title": "Example Corp",
+          "link": "https://www.example.com/",
+          "snippet": "Open Monday to Friday."
+        }
+      ]
+    }
+  }
+}

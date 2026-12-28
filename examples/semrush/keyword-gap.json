@@ -1,0 +1,88 @@
+{
+  "input": {
+    "domain": "example.com",
+    "competitor": "example.org",
+    "country": "US",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.semrush.com/apis/v4/domain-analytics/v1/keywords/gap/monthly?channel=ORGANIC&target_url=example.com&target_scope=ROOT_DOMAIN&competitor_url=example.org&competitor_scope=ROOT_DOMAIN&intersection_type=MISSING&country=US&device_type=DESKTOP&limit=2"
+  },
+  "answer": {
+    "data": [
+      {
+        "keyword": "walnut standing desk",
+        "volume": 1900,
+        "competition_density": 77,
+        "cpc": {
+          "value": 1.95,
+          "currency": "USD"
+        },
+        "keyword_difficulty": 39,
+        "results": 6100000,
+        "competitor": {
+          "position": 2,
+          "url": "https://example.org/desks/walnut"
+        },
+        "intents": [
+          "COMMERCIAL"
+        ],
+        "is_keyword_branded": false
+      },
+      {
+        "keyword": "desk cable tray",
+        "volume": 1300,
+        "competition_density": 64,
+        "cpc": {
+          "value": 0.75,
+          "currency": "USD"
+        },
+        "keyword_difficulty": 22,
+        "results": 3300000,
+        "competitor": {
+          "position": 5,
+          "url": "https://example.org/accessories/cable-tray"
+        },
+        "intents": [
+          "TRANSACTIONAL"
+        ],
+        "is_keyword_branded": false
+      }
+    ],
+    "meta": {
+      "request_id": "7a2b3c4d5e6f70818293a4b5c6d7e8f9",
+      "status_code": 200,
+      "success": true,
+      "channel": "ORGANIC",
+      "target_url": "example.com",
+      "target_scope": "ROOT_DOMAIN",
+      "competitor_url": "example.org",
+      "competitor_scope": "ROOT_DOMAIN",
+      "intersection_type": "MISSING",
+      "country": "US",
+      "device_type": "DESKTOP",
+      "month": "2026-11",
+      "limit": 2,
+      "offset": 0
+    }
+  },
+  "job": [
+    {
+      "query": "walnut standing desk",
+      "competitorPosition": 2,
+      "volume": 1900,
+      "clickPriceUsd": 1.95,
+      "difficulty": 39,
+      "url": "https://example.org/desks/walnut"
+    },
+    {
+      "query": "desk cable tray",
+      "competitorPosition": 5,
+      "volume": 1300,
+      "clickPriceUsd": 0.75,
+      "difficulty": 22,
+      "url": "https://example.org/accessories/cable-tray"
+    }
+  ]
+}

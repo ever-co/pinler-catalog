@@ -1,0 +1,22 @@
+kind: tool
+version: 1
+id: jobspipe.account-read
+title: Read the credit balance
+about: Shows the plan, the credits left this month and how many results one call may give. It costs nothing and proves that a key works.
+docs: https://docs.jobspipe.dev
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [credits]
+  properties:
+    credits: { type: number, description: Credits left this month }
+    used: { type: number, description: Credits used this month }
+    plan: { type: string }
+    pageSize: { type: integer, description: The most results one search may give on this plan }
+request: { method: GET, path: /v1/account }
+answer: { form: json, job: { credits: credits_remaining, used: credits_used, plan: plan, pageSize: max_results_per_request } }
+price: { per: free, source: https://jobspipe.dev/openapi.json, checked: 2026-12-20, note: The description of the call says that it costs no credits. }
+example: examples/jobspipe/account-read.json
+checked: 2026-12-20

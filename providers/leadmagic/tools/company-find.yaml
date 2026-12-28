@@ -1,0 +1,63 @@
+kind: tool
+version: 1
+id: leadmagic.company-find
+does: company.find
+title: Find companies that match a description
+about: Lists companies by words, headquarters country, industry, size, founding year and the software they use. One credit for each company given.
+docs: https://leadmagic.io/docs/api-reference/company-search-v3
+effect: read
+input:
+  type: object
+  anyOf:
+    - required: [search]
+    - required: [countries]
+    - required: [industries]
+    - required: [employeesMin]
+    - required: [employeesMax]
+    - required: [technologies]
+  properties:
+    search: { type: string, description: "What to look for, in normal words", examples: [software companies for dentists] }
+    countries: { type: array, description: Two-letter country codes of the headquarters, items: { type: string }, examples: [[DE, FR]] }
+    industries: { type: array, description: Industries as the service names them, items: { type: string }, examples: [[Software Development]] }
+    employeesMin: { type: integer, minimum: 0 }
+    employeesMax: { type: integer, minimum: 1 }
+    foundedFrom: { type: integer }
+    foundedTo: { type: integer }
+    technologies: { type: array, description: "Software the company uses; every one must match", items: { type: string }, maxItems: 50, examples: [[Shopify]] }
+    limit: { type: integer, minimum: 1, maximum: 50, default: 25 }
+request:
+  method: POST
+  path: /v3/companies/search
+  body:
+    query: "${input.search}"
+    company_filters:
+      country_codes: "${input.countries}"
+      industries: "${input.industries}"
+      min_employees: "${input.employeesMin}"
+      max_employees: "${input.employeesMax}"
+      founded_after: "${input.foundedFrom}"
+      founded_before: "${input.foundedTo}"
+      tech_stack: "${input.technologies}"
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: companies
+  total: total
+  job:
+    name: company_name
+    domain: company_domain
+    website: company_website
+    description: company_about
+    industry: company_industry_linkedin
+    employees: linkedin_employee_count
+    employeesRange: employee_range
+    revenueRange: revenue_range
+    founded: founded_year
+    city: hq_city
+    region: hq_state
+    country: hq_country_code
+    linkedin: linkedin_url
+next: { cursor: next_cursor, into: body.cursor }
+price: { per: row, amount: 1, unit: credit, usd: 0.0198, plan: "Essential, 5,000 credits a month for 99 USD", most: input.limit, source: https://leadmagic.io/docs/v1/credits, checked: 2026-12-20, note: "Included without credits on the Professional and Ultimate plans, within fair use." }
+example: examples/leadmagic/company-find.json
+checked: 2026-12-20

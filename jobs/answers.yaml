@@ -1,0 +1,173 @@
+kind: jobs
+version: 1
+area: answers
+title: Answer engines
+about: "What AI assistants answer, which sources they use and which brands they name."
+jobs:
+  - id: answer.ask
+    title: Ask an answer engine
+    about: Asks an AI model with web search a question and keeps the answer with its sources.
+    words: [ ask chatgpt, perplexity answer, ai answer with sources ]
+    asks: [ What does Perplexity say about the best CRM for small teams? ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ question ]
+      properties:
+        question: { type: string, examples: [ What is the best CRM for a small team? ] }
+        engine:
+          type: string
+          description: Name of the engine or service
+          examples: [ perplexity ]
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        language: { type: string, description: Two-letter language code, examples: [ en ] }
+    output:
+      type: object
+      required: [ answer ]
+      properties:
+        answer: { type: string }
+        sources:
+          type: array
+          items:
+            type: object
+            properties:
+              url: { type: string }
+              title: { type: string }
+              text: { type: string }
+        brands: { type: array, items: { type: string } }
+        queries:
+          type: array
+          description: What the engine searched for
+          items: { type: string }
+        model: { type: string }
+        askedAt: { type: string, format: date-time }
+  - id: answer.capture
+    title: Record what an assistant app shows
+    about: Records the answer and the sources people see in the app of an AI assistant.
+    words: [ chatgpt tracking, ai visibility, llm mentions, geo ]
+    asks: [ Does ChatGPT recommend us for project management? ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ question ]
+      properties:
+        question: { type: string, examples: [ What is the best CRM for a small team? ] }
+        engine:
+          type: string
+          enum:
+            - chatgpt
+            - perplexity
+            - gemini
+            - copilot
+            - google-ai-mode
+            - grok
+            - claude
+            - meta-ai
+          default: chatgpt
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        language: { type: string, description: Two-letter language code, examples: [ en ] }
+    output:
+      type: object
+      required: [ answer ]
+      properties:
+        answer: { type: string }
+        sources:
+          type: array
+          items:
+            type: object
+            properties:
+              url: { type: string }
+              title: { type: string }
+              text: { type: string }
+        brands: { type: array, items: { type: string } }
+        queries:
+          type: array
+          description: What the engine searched for
+          items: { type: string }
+        model: { type: string }
+        askedAt: { type: string, format: date-time }
+  - id: answer.overview
+    title: Show the AI summary above the Google results
+    about: "Shows the summary Google writes above its results for a query, with the pages it cites."
+    words: [ ai overview, sge ]
+    asks: [ Is there an AI overview for this keyword and who is cited? ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ query ]
+      properties:
+        query: { type: string, examples: [ how to choose a crm ] }
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        location:
+          type: string
+          description: A city or region in words
+          examples: [ "Berlin, Germany" ]
+        language: { type: string, description: Two-letter language code, examples: [ en ] }
+        device: { type: string, enum: [ desktop, mobile ] }
+    output:
+      type: object
+      required: [ answer ]
+      properties:
+        answer: { type: string }
+        sources:
+          type: array
+          items:
+            type: object
+            properties:
+              url: { type: string }
+              title: { type: string }
+              text: { type: string }
+  - id: answer.mentions
+    title: Find answers that name a brand
+    about: Finds stored answers of AI assistants in which a brand or a site is named or cited.
+    words: [ share of voice, brand mentions in ai ]
+    asks: [ How often is our brand named by AI assistants compared to others? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ target ]
+      properties:
+        target:
+          type: string
+          description: A site or a brand name
+          examples: [ example.com ]
+        engine: { type: string }
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        language: { type: string, description: Two-letter language code, examples: [ en ] }
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+    output:
+      type: object
+      required: [ question ]
+      properties:
+        question: { type: string }
+        answer: { type: string }
+        engine: { type: string }
+        volume: { type: number }
+        sources:
+          type: array
+          items:
+            type: object
+            properties: { url: { type: string }, title: { type: string } }
+        seenAt: { type: string }
+  - id: answer.questions
+    title: Suggest the questions buyers ask an assistant
+    about: Suggests questions people ask AI assistants about a topic.
+    words: [ prompt ideas, prompt research ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ topic ]
+      properties:
+        topic: { type: string, examples: [ project management ] }
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        language: { type: string, description: Two-letter language code, examples: [ en ] }
+        limit: { type: integer, minimum: 1, maximum: 500, default: 20 }
+    output:
+      type: object
+      required: [ question ]
+      properties: { question: { type: string }, volume: { type: number }, stage: { type: string } }

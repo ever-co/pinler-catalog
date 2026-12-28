@@ -1,0 +1,48 @@
+{
+  "input": {
+    "domain": "example.com",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.ahrefs.com/v3/site-explorer/pages-by-backlinks?target=example.com&mode=subdomains&select=url_to%2Ctitle_target%2Clinks_to_target%2Crefdomains_target%2Curl_rating_target%2Chttp_code_target&order_by=refdomains_target%3Adesc&limit=2"
+  },
+  "answer": {
+    "pages": [
+      {
+        "url_to": "https://example.com/",
+        "title_target": "Example Corp - Desks and lamps",
+        "links_to_target": 5200,
+        "refdomains_target": 640,
+        "url_rating_target": 42.5,
+        "http_code_target": 200
+      },
+      {
+        "url_to": "https://example.com/guides/standing-desk-setup",
+        "title_target": "How to set up a standing desk",
+        "links_to_target": 940,
+        "refdomains_target": 180,
+        "url_rating_target": 21,
+        "http_code_target": 200
+      }
+    ]
+  },
+  "job": [
+    {
+      "url": "https://example.com/",
+      "title": "Example Corp - Desks and lamps",
+      "links": 5200,
+      "linkingSites": 640,
+      "strength": 42.5,
+      "status": 200
+    },
+    {
+      "url": "https://example.com/guides/standing-desk-setup",
+      "title": "How to set up a standing desk",
+      "links": 940,
+      "linkingSites": 180,
+      "strength": 21,
+      "status": 200
+    }
+  ]
+}

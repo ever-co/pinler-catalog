@@ -1,0 +1,85 @@
+{
+  "input": {
+    "target": "example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.moz.com/jsonrpc",
+    "body": {
+      "jsonrpc": "2.0",
+      "id": "00000000-0000-4000-8000-000000000000",
+      "method": "data.site.metrics.fetch",
+      "params": {
+        "data": {
+          "site_query": {
+            "query": "example.com",
+            "scope": "domain"
+          }
+        }
+      }
+    }
+  },
+  "answer": {
+    "id": "00000000-0000-4000-8000-000000000000",
+    "jsonrpc": "2.0",
+    "result": {
+      "site_query": {
+        "query": "example.com",
+        "scope": "domain"
+      },
+      "site_metrics": {
+        "page": "example.com/",
+        "subdomain": "example.com",
+        "root_domain": "example.com",
+        "title": "Example Corp - Desks and lamps",
+        "last_crawled": "2026-12-02",
+        "http_code": 200,
+        "pages_to_page": 5800,
+        "nofollow_pages_to_page": 610,
+        "redirect_pages_to_page": 12,
+        "external_pages_to_page": 5200,
+        "external_nofollow_pages_to_page": 590,
+        "external_redirect_pages_to_page": 9,
+        "deleted_pages_to_page": 140,
+        "root_domains_to_page": 640,
+        "indirect_root_domains_to_page": 25,
+        "deleted_root_domains_to_page": 31,
+        "nofollow_root_domains_to_page": 88,
+        "pages_to_root_domain": 21400,
+        "nofollow_pages_to_root_domain": 3300,
+        "redirect_pages_to_root_domain": 75,
+        "external_pages_to_root_domain": 18240,
+        "external_indirect_pages_to_root_domain": 410,
+        "external_nofollow_pages_to_root_domain": 3140,
+        "external_redirect_pages_to_root_domain": 60,
+        "deleted_pages_to_root_domain": 920,
+        "root_domains_to_root_domain": 1310,
+        "indirect_root_domains_to_root_domain": 44,
+        "deleted_root_domains_to_root_domain": 120,
+        "nofollow_root_domains_to_root_domain": 210,
+        "page_authority": 47,
+        "domain_authority": 42,
+        "link_propensity": 0.0125,
+        "spam_score": 3,
+        "root_domains_from_page": 14,
+        "nofollow_root_domains_from_page": 2,
+        "pages_from_page": 85,
+        "nofollow_pages_from_page": 4,
+        "root_domains_from_root_domain": 96,
+        "nofollow_root_domains_from_root_domain": 11,
+        "pages_from_root_domain": 2400,
+        "nofollow_pages_from_root_domain": 130,
+        "pages_crawled_from_root_domain": 7700
+      }
+    }
+  },
+  "job": {
+    "target": "example.com",
+    "links": 18240,
+    "linkingSites": 1310,
+    "strength": 42,
+    "strengthName": "Domain Authority",
+    "pageStrength": 47,
+    "spamScore": 3
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "input": {
+    "query": "heat pump",
+    "country": "US",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.spyfu.com/apis/keyword_api/v2/related/getQuestionKeywords?query=heat+pump&countryCode=US&sortBy=SearchVolume&sortOrder=Descending&pageSize=2"
+  },
+  "answer": {
+    "resultCount": 2,
+    "totalMatchingResults": 260,
+    "results": [
+      {
+        "keyword": "how does a heat pump work",
+        "searchVolume": 22200,
+        "liveSearchVolume": 24000,
+        "rankingDifficulty": 52,
+        "totalMonthlyClicks": 13500,
+        "percentMobileSearches": 0.66,
+        "percentDesktopSearches": 0.34,
+        "percentSearchesNotClicked": 0.4,
+        "percentPaidClicks": 0.02,
+        "percentOrganicClicks": 0.58,
+        "broadCostPerClick": 1.1,
+        "phraseCostPerClick": 0.95,
+        "exactCostPerClick": 0.9,
+        "broadMonthlyClicks": 300,
+        "phraseMonthlyClicks": 210,
+        "exactMonthlyClicks": 150,
+        "broadMonthlyCost": 330,
+        "phraseMonthlyCost": 200,
+        "exactMonthlyCost": 135,
+        "paidCompetitors": 4,
+        "distinctCompetitors": [
+          "example.org"
+        ],
+        "rankingHomepages": 0,
+        "serpFeaturesCsv": "people_also_ask,video",
+        "serpFirstResult": "example.org",
+        "isQuestion": true,
+        "isNotSafeForWork": false
+      },
+      {
+        "keyword": "what is a heat pump",
+        "searchVolume": 12100,
+        "liveSearchVolume": 11500,
+        "rankingDifficulty": 47,
+        "totalMonthlyClicks": 7300,
+        "percentMobileSearches": 0.62,
+        "percentDesktopSearches": 0.38,
+        "percentSearchesNotClicked": 0.42,
+        "percentPaidClicks": 0.02,
+        "percentOrganicClicks": 0.56,
+        "broadCostPerClick": 1.05,
+        "phraseCostPerClick": 0.9,
+        "exactCostPerClick": 0.85,
+        "broadMonthlyClicks": 150,
+        "phraseMonthlyClicks": 100,
+        "exactMonthlyClicks": 70,
+        "broadMonthlyCost": 160,
+        "phraseMonthlyCost": 90,
+        "exactMonthlyCost": 60,
+        "paidCompetitors": 3,
+        "distinctCompetitors": [
+          "example.net"
+        ],
+        "rankingHomepages": 0,
+        "serpFeaturesCsv": "people_also_ask",
+        "serpFirstResult": "example.net",
+        "isQuestion": true,
+        "isNotSafeForWork": false
+      }
+    ]
+  },
+  "job": [
+    {
+      "question": "how does a heat pump work",
+      "volume": 22200
+    },
+    {
+      "question": "what is a heat pump",
+      "volume": 12100
+    }
+  ],
+  "total": 260
+}

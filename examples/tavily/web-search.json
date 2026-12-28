@@ -1,0 +1,60 @@
+{
+  "input": {
+    "query": "how do buyers choose a crm",
+    "limit": 2,
+    "since": "2026-01-01",
+    "country": "US"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.tavily.com/search",
+    "body": {
+      "query": "how do buyers choose a crm",
+      "search_depth": "basic",
+      "max_results": 2,
+      "start_date": "2026-01-01",
+      "country": "united states",
+      "include_published_date": true
+    }
+  },
+  "answer": {
+    "query": "how do buyers choose a crm",
+    "answer": null,
+    "images": [],
+    "results": [
+      {
+        "title": "Choosing a CRM for a small sales team",
+        "url": "https://blog.example.com/choosing-a-crm",
+        "content": "Most small teams start from the pipeline view and the price per seat, then check the mail integration.",
+        "score": 0.81,
+        "raw_content": null,
+        "published_date": "2026-03-02"
+      },
+      {
+        "title": "CRM buying guide",
+        "url": "https://www.example.org/guides/crm",
+        "content": "Buyers compare data import, reports and how long the setup takes.",
+        "score": 0.64,
+        "raw_content": null,
+        "published_date": null
+      }
+    ],
+    "response_time": 1.12,
+    "request_id": "123e4567-e89b-12d3-a456-000000000001"
+  },
+  "job": [
+    {
+      "url": "https://blog.example.com/choosing-a-crm",
+      "title": "Choosing a CRM for a small sales team",
+      "text": "Most small teams start from the pipeline view and the price per seat, then check the mail integration.",
+      "publishedAt": "2026-03-02T00:00:00Z",
+      "score": 0.81
+    },
+    {
+      "url": "https://www.example.org/guides/crm",
+      "title": "CRM buying guide",
+      "text": "Buyers compare data import, reports and how long the setup takes.",
+      "score": 0.64
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+kind: provider
+version: 1
+id: scrubby
+title: Scrubby
+about: Checks whether email addresses take mail, with a slower deep check for servers that accept every address. Pinler uses its quick check for one address at a time.
+home: https://scrubby.io
+docs: https://docs.scrubby.io/
+openapi: https://docs.scrubby.io/scrubby-openapi.json
+areas: [contacts]
+origin: https://api.scrubby.io
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Shown in the API part of the Scrubby account" }
+  send: { header: x-api-key, as: "${key}" }
+# A check that runs past 100 seconds answers 408 and still costs its credit; the same check within 24 hours is free.
+errors:
+  - { status: 408, is: busy }
+terms:
+  resale: unclear
+  source: https://scrubby.io/terms/
+  checked: 2026-12-21
+  note: The study found the terms silent on the API and on passing results on, so it runs on the customer's own key.
+checked: 2026-12-21

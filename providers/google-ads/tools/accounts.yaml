@@ -1,0 +1,38 @@
+kind: tool
+version: 1
+id: google-ads.accounts
+does: adaccount.list
+title: List the Google Ads accounts
+about: >-
+  Lists the account given at sign-in and, for a manager account, every account under it, with name, currency, time zone
+  and state.
+docs: https://developers.google.com/google-ads/api/fields/v26/customer_client
+effect: read
+needs: [https://www.googleapis.com/auth/adwords]
+input:
+  type: object
+  properties:
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 100 }
+request:
+  method: POST
+  path: /v26/customers/${access.customerId}/googleAds:search
+  body:
+    query: >-
+      SELECT customer_client.id, customer_client.descriptive_name, customer_client.currency_code,
+      customer_client.time_zone, customer_client.status FROM customer_client LIMIT ${input.limit}
+answer:
+  form: json
+  rows: results
+  job:
+    id: customerClient.id
+    name: customerClient.descriptiveName
+    currency: customerClient.currencyCode
+    timezone: customerClient.timeZone
+    status: customerClient.status
+price:
+  per: free
+  source: https://developers.google.com/google-ads/api/docs/api-policy/access-levels
+  checked: 2026-12-21
+  note: No charge. Each call counts against the daily operations of the app's access level.
+example: examples/google-ads/accounts.json
+checked: 2026-12-21

@@ -1,0 +1,45 @@
+{
+  "input": {
+    "domain": "example.org"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://crt.sh/?q=%25.example.org&output=json&exclude=expired"
+  },
+  "answer": [
+    {
+      "issuer_ca_id": 413868,
+      "issuer_name": "C=US, O=Example Trust, CN=Example Issuing CA 3",
+      "common_name": "shop.example.org",
+      "name_value": "shop.example.org",
+      "id": 29653203136,
+      "not_before": "2026-09-26T22:05:05",
+      "not_after": "2026-12-25T22:13:27",
+      "serial_number": "0ffbc4fba7b8b237ecfda4bf0719133f",
+      "result_count": 2
+    },
+    {
+      "issuer_ca_id": 413868,
+      "issuer_name": "C=US, O=Example Trust, CN=Example Issuing CA 3",
+      "common_name": "*.example.org",
+      "name_value": "*.example.org\nexample.org",
+      "id": 29597863421,
+      "not_before": "2026-09-26T21:48:22",
+      "not_after": "2026-12-25T21:56:44",
+      "serial_number": "09c678017c601c05ade15d0a776cb5b3",
+      "result_count": 2
+    }
+  ],
+  "job": [
+    {
+      "name": "shop.example.org",
+      "firstSeen": "2026-09-26T22:05:05Z",
+      "issuer": "C=US, O=Example Trust, CN=Example Issuing CA 3"
+    },
+    {
+      "name": "*.example.org",
+      "firstSeen": "2026-09-26T21:48:22Z",
+      "issuer": "C=US, O=Example Trust, CN=Example Issuing CA 3"
+    }
+  ]
+}

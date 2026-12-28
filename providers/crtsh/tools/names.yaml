@@ -1,0 +1,31 @@
+kind: tool
+version: 1
+id: crtsh.names
+does: domain.names
+title: Find host names below a domain in certificates
+about: Lists the certificates still valid for a domain and the names below it, with the first day of each certificate and who issued it. One row per certificate, all of them at once, so a name that got several certificates shows up more than once.
+docs: https://crt.sh
+effect: read
+input:
+  type: object
+  required: [domain]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+request:
+  method: GET
+  path: /
+  query:
+    q: "%.${input.domain}"
+    output: json
+    exclude: expired
+  atMost: 2m
+answer:
+  form: json
+  rows: "[]"
+  job:
+    name: common_name
+    firstSeen: { $from: not_before, $as: date }
+    issuer: issuer_name
+price: { per: free, source: https://crt.sh, checked: 2026-12-21 }
+example: examples/crtsh/names.json
+checked: 2026-12-21

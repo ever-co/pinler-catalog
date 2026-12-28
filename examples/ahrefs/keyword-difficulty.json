@@ -1,0 +1,43 @@
+{
+  "input": {
+    "queries": [
+      "heat pump",
+      "heat pump cost"
+    ],
+    "country": "GB"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.ahrefs.com/v3/keywords-explorer/overview?keywords=heat+pump%2Cheat+pump+cost&country=gb&select=keyword%2Cdifficulty%2Cvolume%2Ccpc"
+  },
+  "answer": {
+    "keywords": [
+      {
+        "keyword": "heat pump",
+        "difficulty": 71,
+        "volume": 52000,
+        "cpc": 240
+      },
+      {
+        "keyword": "heat pump cost",
+        "difficulty": 33,
+        "volume": 8100,
+        "cpc": 310
+      }
+    ]
+  },
+  "job": [
+    {
+      "query": "heat pump",
+      "difficulty": 71,
+      "volume": 52000,
+      "clickPriceUsd": 2.4
+    },
+    {
+      "query": "heat pump cost",
+      "difficulty": 33,
+      "volume": 8100,
+      "clickPriceUsd": 3.1
+    }
+  ]
+}

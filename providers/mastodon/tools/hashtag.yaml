@@ -1,0 +1,38 @@
+kind: tool
+version: 1
+id: mastodon.hashtag
+does: social.hashtag
+title: Show Mastodon posts with a tag
+about: "Lists the newest public posts with one hashtag that a Mastodon server knows, with author, time, counts of favourites, replies and boosts, and attached media. The text comes as HTML."
+docs: "https://docs.joinmastodon.org/methods/timelines/#tag"
+effect: read
+personal: true
+input:
+  type: object
+  required: [ tag ]
+  properties:
+    network: { type: string, enum: [ mastodon ], default: mastodon }
+    tag: { type: string, description: "Without #", examples: [ smallbusiness ] }
+    limit: { type: integer, minimum: 1, maximum: 40, default: 20 }
+request: { method: GET, path: "/api/v1/timelines/tag/${input.tag}", query: { limit: "${input.limit}" } }
+answer:
+  form: json
+  rows: "@"
+  job:
+    url: "url || uri"
+    text: content
+    author: account.acct
+    postedAt: { $from: created_at, $as: date }
+    likes: favourites_count
+    comments: replies_count
+    shares: reblogs_count
+    media: "media_attachments[].url"
+    id: id
+price:
+  per: free
+  source: https://docs.joinmastodon.org/api/rate-limits/
+  checked: 2026-12-20
+  note: Servers charge nothing for reading their API; each sets its own call limits.
+next: { cursor: "[-1].id", into: query.max_id }
+example: examples/mastodon/hashtag.json
+checked: 2026-12-20

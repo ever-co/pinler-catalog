@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:publishyoursaas",
+  "kind": "directory",
+  "name": "PublishYourSaaS",
+  "url": "https://publishyoursaas.com/submit",
+  "topics": [
+    "saas",
+    "software directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "api",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://publishyoursaas.com/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free with their badge, or a paid plan.",
+      "Decide first whether you want their badge or a link to them on your site. The free route needs it, and taking it down can end the entry.",
+      "Their link to your site is followed.",
+      "They check the badge every day."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free with their badge",
+      "price": 0
+    },
+    {
+      "name": "A paid plan"
+    }
+  ],
+  "linkKind": "followed",
+  "backlink": {
+    "required": "free-route",
+    "kind": "either"
+  },
+  "review": {
+    "days": 3,
+    "source": "https://publishyoursaas.com/pricing",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

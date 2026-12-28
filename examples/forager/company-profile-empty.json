@@ -1,0 +1,18 @@
+{
+  "input": {
+    "domain": "example.org"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api-v2.forager.ai/api/example/datastorage/organization_search/",
+    "body": {
+      "domains": [
+        "example.org"
+      ]
+    }
+  },
+  "answer": {
+    "search_results": [],
+    "total_search_results": 0
+  }
+}

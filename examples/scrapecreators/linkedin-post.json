@@ -1,0 +1,37 @@
+{
+  "input": {
+    "url": "https://www.linkedin.com/posts/examplecorp_example-activity-1"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/linkedin/post?url=https%3A%2F%2Fwww.linkedin.com%2Fposts%2Fexamplecorp_example-activity-1"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24969,
+    "credits_charged": 1,
+    "activityUrn": "urn:li:activity:7400000000000000101",
+    "url": "https://www.linkedin.com/posts/examplecorp_example-activity-1",
+    "name": "Our new standing desk is out",
+    "headline": "Our new standing desk is out.",
+    "commentCount": 3,
+    "likeCount": 40,
+    "datePublished": "2026-12-15T10:00:00.000+00:00",
+    "description": "Our new standing desk is out. It goes up in two seconds.",
+    "author": {
+      "name": "Example Corp",
+      "url": "https://www.linkedin.com/company/examplecorp",
+      "followers": 3100
+    }
+  },
+  "job": {
+    "url": "https://www.linkedin.com/posts/examplecorp_example-activity-1",
+    "title": "Our new standing desk is out",
+    "text": "Our new standing desk is out. It goes up in two seconds.",
+    "author": "Example Corp",
+    "postedAt": "2026-12-15T10:00:00Z",
+    "likes": 40,
+    "comments": 3,
+    "id": "urn:li:activity:7400000000000000101"
+  }
+}

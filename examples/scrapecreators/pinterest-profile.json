@@ -1,0 +1,37 @@
+{
+  "input": {
+    "handle": "examplecorp"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/pinterest/profile?url=https%3A%2F%2Fwww.pinterest.com%2Fexamplecorp%2F"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24938,
+    "credits_charged": 1,
+    "id": "800000000000000001",
+    "username": "examplecorp",
+    "url": "https://www.pinterest.com/examplecorp/",
+    "full_name": "Example Corp",
+    "about": "Ideas for small offices.",
+    "image_url": "https://i.pinimg.com/280x280_RS/00/00/00/example.jpg",
+    "website_url": "https://example.com",
+    "follower_count": 4100,
+    "following_count": 80,
+    "pin_count": 650,
+    "board_count": 12
+  },
+  "job": {
+    "handle": "examplecorp",
+    "name": "Example Corp",
+    "url": "https://www.pinterest.com/examplecorp/",
+    "bio": "Ideas for small offices.",
+    "followers": 4100,
+    "following": 80,
+    "posts": 650,
+    "image": "https://i.pinimg.com/280x280_RS/00/00/00/example.jpg",
+    "website": "https://example.com",
+    "id": "800000000000000001"
+  }
+}

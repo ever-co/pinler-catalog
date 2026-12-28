@@ -1,0 +1,42 @@
+kind: tool
+version: 1
+id: apollo.company-find
+does: company.find
+title: Find companies that match a description
+about: Lists companies by industry name, describing words and number of staff. One credit per page of up to 100 companies.
+docs: https://docs.apollo.io/reference/organization-search
+effect: read
+input:
+  type: object
+  properties:
+    industries: { type: array, description: Industry names exactly as the service writes them, items: { type: string }, examples: [[Computer Software]] }
+    keywords: { type: array, description: Words that describe the company, items: { type: string }, examples: [[accounting]] }
+    employeesMin: { type: integer, minimum: 0 }
+    employeesMax: { type: integer, minimum: 1 }
+    limit: { type: integer, minimum: 1, maximum: 100, default: 25 }
+request:
+  method: POST
+  path: /api/v1/mixed_companies/search
+  query:
+    "organization_industries[]": "${input.industries}"
+    "q_organization_keyword_tags[]": "${input.keywords}"
+    "organization_num_employees_ranges[]": { $from: "(input.employeesMin || input.employeesMax) && join(',', [to_string(input.employeesMin || `1`), to_string(input.employeesMax || `1000000`)]) || `null`" }
+    page: "1"
+    per_page: "${input.limit}"
+answer:
+  form: json
+  rows: "[accounts || `[]`, organizations || `[]`][]"
+  total: pagination.total_entries
+  job:
+    name: name
+    domain: primary_domain
+    website: website_url
+    founded: founded_year
+    phone: sanitized_phone
+    linkedin: linkedin_url
+    logo: logo_url
+    id: id
+next: { page: query.page, first: 1, more: "pagination.page < pagination.total_pages" }
+price: { per: call, amount: 1, unit: credit, usd: 0.026, plan: "Basic, 2,500 credits a month for 65 USD a seat", source: https://www.apollo.io/pricing, checked: 2026-12-21, note: "One credit for each page of up to 100 companies. Credit use per call is listed at https://docs.apollo.io/docs/api-pricing." }
+example: examples/apollo/company-find.json
+checked: 2026-12-21

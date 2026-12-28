@@ -1,0 +1,104 @@
+{
+  "input": {
+    "domain": "example.com",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.dataforseo.com/v3/dataforseo_labs/google/competitors_domain/live",
+    "body": [
+      {
+        "target": "example.com",
+        "location_code": 2840,
+        "limit": 2
+      }
+    ]
+  },
+  "answer": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0.01224,
+    "tasks": [
+      {
+        "id": "12201215-1535-0139-0000-e7f8091a2b3c",
+        "status_code": 20000,
+        "status_message": "Ok.",
+        "time": "3.4 sec.",
+        "cost": 0.01224,
+        "result_count": 1,
+        "path": [
+          "v3",
+          "dataforseo_labs",
+          "google",
+          "competitors_domain",
+          "live"
+        ],
+        "data": {
+          "api": "dataforseo_labs",
+          "function": "competitors_domain",
+          "se_type": "google",
+          "target": "example.com",
+          "location_code": 2840,
+          "limit": 2
+        },
+        "result": [
+          {
+            "se_type": "google",
+            "target": "example.com",
+            "location_code": 2840,
+            "language_code": "en",
+            "total_count": 5120,
+            "items_count": 2,
+            "items": [
+              {
+                "se_type": "google",
+                "domain": "example.org",
+                "avg_position": 18.4,
+                "sum_position": 22080,
+                "intersections": 1200,
+                "full_domain_metrics": {
+                  "organic": {
+                    "count": 8400,
+                    "etv": 51200.5
+                  }
+                }
+              },
+              {
+                "se_type": "google",
+                "domain": "example.net",
+                "avg_position": 24.1,
+                "sum_position": 19280,
+                "intersections": 800,
+                "full_domain_metrics": {
+                  "organic": {
+                    "count": 3100,
+                    "etv": 9800.2
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "job": [
+    {
+      "domain": "example.org",
+      "sharedKeywords": 1200,
+      "keywords": 8400,
+      "visits": 51200.5
+    },
+    {
+      "domain": "example.net",
+      "sharedKeywords": 800,
+      "keywords": 3100,
+      "visits": 9800.2
+    }
+  ],
+  "total": 5120
+}

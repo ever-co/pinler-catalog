@@ -1,0 +1,96 @@
+{
+  "input": {
+    "board": "example"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.ashbyhq.com/posting-api/job-board/example?includeCompensation=true"
+  },
+  "answer": {
+    "apiVersion": "1",
+    "jobs": [
+      {
+        "id": "9f000000-0000-4000-8000-000000000001",
+        "title": "Customer Success Manager",
+        "location": "Toronto",
+        "secondaryLocations": [],
+        "department": "Customer Success",
+        "team": "Accounts",
+        "isListed": true,
+        "isRemote": false,
+        "workplaceType": "OnSite",
+        "descriptionHtml": "<p>Keep customers happy.</p>",
+        "descriptionPlain": "Keep customers happy.",
+        "publishedAt": "2026-12-02T15:00:00.000+00:00",
+        "employmentType": "FullTime",
+        "address": {
+          "postalAddress": {
+            "addressLocality": "Toronto",
+            "addressRegion": "Ontario",
+            "addressCountry": "Canada"
+          }
+        },
+        "jobUrl": "https://jobs.ashbyhq.com/example/9f000000-0000-4000-8000-000000000001",
+        "applyUrl": "https://jobs.ashbyhq.com/example/9f000000-0000-4000-8000-000000000001/application",
+        "compensation": {
+          "compensationTierSummary": "CA$80K - CA$95K",
+          "scrapeableCompensationSalarySummary": "CA$80K - CA$95K"
+        }
+      },
+      {
+        "id": "9f000000-0000-4000-8000-000000000002",
+        "title": "Backend Engineer",
+        "location": "Remote",
+        "secondaryLocations": [],
+        "department": "Engineering",
+        "team": "Platform",
+        "isListed": true,
+        "isRemote": true,
+        "workplaceType": "Remote",
+        "descriptionHtml": "<p>Build the platform.</p>",
+        "descriptionPlain": "Build the platform.",
+        "publishedAt": "2026-12-10T09:30:00.000+00:00",
+        "employmentType": "FullTime",
+        "jobUrl": "https://jobs.ashbyhq.com/example/9f000000-0000-4000-8000-000000000002",
+        "applyUrl": "https://jobs.ashbyhq.com/example/9f000000-0000-4000-8000-000000000002/application"
+      },
+      {
+        "id": "9f000000-0000-4000-8000-000000000003",
+        "title": "Hidden role",
+        "location": "Remote",
+        "department": "Engineering",
+        "isListed": false,
+        "isRemote": true,
+        "publishedAt": "2026-12-11T09:30:00.000+00:00",
+        "employmentType": "Contract",
+        "jobUrl": "https://jobs.ashbyhq.com/example/9f000000-0000-4000-8000-000000000003"
+      }
+    ]
+  },
+  "job": [
+    {
+      "title": "Customer Success Manager",
+      "location": "Toronto",
+      "country": "Canada",
+      "remote": false,
+      "kind": "FullTime",
+      "department": "Customer Success",
+      "salary": "CA$80K - CA$95K",
+      "description": "Keep customers happy.",
+      "url": "https://jobs.ashbyhq.com/example/9f000000-0000-4000-8000-000000000001",
+      "publishedAt": "2026-12-02T15:00:00Z",
+      "id": "9f000000-0000-4000-8000-000000000001"
+    },
+    {
+      "title": "Backend Engineer",
+      "location": "Remote",
+      "remote": true,
+      "kind": "FullTime",
+      "department": "Engineering",
+      "description": "Build the platform.",
+      "url": "https://jobs.ashbyhq.com/example/9f000000-0000-4000-8000-000000000002",
+      "publishedAt": "2026-12-10T09:30:00Z",
+      "id": "9f000000-0000-4000-8000-000000000002"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+kind: tool
+version: 1
+id: ashby.jobs-list
+does: jobs.company
+title: List the open jobs on an Ashby board
+about: Reads the listed jobs on the public Ashby board of one company, with department, place, kind of contract, pay when shown and the text of each post.
+docs: https://developers.ashbyhq.com/docs/public-job-posting-api
+effect: read
+input:
+  type: object
+  required: [board]
+  properties:
+    board:
+      type: string
+      description: The name of the board, as in jobs.ashbyhq.com/<name>
+      examples: [example]
+request:
+  method: GET
+  path: /posting-api/job-board/${input.board}
+  query: { includeCompensation: "true" }
+answer:
+  form: json
+  rows: jobs[?isListed]
+  job:
+    title: title
+    location: location
+    country: address.postalAddress.addressCountry
+    remote: isRemote
+    kind: employmentType
+    department: department
+    salary: compensation.scrapeableCompensationSalarySummary
+    description: descriptionPlain
+    url: jobUrl
+    publishedAt: { $from: publishedAt, $as: date }
+    id: id
+price: { per: free, source: https://developers.ashbyhq.com/docs/public-job-posting-api, checked: 2026-12-20 }
+example: examples/ashby/jobs-list.json
+checked: 2026-12-20

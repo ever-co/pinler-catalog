@@ -1,0 +1,96 @@
+{
+  "input": {
+    "domain": "example.com",
+    "country": "US"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.moz.com/jsonrpc",
+    "body": {
+      "jsonrpc": "2.0",
+      "id": "00000000-0000-4000-8000-000000000000",
+      "method": "data.site.competitor.fetch",
+      "params": {
+        "data": {
+          "target_query": {
+            "query": "example.com",
+            "scope": "domain",
+            "locale": "en-US"
+          }
+        }
+      }
+    }
+  },
+  "started": {
+    "id": "00000000-0000-4000-8000-000000000000",
+    "jsonrpc": "2.0",
+    "result": {
+      "async_call": {
+        "id": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+        "action": "data.site.competitor.fetch",
+        "status": "pending",
+        "ttl": 120,
+        "result": null,
+        "error": null
+      }
+    }
+  },
+  "answer": {
+    "id": "00000000-0000-4000-8000-000000000000",
+    "jsonrpc": "2.0",
+    "result": {
+      "async_call": {
+        "id": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+        "action": "data.site.competitor.fetch",
+        "status": "complete",
+        "ttl": 95,
+        "result": {
+          "target_query": {
+            "query": "example.com",
+            "scope": "domain",
+            "locale": "en-US"
+          },
+          "competitors": [
+            {
+              "domain": "example.org",
+              "domain_authority": 48,
+              "proximity": 91,
+              "overlap": 0.42,
+              "relevance": 77,
+              "rivalry": 84,
+              "keywords": [
+                "oak standing desk",
+                "standing desk sale",
+                "desk for small room"
+              ]
+            },
+            {
+              "domain": "example.net",
+              "domain_authority": 39,
+              "proximity": 80,
+              "overlap": 0.18,
+              "relevance": 62,
+              "rivalry": 66,
+              "keywords": [
+                "desk lamp"
+              ]
+            }
+          ]
+        },
+        "error": null
+      }
+    }
+  },
+  "job": [
+    {
+      "domain": "example.org",
+      "sharedKeywords": 3,
+      "overlap": 0.42
+    },
+    {
+      "domain": "example.net",
+      "sharedKeywords": 1,
+      "overlap": 0.18
+    }
+  ]
+}

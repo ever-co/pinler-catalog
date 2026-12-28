@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:apple-maps",
+  "kind": "directory",
+  "name": "Apple Maps (Apple Business)",
+  "url": "https://maps.apple.com",
+  "description": "The place card of a business on Apple Maps, kept by its owner through Apple Business.",
+  "topics": [
+    "local business",
+    "maps"
+  ],
+  "accepts": [
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://business.apple.com/signup",
+    "host": "business.apple.com"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://www.apple.com/legal/platform-services/apple-business/",
+    "checklist": [
+      "Create a location in Apple Business to manage the place card: brand name, hours, contact details, photos and logo.",
+      "The pages read do not say whether a place card costs anything. Apple Maps ads are a separate paid option in the United States and Canada."
+    ]
+  },
+  "cost": "unknown",
+  "verifiedAt": "2026-12-22"
+}

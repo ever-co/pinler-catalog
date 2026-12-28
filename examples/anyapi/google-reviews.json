@@ -1,0 +1,80 @@
+{
+  "input": {
+    "business": "ChIJexample0001",
+    "sort": "newest",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.getanyapi.com/v1/run/maps.reviews",
+    "body": {
+      "placeId": "ChIJexample0001",
+      "sort": "newest",
+      "limit": 2
+    }
+  },
+  "answer": {
+    "costUsd": 0.00022,
+    "items": 2,
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "reviewId": "review-0001",
+            "author": "Jane Roe",
+            "authorUrl": "https://maps.example.com/contrib/1",
+            "isLocalGuide": false,
+            "reviewerReviewsCount": 14,
+            "rating": 5,
+            "text": "Friendly staff and no waiting.",
+            "createdUtc": 1766044800,
+            "publishedAgo": "2 days ago",
+            "likes": 2,
+            "ownerResponse": "Thank you, see you next time.",
+            "ownerResponseAt": "2026-12-18T12:00:00Z",
+            "origin": "Google",
+            "placeId": "ChIJexample0001",
+            "url": "https://maps.example.com/review/1"
+          },
+          {
+            "reviewId": "review-0002",
+            "author": "John Doe",
+            "rating": 3,
+            "text": "",
+            "createdUtc": 1765872000,
+            "publishedAgo": "4 days ago",
+            "likes": 0,
+            "ownerResponse": "",
+            "ownerResponseAt": "",
+            "origin": "Google",
+            "url": "https://maps.example.com/review/2"
+          }
+        ]
+      }
+    },
+    "provider": "maps",
+    "replayed": false,
+    "resultId": "res_example0011"
+  },
+  "job": [
+    {
+      "rating": 5,
+      "text": "Friendly staff and no waiting.",
+      "postedAt": "2025-12-18T08:00:00Z",
+      "url": "https://maps.example.com/review/1",
+      "reply": "Thank you, see you next time.",
+      "helpful": 2,
+      "id": "review-0001",
+      "source": "google"
+    },
+    {
+      "rating": 3,
+      "postedAt": "2025-12-16T08:00:00Z",
+      "url": "https://maps.example.com/review/2",
+      "helpful": 0,
+      "id": "review-0002",
+      "source": "google"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "input": {
+    "handle": "examplecorp"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/instagram/profile?handle=examplecorp"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24988,
+    "credits_charged": 1,
+    "data": {
+      "user": {
+        "biography": "Desks and chairs for small offices.",
+        "external_url": "https://example.com",
+        "edge_followed_by": {
+          "count": 8400
+        },
+        "edge_follow": {
+          "count": 120
+        },
+        "full_name": "Example Corp",
+        "id": "1000000001",
+        "is_business_account": true,
+        "is_private": false,
+        "is_verified": false,
+        "profile_pic_url": "https://scontent.cdninstagram.com/v/example-avatar-small.jpg",
+        "profile_pic_url_hd": "https://scontent.cdninstagram.com/v/example-avatar.jpg",
+        "username": "examplecorp",
+        "edge_owner_to_timeline_media": {
+          "count": 230,
+          "page_info": {
+            "has_next_page": true,
+            "end_cursor": "example-cursor"
+          },
+          "edges": []
+        }
+      }
+    }
+  },
+  "job": {
+    "handle": "examplecorp",
+    "name": "Example Corp",
+    "url": "https://www.instagram.com/examplecorp/",
+    "bio": "Desks and chairs for small offices.",
+    "followers": 8400,
+    "following": 120,
+    "posts": 230,
+    "verified": false,
+    "image": "https://scontent.cdninstagram.com/v/example-avatar.jpg",
+    "website": "https://example.com",
+    "id": "1000000001"
+  }
+}

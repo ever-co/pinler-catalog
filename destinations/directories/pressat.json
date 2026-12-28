@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:pressat",
+  "kind": "directory",
+  "name": "Pressat",
+  "url": "https://www.pressat.co.uk",
+  "description": "A press release service in the United Kingdom with editors who read each release.",
+  "topics": [
+    "press release",
+    "united kingdom"
+  ],
+  "accepts": [
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.pressat.co.uk/pricing/"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://www.pressat.co.uk/editorial-guidelines/",
+    "checklist": [
+      "Write 300 to 1500 words in the third person, with news in it, not an advert.",
+      "A release already sent through another service is refused, and so are defamation and current legal cases.",
+      "Check the grammar: releases with mistakes are sent back.",
+      "Give valid contact details. Attach only jpeg, png, pdf, doc or xls files."
+    ]
+  },
+  "cost": "paid",
+  "plans": [
+    {
+      "name": "Pay as you go",
+      "price": 110,
+      "currency": "GBP",
+      "period": "once"
+    },
+    {
+      "name": "Subscription",
+      "price": 290,
+      "currency": "GBP",
+      "period": "month",
+      "from": true
+    },
+    {
+      "name": "Bundle",
+      "price": 880,
+      "currency": "GBP",
+      "period": "once"
+    }
+  ],
+  "review": {
+    "days": 0,
+    "source": "https://www.pressat.co.uk/pricing/",
+    "readAt": "2026-12-22"
+  },
+  "verifiedAt": "2026-12-22"
+}

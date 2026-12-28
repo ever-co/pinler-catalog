@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:tonyzedginidze/awesome-opensource-ai",
+  "kind": "curated-list",
+  "name": "Awesome Open Source AI",
+  "url": "https://github.com/tonyzedginidze/awesome-opensource-ai",
+  "topics": [
+    "open source ai",
+    "ai agents",
+    "llm",
+    "machine learning"
+  ],
+  "accepts": [
+    "ai-agent",
+    "library",
+    "cli",
+    "developer-tool",
+    "mcp-server",
+    "dataset",
+    "desktop-app",
+    "web-app"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "tonyzedginidze/awesome-opensource-ai",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "append"
+  },
+  "entry": {
+    "template": "[{{name}}]({{repositoryUrl}}) - {{summary}} ![GitHub stars](https://img.shields.io/github/stars/{{fullName}}?style=social)",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [
+    {
+      "fact": "profile.openSource",
+      "equals": true,
+      "reason": "The list accepts open source projects only."
+    },
+    {
+      "fact": "repository.license",
+      "present": true,
+      "reason": "The list accepts projects with a license."
+    },
+    {
+      "fact": "repository.ageDays",
+      "min": 30,
+      "reason": "The list accepts repositories that are at least 30 days old."
+    },
+    {
+      "fact": "repository.archived",
+      "equals": false,
+      "reason": "The list accepts repositories that are not archived."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/tonyzedginidze/awesome-opensource-ai/blob/main/CONTRIBUTING.md",
+    "checklist": [
+      "The code must be under an OSI-approved license.",
+      "Your project needs at least 25 stars, or at least one use by another project that can be checked.",
+      "Write one factual sentence. Shallow demos and thin wrappers are refused.",
+      "Include install documentation in the repository.",
+      "Choose the most specific category and subsection.",
+      "The ordering rule is not written. Check where neighbouring entries go before sending."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 224,
+    "openPullRequests": 51,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

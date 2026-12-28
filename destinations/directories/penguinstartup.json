@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:penguinstartup",
+  "kind": "directory",
+  "name": "Penguin Startup",
+  "url": "https://penguinstartup.com/submit",
+  "topics": [
+    "software directory",
+    "saas"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "mobile-app",
+    "desktop-app",
+    "ai-agent",
+    "developer-tool",
+    "api"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://penguinstartup.com/submit",
+    "fields": [
+      {
+        "name": "name",
+        "max": 120
+      },
+      {
+        "name": "tagline",
+        "max": 160
+      },
+      {
+        "name": "description",
+        "max": 800
+      }
+    ]
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free with their badge on the homepage.",
+      "Decide first whether you want their badge or a link to them on your site. The free route needs it, and taking it down can end the entry.",
+      "Their link to your site is followed.",
+      "The form takes a name up to 120 characters, a tagline up to 160 and a description up to 800.",
+      "Put the badge on your homepage first."
+    ]
+  },
+  "cost": "free",
+  "plans": [
+    {
+      "name": "Free with their badge on the homepage",
+      "price": 0
+    }
+  ],
+  "linkKind": "followed",
+  "backlink": {
+    "required": "free-route",
+    "kind": "either",
+    "where": "homepage"
+  },
+  "verifiedAt": "2026-12-20"
+}

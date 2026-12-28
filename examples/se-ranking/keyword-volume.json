@@ -1,0 +1,58 @@
+{
+  "input": {
+    "queries": [
+      "standing desk",
+      "desk lamp"
+    ],
+    "country": "US"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.seranking.com/v1/keywords/export?source=us",
+    "body": {
+      "keywords": [
+        "standing desk",
+        "desk lamp"
+      ],
+      "sort": "volume",
+      "sort_order": "desc"
+    }
+  },
+  "answer": [
+    {
+      "is_data_found": true,
+      "keyword": "standing desk",
+      "volume": 74000,
+      "cpc": 1.92,
+      "competition": 0.71,
+      "difficulty": 68,
+      "intents": [
+        "C",
+        "T"
+      ],
+      "history_trend": {
+        "2026-10-01": 68000,
+        "2026-11-01": 74000
+      }
+    },
+    {
+      "is_data_found": false,
+      "keyword": "desk lamp",
+      "volume": 0,
+      "cpc": 0,
+      "competition": 0,
+      "difficulty": 0,
+      "intents": [],
+      "history_trend": null
+    }
+  ],
+  "job": [
+    {
+      "query": "standing desk",
+      "volume": 74000,
+      "competition": 0.71,
+      "difficulty": 68,
+      "intent": "C,T"
+    }
+  ]
+}

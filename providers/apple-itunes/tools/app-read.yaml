@@ -1,0 +1,39 @@
+kind: tool
+version: 1
+id: apple-itunes.app-read
+does: app.profile
+title: Show one app of the App Store
+about: Gives the store facts of one App Store app from its id, with maker, maker site, rating, number of ratings, price, category, icon, text, version and the day of the last update.
+docs: https://performance-partners.apple.com/search-api
+effect: read
+input:
+  type: object
+  required: [app]
+  properties:
+    store: { type: string, enum: [apple], default: apple }
+    app: { type: string, description: The id of the app in the store, pattern: "^[0-9]+$", examples: ["1000000001"] }
+request:
+  method: GET
+  path: /lookup
+  query: { id: "${input.app}" }
+answer:
+  form: json
+  empty: "resultCount == `0`"
+  job:
+    name: results[0].trackName
+    id: { $from: "results[0].trackId", $as: text }
+    url: results[0].trackViewUrl
+    maker: results[0].artistName
+    makerSite: results[0].sellerUrl
+    rating: results[0].averageUserRating
+    ratings: results[0].userRatingCount
+    price: results[0].price
+    currency: results[0].currency
+    category: results[0].primaryGenreName
+    icon: results[0].artworkUrl100
+    description: results[0].description
+    version: results[0].version
+    updatedAt: { $from: "results[0].currentVersionReleaseDate", $as: date }
+price: { per: free, source: https://performance-partners.apple.com/search-api, checked: 2026-12-20 }
+example: examples/apple-itunes/app-read.json
+checked: 2026-12-20

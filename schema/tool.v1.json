@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tool.v1.json",
+  "title": "Tool: one thing a provider can do",
+  "type": "object",
+  "required": ["kind", "version", "id", "title", "about", "docs", "effect", "input", "answer", "price", "checked"],
+  "additionalProperties": false,
+  "properties": {
+    "kind": { "const": "tool" },
+    "version": { "const": 1 },
+    "id": { "$ref": "parts.v1.json#/$defs/toolId" },
+    "does": { "$ref": "parts.v1.json#/$defs/jobId" },
+    "title": { "$ref": "parts.v1.json#/$defs/title" },
+    "about": { "$ref": "parts.v1.json#/$defs/about" },
+    "words": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 2, "maxLength": 60 } },
+    "docs": { "$ref": "parts.v1.json#/$defs/page" },
+    "effect": { "enum": ["read", "write", "spend"] },
+    "personal": { "type": "boolean" },
+    "warning": { "title": "A plain sentence shown before the tool runs, such as the rules of a network that does not want to be read", "type": "string", "minLength": 10, "maxLength": 400 },
+    "runs": { "enum": ["http", "native", "mcp"] },
+    "needs": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } },
+    "input": { "$ref": "parts.v1.json#/$defs/fields" },
+    "gives": { "enum": ["one", "list"] },
+    "output": { "$ref": "parts.v1.json#/$defs/fields" },
+    "request": { "anyOf": [{ "$ref": "#/$defs/request" }, { "$ref": "#/$defs/mcpRequest" }] },
+    "errors": { "$ref": "parts.v1.json#/$defs/errors" },
+    "answer": {
+      "type": "object",
+      "required": ["form"],
+      "additionalProperties": false,
+      "properties": {
+        "form": { "enum": ["json", "jsonl", "csv", "text", "file"] },
+        "separator": { "type": "string", "minLength": 1, "maxLength": 1 },
+        "rows": { "$ref": "parts.v1.json#/$defs/expression" },
+        "total": { "$ref": "parts.v1.json#/$defs/expression" },
+        "error": { "$ref": "parts.v1.json#/$defs/expression" },
+        "empty": { "$ref": "parts.v1.json#/$defs/expression" },
+        "emptyStatus": { "type": "array", "minItems": 1, "items": { "type": "integer", "minimum": 200, "maximum": 499 } },
+        "job": { "type": "object", "minProperties": 1, "additionalProperties": { "$ref": "parts.v1.json#/$defs/value" } }
+      }
+    },
+    "price": {
+      "anyOf": [
+        { "$ref": "#/$defs/price" },
+        { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/price" } }
+      ]
+    },
+    "next": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["cursor", "into"],
+          "additionalProperties": false,
+          "properties": {
+            "cursor": { "$ref": "parts.v1.json#/$defs/expression" },
+            "into": { "$ref": "parts.v1.json#/$defs/place" },
+            "more": { "$ref": "parts.v1.json#/$defs/expression" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["page"],
+          "additionalProperties": false,
+          "properties": {
+            "page": { "$ref": "parts.v1.json#/$defs/place" },
+            "first": { "type": "integer", "minimum": 0 },
+            "more": { "$ref": "parts.v1.json#/$defs/expression" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["offset", "step"],
+          "additionalProperties": false,
+          "properties": {
+            "offset": { "$ref": "parts.v1.json#/$defs/place" },
+            "step": { "type": "integer", "minimum": 1 },
+            "more": { "$ref": "parts.v1.json#/$defs/expression" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["url"],
+          "additionalProperties": false,
+          "properties": { "url": { "$ref": "parts.v1.json#/$defs/expression" } }
+        }
+      ]
+    },
+    "wait": {
+      "type": "object",
+      "required": ["id", "poll", "every", "until", "atMost"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "parts.v1.json#/$defs/expression" },
+        "poll": { "$ref": "#/$defs/followUp" },
+        "every": { "$ref": "parts.v1.json#/$defs/duration" },
+        "until": { "$ref": "parts.v1.json#/$defs/expression" },
+        "failed": { "$ref": "parts.v1.json#/$defs/expression" },
+        "atMost": { "$ref": "parts.v1.json#/$defs/duration" },
+        "result": { "$ref": "#/$defs/followUp" }
+      }
+    },
+    "example": { "type": "string", "pattern": "^examples/[a-z0-9-]+/[a-z0-9-]+\\.json$" },
+    "emptyExample": { "type": "string", "pattern": "^examples/[a-z0-9-]+/[a-z0-9-]+\\.json$" },
+    "checked": { "$ref": "parts.v1.json#/$defs/day" }
+  },
+  "oneOf": [
+    { "required": ["does"], "properties": { "output": false, "gives": false } },
+    { "required": ["output", "gives"], "properties": { "does": false } }
+  ],
+  "allOf": [
+    {
+      "if": { "properties": { "runs": { "const": "native" } }, "required": ["runs"] },
+      "then": { "properties": { "request": false, "next": false, "wait": false, "emptyExample": false } }
+    },
+    {
+      "if": { "properties": { "runs": { "const": "mcp" } }, "required": ["runs"] },
+      "then": { "required": ["request"], "properties": { "request": { "$ref": "#/$defs/mcpRequest" }, "next": false, "wait": false } }
+    },
+    {
+      "if": { "properties": { "runs": { "const": "http" } } },
+      "then": { "required": ["request", "example"], "properties": { "request": { "$ref": "#/$defs/request" } } }
+    }
+  ],
+  "$defs": {
+    "path": { "type": "string", "pattern": "^/", "maxLength": 400 },
+    "request": {
+      "type": "object",
+      "required": ["method", "path"],
+      "additionalProperties": false,
+      "properties": {
+        "method": { "enum": ["GET", "POST", "PUT", "PATCH", "DELETE"] },
+        "origin": { "type": "string", "pattern": "^https://[A-Za-z0-9$][A-Za-z0-9.${}-]*$" },
+        "path": { "$ref": "#/$defs/path" },
+        "query": { "$ref": "parts.v1.json#/$defs/flatValues" },
+        "headers": { "$ref": "parts.v1.json#/$defs/flatValues" },
+        "body": { "$ref": "parts.v1.json#/$defs/value" },
+        "form": { "$ref": "parts.v1.json#/$defs/flatValues" },
+        "parts": { "$ref": "parts.v1.json#/$defs/flatValues" },
+        "raw": { "type": "string" },
+        "atMost": { "$ref": "parts.v1.json#/$defs/duration" }
+      }
+    },
+    "mcpRequest": {
+      "title": "A tool of a workspace's own MCP server: its name; the input goes there as it is",
+      "type": "object",
+      "required": ["call"],
+      "additionalProperties": false,
+      "properties": {
+        "call": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "atMost": { "$ref": "parts.v1.json#/$defs/duration" }
+      }
+    },
+    "followUp": {
+      "anyOf": [
+        { "$ref": "#/$defs/path" },
+        {
+          "type": "object",
+          "required": ["method", "path"],
+          "additionalProperties": false,
+          "properties": {
+            "method": { "enum": ["GET", "POST"] },
+            "path": { "$ref": "#/$defs/path" },
+            "query": { "$ref": "parts.v1.json#/$defs/flatValues" },
+            "body": { "$ref": "parts.v1.json#/$defs/value" }
+          }
+        }
+      ]
+    },
+    "price": {
+      "type": "object",
+      "required": ["per", "source", "checked"],
+      "additionalProperties": false,
+      "properties": {
+        "per": { "enum": ["free", "call", "hit", "row", "unit", "plan", "contract"] },
+        "amount": { "type": "number", "exclusiveMinimum": 0 },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "usd": { "type": "number", "minimum": 0 },
+        "eur": { "title": "The price in euros, for a service that publishes no price in US dollars", "type": "number", "minimum": 0 },
+        "gbp": { "title": "The price in pounds, for a service that publishes no price in US dollars", "type": "number", "minimum": 0 },
+        "plan": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "most": { "$ref": "parts.v1.json#/$defs/expression" },
+        "actual": { "$ref": "parts.v1.json#/$defs/expression" },
+        "actualHeader": { "type": "string", "pattern": "^[A-Za-z0-9-]+$", "maxLength": 80 },
+        "source": { "$ref": "parts.v1.json#/$defs/page" },
+        "checked": { "$ref": "parts.v1.json#/$defs/day" },
+        "note": { "$ref": "parts.v1.json#/$defs/note" }
+      },
+      "if": { "properties": { "per": { "enum": ["call", "hit", "row", "unit"] } } },
+      "then": {
+        "required": ["amount", "unit"],
+        "anyOf": [{ "required": ["usd"] }, { "required": ["eur"] }, { "required": ["gbp"] }]
+      },
+      "else": { "properties": { "amount": false, "unit": false, "usd": false, "eur": false, "gbp": false } }
+    }
+  }
+}

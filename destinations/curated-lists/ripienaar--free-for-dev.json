@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:ripienaar/free-for-dev",
+  "kind": "curated-list",
+  "name": "free-for.dev",
+  "url": "https://github.com/ripienaar/free-for-dev",
+  "description": "Software as a service with a permanent free tier for developers. Also published at free-for.dev.",
+  "topics": [
+    "free tier",
+    "saas",
+    "developer tools"
+  ],
+  "accepts": [
+    "saas",
+    "api",
+    "developer-tool",
+    "web-app"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "ripienaar/free-for-dev",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "append"
+  },
+  "entry": {
+    "template": "[{{name}}]({{websiteUrl}}) - {{summary}}",
+    "summaryMaxLength": 240
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "forbidden",
+    "rulesUrl": "https://github.com/ripienaar/free-for-dev/blob/master/CONTRIBUTING.md",
+    "checklist": [
+      "This list does not accept LLM written submissions and blocks accounts that send them. Write the line and the pull request yourself.",
+      "Fill in the pull request template and tick only the boxes that are true. One box is a trap for AI tools.",
+      "Say in the line what is free, for example the monthly limits.",
+      "The service must be software as a service with a permanent free tier, not a trial.",
+      "Pricing must be visible without a sign-up, and the site needs contact details and a privacy policy.",
+      "Browser-only, client-side only and self-hosted products are not accepted.",
+      "The ordering rule is not written. Check where neighbouring entries go before sending."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 230,
+    "openPullRequests": 13,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

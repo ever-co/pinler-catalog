@@ -1,0 +1,133 @@
+{
+  "input": {
+    "target": "example.com",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.majestic.com/api/json?cmd=GetBackLinkData&datasource=fresh&item=example.com&Count=2"
+  },
+  "answer": {
+    "Code": "OK",
+    "ErrorMessage": "",
+    "FullError": "",
+    "IndexBuildDate": "2026-12-20 06:10:00",
+    "IndexType": 1,
+    "ServerBuild": "2026-12-18 09:00:00",
+    "ServerName": "EXAMPLE1",
+    "ServerVersion": "1.0.0.0",
+    "UniqueIndexID": "20261220061000-FRESH",
+    "DataTables": {
+      "BackLinks": {
+        "Headers": {
+          "AvailableLines": 18420,
+          "BackLinkItem": "example.com",
+          "BackLinkType": "BackLinks",
+          "Count": 2,
+          "From": 0,
+          "Item": "example.com",
+          "ItemType": "RootDomain",
+          "OrigItem": "example.com",
+          "TotalBackLinks": 18420,
+          "TotalLines": 18900,
+          "TotalMatches": 2
+        },
+        "Data": [
+          {
+            "SourceURL": "https://blog.example.org/best-desks",
+            "ACRank": -1,
+            "AnchorText": "oak standing desks",
+            "Date": "2026-12-15",
+            "SourceTitle": "The best desks this year",
+            "SourceOutDomainsExternal": "6",
+            "SourceOutLinksExternal": "14",
+            "SourceOutLinksInternal": "120",
+            "SourceLanguage": "en",
+            "SourceLanguageDesc": "English",
+            "SourceLanguageConfidence": 98,
+            "FlagRedirect": 0,
+            "FlagFrame": 0,
+            "FlagNoFollow": 0,
+            "FlagImages": 0,
+            "FlagDeleted": 0,
+            "FlagAltText": 0,
+            "FlagMention": 0,
+            "TargetURL": "https://example.com/desks",
+            "IndirectTargetURL": "",
+            "IndirectTargetType": "",
+            "TargetTitle": "Desks - Example Corp",
+            "FirstIndexedDate": "2026-11-28",
+            "LastSeenDate": "2026-12-15",
+            "DateLost": "",
+            "ReasonLost": "",
+            "LinkType": "TextLink",
+            "LinkSubType": "TextLink_Normal",
+            "TargetCitationFlow": 30,
+            "TargetTrustFlow": 24,
+            "SourceCitationFlow": 41,
+            "SourceTrustFlow": 37
+          },
+          {
+            "SourceURL": "https://forum.example.net/thread/desk-setup",
+            "ACRank": -1,
+            "AnchorText": "Example Corp",
+            "Date": "2026-12-10",
+            "SourceTitle": "Show your desk setup",
+            "SourceOutDomainsExternal": "20",
+            "SourceOutLinksExternal": "52",
+            "SourceOutLinksInternal": "300",
+            "SourceLanguage": "en",
+            "SourceLanguageDesc": "English",
+            "SourceLanguageConfidence": 95,
+            "FlagRedirect": 0,
+            "FlagFrame": 0,
+            "FlagNoFollow": 1,
+            "FlagImages": 0,
+            "FlagDeleted": 1,
+            "FlagAltText": 0,
+            "FlagMention": 0,
+            "TargetURL": "https://example.com/",
+            "IndirectTargetURL": "",
+            "IndirectTargetType": "",
+            "TargetTitle": "Example Corp desks and lamps",
+            "FirstIndexedDate": "2026-11-20",
+            "LastSeenDate": "2026-12-10",
+            "DateLost": "2026-12-12",
+            "ReasonLost": "",
+            "LinkType": "TextLink",
+            "LinkSubType": "TextLink_Normal",
+            "TargetCitationFlow": 38,
+            "TargetTrustFlow": 29,
+            "SourceCitationFlow": 22,
+            "SourceTrustFlow": 12
+          }
+        ]
+      }
+    }
+  },
+  "job": [
+    {
+      "page": "https://blog.example.org/best-desks",
+      "title": "The best desks this year",
+      "target": "https://example.com/desks",
+      "text": "oak standing desks",
+      "followed": true,
+      "strength": 37,
+      "firstSeen": "2026-11-28",
+      "lastSeen": "2026-12-15",
+      "lost": false
+    },
+    {
+      "page": "https://forum.example.net/thread/desk-setup",
+      "title": "Show your desk setup",
+      "target": "https://example.com/",
+      "text": "Example Corp",
+      "followed": false,
+      "strength": 12,
+      "firstSeen": "2026-11-20",
+      "lastSeen": "2026-12-10",
+      "lost": true
+    }
+  ],
+  "total": 18420
+}

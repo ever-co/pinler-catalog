@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:allaitoolhub",
+  "kind": "directory",
+  "name": "ALL AI Tool Hub",
+  "url": "https://allaitoolhub.com/submit",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://allaitoolhub.com/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free, or $29.99 for review within 24 hours.",
+      "The directory is for AI tools. Say what the product does with AI.",
+      "The short description can have up to 100 characters."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    },
+    {
+      "name": "$29.99 for review within 24 hours",
+      "price": 29.99,
+      "currency": "USD"
+    }
+  ],
+  "backlink": {
+    "required": "no"
+  },
+  "review": {
+    "days": 28,
+    "source": "https://allaitoolhub.com/submit",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

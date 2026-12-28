@@ -1,0 +1,22 @@
+kind: tool
+version: 1
+id: sixtyfour.account-read
+title: Read the credits left
+about: Shows the credits the organization can spend now. It costs nothing and proves that a key works.
+docs: https://docs.sixtyfour.ai/api-reference/account/get-balance
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [credits]
+  properties:
+    credits: { type: number, description: Credits left }
+request: { method: GET, path: /v1/balance }
+answer:
+  form: json
+  job:
+    credits: credits
+price: { per: free, source: https://docs.sixtyfour.ai/api-reference/account/get-balance, checked: 2026-12-21 }
+example: examples/sixtyfour/account-read.json
+checked: 2026-12-21

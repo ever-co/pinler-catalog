@@ -1,0 +1,95 @@
+{
+  "input": {
+    "query": "Exampleton",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://nominatim.openstreetmap.org/search?q=Exampleton&format=jsonv2&addressdetails=1&extratags=1&limit=2"
+  },
+  "answer": [
+    {
+      "place_id": 1000001,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "relation",
+      "osm_id": 900001,
+      "lat": "39.4697065",
+      "lon": "-0.3763353",
+      "category": "boundary",
+      "type": "administrative",
+      "place_rank": 16,
+      "importance": 0.71,
+      "addresstype": "city",
+      "name": "Exampleton",
+      "display_name": "Exampleton, Example County, Example Region, Spain",
+      "address": {
+        "city": "Exampleton",
+        "county": "Example County",
+        "state": "Example Region",
+        "postcode": "46000",
+        "country": "Spain",
+        "country_code": "es"
+      },
+      "extratags": {
+        "population": "800000",
+        "wikidata": "Q0"
+      },
+      "boundingbox": [
+        "39.27",
+        "39.57",
+        "-0.43",
+        "-0.27"
+      ]
+    },
+    {
+      "place_id": 1000002,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 900002,
+      "lat": "7.8939",
+      "lon": "-67.4739",
+      "category": "place",
+      "type": "town",
+      "place_rank": 18,
+      "importance": 0.4,
+      "addresstype": "town",
+      "name": "Exampleton",
+      "display_name": "Exampleton, Example State, Venezuela",
+      "address": {
+        "town": "Exampleton",
+        "state": "Example State",
+        "country": "Venezuela",
+        "country_code": "ve"
+      },
+      "extratags": {},
+      "boundingbox": [
+        "7.87",
+        "7.91",
+        "-67.49",
+        "-67.45"
+      ]
+    }
+  ],
+  "job": [
+    {
+      "name": "Exampleton",
+      "kind": "city",
+      "latitude": 39.4697065,
+      "longitude": -0.3763353,
+      "country": "ES",
+      "region": "Example Region",
+      "postcode": "46000",
+      "population": 800000,
+      "id": "relation/900001"
+    },
+    {
+      "name": "Exampleton",
+      "kind": "town",
+      "latitude": 7.8939,
+      "longitude": -67.4739,
+      "country": "VE",
+      "region": "Example State",
+      "id": "node/900002"
+    }
+  ]
+}

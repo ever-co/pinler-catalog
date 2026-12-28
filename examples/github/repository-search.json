@@ -1,0 +1,67 @@
+{
+  "input": {
+    "query": "crm language:python",
+    "sort": "stars",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.github.com/search/repositories?q=crm+language%3Apython&sort=stars&per_page=2",
+    "headers": {
+      "Accept": "application/vnd.github+json"
+    }
+  },
+  "answer": {
+    "total_count": 911,
+    "incomplete_results": false,
+    "items": [
+      {
+        "id": 100000002,
+        "full_name": "example/open-crm",
+        "html_url": "https://github.com/example/open-crm",
+        "description": "A simple CRM.",
+        "pushed_at": "2026-12-17T08:00:00Z",
+        "stargazers_count": 2100,
+        "language": "Python",
+        "forks_count": 300,
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT"
+        }
+      },
+      {
+        "id": 100000003,
+        "full_name": "jane-roe/contacts",
+        "html_url": "https://github.com/jane-roe/contacts",
+        "description": null,
+        "pushed_at": "2025-06-01T12:00:00Z",
+        "stargazers_count": 45,
+        "language": "Python",
+        "forks_count": 3,
+        "license": null
+      }
+    ]
+  },
+  "job": [
+    {
+      "name": "example/open-crm",
+      "description": "A simple CRM.",
+      "url": "https://github.com/example/open-crm",
+      "stars": 2100,
+      "forks": 300,
+      "language": "Python",
+      "license": "MIT",
+      "pushedAt": "2026-12-17T08:00:00Z"
+    },
+    {
+      "name": "jane-roe/contacts",
+      "url": "https://github.com/jane-roe/contacts",
+      "stars": 45,
+      "forks": 3,
+      "language": "Python",
+      "pushedAt": "2025-06-01T12:00:00Z"
+    }
+  ],
+  "total": 911
+}

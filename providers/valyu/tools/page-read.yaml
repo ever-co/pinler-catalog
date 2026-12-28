@@ -1,0 +1,32 @@
+kind: tool
+version: 1
+id: valyu.page-read
+does: page.read
+title: Read a page as Markdown
+about: Reads one public page or PDF, in a browser when needed, and gives its text as Markdown with title, description and date. Pages that fail cost nothing.
+docs: https://docs.valyu.ai/api-reference/endpoint/contents
+effect: read
+input:
+  type: object
+  required: [url]
+  properties:
+    url: { type: string, format: uri, examples: [https://example.com] }
+request:
+  method: POST
+  path: /v1/contents
+  atMost: 2m
+  body:
+    urls: ["${input.url}"]
+answer:
+  form: json
+  empty: "results[0].status != 'success'"
+  job:
+    text: results[0].content
+    url: "results[0].final_url || results[0].url"
+    title: results[0].title
+    description: results[0].description
+    publishedAt: { $from: "results[0].publication_date", $as: date }
+price: { per: hit, amount: 0.00125, unit: USD, usd: 0.00125, actual: total_cost_dollars, plan: "Pay as you go, 1,600 credits for 10 USD, with 1,000 to 2,000 free credits a month", source: https://docs.valyu.ai/pricing, checked: 2026-12-21, note: "0.2 credit for each page read; failed and blocked pages are free." }
+example: examples/valyu/page-read.json
+emptyExample: examples/valyu/page-read-empty.json
+checked: 2026-12-21

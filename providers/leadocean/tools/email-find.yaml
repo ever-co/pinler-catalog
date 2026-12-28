@@ -1,0 +1,30 @@
+kind: tool
+version: 1
+id: leadocean.email-find
+does: email.find
+title: Find the work address of a person
+about: Gives the one address of a person at the current employer, only when it was checked or the domain accepts all mail, from a profile address. Private addresses and addresses at a former employer are never returned. Each call counts as one record, also when nothing is found.
+docs: https://leadocean.io/docs/contact
+effect: read
+personal: true
+warning: "LinkedIn does not allow its pages to be read by script. This runs at the provider with your own key, and you answer for how it is used."
+input:
+  type: object
+  required: [profileUrl]
+  properties:
+    profileUrl: { type: string, format: uri, examples: ["https://www.linkedin.com/in/example-person"] }
+request:
+  method: GET
+  path: /v2/people/email/work
+  query:
+    linkedin_url: "${input.profileUrl}"
+answer:
+  form: json
+  emptyStatus: [404]
+  empty: "!data.email"
+  job:
+    email: data.email
+    status: { $from: data.status, $words: { verified: valid, catch_all_valid: valid, catch_all: risky, "*": unknown } }
+price: { per: plan, plan: "Solo, 97 USD a month, with 10,000 enrichments every 5 hours; the free plan has 1,000 records once", source: https://leadocean.io/pricing, checked: 2026-12-21, note: "Each call counts as one record against the plan's pace." }
+example: examples/leadocean/email-find.json
+checked: 2026-12-21

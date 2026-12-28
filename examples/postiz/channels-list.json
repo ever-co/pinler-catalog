@@ -1,0 +1,45 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.postiz.com/public/v1/integrations"
+  },
+  "answer": [
+    {
+      "id": "cm4ab12cd0001example",
+      "name": "Example Corp",
+      "identifier": "linkedin-page",
+      "picture": "https://uploads.postiz.example/a.png",
+      "disabled": false,
+      "profile": "example-corp",
+      "reconnectSuggested": false,
+      "customer": null
+    },
+    {
+      "id": "cm4ab12cd0002example",
+      "name": "Example Corp",
+      "identifier": "bluesky",
+      "picture": "https://uploads.postiz.example/b.png",
+      "disabled": false,
+      "profile": "examplecorp.example.com",
+      "reconnectSuggested": true,
+      "customer": null
+    }
+  ],
+  "job": [
+    {
+      "id": "cm4ab12cd0001example",
+      "name": "Example Corp",
+      "network": "linkedin-page",
+      "profile": "example-corp",
+      "off": false
+    },
+    {
+      "id": "cm4ab12cd0002example",
+      "name": "Example Corp",
+      "network": "bluesky",
+      "profile": "examplecorp.example.com",
+      "off": true
+    }
+  ]
+}

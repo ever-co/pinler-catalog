@@ -1,0 +1,48 @@
+kind: tool
+version: 1
+id: theirstack.jobs-new
+does: jobs.new
+title: See which companies opened a role lately
+about: Lists the jobs that given companies posted since a day, newest first, optionally only those with certain words in the title. Without a day it looks back 7 days.
+docs: https://theirstack.com/en/docs/api-reference/jobs/search_jobs_v1
+effect: read
+input:
+  type: object
+  required: [domains]
+  properties:
+    domains: { type: array, items: { type: string }, minItems: 1, maxItems: 100, examples: [[example.com]] }
+    query: { type: string, description: Words that must all be in the job title, examples: [sales manager] }
+    since: { type: string, format: date, description: Only jobs posted on this day or later }
+    days: { type: integer, minimum: 0, default: 7, description: "Without a day: how many days to look back" }
+    limit: { type: integer, minimum: 1, maximum: 500, default: 25, description: The free plan gives at most 25 }
+request:
+  method: POST
+  path: /v1/jobs/search
+  body:
+    company_domain_or: "${input.domains}"
+    job_title_or: { $from: "input.query && [input.query]" }
+    posted_at_gte: "${input.since}"
+    posted_at_max_age_days: { $from: "input.since == null && input.days || `null`" }
+    limit: "${input.limit}"
+    page: 0
+answer:
+  form: json
+  rows: data
+  job:
+    title: job_title
+    company: company_object.name
+    domain: "company_domain || company_object.domain"
+    location: "long_location || location"
+    country: country_code
+    remote: remote
+    kind: "join(', ', employment_statuses || `[]`)"
+    salary: salary_string
+    description: description
+    url: "final_url || url"
+    publishedAt: date_posted
+    technologies: technology_slugs
+    id: to_string(id)
+price: { per: row, amount: 1, unit: credit, usd: 0.0127, plan: "1,500 credits a month for 19 USD", most: input.limit, actualHeader: X-Credits-Charged, source: https://theirstack.com/en/pricing, checked: 2026-12-20, note: A search that finds nothing costs nothing. The free plan gives 350 credits each month. }
+next: { page: body.page, first: 0 }
+example: examples/theirstack/jobs-new.json
+checked: 2026-12-20

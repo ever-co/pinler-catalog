@@ -1,0 +1,45 @@
+{
+  "input": {
+    "handle": "example"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.getxapi.com/twitter/user/info?userName=example"
+  },
+  "answer": {
+    "status": "success",
+    "msg": "",
+    "data": {
+      "id": "100000001",
+      "name": "Example Corp",
+      "userName": "example",
+      "location": "Lisbon",
+      "url": "https://example.com",
+      "description": "Accounting software for small shops.",
+      "protected": false,
+      "isVerified": false,
+      "isBlueVerified": true,
+      "followers": 3100,
+      "following": 120,
+      "favouritesCount": 900,
+      "statusesCount": 1450,
+      "createdAt": "Mon Jan 01 00:00:00 +0000 2018",
+      "profilePicture": "https://media.example.com/avatar.png",
+      "unavailable": false
+    }
+  },
+  "job": {
+    "handle": "example",
+    "name": "Example Corp",
+    "url": "https://x.com/example",
+    "bio": "Accounting software for small shops.",
+    "followers": 3100,
+    "following": 120,
+    "posts": 1450,
+    "likes": 900,
+    "verified": true,
+    "image": "https://media.example.com/avatar.png",
+    "website": "https://example.com",
+    "id": "100000001"
+  }
+}

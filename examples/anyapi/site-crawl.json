@@ -1,0 +1,90 @@
+{
+  "input": {
+    "url": "https://example.com",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.getanyapi.com/v1/run/web.crawl",
+    "body": {
+      "url": "https://example.com",
+      "limit": 2
+    }
+  },
+  "answer": {
+    "costUsd": 0.0025,
+    "items": 2,
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "url": "https://example.com/",
+            "domain": "example.com",
+            "title": "Example Corp",
+            "description": "Tools for small teams.",
+            "language": "en",
+            "statusCode": 200,
+            "text": "# Example Corp\n\nTools for small teams.",
+            "headings": [
+              {
+                "level": 1,
+                "text": "Example Corp"
+              }
+            ],
+            "publishedUtc": null,
+            "modifiedUtc": null
+          },
+          {
+            "url": "https://example.com/about",
+            "domain": "example.com",
+            "title": "About - Example Corp",
+            "description": "",
+            "language": "en",
+            "statusCode": 200,
+            "text": "# About us\n\nFounded in 2020.",
+            "headings": [
+              {
+                "level": 1,
+                "text": "About us"
+              }
+            ],
+            "publishedUtc": null,
+            "modifiedUtc": 1766217600
+          }
+        ],
+        "issues": [
+          {
+            "url": "https://example.com/admin",
+            "outcome": "robots_disallowed",
+            "statusCode": null
+          }
+        ],
+        "summary": {
+          "pagesReturned": 2,
+          "reportedFailed": 0,
+          "reportedSkipped": 1
+        }
+      }
+    },
+    "provider": "web",
+    "replayed": false,
+    "resultId": "res_example0005"
+  },
+  "job": [
+    {
+      "url": "https://example.com/",
+      "title": "Example Corp",
+      "description": "Tools for small teams.",
+      "text": "# Example Corp\n\nTools for small teams.",
+      "status": 200
+    },
+    {
+      "url": "https://example.com/about",
+      "title": "About - Example Corp",
+      "text": "# About us\n\nFounded in 2020.",
+      "status": 200
+    }
+  ],
+  "total": 2
+}

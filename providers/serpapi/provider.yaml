@@ -1,0 +1,36 @@
+kind: provider
+version: 1
+id: serpapi
+title: SerpApi
+about: >-
+  A paid service that reads the result pages of Google and other search engines live and gives them back as
+  structured data: web results, news, pictures, videos, map listings, papers, shopping offers and search box
+  suggestions. Plans are a number of searches a month; failed and cached searches are not counted.
+home: https://serpapi.com/
+docs: https://serpapi.com/search-api
+areas: [search, local, shops, keywords]
+origin: https://serpapi.com
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Shown under Your Account on serpapi.com after a free sign-up" }
+  send: { query: api_key, as: "${key}" }
+# Every refusal carries one sentence under error. A 429 means either too many searches this hour or none left.
+errors:
+  - { status: 401, is: keyRefused, say: error }
+  - { status: 403, is: keyRefused, say: error }
+  - { status: 429, when: "contains(error || '', 'run out')", is: outOfCredit, say: error }
+  - { status: 429, is: tooManyRequests, say: error }
+  - { status: 400, is: inputRefused, say: error }
+  - { status: [500, 503], is: busy, say: error }
+pace: { perMinute: 0.8, note: "50 searches an hour on the free plan, 200 on Starter, 1,000 on Developer and more on larger plans." }
+terms:
+  resale: unclear
+  source: https://serpapi.com/legal
+  checked: 2026-12-21
+  note: >-
+    Reselling the service itself needs written consent, and nothing clear is said about showing results inside another
+    product. Plans from Production upward add a legal cover for scraped search data in the United States. Use it on
+    the customer's own key.
+probe: { tool: serpapi.account-read }
+checked: 2026-12-21

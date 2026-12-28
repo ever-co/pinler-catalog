@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "platform:devhunt",
+  "kind": "launch-platform",
+  "name": "DevHunt",
+  "url": "https://devhunt.org/login?next=submit",
+  "topics": [
+    "developer tools",
+    "product launch"
+  ],
+  "accepts": [
+    "developer-tool",
+    "cli",
+    "library",
+    "api",
+    "mcp-server",
+    "plugin"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://devhunt.org/login?next=submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "DevHunt takes developer tools only. Sign in with GitHub or Google.",
+      "A free listing gets a permanent page with a nofollow link. The wait for a free launch has been reported at around six months."
+    ]
+  },
+  "cost": "freemium",
+  "verifiedAt": "2026-12-07"
+}

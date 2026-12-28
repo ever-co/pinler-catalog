@@ -1,0 +1,19 @@
+kind: provider
+version: 1
+id: gdelt
+title: GDELT
+about: An open index of news from around the world in many languages. Its document API searches the articles of the last three months, without a key.
+home: https://www.gdeltproject.org
+docs: https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/
+areas: [search]
+origin: https://api.gdeltproject.org/api/v2
+access: { way: none }
+pace: { perMinute: 12, note: The service asks in its own answers for at most one call every five seconds. }
+terms:
+  resale: allowed
+  source: https://www.gdeltproject.org/about.html
+  checked: 2026-12-20
+  note: Free for commercial use, and the data may be passed on in any form, as long as the project is named with a link to its site.
+  credit: "Source: The GDELT Project, https://www.gdeltproject.org/"
+probe: { tool: gdelt.articles-search, input: { query: economy, limit: 1 } }
+checked: 2026-12-20

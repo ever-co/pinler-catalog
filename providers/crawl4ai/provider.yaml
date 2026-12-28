@@ -1,0 +1,25 @@
+kind: provider
+version: 1
+id: crawl4ai
+title: Crawl4AI Cloud
+about: The hosted service of an open page reader. It turns a page into clean Markdown and charges for the effort the page needed; failed pages are free and 1,000 credits a month cost nothing.
+home: https://crawl4ai.com
+docs: https://crawl4ai.com/docs
+areas: [pages]
+origin: https://api.crawl4ai.com
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "From the Crawl4AI Cloud account; 1,000 credits a month are free" }
+  send: { header: Authorization, as: "Bearer ${key}" }
+errors:
+  - { status: [401, 403], is: keyRefused, say: "error.message || message || error" }
+  - { status: 402, is: outOfCredit, say: "error.message || message || error" }
+  - { status: 429, is: tooManyRequests, say: "error.message || message || error" }
+  - { status: [400, 422], is: inputRefused, say: "error.message || message || error" }
+terms:
+  resale: unclear
+  source: https://crawl4ai.com/legal/
+  checked: 2026-12-21
+  note: The service may not be repackaged; passing on results is not addressed, so it runs on the customer's own key. The engine itself is open source and can be run without the service.
+checked: 2026-12-21

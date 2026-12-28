@@ -1,0 +1,29 @@
+kind: provider
+version: 1
+id: enrichlayer
+title: Enrich Layer
+about: Structured facts from public profile pages of companies and people, such as company size, industry and head office, and a person's work history.
+home: https://enrichlayer.com
+docs: https://enrichlayer.com/docs
+openapi: https://enrichlayer.com/docs/api/v2/openapi.json
+areas: [companies, people]
+origin: https://enrichlayer.com
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Shown in the Enrich Layer dashboard" }
+  send: { header: Authorization, as: "Bearer ${key}" }
+errors:
+  - { status: 401, is: keyRefused }
+  - { status: 403, is: outOfCredit }
+  - { status: 400, is: inputRefused }
+  - { status: 429, is: tooManyRequests }
+  - { status: 503, is: busy }
+  - { status: 500, is: failed }
+terms:
+  resale: unclear
+  source: https://enrichlayer.com/terms-of-use
+  checked: 2026-12-21
+  note: "The terms do not say plainly whether results may be shown to our own customers, so it runs on the customer's own key until that is asked."
+probe: { tool: enrichlayer.account-read }
+checked: 2026-12-21

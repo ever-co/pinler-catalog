@@ -1,0 +1,20 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.bounceban.com/v1/account"
+  },
+  "answer": {
+    "owner_email": "jane.roe@example.com",
+    "available_credits": 9999,
+    "rate_limit": [
+      {
+        "api": "/verify/single",
+        "limit": "25 per second"
+      }
+    ]
+  },
+  "job": {
+    "credits": 9999
+  }
+}

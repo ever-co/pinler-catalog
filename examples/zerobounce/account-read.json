@@ -1,0 +1,13 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.zerobounce.net/v2/getcredits"
+  },
+  "answer": {
+    "Credits": "1999"
+  },
+  "job": {
+    "credits": 1999
+  }
+}

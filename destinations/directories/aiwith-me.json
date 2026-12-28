@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:aiwith-me",
+  "kind": "directory",
+  "name": "AI With Me",
+  "url": "https://aiwith.me/submit/",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "agent-api",
+  "automation": "prepared",
+  "form": {
+    "url": "https://aiwith.me/submit/"
+  },
+  "agents": [
+    {
+      "kind": "rest",
+      "docs": "https://aiwith.me/llms.txt",
+      "auth": "api-key"
+    }
+  ],
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free, or $26.90 once.",
+      "The directory is for AI tools. Say what the product does with AI.",
+      "Paid entries are reviewed sooner. The site also takes entries over an API with a key.",
+      "The site also takes entries from agents. The route is described at https://aiwith.me/llms.txt"
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    },
+    {
+      "name": "$26.90 once",
+      "price": 26.9,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "backlink": {
+    "required": "no"
+  },
+  "review": {
+    "days": 7,
+    "source": "https://aiwith.me/zh/pricing/",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

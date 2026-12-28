@@ -1,0 +1,19 @@
+{
+  "input": {
+    "number": "EX000009",
+    "country": "gb"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.corpoapi.com/v1/companies/gb/EX000009"
+  },
+  "status": 404,
+  "answer": {
+    "type": "https://corpoapi.com/errors/company_not_found",
+    "title": "Company not found",
+    "status": 404,
+    "code": "company_not_found",
+    "detail": "No company matches EX000009 in gb.",
+    "request_id": "req-1"
+  }
+}

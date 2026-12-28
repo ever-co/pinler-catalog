@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:g2",
+  "kind": "directory",
+  "name": "G2",
+  "url": "https://sell.g2.com/create-a-profile",
+  "topics": [
+    "software reviews",
+    "saas"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "desktop-app"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://sell.g2.com/create-a-profile"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Request the profile. G2 verifies it in about 3 to 5 business days, then you claim it for free.",
+      "G2 forbids automated access without written consent, so fill in the form yourself.",
+      "The profile needs real customer reviews to be useful."
+    ]
+  },
+  "cost": "freemium",
+  "verifiedAt": "2026-12-07"
+}

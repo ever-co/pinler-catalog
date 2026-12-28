@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:hotfrog",
+  "kind": "directory",
+  "name": "Hotfrog",
+  "url": "https://www.hotfrog.com",
+  "description": "A business directory with sites in about 50 countries.",
+  "topics": [
+    "local business",
+    "worldwide"
+  ],
+  "accepts": [
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.hotfrog.com/admin/add"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://legal.hotfrog.com/content-policy/",
+    "checklist": [
+      "One sign-up serves the country sites. Choose the country of the business.",
+      "Follow its content policy.",
+      "The page read gives no price."
+    ]
+  },
+  "cost": "unknown",
+  "verifiedAt": "2026-12-22"
+}

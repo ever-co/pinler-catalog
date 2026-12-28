@@ -1,0 +1,31 @@
+kind: provider
+version: 1
+id: majestic
+title: Majestic
+about: >-
+  A link index with its own Trust Flow and Citation Flow scores. Its API gives the link summary of a site or page, its
+  backlinks, the sites and texts that link to it and its most linked pages, spending the units of a monthly plan.
+home: https://majestic.com/
+docs: https://developer-support.majestic.com/api/
+areas: [pages]
+origin: https://api.majestic.com
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "In Majestic, on the API keys page of the account, after enabling the API" }
+  send: { query: app_api_key, as: "${key}" }
+# Failed calls name the problem in Code and explain it in ErrorMessage.
+errors:
+  - when: "contains(['AuthenticationFailed', 'FailedAuth', 'NoSubscription', 'PrivateKeyDisabled'], Code)"
+    is: keyRefused
+    say: ErrorMessage
+  - { when: "Code && Code != 'OK'", is: failed, say: ErrorMessage }
+probe: { tool: majestic.account-read }
+terms:
+  resale: ownKeyOnly
+  source: https://majestic.com/company/terms
+  checked: 2026-12-21
+  note: >-
+    The terms forbid reselling the data without written consent; Majestic sells a separate reseller licence. Each
+    customer uses their own key for their own work.
+checked: 2026-12-21

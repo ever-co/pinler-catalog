@@ -1,0 +1,66 @@
+{
+  "input": {
+    "domain": "example.com",
+    "competitor": "example.org",
+    "country": "US",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.seranking.com/v1/domain/keywords/comparison?source=us&domain=example.org&compare=example.com&type=organic&diff=1&order_field=volume&order_type=desc&limit=2"
+  },
+  "answer": [
+    {
+      "keyword": "walnut standing desk",
+      "volume": 1900,
+      "cpc": 1.95,
+      "competition": 0.58,
+      "difficulty": 39,
+      "total_sites": 88,
+      "intents": [
+        "C"
+      ],
+      "serp_features": [
+        "shopping"
+      ],
+      "position": 5,
+      "url": "https://example.org/desks/walnut",
+      "price": 120.9,
+      "traffic": 62
+    },
+    {
+      "keyword": "desk cable tray",
+      "volume": 1300,
+      "cpc": 0.75,
+      "competition": 0.44,
+      "difficulty": 22,
+      "total_sites": 71,
+      "intents": [
+        "T"
+      ],
+      "serp_features": [
+        "images"
+      ],
+      "position": 9,
+      "url": "https://example.org/accessories/cable-tray",
+      "price": 15.75,
+      "traffic": 21
+    }
+  ],
+  "job": [
+    {
+      "query": "walnut standing desk",
+      "competitorPosition": 5,
+      "url": "https://example.org/desks/walnut",
+      "volume": 1900,
+      "difficulty": 39
+    },
+    {
+      "query": "desk cable tray",
+      "competitorPosition": 9,
+      "url": "https://example.org/accessories/cable-tray",
+      "volume": 1300,
+      "difficulty": 22
+    }
+  ]
+}

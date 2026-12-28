@@ -1,0 +1,42 @@
+kind: tool
+version: 1
+id: semrush.site-traffic
+does: site.traffic
+title: Estimate the search visits of a site
+about: >-
+  Estimates how many visits a domain gets each month from Google's unpaid results and from its search ads in a country,
+  with the number of ranked queries, its rank and what the unpaid visits would cost as ads. Always an estimate.
+docs: https://developer.semrush.com/api/v4/seo/domain-analytics/
+effect: read
+input:
+  type: object
+  required: [ domain ]
+  properties:
+    domain: { type: string, format: hostname, examples: [ example.com ] }
+    country: { type: string, description: Two-letter country code, default: US, examples: [ US ] }
+    device: { type: string, enum: [ desktop, mobile ], default: desktop }
+request:
+  method: GET
+  path: /domain-analytics/v1/domain-summaries/monthly
+  query:
+    url: "${input.domain}"
+    scope: ROOT_DOMAIN
+    country: "${input.country}"
+    device_type: { $from: input.device, $as: upper }
+answer:
+  form: json
+  job:
+    domain: meta.url
+    organicVisits: data.metrics.organic_traffic
+    paidVisits: data.metrics.adwords_traffic
+    rank: data.rank
+    keywords: data.metrics.organic_positions
+    visitsUsd: data.metrics.organic_traffic_cost.value
+    month: data.month
+price:
+  per: plan
+  source: https://www.semrush.com/pricing/semrush-api/
+  checked: 2026-12-20
+  note: "10 API units per call, from the 1,000,000 units a month of the SEO API plan, which costs 575 EUR a month."
+example: examples/semrush/site-traffic.json
+checked: 2026-12-20

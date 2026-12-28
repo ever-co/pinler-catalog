@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:listmysaas-xyz",
+  "kind": "directory",
+  "name": "ListMySaaS",
+  "url": "https://listmysaas.xyz/submit",
+  "topics": [
+    "saas",
+    "software directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "api",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://listmysaas.xyz/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free with their badge in the footer, or from $14.",
+      "Decide first whether you want their badge or a link to them on your site. The free route needs it, and taking it down can end the entry.",
+      "The free route also asks you to follow them on social media and to review 5 listings, and they check your Domain Rating."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free with their badge in the footer",
+      "price": 0
+    },
+    {
+      "name": "From $14",
+      "price": 14,
+      "currency": "USD",
+      "from": true
+    }
+  ],
+  "backlink": {
+    "required": "free-route",
+    "kind": "either",
+    "where": "footer"
+  },
+  "review": {
+    "days": 14,
+    "source": "https://listmysaas.xyz/pricing",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

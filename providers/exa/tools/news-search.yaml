@@ -1,0 +1,44 @@
+kind: tool
+version: 1
+id: exa.news-search
+does: search.news
+title: Search news articles
+about: Searches only the news pages in the Exa index and gives up to ten articles with their date, picture and the passages that fit best.
+docs: https://docs.exa.ai/reference/search
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, minLength: 1, examples: [electric delivery vans] }
+    country: { type: string, pattern: "^[A-Za-z]{2}$", description: Two-letter country code of the person searching, examples: [US] }
+    since: { type: string, format: date }
+    until: { type: string, format: date }
+    limit: { type: integer, minimum: 1, maximum: 10, default: 10, description: One search includes up to ten results }
+request:
+  method: POST
+  path: /search
+  body:
+    query: "${input.query}"
+    type: auto
+    category: news
+    numResults: "${input.limit}"
+    startPublishedDate: { $from: input.since, $as: date }
+    endPublishedDate: { $from: input.until, $as: date }
+    userLocation: { $from: input.country, $as: upper }
+    contents: { highlights: true }
+answer:
+  form: json
+  rows: "results[?title]"
+  job:
+    title: title
+    url: url
+    source: { $from: url, $as: domain }
+    publishedAt: publishedDate
+    snippet: "join(' ', highlights || `[]`)"
+    image: image
+price:
+  - { per: call, amount: 0.007, unit: USD, usd: 0.007, plan: "Pay as you go from prepaid credit, with 10 USD free each month on the Starter plan", actual: costDollars.total, source: https://exa.ai/pricing, checked: 2026-12-20, note: "7 USD for 1,000 searches of the auto type, with up to ten results each." }
+  - { per: row, amount: 0.001, unit: USD, usd: 0.001, most: input.limit, source: https://exa.ai/pricing, checked: 2026-12-20, note: "The passages cost 1 USD for 1,000 pages." }
+example: examples/exa/news-search.json
+checked: 2026-12-20

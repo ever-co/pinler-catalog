@@ -1,0 +1,70 @@
+{
+  "input": {
+    "query": "standing desk",
+    "country": "US"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://serpapi.com/search?engine=google_shopping&q=standing+desk&gl=us"
+  },
+  "answer": {
+    "search_metadata": {
+      "id": "6765a1b2c3d4e5f601234567",
+      "status": "Success",
+      "created_at": "2026-12-21 09:30:00 UTC",
+      "processed_at": "2026-12-21 09:30:00 UTC",
+      "total_time_taken": 1.4
+    },
+    "search_parameters": {
+      "engine": "google_shopping",
+      "q": "standing desk",
+      "gl": "us"
+    },
+    "shopping_results": [
+      {
+        "position": 1,
+        "title": "Oak standing desk, 140 cm",
+        "product_id": "1234567890123456789",
+        "product_link": "https://www.google.com/search?ibp=oshop&q=standing+desk&prds=catalogid:1234567890123456789",
+        "source": "Example Shop",
+        "price": "$349.00",
+        "extracted_price": 349,
+        "rating": 4.5,
+        "reviews": 210,
+        "thumbnail": "https://serpapi.com/searches/example/images/desk-oak.webp",
+        "delivery": "Free delivery"
+      },
+      {
+        "position": 2,
+        "title": "White standing desk with memory buttons",
+        "product_id": "9876543210987654321",
+        "product_link": "https://www.google.com/search?ibp=oshop&q=standing+desk&prds=catalogid:9876543210987654321",
+        "source": "Example Office Store",
+        "price": "$289.99",
+        "extracted_price": 289.99,
+        "thumbnail": "https://serpapi.com/searches/example/images/desk-white.webp"
+      }
+    ]
+  },
+  "job": [
+    {
+      "title": "Oak standing desk, 140 cm",
+      "price": 349,
+      "seller": "Example Shop",
+      "url": "https://www.google.com/search?ibp=oshop&q=standing+desk&prds=catalogid:1234567890123456789",
+      "rating": 4.5,
+      "reviews": 210,
+      "image": "https://serpapi.com/searches/example/images/desk-oak.webp",
+      "delivery": "Free delivery",
+      "id": "1234567890123456789"
+    },
+    {
+      "title": "White standing desk with memory buttons",
+      "price": 289.99,
+      "seller": "Example Office Store",
+      "url": "https://www.google.com/search?ibp=oshop&q=standing+desk&prds=catalogid:9876543210987654321",
+      "image": "https://serpapi.com/searches/example/images/desk-white.webp",
+      "id": "9876543210987654321"
+    }
+  ]
+}

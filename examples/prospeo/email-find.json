@@ -1,0 +1,98 @@
+{
+  "input": {
+    "firstName": "Jane",
+    "lastName": "Roe",
+    "domain": "example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.prospeo.io/enrich-person",
+    "body": {
+      "data": {
+        "first_name": "Jane",
+        "last_name": "Roe",
+        "company_website": "example.com"
+      }
+    }
+  },
+  "answer": {
+    "error": false,
+    "free_enrichment": false,
+    "person": {
+      "person_id": "aaaa0000000000000000001",
+      "first_name": "Jane",
+      "last_name": "Roe",
+      "full_name": "Jane Roe",
+      "linkedin_url": "https://www.linkedin.com/in/example-person",
+      "current_job_title": "Head of Marketing",
+      "current_job_key": "10000001",
+      "headline": "Head of Marketing at Example Corp",
+      "linkedin_member_id": null,
+      "last_job_change_detected_at": null,
+      "job_history": [
+        {
+          "title": "Head of Marketing",
+          "company_name": "Example Corp",
+          "logo_url": "example-logo.jpg",
+          "current": true,
+          "start_year": 2023,
+          "start_month": 4,
+          "end_year": null,
+          "end_month": null,
+          "duration_in_months": 32,
+          "departments": [
+            "Marketing"
+          ],
+          "seniority": "Head",
+          "company_id": "cccc0000000000000000001",
+          "job_key": "10000001"
+        }
+      ],
+      "mobile": {
+        "status": "UNAVAILABLE",
+        "revealed": false,
+        "mobile": null,
+        "mobile_national": null,
+        "mobile_international": null,
+        "mobile_country": null,
+        "mobile_country_code": null
+      },
+      "email": {
+        "status": "VERIFIED",
+        "revealed": true,
+        "email": "jane.roe@example.com",
+        "verification_method": "SMTP",
+        "email_mx_provider": "Google"
+      },
+      "location": {
+        "country": "Germany",
+        "country_code": "DE",
+        "state": "Berlin",
+        "city": "Berlin",
+        "time_zone": "Europe/Berlin",
+        "time_zone_offset": 1
+      },
+      "skills": [
+        "Marketing"
+      ]
+    },
+    "company": {
+      "company_id": "cccc0000000000000000001",
+      "name": "Example Corp",
+      "website": "https://example.com",
+      "domain": "example.com",
+      "industry": "Software Development",
+      "employee_count": 120,
+      "employee_range": "51-200"
+    }
+  },
+  "job": {
+    "email": "jane.roe@example.com",
+    "status": "valid",
+    "fullName": "Jane Roe",
+    "title": "Head of Marketing",
+    "company": "Example Corp",
+    "domain": "example.com",
+    "linkedin": "https://www.linkedin.com/in/example-person"
+  }
+}

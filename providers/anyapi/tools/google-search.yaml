@@ -1,0 +1,44 @@
+kind: tool
+version: 1
+id: anyapi.google-search
+does: search.google
+title: Show the Google results for a query
+about: Reads one page of unpaid Google results, about ten, for a query in a country, place and language, with title, link, snippet and position.
+docs: https://getanyapi.com/api/google/search
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, examples: [project management software] }
+    country: { type: string, description: Two-letter country code, examples: [US] }
+    location:
+      type: string
+      description: "A place as Google names it, from the place up to the country, with commas and no spaces after them"
+      examples: ["Austin,Texas,United States"]
+    language: { type: string, description: Two-letter language code, examples: [en] }
+    limit: { type: integer, minimum: 1, maximum: 10, default: 10, description: Google gives about ten results a page }
+request:
+  method: POST
+  path: /v1/run/google.search
+  body:
+    query: "${input.query}"
+    gl: { $from: input.country, $as: lower }
+    hl: "${input.language}"
+    location: "${input.location}"
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: output.data.results
+  empty: "output.found == `false`"
+  job:
+    url: link
+    position: position
+    title: title
+    domain: { $from: link, $as: domain }
+    snippet: snippet
+    publishedAt: { $from: publishedUtc, $as: date }
+    kind: "'organic'"
+price: { per: call, amount: 0.00039, unit: USD, usd: 0.00039, plan: "Prepaid wallet in US dollars, no subscription", actual: costUsd, source: https://getanyapi.com/api/google/search, checked: 2026-12-20, note: "0.39 USD for 1,000 calls; each further page of results is one more call." }
+example: examples/anyapi/google-search.json
+checked: 2026-12-20

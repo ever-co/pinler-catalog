@@ -1,0 +1,24 @@
+kind: tool
+version: 1
+id: openmart.account-read
+title: Read the credits left
+about: Shows the credits the team has left and when the period ends. It costs nothing and proves that a key works.
+docs: https://app.openmart.com/api-docs/get-credit-balance
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [credits]
+  properties:
+    credits: { type: number, description: Credits left }
+    periodEnd: { type: string, description: When the credit period ends }
+request: { method: GET, path: /api/v2/credit-balance }
+answer:
+  form: json
+  job:
+    credits: balance
+    periodEnd: period_end
+price: { per: free, source: https://app.openmart.com/api-docs/get-credit-balance, checked: 2026-12-21 }
+example: examples/openmart/account-read.json
+checked: 2026-12-21

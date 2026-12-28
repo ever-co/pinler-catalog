@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:altimateguide",
+  "kind": "directory",
+  "name": "Altimateguide",
+  "url": "https://altimateguide.com/request-inclusion",
+  "topics": [
+    "software directory",
+    "saas"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "mobile-app",
+    "desktop-app",
+    "ai-agent",
+    "developer-tool",
+    "api"
+  ],
+  "method": "agent-api",
+  "automation": "prepared",
+  "form": {
+    "url": "https://altimateguide.com/request-inclusion"
+  },
+  "agents": [
+    {
+      "kind": "rest",
+      "docs": "https://altimateguide.com/llms.txt"
+    }
+  ],
+  "signIn": {
+    "required": true
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Sign in first. The form opens after that.",
+      "Price: free with their badge, or $14.99 once.",
+      "Decide first whether you want their badge or a link to them on your site. The free route needs it, and taking it down can end the entry.",
+      "They give 2 business days for the check.",
+      "Nothing is published without their review.",
+      "The site also takes entries from agents. The route is described at https://altimateguide.com/llms.txt"
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free with their badge",
+      "price": 0
+    },
+    {
+      "name": "$14.99 once",
+      "price": 14.99,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "backlink": {
+    "required": "free-route",
+    "kind": "either"
+  },
+  "review": {
+    "days": 2,
+    "unit": "business-days",
+    "source": "https://altimateguide.com/request-inclusion",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

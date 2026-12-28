@@ -1,0 +1,48 @@
+kind: tool
+version: 1
+id: spyfu.paid-keywords
+does: keyword.site.paid
+title: List the queries a site buys ads on
+about: >-
+  Lists the Google queries on which a domain shows search ads in a country, most searched first, with the ad position,
+  its headline and its text as HTML, the searches and the difficulty.
+docs: https://developer.spyfu.com/reference/paidserpapi_getpaidserps_get
+effect: read
+input:
+  type: object
+  required: [ domain ]
+  properties:
+    domain: { type: string, format: hostname, examples: [ example.com ] }
+    country: { type: string, description: Two-letter country code, default: US, examples: [ US ] }
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+request:
+  method: GET
+  path: /apis/serp_api/v2/ppc/getPaidSerps
+  query:
+    query: "${input.domain}"
+    countryCode: { $from: input.country, $words: countries }
+    sortBy: SearchVolume
+    sortOrder: Descending
+    pageSize: "${input.limit}"
+answer:
+  form: json
+  rows: results
+  total: totalMatchingResults
+  job:
+    query: keyword
+    position: adPosition
+    adTitle: title
+    adText: bodyHtml
+    volume: searchVolume
+price:
+  per: row
+  amount: 0.002
+  unit: USD
+  usd: 0.002
+  most: input.limit
+  plan: "Needs the Pro + AI plan or higher, which includes 40 USD of API use a month"
+  source: https://developer.spyfu.com/docs/api-pricing
+  checked: 2026-12-21
+  note: "2 USD for each 1,000 queries given."
+example: examples/spyfu/paid-keywords.json
+checked: 2026-12-21

@@ -1,0 +1,52 @@
+kind: tool
+version: 1
+id: hirebase.jobs-search
+does: jobs.search
+title: Search open job posts
+about: Searches open job posts read from company career pages by title, posting date, company domain, technology and remote work, with the pay range where the post gives one.
+docs: https://www.hirebase.org/docs/api-reference/jobs/search-post
+effect: read
+warning: "LinkedIn does not allow its pages to be read by script. This runs at the provider with your own key, and you answer for how it is used."
+input:
+  type: object
+  properties:
+    query: { type: string, description: "A job title of one to three words; every word must be in the title", examples: [sales manager] }
+    since: { type: string, format: date, description: Only posts from this day on }
+    companies: { type: array, items: { type: string }, description: Domains of companies, examples: [[example.com]] }
+    technologies: { type: array, items: { type: string }, description: "Technology slugs, such as apache-kafka", examples: [[python]] }
+    remote: { type: boolean, description: "true for remote work only, false for hybrid and on-site work" }
+    limit: { type: integer, minimum: 1, maximum: 100, default: 25 }
+request:
+  method: POST
+  path: /v2/jobs/search
+  body:
+    job_titles: ["${input.query}"]
+    date_posted_from: "${input.since}"
+    company_domain: "${input.companies}"
+    technology_slugs: "${input.technologies}"
+    location_types: { $from: "input.remote == `true` && ['Remote'] || (input.remote == `false` && ['Hybrid', 'In-Person'] || `null`)" }
+    sort_by: date_posted
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: jobs
+  total: total_count
+  job:
+    title: job_title
+    company: company_name
+    domain: { $from: company_link, $as: domain }
+    location: location_raw
+    country: locations[0].country
+    remote: "location_type == 'Remote'"
+    kind: job_type
+    department: team
+    salary: "salary_range.min && join('', [to_string(salary_range.min), ' - ', to_string(salary_range.max || salary_range.min), ' ', salary_range.currency || '', ' ', salary_range.period || '']) || null"
+    description: description
+    url: application_link
+    publishedAt: date_posted
+    technologies: technologies
+    id: _id
+next: { cursor: next_cursor, into: body.cursor }
+price: { per: row, amount: 0.005, unit: USD, usd: 0.005, plan: "Pay as you go, prepaid balance from 5 USD", most: input.limit, actualHeader: Hirebase-Request-Cost-Usd, source: https://www.hirebase.org/docs/guides/pay-as-you-go, checked: 2026-12-20, note: "5 USD for 1,000 jobs that come back, after a one-time free 1,000." }
+example: examples/hirebase/jobs-search.json
+checked: 2026-12-20

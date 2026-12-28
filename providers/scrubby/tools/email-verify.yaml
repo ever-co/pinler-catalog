@@ -1,0 +1,27 @@
+kind: tool
+version: 1
+id: scrubby.email-verify
+does: email.verify
+title: Check whether an address takes mail
+about: Checks one address at once and says whether it is safe to send to, does not take mail, takes mail with a risk, or could not be told. One credit a check; the same check again within 24 hours is free.
+docs: https://docs.scrubby.io/
+effect: read
+input:
+  type: object
+  required: [email]
+  properties:
+    email: { type: string, format: email, examples: [jane.roe@example.com] }
+request:
+  method: POST
+  path: /validate_email
+  body: { email: "${input.email}" }
+  atMost: 2m
+answer:
+  form: json
+  job:
+    status: { $from: result, $words: { Valid: valid, Invalid: invalid, Risky: risky, "*": unknown } }
+    email: email
+    reason: status
+price: { per: call, amount: 1, unit: credit, usd: 0.0078, plan: "Starter, 6,000 credits a month for 47 USD", actual: credits_used, source: https://scrubby.io/pricing/, checked: 2026-12-21, note: "The deep check of the bulk calls costs 3 credits an address." }
+example: examples/scrubby/email-verify.json
+checked: 2026-12-21

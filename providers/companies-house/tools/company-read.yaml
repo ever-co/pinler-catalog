@@ -1,0 +1,36 @@
+kind: tool
+version: 1
+id: companies-house.company-read
+does: company.register
+title: Read a UK company by its number
+about: Gives the register entry of one UK company from its Companies House number, with state, kind, registered office, industry codes and dates.
+docs: https://developer-specs.company-information.service.gov.uk/companies-house-public-data-api/reference/company-profile/company-profile
+effect: read
+input:
+  type: object
+  required: [number]
+  properties:
+    number: { type: string, description: "The company number, eight characters", examples: ["01234567"] }
+    country: { type: string, enum: [GB], default: GB }
+request:
+  method: GET
+  path: /company/${input.number}
+answer:
+  form: json
+  rows: "[@]"
+  emptyStatus: [404]
+  job:
+    name: company_name
+    number: company_number
+    status: company_status
+    kind: type
+    address: "join(', ', [registered_office_address.premises, registered_office_address.address_line_1, registered_office_address.address_line_2, registered_office_address.locality, registered_office_address.postal_code][?@])"
+    city: registered_office_address.locality
+    postcode: registered_office_address.postal_code
+    country: "'GB'"
+    registeredAt: { $from: date_of_creation, $as: day }
+    closedAt: { $from: date_of_cessation, $as: day }
+    industry: "join(', ', sic_codes)"
+price: { per: free, source: https://developer.company-information.service.gov.uk/developer-guidelines, checked: 2026-12-20 }
+example: examples/companies-house/company-read.json
+checked: 2026-12-20

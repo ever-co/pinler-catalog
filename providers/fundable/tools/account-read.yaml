@@ -1,0 +1,24 @@
+kind: tool
+version: 1
+id: fundable.account-read
+title: Read the credits left
+about: Shows the plan and how many credits are left. It costs nothing and proves that a key works.
+docs: https://docs.tryfundable.ai/api-reference/credits/balance
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [plan]
+  properties:
+    credits: { type: number, description: Credits left; not given on unlimited plans }
+    plan: { type: string }
+request: { method: GET, path: /api/v1/credits }
+answer:
+  form: json
+  job:
+    credits: data.total_available
+    plan: data.tier
+price: { per: free, source: https://docs.tryfundable.ai/usage, checked: 2026-12-21 }
+example: examples/fundable/account-read.json
+checked: 2026-12-21

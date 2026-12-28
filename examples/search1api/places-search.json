@@ -1,0 +1,92 @@
+{
+  "input": {
+    "query": "dentist in Austin",
+    "country": "US",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.search1api.com/maps",
+    "body": {
+      "query": "dentist in Austin",
+      "country": "us",
+      "max_results": 2
+    }
+  },
+  "answer": {
+    "searchParameters": {
+      "query": "dentist in Austin",
+      "country": "us",
+      "language": "en",
+      "page": 1,
+      "max_results": 2
+    },
+    "results": [
+      {
+        "position": 1,
+        "name": "Example Dental Care",
+        "place_id": "ChIJexample0000000001",
+        "maps_url": "https://maps.google.com/?cid=1234567890123456789",
+        "cid": "1234567890123456789",
+        "address": "100 Example St, Austin, TX 78701",
+        "phone": "+1 202-555-0101",
+        "website": "https://dental.example.com/",
+        "category": "Dentist",
+        "categories": [
+          "Dentist"
+        ],
+        "rating": 4.8,
+        "review_count": 320,
+        "coordinates": {
+          "latitude": 30.2672,
+          "longitude": -97.7431
+        },
+        "open_state": "Open · Closes 5 PM"
+      },
+      {
+        "position": 2,
+        "name": "Example Family Dentistry",
+        "place_id": "ChIJexample0000000002",
+        "maps_url": "https://maps.google.com/?cid=9876543210987654321",
+        "cid": "9876543210987654321",
+        "address": "200 Sample Ave, Austin, TX 78702",
+        "phone": "+1 202-555-0102",
+        "category": "Dental clinic",
+        "rating": 4.6,
+        "review_count": 145,
+        "coordinates": {
+          "latitude": 30.2611,
+          "longitude": -97.7255
+        }
+      }
+    ]
+  },
+  "job": [
+    {
+      "name": "Example Dental Care",
+      "address": "100 Example St, Austin, TX 78701",
+      "phone": "+1 202-555-0101",
+      "website": "https://dental.example.com/",
+      "category": "Dentist",
+      "rating": 4.8,
+      "reviews": 320,
+      "latitude": 30.2672,
+      "longitude": -97.7431,
+      "status": "Open · Closes 5 PM",
+      "url": "https://maps.google.com/?cid=1234567890123456789",
+      "id": "ChIJexample0000000001"
+    },
+    {
+      "name": "Example Family Dentistry",
+      "address": "200 Sample Ave, Austin, TX 78702",
+      "phone": "+1 202-555-0102",
+      "category": "Dental clinic",
+      "rating": 4.6,
+      "reviews": 145,
+      "latitude": 30.2611,
+      "longitude": -97.7255,
+      "url": "https://maps.google.com/?cid=9876543210987654321",
+      "id": "ChIJexample0000000002"
+    }
+  ]
+}

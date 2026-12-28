@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:21st-tools",
+  "kind": "directory",
+  "name": "21st Tools",
+  "url": "https://21st.tools/submit",
+  "topics": [
+    "saas",
+    "software directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "api",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://21st.tools/submit"
+  },
+  "signIn": {
+    "required": true
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Sign in first. The form opens after that.",
+      "Price: free, or $9 once.",
+      "Their badge or a link to them is optional. Add it only if you want what it brings.",
+      "Their link to your site is not followed on the free listing, followed with their badge or the paid plan."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    },
+    {
+      "name": "$9 once",
+      "price": 9,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "linkKind": "followed-if",
+  "backlink": {
+    "required": "optional",
+    "kind": "either"
+  },
+  "verifiedAt": "2026-12-20"
+}

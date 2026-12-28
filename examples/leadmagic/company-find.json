@@ -1,0 +1,92 @@
+{
+  "input": {
+    "countries": [
+      "DE"
+    ],
+    "industries": [
+      "Software Development"
+    ],
+    "employeesMin": 50,
+    "employeesMax": 200
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.leadmagic.io/v3/companies/search",
+    "body": {
+      "company_filters": {
+        "country_codes": [
+          "DE"
+        ],
+        "industries": [
+          "Software Development"
+        ],
+        "min_employees": 50,
+        "max_employees": 200
+      },
+      "limit": 25
+    }
+  },
+  "answer": {
+    "message": "Companies found",
+    "credits_consumed": 2,
+    "count": 2,
+    "returned_count": 2,
+    "total": 2,
+    "has_more": true,
+    "next_cursor": "cursor-2",
+    "companies": [
+      {
+        "company_domain": "example.com",
+        "company_name": "Example Corp",
+        "company_website": "https://www.example.com",
+        "company_industry_linkedin": "Software Development",
+        "employee_range": "51 to 200",
+        "employee_min": 51,
+        "employee_max": 200,
+        "linkedin_employee_count": 120,
+        "revenue_range": "$10M to <$50M",
+        "hq_country": "Germany",
+        "hq_country_code": "DE",
+        "hq_city": "Berlin",
+        "hq_state": "Berlin",
+        "founded_year": 2015,
+        "linkedin_url": "https://www.linkedin.com/company/example",
+        "company_about": "Shift planning software for small shops."
+      },
+      {
+        "company_domain": "example.org",
+        "company_name": "Example Labs",
+        "company_website": "https://example.org",
+        "employee_range": "51 to 200",
+        "hq_country_code": "DE",
+        "hq_city": "Munich"
+      }
+    ]
+  },
+  "job": [
+    {
+      "name": "Example Corp",
+      "domain": "example.com",
+      "website": "https://www.example.com",
+      "description": "Shift planning software for small shops.",
+      "industry": "Software Development",
+      "employees": 120,
+      "employeesRange": "51 to 200",
+      "revenueRange": "$10M to <$50M",
+      "founded": 2015,
+      "city": "Berlin",
+      "region": "Berlin",
+      "country": "DE",
+      "linkedin": "https://www.linkedin.com/company/example"
+    },
+    {
+      "name": "Example Labs",
+      "domain": "example.org",
+      "website": "https://example.org",
+      "employeesRange": "51 to 200",
+      "city": "Munich",
+      "country": "DE"
+    }
+  ],
+  "total": 2
+}

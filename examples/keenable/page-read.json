@@ -1,0 +1,40 @@
+{
+  "input": {
+    "url": "https://example.com/blog/launch"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.keenable.ai/v1/fetch?url=https%3A%2F%2Fexample.com%2Fblog%2Flaunch"
+  },
+  "answer": {
+    "id": "f1",
+    "url": "https://example.com/blog/launch",
+    "title": "We launched",
+    "content": "Today we open Example Corp to everyone. Here is what changed.",
+    "truncated": false,
+    "total_chars": 61,
+    "description": "Launch note",
+    "author": "Jane Roe",
+    "published_at": "2026-12-01T09:00:00Z",
+    "usage": {
+      "sku": "fetch",
+      "amount": 1,
+      "credits": 1,
+      "paid": false,
+      "credits_remaining": 99811,
+      "cost": {
+        "amount": 0,
+        "amount_decimal": "0",
+        "currency": "usd"
+      }
+    }
+  },
+  "job": {
+    "text": "Today we open Example Corp to everyone. Here is what changed.",
+    "url": "https://example.com/blog/launch",
+    "title": "We launched",
+    "description": "Launch note",
+    "author": "Jane Roe",
+    "publishedAt": "2026-12-01T09:00:00Z"
+  }
+}

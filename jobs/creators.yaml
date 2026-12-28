@@ -1,0 +1,112 @@
+kind: jobs
+version: 1
+area: creators
+title: Creators
+about: Finding people with an audience and judging whether their numbers are healthy.
+jobs:
+  - id: creator.find
+    title: Find creators
+    about: "Finds creators by topic, size, place and network."
+    words: [ influencer search, kol, ugc ]
+    asks: [ "Find German food creators on Instagram with up to 50,000 followers" ]
+    effect: read
+    personal: true
+    gives: list
+    input:
+      type: object
+      properties:
+        network:
+          type: string
+          enum: [ youtube, instagram, tiktok, x, twitch, linkedin ]
+        query: { type: string, examples: [ vegan food ] }
+        countries:
+          type: array
+          description: Two-letter country codes
+          items: { type: string }
+          examples: [ [ DE, FR ] ]
+        language: { type: string, description: Two-letter language code, examples: [ en ] }
+        followersMin: { type: integer, minimum: 0 }
+        followersMax: { type: integer, minimum: 1 }
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 25 }
+    output:
+      type: object
+      required: [ handle ]
+      properties:
+        handle: { type: string }
+        name: { type: string }
+        network: { type: string }
+        url: { type: string }
+        followers: { type: integer }
+        engagement:
+          type: number
+          description: "Share of followers who react, in percent"
+        email: { type: string, description: The contact route the creator publishes }
+        country: { type: string }
+        language: { type: string }
+        topics: { type: array, items: { type: string } }
+        image: { type: string }
+  - id: creator.report
+    title: Judge the numbers of a creator
+    about: "Gives audience, engagement and growth of one creator."
+    words: [ influencer analytics, fake followers ]
+    effect: read
+    personal: true
+    gives: one
+    input:
+      type: object
+      required: [ network, handle ]
+      properties:
+        network:
+          type: string
+          enum: [ youtube, instagram, tiktok, x, twitch, linkedin ]
+        handle:
+          type: string
+          description: "Name of the account, without @"
+          examples: [ example ]
+    output:
+      type: object
+      required: [ handle ]
+      properties:
+        handle: { type: string }
+        name: { type: string }
+        url: { type: string }
+        followers: { type: integer }
+        engagement: { type: number }
+        averageLikes: { type: number }
+        averageViews: { type: number }
+        averageComments: { type: number }
+        growth: { type: number }
+        posts: { type: integer }
+        country: { type: string }
+        topics: { type: array, items: { type: string } }
+  - id: creator.similar
+    title: Find creators like a given one
+    about: Finds creators that resemble one creator.
+    words: [ lookalike creators ]
+    effect: read
+    personal: true
+    gives: list
+    input:
+      type: object
+      required: [ network, handle ]
+      properties:
+        network:
+          type: string
+          enum: [ youtube, instagram, tiktok, x, twitch, linkedin ]
+        handle:
+          type: string
+          description: "Name of the account, without @"
+          examples: [ example ]
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 25 }
+    output:
+      type: object
+      required: [ handle ]
+      properties:
+        handle: { type: string }
+        name: { type: string }
+        network: { type: string }
+        url: { type: string }
+        followers: { type: integer }
+        engagement: { type: number }
+        country: { type: string }
+        score: { type: number }

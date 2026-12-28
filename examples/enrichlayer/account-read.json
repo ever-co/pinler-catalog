@@ -1,0 +1,13 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://enrichlayer.com/api/v2/credit-balance"
+  },
+  "answer": {
+    "credit_balance": 100
+  },
+  "job": {
+    "credits": 100
+  }
+}

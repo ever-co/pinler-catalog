@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:veggiemonk/awesome-docker",
+  "kind": "curated-list",
+  "name": "Awesome Docker",
+  "url": "https://github.com/veggiemonk/awesome-docker",
+  "topics": [
+    "docker",
+    "containers",
+    "devops"
+  ],
+  "accepts": [
+    "developer-tool",
+    "cli",
+    "web-app",
+    "saas"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "veggiemonk/awesome-docker",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "alphabetical"
+  },
+  "entry": {
+    "template": "[{{repo}}]({{repositoryUrl}}) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{repo}}"
+  },
+  "eligibility": [
+    {
+      "fact": "repository.lastPushDays",
+      "max": 730,
+      "reason": "The list accepts projects with a commit in the last 2 years."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/veggiemonk/awesome-docker/blob/master/.github/CONTRIBUTING.md",
+    "checklist": [
+      "The project must be about Docker itself. A project that only runs in Docker is denied.",
+      "Link to the GitHub repository rather than a marketing page, one link per entry.",
+      "Mark a paid or commercial service with :yen:.",
+      "Entries are sorted by repository name, ignoring case. Check the position before sending."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 21,
+    "openPullRequests": 99,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

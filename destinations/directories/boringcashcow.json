@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:boringcashcow",
+  "kind": "directory",
+  "name": "BoringCashCow",
+  "url": "https://boringcashcow.com/products/submit",
+  "topics": [
+    "saas",
+    "software directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "api",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://boringcashcow.com/products/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free.",
+      "Their badge or a link to them is optional. Add it only if you want what it brings.",
+      "Their link to your site is followed with their badge.",
+      "The entry stays greyed out until the badge is on your site. They check it every week."
+    ]
+  },
+  "cost": "free",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    }
+  ],
+  "linkKind": "followed-if",
+  "backlink": {
+    "required": "optional",
+    "kind": "either",
+    "checkAfterDays": 7
+  },
+  "verifiedAt": "2026-12-20"
+}

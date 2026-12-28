@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:rothgar/awesome-tuis",
+  "kind": "curated-list",
+  "name": "Awesome TUIs",
+  "url": "https://github.com/rothgar/awesome-tuis",
+  "topics": [
+    "terminal",
+    "tui",
+    "command line"
+  ],
+  "accepts": [
+    "cli"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "rothgar/awesome-tuis",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "append"
+  },
+  "entry": {
+    "template": "[{{name}}]({{url}}) {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [
+    {
+      "fact": "repository.ageDays",
+      "min": 183,
+      "reason": "The list accepts repositories that are at least 6 months old."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/rothgar/awesome-tuis/blob/main/.github/pull_request_template.md",
+    "checklist": [
+      "The tool needs an interactive interface. Wrappers are not accepted.",
+      "A bot closes pull requests for repositories younger than 6 months.",
+      "The ordering rule is not written. Check where neighbouring entries go before sending."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 115,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

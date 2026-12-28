@@ -1,0 +1,62 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/youtube/shorts/trending"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24973,
+    "credits_charged": 1,
+    "shorts": [
+      {
+        "id": "EXAMPLEs041",
+        "thumbnail": "https://img.youtube.com/vi/EXAMPLEs041/maxresdefault.jpg",
+        "url": "https://www.youtube.com/watch?v=EXAMPLEs041",
+        "title": "Five minute desk stretch",
+        "commentCountInt": 900,
+        "likeCountInt": 42000,
+        "viewCountInt": 1200000,
+        "publishDate": "2026-12-18T13:00:00-07:00",
+        "channel": {
+          "id": "UCexample000000000000101",
+          "url": "https://www.youtube.com/@janeroe",
+          "handle": "janeroe",
+          "title": "Jane Roe"
+        }
+      },
+      {
+        "id": "EXAMPLEs042",
+        "thumbnail": "https://img.youtube.com/vi/EXAMPLEs042/maxresdefault.jpg",
+        "url": "https://www.youtube.com/watch?v=EXAMPLEs042",
+        "title": "Office before and after",
+        "commentCountInt": 120,
+        "likeCountInt": 9000,
+        "viewCountInt": 300000,
+        "publishDate": "2026-12-18T15:00:00-07:00",
+        "channel": {
+          "id": "UCexample000000000000001",
+          "url": "https://www.youtube.com/@examplecorp",
+          "handle": "examplecorp",
+          "title": "Example Corp"
+        }
+      }
+    ]
+  },
+  "job": [
+    {
+      "title": "Five minute desk stretch",
+      "url": "https://www.youtube.com/watch?v=EXAMPLEs041",
+      "kind": "short",
+      "views": 1200000,
+      "author": "janeroe"
+    },
+    {
+      "title": "Office before and after",
+      "url": "https://www.youtube.com/watch?v=EXAMPLEs042",
+      "kind": "short",
+      "views": 300000,
+      "author": "examplecorp"
+    }
+  ]
+}

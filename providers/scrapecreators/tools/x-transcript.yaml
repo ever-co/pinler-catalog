@@ -1,0 +1,31 @@
+kind: tool
+version: 1
+id: scrapecreators.x-transcript
+does: video.transcript
+title: Turn the speech of an X video into text
+about: Writes down the words spoken in the video of one public X post with a speech model. Videos longer than two minutes give nothing.
+docs: https://docs.scrapecreators.com/v1/twitter/tweet/transcript
+effect: read
+input:
+  type: object
+  required: [ url ]
+  properties:
+    network: { type: string, enum: [ x ], default: x }
+    url:
+      type: string
+      format: uri
+      examples: [ https://x.com/examplecorp/status/1900000000000000001 ]
+request: { method: GET, path: /v1/twitter/tweet/transcript, query: { url: "${input.url}" } }
+answer: { form: json, emptyStatus: [ 404 ], empty: "!transcript", job: { text: transcript } }
+price:
+  per: hit
+  amount: 1
+  unit: credit
+  usd: 0.00188
+  actual: credits_charged
+  plan: "Freelance, 25,000 prepaid credits for 47 USD that do not expire"
+  source: https://scrapecreators.com/pricing
+  checked: 2026-12-20
+  note: "One credit when text comes back, from captions or from a speech model for videos of up to two minutes; no text or a failed call costs nothing."
+example: examples/scrapecreators/x-transcript.json
+checked: 2026-12-20

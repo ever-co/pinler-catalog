@@ -1,0 +1,20 @@
+kind: tool
+version: 1
+id: descovo.account-read
+title: Read the credits left
+about: Shows the credits left this month and when they start again. It costs nothing and proves that a key works.
+docs: https://descovo.com/docs/rest
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [credits]
+  properties:
+    credits: { type: number, description: Credits left }
+    resetsOn: { type: string, format: date-time }
+request: { method: GET, path: /v1/credits }
+answer: { form: json, job: { credits: data.available, resetsOn: { $from: data.resetsOn, $as: date } } }
+price: { per: free, source: https://api.descovo.com/v1/openapi.json, checked: 2026-12-21 }
+example: examples/descovo/account-read.json
+checked: 2026-12-21

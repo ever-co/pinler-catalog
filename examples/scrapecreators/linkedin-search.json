@@ -1,0 +1,68 @@
+{
+  "input": {
+    "query": "standing desk"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/linkedin/search/posts?query=standing+desk"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24970,
+    "credits_charged": 1,
+    "query": "standing desk",
+    "posts": [
+      {
+        "url": "https://www.linkedin.com/posts/janeroe_example-activity-11",
+        "datePublished": "2026-12-10T08:00:00.000Z",
+        "description": "Six months with a standing desk, here is what changed.",
+        "images": [
+          "https://media.licdn.com/dms/image/v2/example-feedshare-11"
+        ],
+        "author": {
+          "name": "Jane Roe",
+          "url": "https://www.linkedin.com/in/janeroe-example",
+          "followers": 1200
+        },
+        "likeCount": 85,
+        "commentCount": 12
+      },
+      {
+        "url": "https://www.linkedin.com/posts/examplecorp_example-activity-1",
+        "datePublished": "2026-12-15T10:00:00.000Z",
+        "description": "Our new standing desk is out.",
+        "author": {
+          "name": "Example Corp",
+          "url": "https://www.linkedin.com/company/examplecorp",
+          "followers": 3100
+        },
+        "likeCount": 40,
+        "commentCount": 3
+      }
+    ],
+    "cursor": "2"
+  },
+  "job": [
+    {
+      "url": "https://www.linkedin.com/posts/janeroe_example-activity-11",
+      "text": "Six months with a standing desk, here is what changed.",
+      "author": "Jane Roe",
+      "postedAt": "2026-12-10T08:00:00Z",
+      "likes": 85,
+      "comments": 12,
+      "media": [
+        "https://media.licdn.com/dms/image/v2/example-feedshare-11"
+      ],
+      "id": "https://www.linkedin.com/posts/janeroe_example-activity-11"
+    },
+    {
+      "url": "https://www.linkedin.com/posts/examplecorp_example-activity-1",
+      "text": "Our new standing desk is out.",
+      "author": "Example Corp",
+      "postedAt": "2026-12-15T10:00:00Z",
+      "likes": 40,
+      "comments": 3,
+      "id": "https://www.linkedin.com/posts/examplecorp_example-activity-1"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "input": {
+    "query": "electric delivery vans",
+    "since": "2026-11-01",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.exa.ai/search",
+    "body": {
+      "query": "electric delivery vans",
+      "type": "auto",
+      "category": "news",
+      "numResults": 2,
+      "startPublishedDate": "2026-11-01T00:00:00Z",
+      "contents": {
+        "highlights": true
+      }
+    }
+  },
+  "answer": {
+    "requestId": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+    "results": [
+      {
+        "title": "Example Corp adds 400 electric vans to its city fleet",
+        "url": "https://news.example.com/2026/12/example-corp-electric-vans",
+        "publishedDate": "2026-12-03T09:30:00.000Z",
+        "author": "Jane Roe",
+        "id": "https://news.example.com/2026/12/example-corp-electric-vans",
+        "image": "https://news.example.com/images/vans.jpg",
+        "highlights": [
+          "The vans will serve the inner city from January, the company said."
+        ]
+      },
+      {
+        "title": "Charging depots become the bottleneck for delivery fleets",
+        "url": "https://www.example.net/logistics/charging-depots",
+        "publishedDate": "2026-11-20T00:00:00.000Z",
+        "author": null,
+        "id": "https://www.example.net/logistics/charging-depots",
+        "highlights": [
+          "Operators say the grid connection now takes longer than buying the vans."
+        ]
+      }
+    ],
+    "costDollars": {
+      "total": 0.009,
+      "search": {
+        "neural": 0.007
+      },
+      "contents": {
+        "highlights": 0.002
+      }
+    }
+  },
+  "job": [
+    {
+      "title": "Example Corp adds 400 electric vans to its city fleet",
+      "url": "https://news.example.com/2026/12/example-corp-electric-vans",
+      "source": "news.example.com",
+      "publishedAt": "2026-12-03T09:30:00.000Z",
+      "snippet": "The vans will serve the inner city from January, the company said.",
+      "image": "https://news.example.com/images/vans.jpg"
+    },
+    {
+      "title": "Charging depots become the bottleneck for delivery fleets",
+      "url": "https://www.example.net/logistics/charging-depots",
+      "source": "example.net",
+      "publishedAt": "2026-11-20T00:00:00.000Z",
+      "snippet": "Operators say the grid connection now takes longer than buying the vans."
+    }
+  ]
+}

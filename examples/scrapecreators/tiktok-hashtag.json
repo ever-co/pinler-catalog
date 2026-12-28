@@ -1,0 +1,97 @@
+{
+  "input": {
+    "tag": "smallbusiness"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/tiktok/search/hashtag?hashtag=smallbusiness"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24992,
+    "credits_charged": 1,
+    "aweme_list": [
+      {
+        "aweme_id": "7400000000000000011",
+        "desc": "Packing orders on a Monday #smallbusiness",
+        "create_time_utc": "2026-12-14T09:00:00.000Z",
+        "url": "https://www.tiktok.com/@janeroe.example/video/7400000000000000011",
+        "statistics": {
+          "aweme_id": "7400000000000000011",
+          "comment_count": 31,
+          "digg_count": 1200,
+          "play_count": 40000,
+          "share_count": 22
+        },
+        "video": {
+          "cover": {
+            "url_list": [
+              "https://p16-sign.tiktokcdn-us.com/tos-useast5-p-0068-tx/example-cover-11"
+            ]
+          }
+        },
+        "author": {
+          "uid": "7000000000000000101",
+          "unique_id": "janeroe.example",
+          "nickname": "Jane Roe"
+        }
+      },
+      {
+        "aweme_id": "7400000000000000012",
+        "desc": "Three tips for your first market stall #smallbusiness",
+        "create_time_utc": "2026-12-12T15:30:00.000Z",
+        "url": "https://www.tiktok.com/@examplecorp/video/7400000000000000012",
+        "statistics": {
+          "aweme_id": "7400000000000000012",
+          "comment_count": 4,
+          "digg_count": 150,
+          "play_count": 3100,
+          "share_count": 2
+        },
+        "video": {
+          "cover": {
+            "url_list": [
+              "https://p16-sign.tiktokcdn-us.com/tos-useast5-p-0068-tx/example-cover-12"
+            ]
+          }
+        },
+        "author": {
+          "uid": "7000000000000000001",
+          "unique_id": "examplecorp",
+          "nickname": "Example Corp"
+        }
+      }
+    ],
+    "cursor": 20
+  },
+  "job": [
+    {
+      "url": "https://www.tiktok.com/@janeroe.example/video/7400000000000000011",
+      "text": "Packing orders on a Monday #smallbusiness",
+      "author": "janeroe.example",
+      "postedAt": "2026-12-14T09:00:00Z",
+      "likes": 1200,
+      "comments": 31,
+      "shares": 22,
+      "views": 40000,
+      "media": [
+        "https://p16-sign.tiktokcdn-us.com/tos-useast5-p-0068-tx/example-cover-11"
+      ],
+      "id": "7400000000000000011"
+    },
+    {
+      "url": "https://www.tiktok.com/@examplecorp/video/7400000000000000012",
+      "text": "Three tips for your first market stall #smallbusiness",
+      "author": "examplecorp",
+      "postedAt": "2026-12-12T15:30:00Z",
+      "likes": 150,
+      "comments": 4,
+      "shares": 2,
+      "views": 3100,
+      "media": [
+        "https://p16-sign.tiktokcdn-us.com/tos-useast5-p-0068-tx/example-cover-12"
+      ],
+      "id": "7400000000000000012"
+    }
+  ]
+}

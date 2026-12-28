@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:e2b-dev/awesome-mcp-gateways",
+  "kind": "curated-list",
+  "name": "Awesome MCP Gateways",
+  "url": "https://github.com/e2b-dev/awesome-mcp-gateways",
+  "topics": [
+    "mcp",
+    "mcp gateways",
+    "model context protocol"
+  ],
+  "accepts": [
+    "developer-tool",
+    "mcp-server",
+    "saas"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "e2b-dev/awesome-mcp-gateways",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "append"
+  },
+  "entry": {
+    "template": "[{{name}}]({{url}}) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [
+    {
+      "fact": "repository.stars",
+      "min": 200,
+      "reason": "The list accepts projects with at least 200 GitHub stars."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/e2b-dev/awesome-mcp-gateways/blob/main/README.md",
+    "checklist": [
+      "The project needs 2 or more contributors.",
+      "Crypto and finance entries are not accepted.",
+      "Sign the contributor license agreement when the bot asks.",
+      "A workflow sorts the list after merge."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 9,
+    "openPullRequests": 47,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

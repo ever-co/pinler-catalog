@@ -1,0 +1,51 @@
+kind: tool
+version: 1
+id: dataforseo.competitors
+does: competitor.search
+title: Find the sites that compete for the same Google queries
+about: "Lists the sites that stand in the Google results for the same queries as a given site, with how many queries they share."
+docs: https://docs.dataforseo.com/v3/dataforseo_labs/google/competitors_domain/live/
+effect: read
+input:
+  type: object
+  required: [ domain ]
+  properties:
+    domain: { type: string, format: hostname, examples: [ example.com ] }
+    country: { type: string, description: Two-letter country code, default: US, examples: [ US ] }
+    language: { type: string, description: Two-letter language code, examples: [ en ] }
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 20 }
+request:
+  method: POST
+  path: /dataforseo_labs/google/competitors_domain/live
+  body:
+    - target: { $from: input.domain, $as: domain }
+      location_code: { $from: input.country, $words: countries }
+      language_code: "${input.language}"
+      limit: "${input.limit}"
+answer:
+  form: json
+  rows: "tasks[0].result[0].items"
+  total: "tasks[0].result[0].total_count"
+  job:
+    domain: domain
+    sharedKeywords: intersections
+    keywords: full_domain_metrics.organic.count
+    visits: full_domain_metrics.organic.etv
+price:
+  - per: call
+    amount: 0.012
+    unit: USD
+    usd: 0.012
+    plan: "Pay as you go from a balance, first payment at least 50 USD"
+    note: "Each task costs this much, and each row it gives costs a little more."
+    source: https://dataforseo.com/pricing/dataforseo-labs/dataforseo-google-api
+    checked: 2026-12-20
+  - per: row
+    amount: 0.00012
+    unit: USD
+    usd: 0.00012
+    source: https://dataforseo.com/pricing/dataforseo-labs/dataforseo-google-api
+    checked: 2026-12-20
+    most: input.limit
+example: examples/dataforseo/competitors.json
+checked: 2026-12-20

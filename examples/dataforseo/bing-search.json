@@ -1,0 +1,115 @@
+{
+  "input": {
+    "query": "project management software",
+    "country": "GB"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.dataforseo.com/v3/serp/bing/organic/live/advanced",
+    "body": [
+      {
+        "keyword": "project management software",
+        "location_code": 2826,
+        "language_code": "en",
+        "device": "desktop",
+        "depth": 10
+      }
+    ]
+  },
+  "answer": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0.002,
+    "tasks": [
+      {
+        "id": "12201202-1535-0139-0000-1a2b3c4d5e6f",
+        "status_code": 20000,
+        "status_message": "Ok.",
+        "time": "3.1 sec.",
+        "cost": 0.002,
+        "result_count": 1,
+        "path": [
+          "v3",
+          "serp",
+          "bing",
+          "organic",
+          "live",
+          "advanced"
+        ],
+        "data": {
+          "api": "serp",
+          "function": "live",
+          "se": "bing",
+          "se_type": "organic",
+          "keyword": "project management software",
+          "location_code": 2826,
+          "language_code": "en",
+          "device": "desktop",
+          "os": "windows",
+          "depth": 10
+        },
+        "result": [
+          {
+            "keyword": "project management software",
+            "type": "organic",
+            "se_domain": "bing.com",
+            "location_code": 2826,
+            "language_code": "en",
+            "datetime": "2026-12-20 09:16:00 +00:00",
+            "item_types": [
+              "organic"
+            ],
+            "se_results_count": 5400000,
+            "items_count": 2,
+            "items": [
+              {
+                "type": "organic",
+                "rank_group": 1,
+                "rank_absolute": 1,
+                "page": 1,
+                "position": "left",
+                "domain": "www.example.com",
+                "title": "Project Tools Compared - Example Corp",
+                "url": "https://www.example.com/project-tools",
+                "description": "A plain comparison of planning tools for small teams."
+              },
+              {
+                "type": "organic",
+                "rank_group": 2,
+                "rank_absolute": 2,
+                "page": 1,
+                "position": "left",
+                "domain": "example.net",
+                "title": "How to Pick a Project Tool",
+                "url": "https://example.net/guide",
+                "description": "Five questions to ask before you buy."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "job": [
+    {
+      "url": "https://www.example.com/project-tools",
+      "position": 1,
+      "title": "Project Tools Compared - Example Corp",
+      "domain": "www.example.com",
+      "snippet": "A plain comparison of planning tools for small teams.",
+      "kind": "organic"
+    },
+    {
+      "url": "https://example.net/guide",
+      "position": 2,
+      "title": "How to Pick a Project Tool",
+      "domain": "example.net",
+      "snippet": "Five questions to ask before you buy.",
+      "kind": "organic"
+    }
+  ]
+}

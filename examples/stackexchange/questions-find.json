@@ -1,0 +1,88 @@
+{
+  "input": {
+    "query": "looking for a crm",
+    "place": "webapps",
+    "sort": "newest"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.stackexchange.com/2.3/search/advanced?filter=withbody&q=looking+for+a+crm&site=webapps&sort=creation&pagesize=25"
+  },
+  "answer": {
+    "items": [
+      {
+        "tags": [
+          "crm",
+          "small-business"
+        ],
+        "owner": {
+          "account_id": 900001,
+          "reputation": 120,
+          "user_id": 800001,
+          "user_type": "registered",
+          "display_name": "Jane Roe",
+          "link": "https://webapps.stackexchange.com/users/800001/jane-roe"
+        },
+        "is_answered": true,
+        "view_count": 310,
+        "answer_count": 2,
+        "score": 4,
+        "last_activity_date": 1765900000,
+        "creation_date": 1765800000,
+        "question_id": 170001,
+        "content_license": "CC BY-SA 4.0",
+        "link": "https://webapps.stackexchange.com/questions/170001/looking-for-a-crm-for-a-team-of-five",
+        "title": "Looking for a CRM for a team of five",
+        "body": "<p>We are five people and need a simple CRM that works in the browser. What do teams this size use?</p>"
+      },
+      {
+        "tags": [
+          "crm",
+          "email"
+        ],
+        "owner": {
+          "account_id": 900002,
+          "reputation": 45,
+          "user_id": 800002,
+          "user_type": "registered",
+          "display_name": "John Doe",
+          "link": "https://webapps.stackexchange.com/users/800002/john-doe"
+        },
+        "is_answered": false,
+        "view_count": 90,
+        "answer_count": 0,
+        "score": 1,
+        "last_activity_date": 1765700000,
+        "creation_date": 1765600000,
+        "question_id": 170002,
+        "content_license": "CC BY-SA 4.0",
+        "link": "https://webapps.stackexchange.com/questions/170002/crm-that-reads-shared-mailboxes",
+        "title": "CRM that reads shared mailboxes",
+        "body": "<p>Is there a CRM that files mail from a shared mailbox by itself?</p>"
+      }
+    ],
+    "has_more": true,
+    "quota_max": 10000,
+    "quota_remaining": 9990
+  },
+  "job": [
+    {
+      "title": "Looking for a CRM for a team of five",
+      "url": "https://webapps.stackexchange.com/questions/170001/looking-for-a-crm-for-a-team-of-five",
+      "place": "webapps.stackexchange.com",
+      "text": "<p>We are five people and need a simple CRM that works in the browser. What do teams this size use?</p>",
+      "publishedAt": "2025-12-15T12:00:00Z",
+      "score": 4,
+      "comments": 2
+    },
+    {
+      "title": "CRM that reads shared mailboxes",
+      "url": "https://webapps.stackexchange.com/questions/170002/crm-that-reads-shared-mailboxes",
+      "place": "webapps.stackexchange.com",
+      "text": "<p>Is there a CRM that files mail from a shared mailbox by itself?</p>",
+      "publishedAt": "2025-12-13T04:26:40Z",
+      "score": 1,
+      "comments": 0
+    }
+  ]
+}

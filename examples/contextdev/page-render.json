@@ -1,0 +1,54 @@
+{
+  "input": {
+    "url": "https://app.example.com/prices",
+    "waitFor": "#prices"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.context.dev/v1/web/scrape",
+    "body": {
+      "url": "https://app.example.com/prices",
+      "formats": {
+        "markdown": true,
+        "html": true
+      },
+      "sharedParams": {
+        "waitFor": "#prices"
+      }
+    }
+  },
+  "answer": {
+    "url": "https://app.example.com/prices",
+    "html": {
+      "requested": true,
+      "success": true,
+      "data": "<html><body><div id=\"prices\"><h1>Prices</h1><p>Starter: 10 USD a month</p></div></body></html>"
+    },
+    "markdown": {
+      "requested": true,
+      "success": true,
+      "data": "# Prices\n\nStarter: 10 USD a month",
+      "source": "html-conversion"
+    },
+    "metadata": {
+      "title": "Prices - Example Corp",
+      "language": "en"
+    },
+    "cache_metadata": {
+      "status": "miss",
+      "age_ms": 0
+    },
+    "key_metadata": {
+      "credits_consumed": 1,
+      "credits_remaining": 810,
+      "burst": false
+    },
+    "request_id": "req_example0003"
+  },
+  "job": {
+    "url": "https://app.example.com/prices",
+    "title": "Prices - Example Corp",
+    "text": "# Prices\n\nStarter: 10 USD a month",
+    "html": "<html><body><div id=\"prices\"><h1>Prices</h1><p>Starter: 10 USD a month</p></div></body></html>"
+  }
+}

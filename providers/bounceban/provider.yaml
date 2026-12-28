@@ -1,0 +1,28 @@
+kind: provider
+version: 1
+id: bounceban
+title: BounceBan
+about: Checks whether email addresses can receive mail and is strong on domains that accept every address, which ordinary checks cannot settle. It does not send any mail to check.
+home: https://bounceban.com
+docs: https://bounceban.com/public/doc/api.html
+openapi: https://bounceban.com/public/doc/api.yaml
+areas: [contacts]
+origin: https://api.bounceban.com
+extraOrigins: [https://api-waterfall.bounceban.com]
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Made on the API settings page of the BounceBan app" }
+  send: { header: Authorization, as: "${key}" }
+# 403 means the credits or the key's own daily or monthly quota ran out.
+errors:
+  - { status: 403, is: outOfCredit, say: msg }
+  - { status: 408, is: busy, say: message }
+pace: { perSecond: 25, note: "The account call lists the limits of each key; the documented example shows 25 checks a second." }
+terms:
+  resale: ownKeyOnly
+  source: https://bounceban.com/tos
+  checked: 2026-12-21
+  note: "Checking addresses for one's own clients is fine, but building the service into another product needs the service's written approval."
+probe: { tool: bounceban.account-read }
+checked: 2026-12-21

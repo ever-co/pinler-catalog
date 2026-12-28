@@ -1,0 +1,33 @@
+kind: tool
+version: 1
+id: contextdev.site-map
+does: site.map
+title: List the pages of a site
+about: Lists up to 100,000 addresses of a site from its sitemap and links, with title, description and language where known. A search word puts the closest pages first.
+docs: https://docs.context.dev/api-reference/web-scraping/map
+effect: read
+input:
+  type: object
+  required: [domain]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+    search: { type: string, minLength: 2, maxLength: 200, description: Pages that fit this topic come first, examples: [pricing] }
+    limit: { type: integer, minimum: 1, maximum: 100000, default: 100 }
+request:
+  method: GET
+  path: /web/urls
+  atMost: 2m
+  query:
+    domain: "${input.domain}"
+    search: "${input.search}"
+    maxLinks: "${input.limit}"
+answer:
+  form: json
+  rows: urls
+  job:
+    url: url
+    title: title
+    description: description
+price: { per: call, amount: 1, unit: credit, usd: 0.002, plan: "Pay as you go, 2 USD for 1,000 credits", actualHeader: X-Credits-Used, source: https://docs.context.dev/account/credits, checked: 2026-12-20, note: "One credit a call, two with a search word. Dollars from context.dev/pricing." }
+example: examples/contextdev/site-map.json
+checked: 2026-12-20

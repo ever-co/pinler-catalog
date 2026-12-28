@@ -1,0 +1,54 @@
+{
+  "input": {
+    "number": "00000001",
+    "country": "gb",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.corpoapi.com/v1/companies/gb/00000001/officers?limit=2"
+  },
+  "answer": {
+    "data": [
+      {
+        "party_id": "p1",
+        "name": "Jane Roe",
+        "type": "person",
+        "role": "director",
+        "role_source": "Director",
+        "start_date": "2019-04-01",
+        "end_date": null,
+        "is_current": true
+      },
+      {
+        "party_id": "p2",
+        "name": "John Doe",
+        "type": "person",
+        "role": "secretary",
+        "role_source": "Secretary",
+        "start_date": "2021-09-01",
+        "end_date": null,
+        "is_current": true
+      }
+    ],
+    "pagination": {
+      "limit": 2,
+      "has_more": true,
+      "total_estimate": 40,
+      "returned": 2,
+      "next_cursor": "eyJvIjogMn0"
+    }
+  },
+  "job": [
+    {
+      "name": "Jane Roe",
+      "role": "Director",
+      "since": "2019-04-01"
+    },
+    {
+      "name": "John Doe",
+      "role": "Secretary",
+      "since": "2021-09-01"
+    }
+  ]
+}

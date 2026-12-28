@@ -1,0 +1,62 @@
+{
+  "input": {
+    "query": "how do buyers choose a crm",
+    "limit": 2,
+    "country": "US"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://v2-api.scrapegraphai.com/api/search",
+    "body": {
+      "query": "how do buyers choose a crm",
+      "numResults": 2,
+      "format": "markdown",
+      "locationGeoCode": "us",
+      "fetchConfig": {
+        "mode": "js"
+      }
+    }
+  },
+  "answer": {
+    "id": "27783ace-0000-45d2-9ff1-000000000004",
+    "results": [
+      {
+        "url": "https://www.example.com/blog/choose-a-crm",
+        "title": "How to choose a CRM",
+        "content": "# How to choose a CRM\n\nStart with price and the tools it connects to.",
+        "provider": "fast",
+        "metadata": {
+          "contentType": "text/html"
+        }
+      },
+      {
+        "url": "https://guide.example.org/crm",
+        "title": "CRM buying guide",
+        "content": "# CRM buying guide\n\nWhat to compare before you buy.",
+        "provider": "fast",
+        "metadata": {
+          "contentType": "text/html"
+        }
+      }
+    ],
+    "metadata": {
+      "search": {},
+      "pages": {
+        "requested": 2,
+        "scraped": 2
+      }
+    }
+  },
+  "job": [
+    {
+      "url": "https://www.example.com/blog/choose-a-crm",
+      "title": "How to choose a CRM",
+      "text": "# How to choose a CRM\n\nStart with price and the tools it connects to."
+    },
+    {
+      "url": "https://guide.example.org/crm",
+      "title": "CRM buying guide",
+      "text": "# CRM buying guide\n\nWhat to compare before you buy."
+    }
+  ]
+}

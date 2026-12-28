@@ -1,0 +1,46 @@
+kind: tool
+version: 1
+id: spyfu.keyword-volume
+does: keyword.volume
+title: Give the monthly Google searches of queries
+about: >-
+  Gives for each query the Google searches of the past month in a country and how hard it is to rank for it, from
+  SpyFu's keyword data.
+docs: https://developer.spyfu.com/reference/relatedkeywordsv2api_getkeywordsbybulksearch_get
+effect: read
+input:
+  type: object
+  required: [ queries ]
+  properties:
+    queries:
+      type: array
+      items: { type: string }
+      minItems: 1
+      maxItems: 100
+      examples: [ [ standing desk, desk lamp ] ]
+    country: { type: string, description: Two-letter country code, default: US, examples: [ US ] }
+request:
+  method: GET
+  path: /apis/keyword_api/v2/related/getKeywordInformation
+  query:
+    keywords: { $from: "join(',', input.queries)" }
+    countryCode: { $from: input.country, $words: countries }
+answer:
+  form: json
+  rows: results
+  job:
+    query: keyword
+    volume: searchVolume
+    difficulty: rankingDifficulty
+price:
+  per: row
+  amount: 0.0002
+  unit: USD
+  usd: 0.0002
+  most: "length(input.queries)"
+  plan: "Needs the Pro + AI plan or higher, which includes 40 USD of API use a month"
+  source: https://developer.spyfu.com/docs/api-pricing
+  checked: 2026-12-21
+  note: "0.20 USD for each 1,000 queries given."
+example: examples/spyfu/keyword-volume.json
+checked: 2026-12-21

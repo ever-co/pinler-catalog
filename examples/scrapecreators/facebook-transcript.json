@@ -1,0 +1,17 @@
+{
+  "input": {
+    "url": "https://www.facebook.com/reel/1200000000000001"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/facebook/post/transcript?url=https%3A%2F%2Fwww.facebook.com%2Freel%2F1200000000000001"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24964,
+    "transcript": "Here is our new desk. It goes up in two seconds."
+  },
+  "job": {
+    "text": "Here is our new desk. It goes up in two seconds."
+  }
+}

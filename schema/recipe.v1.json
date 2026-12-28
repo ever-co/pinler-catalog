@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "recipe.v1.json",
+  "title": "Recipe: several steps for one result",
+  "type": "object",
+  "required": ["kind", "version", "id", "title", "about", "input", "steps", "result"],
+  "additionalProperties": false,
+  "properties": {
+    "kind": { "const": "recipe" },
+    "version": { "const": 1 },
+    "id": { "$ref": "parts.v1.json#/$defs/name" },
+    "title": { "$ref": "parts.v1.json#/$defs/title" },
+    "about": { "$ref": "parts.v1.json#/$defs/about" },
+    "words": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } },
+    "input": { "$ref": "parts.v1.json#/$defs/fields" },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "with"],
+        "additionalProperties": false,
+        "oneOf": [{ "required": ["job"] }, { "required": ["tool"] }],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$", "maxLength": 40 },
+          "title": { "$ref": "parts.v1.json#/$defs/title" },
+          "job": { "$ref": "parts.v1.json#/$defs/jobId" },
+          "tool": { "$ref": "parts.v1.json#/$defs/toolId" },
+          "each": { "$ref": "parts.v1.json#/$defs/expression" },
+          "most": { "type": "integer", "minimum": 1, "maximum": 1000 },
+          "with": { "type": "object", "additionalProperties": { "$ref": "parts.v1.json#/$defs/value" } },
+          "when": { "$ref": "parts.v1.json#/$defs/expression" },
+          "optional": { "type": "boolean" }
+        },
+        "dependentRequired": { "each": ["most"], "most": ["each"] }
+      }
+    },
+    "result": {
+      "type": "object",
+      "required": ["rows"],
+      "additionalProperties": false,
+      "properties": {
+        "rows": { "$ref": "parts.v1.json#/$defs/expression" },
+        "key": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } },
+        "join": { "type": "object", "minProperties": 1, "additionalProperties": { "type": "string" } }
+      }
+    },
+    "schedule": {
+      "type": "object",
+      "required": ["suggest"],
+      "additionalProperties": false,
+      "properties": { "suggest": { "enum": ["daily", "weekly", "monthly"] } }
+    }
+  }
+}

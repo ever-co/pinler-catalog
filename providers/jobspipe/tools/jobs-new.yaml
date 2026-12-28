@@ -1,0 +1,48 @@
+kind: tool
+version: 1
+id: jobspipe.jobs-new
+does: jobs.new
+title: See which companies opened a role lately
+about: Lists the jobs that given companies posted since a day, newest first, optionally only those with certain words in the title.
+docs: https://docs.jobspipe.dev
+effect: read
+warning: "LinkedIn does not allow its pages to be read by script. This runs at the provider with your own key, and you answer for how it is used."
+input:
+  type: object
+  required: [domains]
+  properties:
+    domains: { type: array, items: { type: string }, minItems: 1, maxItems: 100, examples: [[example.com]] }
+    query: { type: string, description: Words that the job title contains, examples: [sales manager] }
+    since: { type: string, format: date, description: Only posts from this day on }
+    limit: { type: integer, minimum: 1, maximum: 500, default: 25, description: "At most 25 on the free plan and 100 below 300,000 credits a month" }
+request:
+  method: POST
+  path: /v1/jobs/search
+  body:
+    company_domain_or: "${input.domains}"
+    job_title_or: ["${input.query}"]
+    posted_at_gte: "${input.since}"
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: data
+  total: metadata.total_results
+  job:
+    title: job_title
+    company: company
+    domain: company_domain
+    location: location
+    country: country_code
+    remote: remote
+    kind: employment_statuses[0]
+    department: job_function
+    salary: salary_string
+    description: description
+    url: url
+    publishedAt: { $from: date_posted, $as: date }
+    technologies: technology_slugs
+    id: to_string(id)
+next: { cursor: metadata.next_cursor, into: body.cursor }
+price: { per: row, amount: 1, unit: credit, usd: 0.00196, plan: "Seeker, 10,000 credits a month for 19.60 USD", most: input.limit, source: https://jobspipe.dev/pricing, checked: 2026-12-20, note: "One credit for each post given; a post already paid this month is free again, and a search with no posts costs nothing." }
+example: examples/jobspipe/jobs-new.json
+checked: 2026-12-20

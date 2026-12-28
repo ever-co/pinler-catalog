@@ -1,0 +1,43 @@
+{
+  "input": {
+    "url": "https://www.snapchat.com/spotlight/EXAMPLEsnap0001"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/snapchat/spotlight/comments?url=https%3A%2F%2Fwww.snapchat.com%2Fspotlight%2FEXAMPLEsnap0001"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24929,
+    "credits_charged": 1,
+    "snapId": "EXAMPLEsnap0001",
+    "comments": [
+      {
+        "replyText": "Does it come in white?",
+        "replyPosterDisplayName": "Jane Roe",
+        "replyTimestampMs": "1765810000000",
+        "threadedReplyCount": 1
+      },
+      {
+        "replyText": "Mine arrived last week, very solid.",
+        "replyPosterDisplayName": "John Doe",
+        "replyTimestampMs": "1765820000000",
+        "threadedReplyCount": 0
+      }
+    ],
+    "cursor": "example-cursor-2",
+    "hasMore": true
+  },
+  "job": [
+    {
+      "text": "Does it come in white?",
+      "postedAt": "2025-12-15T14:46:40Z",
+      "replies": 1
+    },
+    {
+      "text": "Mine arrived last week, very solid.",
+      "postedAt": "2025-12-15T17:33:20Z",
+      "replies": 0
+    }
+  ]
+}

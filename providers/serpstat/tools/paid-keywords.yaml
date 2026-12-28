@@ -1,0 +1,56 @@
+kind: tool
+version: 1
+id: serpstat.paid-keywords
+does: keyword.site.paid
+title: List the queries a site buys ads on
+about: >-
+  Lists the queries for which a domain shows Google search ads in a country, the most searched first, with the ad
+  position, landing page, ad title and text, searches and click price in dollars.
+docs: https://api-docs.serpstat.com/api/domain-analysis/getAdKeywords
+effect: read
+input:
+  type: object
+  required: [ domain ]
+  properties:
+    domain: { type: string, format: hostname, examples: [ example.com ] }
+    country:
+      type: string
+      description: Two-letter country code
+      default: US
+      examples: [ US ]
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+request:
+  method: POST
+  path: /v4/
+  body:
+    id: "1"
+    method: SerpstatDomainProcedure.getAdKeywords
+    params:
+      domain: "${input.domain}"
+      se: { $from: "join('', ['g_', input.country == 'GB' && 'uk' || input.country])", $as: lower }
+      sort: { region_queries_count: desc }
+      size: "${input.limit}"
+answer:
+  form: json
+  rows: result.data
+  total: result.summary_info.total
+  job:
+    query: keyword
+    position: position
+    url: url
+    adTitle: title
+    adText: text
+    volume: region_queries_count
+    clickPriceUsd: cost
+price:
+  per: row
+  amount: 1
+  unit: credit
+  usd: 0.0004
+  most: input.limit
+  plan: "API and MCP pack, 50,000 credits for 20 USD, valid 12 months"
+  source: https://serpstat.com/page/pricing-plans/
+  checked: 2026-12-21
+  note: "1 credit for each query given, and 1 credit when nothing is found."
+example: examples/serpstat/paid-keywords.json
+checked: 2026-12-21

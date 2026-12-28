@@ -1,0 +1,50 @@
+{
+  "input": {
+    "query": "how do buyers choose a crm",
+    "limit": 2,
+    "since": "2026-01-01"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.linkup.so/v1/search",
+    "body": {
+      "q": "how do buyers choose a crm",
+      "depth": "fast",
+      "outputType": "searchResults",
+      "maxResults": 2,
+      "fromDate": "2026-01-01"
+    }
+  },
+  "answer": {
+    "results": [
+      {
+        "type": "text",
+        "name": "Choosing a CRM for a small sales team",
+        "url": "https://blog.example.com/choosing-a-crm",
+        "content": "Most small teams start from the pipeline view and the price per seat, then check the mail integration.",
+        "favicon": "https://blog.example.com/favicon.ico",
+        "publishedAt": "2026-03-02"
+      },
+      {
+        "type": "text",
+        "name": "CRM buying guide",
+        "url": "https://www.example.org/guides/crm",
+        "content": "Buyers compare data import, reports and how long the setup takes.",
+        "favicon": ""
+      }
+    ]
+  },
+  "job": [
+    {
+      "url": "https://blog.example.com/choosing-a-crm",
+      "title": "Choosing a CRM for a small sales team",
+      "text": "Most small teams start from the pipeline view and the price per seat, then check the mail integration.",
+      "publishedAt": "2026-03-02"
+    },
+    {
+      "url": "https://www.example.org/guides/crm",
+      "title": "CRM buying guide",
+      "text": "Buyers compare data import, reports and how long the setup takes."
+    }
+  ]
+}

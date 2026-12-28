@@ -1,0 +1,32 @@
+kind: tool
+version: 1
+id: tavily.answer-ask
+does: answer.ask
+title: Get a short answer with its sources
+about: Searches the web for a question and writes a short answer from the pages found, with each page and its passage as a source.
+docs: https://docs.tavily.com/documentation/api-reference/endpoint/search
+effect: read
+input:
+  type: object
+  required: [question]
+  properties:
+    question: { type: string, examples: [What is the best CRM for a small team?] }
+    engine: { type: string, enum: [tavily], default: tavily }
+    country: { type: string, pattern: "^[A-Z]{2}$", description: "Two-letter country code, in capitals; sources from that country come first", examples: [US] }
+request:
+  method: POST
+  path: /search
+  body:
+    query: "${input.question}"
+    search_depth: basic
+    include_answer: true
+    country: { $from: input.country, $words: countries }
+answer:
+  form: json
+  empty: "answer == null || answer == ''"
+  job:
+    answer: answer
+    sources: "results[].{url: url, title: title, text: content}"
+price: { per: call, amount: 1, unit: credit, usd: 0.008, plan: "Pay as you go at 0.008 USD a credit, after 1,000 free credits a month", source: https://docs.tavily.com/documentation/api-credits, checked: 2026-12-20, note: A basic search costs one credit; the answer costs nothing more. }
+example: examples/tavily/answer-ask.json
+checked: 2026-12-20

@@ -1,0 +1,58 @@
+kind: tool
+version: 1
+id: apollo.people-profile
+does: people.profile
+title: Tell the work history of a person
+about: Gives the role, level, department, company, work address and past jobs of one person from a name and company or a profile address. Private addresses and phone numbers are not asked for; the person's own place and photo in the answer are not read. One credit when a person is found.
+docs: https://docs.apollo.io/reference/people-enrichment
+effect: read
+personal: true
+warning: "LinkedIn does not allow its pages to be read by script. This runs at the provider with your own key, and you answer for how it is used."
+input:
+  type: object
+  anyOf:
+    - { required: [profileUrl] }
+    - { required: [fullName, domain] }
+    - { required: [fullName, company] }
+    - { required: [firstName, lastName, domain] }
+    - { required: [firstName, lastName, company] }
+  properties:
+    profileUrl: { type: string, format: uri, examples: ["https://www.linkedin.com/in/example-person"] }
+    fullName: { type: string, examples: [Jane Roe] }
+    firstName: { type: string, examples: [Jane] }
+    lastName: { type: string, examples: [Roe] }
+    domain: { type: string, format: hostname, examples: [example.com] }
+    company: { type: string, examples: [Example Corp] }
+request:
+  method: POST
+  path: /api/v1/people/match
+  query:
+    linkedin_url: "${input.profileUrl}"
+    name: "${input.fullName}"
+    first_name: "${input.firstName}"
+    last_name: "${input.lastName}"
+    domain: "${input.domain}"
+    organization_name: "${input.company}"
+    reveal_personal_emails: "false"
+    reveal_phone_number: "false"
+answer:
+  form: json
+  empty: "!person"
+  job:
+    fullName: person.name
+    firstName: person.first_name
+    lastName: person.last_name
+    title: person.title
+    level: person.seniority
+    department: "person.departments[0]"
+    company: person.organization.name
+    domain: person.organization.primary_domain
+    linkedin: person.linkedin_url
+    email: person.email
+    emailStatus: person.email_status
+    id: person.id
+    headline: person.headline
+    jobs: "person.employment_history[].{title: title || '', company: organization_name || '', since: start_date || '', until: end_date || ''}"
+price: { per: hit, amount: 1, unit: credit, usd: 0.026, plan: "Basic, 2,500 credits a month for 65 USD a seat", source: https://www.apollo.io/pricing, checked: 2026-12-21, note: "Phone numbers are not asked for, so the extra phone credits do not apply. Credit use per call is listed at https://docs.apollo.io/docs/api-pricing." }
+example: examples/apollo/people-profile.json
+checked: 2026-12-21

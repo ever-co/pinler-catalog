@@ -1,0 +1,68 @@
+{
+  "input": {
+    "company": "Example",
+    "country": "gb",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.corpoapi.com/v1/search?q=Example&jurisdiction=gb&limit=2"
+  },
+  "answer": {
+    "data": [
+      {
+        "id": "co_example0001",
+        "jurisdiction": "gb",
+        "company_number": "EX000001",
+        "company_number_scheme": "GB-COH",
+        "legal_name": "Example Limited",
+        "status": "active",
+        "match": {
+          "type": "exact_name"
+        }
+      },
+      {
+        "id": "co_example0002",
+        "jurisdiction": "gb",
+        "company_number": "EX000002",
+        "company_number_scheme": "GB-COH",
+        "legal_name": "Example Services Limited",
+        "status": "dissolved",
+        "match": {
+          "type": "name_prefix"
+        }
+      }
+    ],
+    "pagination": {
+      "limit": 2,
+      "has_more": true,
+      "total_estimate": 40,
+      "returned": 2,
+      "next_cursor": "eyJvIjogMn0"
+    },
+    "available_sections": {
+      "officers": false,
+      "shareholders": true,
+      "ownership": true,
+      "charges": false,
+      "insolvency": false,
+      "links": true,
+      "financials": true,
+      "documents": true
+    }
+  },
+  "job": [
+    {
+      "name": "Example Limited",
+      "number": "EX000001",
+      "status": "active",
+      "country": "GB"
+    },
+    {
+      "name": "Example Services Limited",
+      "number": "EX000002",
+      "status": "dissolved",
+      "country": "GB"
+    }
+  ]
+}

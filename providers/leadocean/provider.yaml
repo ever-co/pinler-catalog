@@ -1,0 +1,31 @@
+kind: provider
+version: 1
+id: leadocean
+title: LeadOcean
+about: A database of business people and companies with search by role and employer, company facts and the current work address of a person, sold as flat monthly plans with a pace instead of credits.
+home: https://leadocean.io
+docs: https://leadocean.io/docs
+openapi: https://api.leadocean.io/openapi.json
+areas: [companies, people, contacts]
+origin: https://api.leadocean.io
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Made on the Keys page of the LeadOcean account" }
+  send: { header: x-api-key, as: "${key}" }
+# Failed calls answer { success: false, error: { message, code } }.
+errors:
+  - { status: 401, is: keyRefused, say: error.message }
+  - { status: 402, is: outOfCredit, say: error.message }
+  - { status: 403, is: keyRefused, say: error.message }
+  - { status: 400, is: inputRefused, say: error.message }
+  - { status: 429, is: tooManyRequests, say: error.message }
+  - { status: 503, is: busy, say: error.message }
+pace: { note: "From 5 requests a second on the free plan to 200 on Agency; past a plan's window, calls slow to one a minute until it resets." }
+terms:
+  resale: allowed
+  source: https://leadocean.io/legal/terms
+  checked: 2026-12-21
+  note: "Building products on the data is named as allowed, but not passing on raw records as a list. The plan table gives own use on Free and Solo, work for clients on Agency and embedding on Platform."
+probe: { tool: leadocean.account-read }
+checked: 2026-12-21

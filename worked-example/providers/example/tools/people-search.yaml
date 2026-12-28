@@ -1,0 +1,38 @@
+kind: tool
+version: 1
+id: example.people-search
+does: people.profile.search
+title: Search for people
+about: Lists people by job title, company and country, newest record first.
+docs: https://docs.example.com/people-search
+effect: read
+personal: true
+input:
+  type: object
+  properties:
+    titles: { type: array, items: { type: string }, examples: [[Head of Marketing]] }
+    domain: { type: string }
+    countries: { type: array, items: { type: string }, examples: [[DE, FR]] }
+    limit: { type: integer, minimum: 1, maximum: 100, default: 25 }
+request:
+  method: POST
+  path: /people/search
+  body:
+    filters:
+      title: "${input.titles}"
+      company: { domain: "${input.domain}" }
+      country: { $from: "join(',', input.countries)" }
+    size: "${input.limit}"
+answer:
+  form: json
+  rows: data.people
+  total: data.count
+  job:
+    fullName: "join(' ', [first_name, last_name])"
+    title: job.title
+    domain: job.company.domain
+    country: address.country_code
+price: { per: row, amount: 1, unit: credit, usd: 0.01, most: input.limit, source: https://example.com/pricing, checked: 2026-12-20 }
+next: { cursor: data.next, into: body.after }
+example: examples/example/people-search.json
+checked: 2026-12-20

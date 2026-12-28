@@ -1,0 +1,300 @@
+kind: jobs
+version: 1
+area: people
+title: People
+about: "Finding the right people in companies. Business data only, with the source beside each row."
+jobs:
+  - id: people.find
+    title: Find people by role
+    about: "Lists people by job title, level, company and place."
+    words: [ people search, leads, decision makers, prospects ]
+    asks: [ Find heads of marketing at software companies in Berlin, Who leads sales at Example Corp? ]
+    effect: read
+    personal: true
+    gives: list
+    input:
+      type: object
+      properties:
+        search:
+          type: string
+          description: "Who to look for, in normal words"
+          examples: [ marketing heads of software companies in Berlin ]
+        titles:
+          type: array
+          items: { type: string }
+          examples: [ &a1 [ Head of Marketing ] ]
+        levels: { type: array, items: { type: string }, examples: [ &a2 [ director ] ] }
+        departments: { type: array, items: { type: string }, examples: [ &a3 [ marketing ] ] }
+        countries:
+          type: array
+          description: Two-letter country codes
+          items: { type: string }
+          examples: [ &a4 [ DE, FR ] ]
+        locations:
+          type: array
+          description: Cities or regions in words
+          items: { type: string }
+          examples: [ &a5 [ Berlin ] ]
+        domains: { type: array, items: { type: string }, examples: [ &a6 [ example.com ] ] }
+        company: { type: string, examples: [ Example Corp ] }
+        industries: { type: array, items: { type: string } }
+        employeesMin: { type: integer, minimum: 0 }
+        employeesMax: { type: integer, minimum: 1 }
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 25 }
+    output:
+      type: object
+      required: [ fullName ]
+      properties:
+        fullName: { type: string }
+        firstName: { type: string }
+        lastName: { type: string }
+        title: { type: string }
+        level: { type: string }
+        department: { type: string }
+        company: { type: string }
+        domain: { type: string }
+        city: { type: string }
+        country: { type: string }
+        linkedin: { type: string, description: Address of the public profile }
+        email: { type: string }
+        emailStatus: { type: string }
+        phone: { type: string }
+        id:
+          type: string
+          description: "How the service names this person, for further calls"
+  - id: people.count
+    title: Count matching people first
+    about: Says how many people match before anybody pays for the list.
+    words: [ audience size ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      properties:
+        search:
+          type: string
+          description: "Who to look for, in normal words"
+          examples: [ marketing heads of software companies in Berlin ]
+        titles: { type: array, items: { type: string }, examples: [ *a1 ] }
+        levels: { type: array, items: { type: string }, examples: [ *a2 ] }
+        departments: { type: array, items: { type: string }, examples: [ *a3 ] }
+        countries:
+          type: array
+          description: Two-letter country codes
+          items: { type: string }
+          examples: [ *a4 ]
+        locations:
+          type: array
+          description: Cities or regions in words
+          items: { type: string }
+          examples: [ *a5 ]
+        domains: { type: array, items: { type: string }, examples: [ *a6 ] }
+        company: { type: string, examples: [ Example Corp ] }
+        industries: { type: array, items: { type: string } }
+        employeesMin: { type: integer, minimum: 0 }
+        employeesMax: { type: integer, minimum: 1 }
+    output: { type: object, required: [ count ], properties: { count: { type: integer } } }
+  - id: people.profile
+    title: Tell the work history of a person
+    about: "Gives role, company and work history of one person from a profile address, or from a name and company."
+    words: [ person enrichment, contact enrichment, linkedin profile ]
+    asks: [ What is the background of Jane Roe at Example Corp? ]
+    effect: read
+    personal: true
+    gives: one
+    input:
+      type: object
+      anyOf:
+        - { required: [ profileUrl ] }
+        - { required: [ fullName, domain ] }
+        - { required: [ fullName, company ] }
+        - { required: [ firstName, lastName, domain ] }
+        - { required: [ firstName, lastName, company ] }
+      properties:
+        profileUrl:
+          type: string
+          format: uri
+          examples: [ https://www.linkedin.com/in/example-person ]
+        fullName: { type: string, examples: [ Jane Roe ] }
+        firstName: { type: string, examples: [ Jane ] }
+        lastName: { type: string, examples: [ Roe ] }
+        domain: { type: string, format: hostname, examples: [ example.com ] }
+        company: { type: string, examples: [ Example Corp ] }
+    output:
+      type: object
+      required: [ fullName ]
+      properties:
+        fullName: { type: string }
+        firstName: { type: string }
+        lastName: { type: string }
+        title: { type: string }
+        level: { type: string }
+        department: { type: string }
+        company: { type: string }
+        domain: { type: string }
+        city: { type: string }
+        country: { type: string }
+        linkedin: { type: string, description: Address of the public profile }
+        email: { type: string }
+        emailStatus: { type: string }
+        phone: { type: string }
+        id:
+          type: string
+          description: "How the service names this person, for further calls"
+        headline: { type: string }
+        about: { type: string }
+        skills: { type: array, items: { type: string } }
+        jobs:
+          type: array
+          items:
+            type: object
+            properties:
+              title: { type: string }
+              company: { type: string }
+              domain: { type: string }
+              since: { type: string }
+              until: { type: string }
+        schools:
+          type: array
+          items:
+            type: object
+            properties:
+              name: { type: string }
+              degree: { type: string }
+              since: { type: string }
+              until: { type: string }
+  - id: people.changes
+    title: Notice when a contact changes job
+    about: "Lists people who started a new job, or says it for one contact."
+    words: [ job change, new hire, champion tracking ]
+    asks: [ Which of our contacts changed jobs? ]
+    effect: read
+    personal: true
+    gives: list
+    input:
+      type: object
+      properties:
+        profileUrl:
+          type: string
+          format: uri
+          examples: [ https://www.linkedin.com/in/example-person ]
+        domains: { type: array, items: { type: string }, examples: [ *a6 ] }
+        titles: { type: array, items: { type: string } }
+        since: { type: string, format: date }
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 25 }
+    output:
+      type: object
+      required: [ fullName ]
+      properties:
+        fullName: { type: string }
+        title: { type: string }
+        company: { type: string }
+        domain: { type: string }
+        previousTitle: { type: string }
+        previousCompany: { type: string }
+        changedAt: { type: string, format: date }
+        linkedin: { type: string }
+  - id: people.match
+    title: Find the person behind a work address
+    about: "Links a work address or a profile address to the right person, with how sure the match is."
+    words: [ reverse email to profile, identity match ]
+    effect: read
+    personal: true
+    gives: one
+    input:
+      type: object
+      anyOf: [ { required: [ email ] }, { required: [ profileUrl ] } ]
+      properties:
+        email: { type: string, format: email, examples: [ "jane.roe@example.com" ] }
+        profileUrl:
+          type: string
+          format: uri
+          examples: [ https://www.linkedin.com/in/example-person ]
+    output:
+      type: object
+      required: [ fullName ]
+      properties:
+        fullName: { type: string }
+        firstName: { type: string }
+        lastName: { type: string }
+        title: { type: string }
+        level: { type: string }
+        department: { type: string }
+        company: { type: string }
+        domain: { type: string }
+        city: { type: string }
+        country: { type: string }
+        linkedin: { type: string, description: Address of the public profile }
+        email: { type: string }
+        emailStatus: { type: string }
+        phone: { type: string }
+        id:
+          type: string
+          description: "How the service names this person, for further calls"
+        certainty: { type: number, minimum: 0, maximum: 1 }
+  - id: people.optout
+    title: Leave a person out of every answer
+    about: "Adds a person who asked to be left alone to the objection list, so no answer shows them again."
+    words: [ do not contact, objection, opt out, suppression list ]
+    effect: write
+    personal: true
+    gives: one
+    input:
+      type: object
+      anyOf: [ { required: [ email ] }, { required: [ phone ] }, { required: [ profileUrl ] } ]
+      properties:
+        email: { type: string, format: email, examples: [ "jane.roe@example.com" ] }
+        phone: { type: string, examples: [ "+12025550123" ] }
+        profileUrl:
+          type: string
+          format: uri
+          examples: [ https://www.linkedin.com/in/example-person ]
+        reason: { type: string, description: "What the person asked for, in short" }
+    output: { type: object, required: [ blocked ], properties: { blocked: { type: boolean } } }
+  - id: people.team.page
+    title: Read who a company presents on its site
+    about: Lists the people a company shows on its own public pages.
+    words: [ team page, about us, leadership ]
+    effect: read
+    personal: true
+    gives: list
+    input:
+      type: object
+      required: [ domain ]
+      properties:
+        domain: { type: string, format: hostname, examples: [ example.com ] }
+        limit: { type: integer, minimum: 1, maximum: 500, default: 50 }
+    output:
+      type: object
+      required: [ fullName ]
+      properties:
+        fullName: { type: string }
+        title: { type: string }
+        page: { type: string }
+        linkedin: { type: string }
+        email: { type: string }
+  - id: people.introduction
+    title: See who can introduce you
+    about: Shows who in the own network knows a person or a company.
+    words: [ warm introduction, network, mutual connections ]
+    effect: read
+    personal: true
+    gives: list
+    input:
+      type: object
+      anyOf: [ { required: [ profileUrl ] }, { required: [ domain ] } ]
+      properties:
+        profileUrl:
+          type: string
+          format: uri
+          examples: [ https://www.linkedin.com/in/example-person ]
+        domain: { type: string, format: hostname, examples: [ example.com ] }
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 25 }
+    output:
+      type: object
+      required: [ fullName ]
+      properties:
+        fullName: { type: string }
+        through: { type: string }
+        strength: { type: string }
+        linkedin: { type: string }

@@ -1,0 +1,59 @@
+{
+  "input": {
+    "network": "instagram",
+    "query": "vegan food",
+    "followersMin": 10000,
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.leewou.com/v1/creators/search",
+    "body": {
+      "platform": "instagram",
+      "filters": {
+        "content": {
+          "keywords": "vegan food"
+        },
+        "creator": {
+          "followers": {
+            "min": 10000
+          }
+        }
+      },
+      "page_size": 2
+    }
+  },
+  "answer": {
+    "total": 840,
+    "page": 1,
+    "page_size": 2,
+    "has_more": true,
+    "max_results": 10000,
+    "creators": [
+      {
+        "id": "c-1",
+        "username": "example.kitchen",
+        "full_name": "Example Kitchen",
+        "url": "https://www.instagram.com/example.kitchen",
+        "picture": "https://media.example.com/c1.jpg",
+        "is_verified": false,
+        "followers": 48200,
+        "engagement_rate": 0.0312,
+        "avg_likes": 1400
+      }
+    ],
+    "warnings": []
+  },
+  "job": [
+    {
+      "handle": "example.kitchen",
+      "name": "Example Kitchen",
+      "network": "instagram",
+      "url": "https://www.instagram.com/example.kitchen",
+      "followers": 48200,
+      "engagement": 3.12,
+      "image": "https://media.example.com/c1.jpg"
+    }
+  ],
+  "total": 840
+}

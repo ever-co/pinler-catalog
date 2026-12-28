@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:mcphubs-ai",
+  "kind": "directory",
+  "name": "MCPHubs",
+  "url": "https://www.mcphubs.ai/submit",
+  "topics": [
+    "mcp",
+    "mcp servers"
+  ],
+  "accepts": [
+    "mcp-server"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.mcphubs.ai/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free.",
+      "The short description can have up to 150 characters. The form also asks for install steps and use cases."
+    ]
+  },
+  "cost": "free",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    }
+  ],
+  "backlink": {
+    "required": "no"
+  },
+  "verifiedAt": "2026-12-20"
+}

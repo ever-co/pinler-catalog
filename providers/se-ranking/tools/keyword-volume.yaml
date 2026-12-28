@@ -1,0 +1,55 @@
+kind: tool
+version: 1
+id: se-ranking.keyword-volume
+does: keyword.volume
+title: Give the monthly searches of queries
+about: >-
+  Gives for each query its average monthly searches in a country, how many advertisers want it, how hard it is to rank
+  for and the search intent. Queries without data are left out.
+docs: https://seranking.com/api/data/keyword-research/
+effect: read
+input:
+  type: object
+  required: [ queries ]
+  properties:
+    queries:
+      type: array
+      items: { type: string }
+      minItems: 1
+      maxItems: 1000
+      examples: [ [ standing desk, desk lamp ] ]
+    country:
+      type: string
+      description: Two-letter country code
+      default: US
+      examples: [ US ]
+request:
+  method: POST
+  path: /v1/keywords/export
+  query:
+    source: { $from: "input.country == 'GB' && 'uk' || input.country", $as: lower }
+  body:
+    keywords: { $from: input.queries }
+    sort: volume
+    sort_order: desc
+answer:
+  form: json
+  rows: "[?is_data_found]"
+  job:
+    query: keyword
+    volume: volume
+    competition: competition
+    difficulty: difficulty
+    intent: "intents && join(',', intents)"
+price:
+  per: row
+  amount: 10
+  unit: credit
+  usd: 0.00179
+  most: "length(input.queries)"
+  plan: "12 million credits a year for 2,148 USD"
+  source: https://seranking.com/api/data/getting-started/
+  checked: 2026-12-21
+  note: "The credit table says 10 credits for each query given; the page of the call says 100 credits a call. A 14-day trial gives 100,000 credits."
+example: examples/se-ranking/keyword-volume.json
+checked: 2026-12-21

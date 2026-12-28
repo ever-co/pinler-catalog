@@ -1,0 +1,92 @@
+{
+  "input": {
+    "query": "standing desk",
+    "country": "US",
+    "language": "en",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.moz.com/jsonrpc",
+    "body": {
+      "jsonrpc": "2.0",
+      "id": "00000000-0000-4000-8000-000000000000",
+      "method": "data.keyword.suggestion.list",
+      "params": {
+        "data": {
+          "serp_query": {
+            "keyword": "standing desk",
+            "locale": "en-US",
+            "device": "desktop",
+            "engine": "google"
+          },
+          "page": {
+            "n": 0,
+            "limit": 2
+          }
+        }
+      }
+    }
+  },
+  "started": {
+    "id": "00000000-0000-4000-8000-000000000000",
+    "jsonrpc": "2.0",
+    "result": {
+      "async_call": {
+        "id": "5f0c2a7e-1b3d-4e8f-9a61-0c2d3e4f5a6b",
+        "action": "data.keyword.suggestion.list",
+        "status": "pending",
+        "ttl": 120,
+        "result": null,
+        "error": null
+      }
+    }
+  },
+  "answer": {
+    "id": "00000000-0000-4000-8000-000000000000",
+    "jsonrpc": "2.0",
+    "result": {
+      "async_call": {
+        "id": "5f0c2a7e-1b3d-4e8f-9a61-0c2d3e4f5a6b",
+        "action": "data.keyword.suggestion.list",
+        "status": "complete",
+        "ttl": 110,
+        "result": {
+          "suggestions": [
+            {
+              "keyword": "adjustable standing desk",
+              "relevance": 0.94
+            },
+            {
+              "keyword": "standing desk converter",
+              "relevance": 0.88
+            }
+          ],
+          "serp_query": {
+            "keyword": "standing desk",
+            "locale": "en-US",
+            "device": "desktop",
+            "engine": "google",
+            "vicinity": ""
+          },
+          "options": {
+            "strategy": "default"
+          },
+          "page": {
+            "n": 0,
+            "limit": 2
+          }
+        },
+        "error": null
+      }
+    }
+  },
+  "job": [
+    {
+      "query": "adjustable standing desk"
+    },
+    {
+      "query": "standing desk converter"
+    }
+  ]
+}

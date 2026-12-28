@@ -1,0 +1,35 @@
+kind: tool
+version: 1
+id: scrapegraphai.web-search
+does: search.web
+title: Search the web and read the top pages
+about: Searches the web and reads the top pages, up to twenty, giving the text of each as Markdown. Each page found is paid.
+docs: https://docs.scrapegraphai.com/api-reference/endpoint/search
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, examples: [how do buyers choose a crm] }
+    limit: { type: integer, minimum: 1, maximum: 20, default: 3 }
+    country: { type: string, description: Two-letter country code, examples: [US] }
+request:
+  method: POST
+  path: /api/search
+  atMost: 2m
+  body:
+    query: "${input.query}"
+    numResults: "${input.limit}"
+    format: markdown
+    locationGeoCode: { $from: input.country, $as: lower }
+    fetchConfig: { mode: js }
+answer:
+  form: json
+  rows: results
+  job:
+    url: url
+    title: title
+    text: content
+price: { per: row, amount: 2, unit: credit, usd: 0.0034, plan: "Starter, 10,000 credits a month for 17 USD", most: input.limit, source: https://docs.scrapegraphai.com/knowledge-base/account/pricing, checked: 2026-12-20, note: "Two credits for each result asked for; failed calls are not charged." }
+example: examples/scrapegraphai/web-search.json
+checked: 2026-12-20

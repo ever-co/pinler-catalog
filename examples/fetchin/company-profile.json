@@ -1,0 +1,57 @@
+{
+  "input": {
+    "linkedin": "https://www.linkedin.com/company/example"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.fetchin.io/api/v1/company?companyUrlOrUrn=https%3A%2F%2Fwww.linkedin.com%2Fcompany%2Fexample"
+  },
+  "answer": {
+    "id": "urn:li:fsd_company:1",
+    "companyId": "1",
+    "name": "Example Corp",
+    "publicIdentifier": "example",
+    "url": "https://www.linkedin.com/company/example",
+    "websiteUrl": "https://www.example.com",
+    "domain": "example.com",
+    "industry": "Software Development",
+    "employeeCount": 120,
+    "employeeCountRange": {
+      "start": 51,
+      "end": 200
+    },
+    "foundedOn": {
+      "year": 2014
+    },
+    "headquarter": {
+      "city": "Lisbon",
+      "geographicArea": "Lisbon",
+      "country": "PT",
+      "headquarter": true
+    },
+    "followerCount": 3100,
+    "logoUrl": "https://media.example.com/logo.png",
+    "description": "Accounting software for small shops.",
+    "tagline": "Books in minutes",
+    "phone": "+12025550100",
+    "companyType": "Privately Held"
+  },
+  "job": {
+    "name": "Example Corp",
+    "domain": "example.com",
+    "website": "https://www.example.com",
+    "description": "Accounting software for small shops.",
+    "industry": "Software Development",
+    "employees": 120,
+    "employeesRange": "51-200",
+    "founded": 2014,
+    "kind": "Privately Held",
+    "city": "Lisbon",
+    "region": "Lisbon",
+    "country": "PT",
+    "phone": "+12025550100",
+    "linkedin": "https://www.linkedin.com/company/example",
+    "logo": "https://media.example.com/logo.png",
+    "id": "1"
+  }
+}

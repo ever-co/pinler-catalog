@@ -1,0 +1,73 @@
+{
+  "input": {
+    "account": "2414183",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.linkedin.com/rest/posts?author=urn%3Ali%3Aorganization%3A2414183&q=author&count=2&sortBy=CREATED",
+    "headers": {
+      "Linkedin-Version": "202611",
+      "X-Restli-Protocol-Version": "2.0.0",
+      "X-RestLi-Method": "FINDER"
+    }
+  },
+  "answer": {
+    "paging": {
+      "start": 0,
+      "count": 2,
+      "links": []
+    },
+    "elements": [
+      {
+        "lifecycleState": "PUBLISHED",
+        "lastModifiedAt": 1797591000000,
+        "visibility": "PUBLIC",
+        "publishedAt": 1797590990000,
+        "author": "urn:li:organization:2414183",
+        "distribution": {
+          "feedDistribution": "MAIN_FEED",
+          "thirdPartyDistributionChannels": []
+        },
+        "content": {},
+        "lifecycleStateInfo": {
+          "isEditedByAuthor": false
+        },
+        "isReshareDisabledByAuthor": false,
+        "createdAt": 1797590990000,
+        "id": "urn:li:share:7400000000000000002",
+        "commentary": "Example Corp opens a second workshop for oak desks."
+      },
+      {
+        "lifecycleState": "PUBLISHED",
+        "lastModifiedAt": 1797072600000,
+        "visibility": "PUBLIC",
+        "publishedAt": 1797072590000,
+        "author": "urn:li:organization:2414183",
+        "distribution": {
+          "feedDistribution": "MAIN_FEED",
+          "thirdPartyDistributionChannels": []
+        },
+        "lifecycleStateInfo": {
+          "isEditedByAuthor": false
+        },
+        "isReshareDisabledByAuthor": false,
+        "createdAt": 1797072590000,
+        "id": "urn:li:share:7400000000000000001",
+        "commentary": "We are hiring a lamp designer."
+      }
+    ]
+  },
+  "job": [
+    {
+      "id": "urn:li:share:7400000000000000002",
+      "text": "Example Corp opens a second workshop for oak desks.",
+      "postedAt": "2026-12-18T10:49:50Z"
+    },
+    {
+      "id": "urn:li:share:7400000000000000001",
+      "text": "We are hiring a lamp designer.",
+      "postedAt": "2026-12-12T10:49:50Z"
+    }
+  ]
+}

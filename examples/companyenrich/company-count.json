@@ -1,0 +1,31 @@
+{
+  "input": {
+    "countries": [
+      "DE"
+    ],
+    "sizes": [
+      "51-200"
+    ]
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.companyenrich.com/v2/companies/search/count",
+    "body": {
+      "filter": {
+        "country": [
+          "DE"
+        ],
+        "employees": [
+          "51-200"
+        ]
+      }
+    }
+  },
+  "answer": {
+    "count": 4210,
+    "total": 4210
+  },
+  "job": {
+    "count": 4210
+  }
+}

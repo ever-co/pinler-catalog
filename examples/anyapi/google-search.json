@@ -1,0 +1,78 @@
+{
+  "input": {
+    "query": "project management software",
+    "country": "US",
+    "language": "en",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.getanyapi.com/v1/run/google.search",
+    "body": {
+      "query": "project management software",
+      "gl": "us",
+      "hl": "en",
+      "limit": 2
+    }
+  },
+  "answer": {
+    "costUsd": 0.00039,
+    "items": 2,
+    "output": {
+      "found": true,
+      "data": {
+        "query": "project management software",
+        "results": [
+          {
+            "position": 1,
+            "title": "Example Corp - Plan every project",
+            "link": "https://www.example.com/",
+            "snippet": "Plan, track and finish projects with your team.",
+            "sourceName": "Example Corp",
+            "publishedUtc": null,
+            "sitelinks": []
+          },
+          {
+            "position": 2,
+            "title": "Ten tools compared",
+            "link": "https://reviews.example.org/project-tools",
+            "snippet": "We tried ten tools for small teams.",
+            "sourceName": "Example Reviews",
+            "publishedUtc": 1765584000,
+            "sitelinks": null
+          }
+        ],
+        "peopleAlsoAsk": [
+          {
+            "question": "What is the easiest project tool?"
+          }
+        ],
+        "relatedSearches": [
+          "free project management software"
+        ]
+      }
+    },
+    "provider": "google",
+    "replayed": false,
+    "resultId": "res_example0006"
+  },
+  "job": [
+    {
+      "url": "https://www.example.com/",
+      "position": 1,
+      "title": "Example Corp - Plan every project",
+      "domain": "example.com",
+      "snippet": "Plan, track and finish projects with your team.",
+      "kind": "organic"
+    },
+    {
+      "url": "https://reviews.example.org/project-tools",
+      "position": 2,
+      "title": "Ten tools compared",
+      "domain": "reviews.example.org",
+      "snippet": "We tried ten tools for small teams.",
+      "publishedAt": "2025-12-13T00:00:00Z",
+      "kind": "organic"
+    }
+  ]
+}

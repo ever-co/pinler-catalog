@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:newtool-site",
+  "kind": "directory",
+  "name": "NewTool",
+  "url": "https://newtool.site/submit",
+  "topics": [
+    "software directory",
+    "saas"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "mobile-app",
+    "desktop-app",
+    "ai-agent",
+    "developer-tool",
+    "api"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://newtool.site/submit",
+    "fields": [
+      {
+        "name": "name",
+        "max": 32
+      },
+      {
+        "name": "short",
+        "max": 256
+      },
+      {
+        "name": "description",
+        "max": 4096
+      }
+    ]
+  },
+  "signIn": {
+    "required": true
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Sign in first. The form opens after that.",
+      "Price: free with their badge, or $14.90 once.",
+      "Decide first whether you want their badge or a link to them on your site. The free route needs it, and taking it down can end the entry.",
+      "Their link to your site is followed.",
+      "The form takes a name up to 32 characters, a short description up to 256 and an introduction up to 4,096.",
+      "The site publishes its form fields and rules at https://newtool.site/submit.md"
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free with their badge",
+      "price": 0
+    },
+    {
+      "name": "$14.90 once",
+      "price": 14.9,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "linkKind": "followed",
+  "backlink": {
+    "required": "free-route",
+    "kind": "either"
+  },
+  "review": {
+    "days": 90,
+    "source": "https://newtool.site/pricing",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

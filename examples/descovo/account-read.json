@@ -1,0 +1,23 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.descovo.com/v1/credits"
+  },
+  "answer": {
+    "data": {
+      "available": 498,
+      "used": 2,
+      "limit": 500,
+      "resetsOn": "2027-01-21T00:00:00Z"
+    },
+    "credits": {
+      "charged": 0,
+      "available": 498
+    }
+  },
+  "job": {
+    "credits": 498,
+    "resetsOn": "2027-01-21T00:00:00Z"
+  }
+}

@@ -1,0 +1,29 @@
+kind: tool
+version: 1
+id: jobspipe.company-match
+does: company.match
+title: Find a hiring company by name
+about: Lists companies with open job posts whose name starts with the given text, best first, with their domain and home country. It costs nothing.
+docs: https://docs.jobspipe.dev
+effect: read
+input:
+  type: object
+  required: [company]
+  properties:
+    company: { type: string, minLength: 2, description: The start of the name, examples: [Example Corp] }
+    limit: { type: integer, minimum: 1, maximum: 10, default: 5 }
+request:
+  method: GET
+  path: /v1/companies/suggest
+  query: { q: "${input.company}", limit: "${input.limit}" }
+answer:
+  form: json
+  rows: candidates
+  job:
+    name: name
+    domain: domain
+    country: hq_country
+    id: key
+price: { per: free, source: https://jobspipe.dev/openapi.json, checked: 2026-12-20, note: "The description of the call says that it costs no credits; it has its own limit of 5 calls a second." }
+example: examples/jobspipe/company-match.json
+checked: 2026-12-20

@@ -1,0 +1,28 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.pipedrive.com/v1/users/me"
+  },
+  "answer": {
+    "success": true,
+    "data": {
+      "id": 7,
+      "name": "Jane Roe",
+      "default_currency": "USD",
+      "locale": "en_US",
+      "lang": 1,
+      "email": "jane.roe@example.com",
+      "phone": null,
+      "activated": true,
+      "company_id": 9001,
+      "company_name": "Example Corp",
+      "company_domain": "examplecorp",
+      "timezone_name": "Europe/London"
+    }
+  },
+  "job": {
+    "company": "Example Corp",
+    "currency": "USD"
+  }
+}

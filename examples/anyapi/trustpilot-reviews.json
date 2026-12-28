@@ -1,0 +1,77 @@
+{
+  "input": {
+    "business": "https://www.trustpilot.com/review/example.com",
+    "sort": "newest",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.getanyapi.com/v1/run/trustpilot.reviews",
+    "body": {
+      "company": "https://www.trustpilot.com/review/example.com",
+      "sortBy": "recent",
+      "limit": 2
+    }
+  },
+  "answer": {
+    "costUsd": 0.0008,
+    "items": 2,
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "author": "Jane Roe",
+            "authorCountry": "GB",
+            "avatarUrl": null,
+            "reviewerReviewsCount": 3,
+            "rating": 5,
+            "title": "Quick delivery",
+            "text": "The order came the next day.",
+            "language": "en",
+            "createdUtc": 1766044800,
+            "verified": true,
+            "ownerResponseText": "Thank you for your order.",
+            "ownerResponseUtc": 1766131200,
+            "url": "https://www.trustpilot.com/reviews/example0001"
+          },
+          {
+            "author": "John Doe",
+            "authorCountry": "US",
+            "rating": 2,
+            "title": "Slow support",
+            "text": "It took a week to get an answer.",
+            "language": "en",
+            "createdUtc": 1765958400,
+            "verified": false,
+            "url": "https://www.trustpilot.com/reviews/example0002"
+          }
+        ]
+      }
+    },
+    "provider": "trustpilot",
+    "replayed": false,
+    "resultId": "res_example0012"
+  },
+  "job": [
+    {
+      "rating": 5,
+      "title": "Quick delivery",
+      "text": "The order came the next day.",
+      "postedAt": "2025-12-18T08:00:00Z",
+      "url": "https://www.trustpilot.com/reviews/example0001",
+      "reply": "Thank you for your order.",
+      "language": "en",
+      "source": "trustpilot"
+    },
+    {
+      "rating": 2,
+      "title": "Slow support",
+      "text": "It took a week to get an answer.",
+      "postedAt": "2025-12-17T08:00:00Z",
+      "url": "https://www.trustpilot.com/reviews/example0002",
+      "language": "en",
+      "source": "trustpilot"
+    }
+  ]
+}

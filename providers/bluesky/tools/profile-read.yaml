@@ -1,0 +1,34 @@
+kind: tool
+version: 1
+id: bluesky.profile-read
+does: social.profile
+title: Show a Bluesky profile
+about: Gives the public facts of one Bluesky account, with its name, text, picture, counts of followers, follows and posts, and whether it is verified.
+docs: https://endpoints.bsky.app/
+effect: read
+personal: true
+input:
+  type: object
+  required: [handle]
+  properties:
+    network: { type: string, enum: [bluesky], default: bluesky }
+    handle: { type: string, description: "The handle without @, such as name.bsky.social", examples: [example.bsky.social] }
+request:
+  method: GET
+  path: /app.bsky.actor.getProfile
+  query: { actor: "${input.handle}" }
+answer:
+  form: json
+  job:
+    handle: handle
+    name: displayName
+    bio: description
+    followers: followersCount
+    following: followsCount
+    posts: postsCount
+    verified: verification.verifiedStatus == 'valid'
+    image: avatar
+    id: did
+price: { per: free, source: https://endpoints.bsky.app/, checked: 2026-12-20 }
+example: examples/bluesky/profile-read.json
+checked: 2026-12-20

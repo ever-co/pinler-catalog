@@ -1,0 +1,73 @@
+kind: tool
+version: 1
+id: dataforseo.app-store-reviews
+does: review.app
+title: Read the App Store reviews of an app
+about: "Collects the reviews of an app in the Apple App Store in one country, newest or most helpful first, with stars, title, text and version."
+docs: https://docs.dataforseo.com/v3/app_data/apple/app_reviews/task_post/
+effect: read
+input:
+  type: object
+  required: [ store, app ]
+  properties:
+    store: { type: string, enum: [ apple ], default: apple }
+    app:
+      type: string
+      description: The number of the app in its App Store address
+      examples: [ "1000000001" ]
+    country: { type: string, description: Two-letter country code, default: US, examples: [ US ] }
+    language:
+      type: string
+      description: Two-letter language code
+      default: en
+      examples: [ en ]
+    sort:
+      type: string
+      enum: [ newest, best ]
+      description: "newest gives the most recent first, best the most helpful"
+    limit:
+      type: integer
+      description: Billed in blocks of 25 reviews
+      enum: [ 25, 50, 100, 200, 500 ]
+      default: 50
+request:
+  method: POST
+  path: /app_data/apple/app_reviews/task_post
+  body:
+    - app_id: "${input.app}"
+      location_code: { $from: input.country, $words: countries }
+      language_code: "${input.language}"
+      depth: "${input.limit}"
+      sort_by: { $from: input.sort, $words: { newest: most_recent, "*": most_helpful } }
+      priority: 2
+wait:
+  id: "tasks[0].id"
+  every: 5s
+  until: "contains([`20000`, `40102`], tasks[0].status_code)"
+  failed: "!contains([`20000`, `40102`, `40601`, `40602`], tasks[0].status_code)"
+  atMost: 5m
+  poll: "/app_data/apple/app_reviews/task_get/advanced/${id}"
+answer:
+  form: json
+  rows: "tasks[0].result[0].items"
+  total: "tasks[0].result[0].reviews_count"
+  job:
+    rating: rating.value
+    title: title
+    text: review_text
+    postedAt: { $from: timestamp, $as: date }
+    id: id
+    version: version
+    source: "'apple'"
+price:
+  per: row
+  amount: 0.00006
+  unit: USD
+  usd: 0.00006
+  most: input.limit
+  plan: "Pay as you go from a balance, first payment at least 50 USD"
+  note: "High priority, so it is ready within about a minute. Billed per block of 25 reviews, 0.0015 USD a block."
+  source: https://dataforseo.com/pricing/app-data/app-store
+  checked: 2026-12-20
+example: examples/dataforseo/app-store-reviews.json
+checked: 2026-12-20

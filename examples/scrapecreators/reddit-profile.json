@@ -1,0 +1,33 @@
+{
+  "input": {
+    "handle": "janeroe_example"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/reddit/profile?url=https%3A%2F%2Fwww.reddit.com%2Fuser%2Fjaneroe_example%2F"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24950,
+    "credits_charged": 1,
+    "id": "abc12",
+    "username": "janeroe_example",
+    "display_name": "Jane Roe",
+    "url": "https://www.reddit.com/user/janeroe_example/",
+    "bio": "I build small furniture.",
+    "avatar_url": "https://www.redditstatic.com/avatars/defaults/v2/avatar_default_1.png",
+    "created_utc": 1600000000,
+    "link_karma": 1200,
+    "comment_karma": 3400,
+    "total_karma": 4600
+  },
+  "job": {
+    "handle": "janeroe_example",
+    "name": "Jane Roe",
+    "url": "https://www.reddit.com/user/janeroe_example/",
+    "bio": "I build small furniture.",
+    "likes": 4600,
+    "image": "https://www.redditstatic.com/avatars/defaults/v2/avatar_default_1.png",
+    "id": "abc12"
+  }
+}

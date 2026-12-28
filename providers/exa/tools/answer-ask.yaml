@@ -1,0 +1,31 @@
+kind: tool
+version: 1
+id: exa.answer-ask
+does: answer.ask
+title: Get a short answer with its sources
+about: Searches the web for a question and writes a short answer, with the pages it rests on.
+docs: https://docs.exa.ai/reference/answer
+effect: read
+input:
+  type: object
+  required: [question]
+  properties:
+    question: { type: string, minLength: 1, examples: [What is the best CRM for a small team?] }
+    engine: { type: string, enum: [exa], default: exa }
+    country: { type: string, pattern: "^[A-Za-z]{2}$", description: Two-letter country code of the person asking, examples: [US] }
+request:
+  method: POST
+  path: /answer
+  atMost: 1m
+  body:
+    query: "${input.question}"
+    userLocation: { $from: input.country, $as: upper }
+answer:
+  form: json
+  empty: "answer == null || answer == ''"
+  job:
+    answer: answer
+    sources: "citations[].{url: url, title: title}"
+price: { per: call, amount: 0.005, unit: USD, usd: 0.005, plan: "Pay as you go from prepaid credit, with 10 USD free each month on the Starter plan", actual: costDollars.total, source: https://exa.ai/pricing, checked: 2026-12-20, note: "5 USD for 1,000 answers." }
+example: examples/exa/answer-ask.json
+checked: 2026-12-20

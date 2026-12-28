@@ -1,0 +1,39 @@
+kind: tool
+version: 1
+id: serpapi.scholar-search
+does: search.scholar
+title: Find papers on Google Scholar
+about: Reads the Google Scholar results for some words, with where each paper appeared, how often it was cited and a free copy when one is listed.
+docs: https://serpapi.com/google-scholar-api
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, examples: [email open rate] }
+    yearFrom: { type: integer, minimum: 1000, maximum: 3000 }
+    yearTo: { type: integer, minimum: 1000, maximum: 3000 }
+    limit: { type: integer, minimum: 1, maximum: 20, default: 10 }
+request:
+  method: GET
+  path: /search
+  query:
+    engine: google_scholar
+    q: "${input.query}"
+    as_ylo: "${input.yearFrom}"
+    as_yhi: "${input.yearTo}"
+    num: "${input.limit}"
+answer:
+  form: json
+  rows: "organic_results"
+  empty: "!(organic_results)"
+  job:
+    title: title
+    url: link
+    source: publication_info.summary
+    citations: inline_links.cited_by.total
+    freeCopy: resources[0].link
+    abstract: snippet
+price: { per: call, amount: 1, unit: search, usd: 0.025, plan: "Starter, 1,000 searches a month for 25 USD", source: https://serpapi.com/pricing, checked: 2026-12-21, note: "One search for each answer, however many results it holds; cached, failed and errored searches are free. The free plan gives 250 searches a month." }
+example: examples/serpapi/scholar-search.json
+checked: 2026-12-21

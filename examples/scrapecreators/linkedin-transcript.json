@@ -1,0 +1,20 @@
+{
+  "input": {
+    "url": "https://www.linkedin.com/posts/examplecorp_example-activity-1"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/linkedin/post/transcript?url=https%3A%2F%2Fwww.linkedin.com%2Fposts%2Fexamplecorp_example-activity-1"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24968,
+    "credits_charged": 1,
+    "url": "https://www.linkedin.com/posts/examplecorp_example-activity-1",
+    "transcript": "Here is our new desk. It goes up in two seconds.",
+    "transcriptNotAvailable": false
+  },
+  "job": {
+    "text": "Here is our new desk. It goes up in two seconds."
+  }
+}

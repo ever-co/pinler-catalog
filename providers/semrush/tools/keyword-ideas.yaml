@@ -1,0 +1,41 @@
+kind: tool
+version: 1
+id: semrush.keyword-ideas
+does: keyword.ideas
+title: Suggest related queries
+about: >-
+  Lists queries that mean nearly the same as a seed query, with their monthly Google searches in a country, click price,
+  difficulty and intent, the most searched first.
+docs: https://developer.semrush.com/api/v4/seo/keyword-reports/
+effect: read
+input:
+  type: object
+  required: [ query ]
+  properties:
+    query: { type: string, examples: [ standing desk ] }
+    country: { type: string, description: Two-letter country code, default: US, examples: [ US ] }
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+request:
+  method: GET
+  path: /keywords/v1/ideas/related
+  query:
+    keyword: "${input.query}"
+    country: "${input.country}"
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: data
+  job:
+    query: keyword
+    volume: metrics.search_volume
+    clickPriceUsd: { $from: metrics.cpc, $times: 0.01 }
+    competition: { $from: metrics.competitive_density, $times: 0.01 }
+    difficulty: metrics.keyword_difficulty
+    intent: "metrics.intents && join(',', metrics.intents)"
+price:
+  per: plan
+  source: https://www.semrush.com/pricing/semrush-api/
+  checked: 2026-12-20
+  note: "40 API units for each query given, from the 1,000,000 units a month of the SEO API plan, which costs 575 EUR a month."
+example: examples/semrush/keyword-ideas.json
+checked: 2026-12-20

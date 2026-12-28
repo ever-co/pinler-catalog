@@ -1,0 +1,34 @@
+kind: tool
+version: 1
+id: anyapi.site-map
+does: site.map
+title: List the pages of a site
+about: Lists the addresses of a site, from its sitemap and the links between its pages, with title and description where known. A search word puts the closest pages first.
+docs: https://getanyapi.com/api/web/map
+effect: read
+input:
+  type: object
+  required: [domain]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+    search: { type: string, description: Pages that fit this word come first, examples: [pricing] }
+    limit: { type: integer, minimum: 1, maximum: 100000, default: 100 }
+request:
+  method: POST
+  path: /v1/run/web.map
+  atMost: 2m
+  body:
+    url: "https://${input.domain}"
+    search: "${input.search}"
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: output.data.results
+  empty: "output.found == `false`"
+  job:
+    url: url
+    title: title
+    description: description
+price: { per: call, amount: 0.001, unit: USD, usd: 0.001, plan: "Prepaid wallet in US dollars, no subscription", actual: costUsd, source: https://getanyapi.com/api/web/map, checked: 2026-12-20, note: "1.00 USD for 1,000 calls, however many addresses come back." }
+example: examples/anyapi/site-map.json
+checked: 2026-12-20

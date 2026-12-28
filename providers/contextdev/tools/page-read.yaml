@@ -1,0 +1,39 @@
+kind: tool
+version: 1
+id: contextdev.page-read
+does: page.read
+title: Read a page as Markdown
+about: Opens one public page or file, such as a PDF, and gives its main text as Markdown with title, description, language, author and dates.
+docs: https://docs.context.dev/api-reference/web-scraping/scrape
+effect: read
+input:
+  type: object
+  required: [url]
+  properties:
+    url: { type: string, format: uri, examples: [https://example.com] }
+    country: { type: string, description: Two-letter country code to read the page from, examples: [US] }
+request:
+  method: POST
+  path: /web/scrape
+  atMost: 1m
+  body:
+    url: "${input.url}"
+    formats: { markdown: true }
+    sharedParams:
+      mainContentOnly: true
+      country: "${input.country}"
+answer:
+  form: json
+  empty: "markdown.success != `true` || !(markdown.data)"
+  job:
+    text: markdown.data
+    url: url
+    title: metadata.title
+    description: metadata.description
+    language: metadata.language
+    author: metadata.author
+    publishedAt: { $from: metadata.publishedTime, $as: date }
+    image: metadata.image
+price: { per: call, amount: 1, unit: credit, usd: 0.002, plan: "Pay as you go, 2 USD for 1,000 credits", actualHeader: X-Credits-Used, source: https://docs.context.dev/account/credits, checked: 2026-12-20, note: "One credit when the page is read; nothing when every output fails. Dollars from context.dev/pricing." }
+example: examples/contextdev/page-read.json
+checked: 2026-12-20

@@ -1,0 +1,21 @@
+kind: tool
+version: 1
+id: contextdev.account-read
+title: Read the credit balance
+about: Shows the credits left, the credits used this period and the plan. It costs nothing and proves that a key works.
+docs: https://docs.context.dev/api-reference/usage/retrieve
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [credits]
+  properties:
+    credits: { type: number, description: Credits left for the whole organization }
+    used: { type: number, description: Credits used in this period }
+    plan: { type: string }
+request: { method: GET, path: /org/usage }
+answer: { form: json, job: { credits: credits_remaining, used: period.credits_used, plan: plan.name } }
+price: { per: free, source: https://docs.context.dev/account/credits, checked: 2026-12-20, note: The price page lists no cost for reading the usage. }
+example: examples/contextdev/account-read.json
+checked: 2026-12-20

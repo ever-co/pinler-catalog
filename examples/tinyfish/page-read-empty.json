@@ -1,0 +1,28 @@
+{
+  "input": {
+    "url": "https://example.com/old-page"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.fetch.tinyfish.ai/",
+    "body": {
+      "urls": [
+        "https://example.com/old-page"
+      ],
+      "format": "markdown",
+      "links": true
+    }
+  },
+  "status": 200,
+  "answer": {
+    "results": [],
+    "errors": [
+      {
+        "url": "https://example.com/old-page",
+        "error": "page_not_found",
+        "status": 404
+      }
+    ],
+    "request_id": "8f14e45f-ceea-467a-9575-e7d5f3a1b2c4"
+  }
+}

@@ -1,0 +1,42 @@
+kind: tool
+version: 1
+id: anymailfinder.email-find
+does: email.find
+title: Find the work address of a person
+about: Finds the work address of a person from the name and the company domain or name. Only addresses that pass a live check come back, and a search that finds nothing is free.
+docs: https://anymailfinder.com/email-finder-api/docs/find-person-email
+effect: read
+personal: true
+input:
+  type: object
+  anyOf:
+    - required: [fullName, domain]
+    - required: [firstName, lastName, domain]
+    - required: [fullName, company]
+    - required: [firstName, lastName, company]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+    company: { type: string, description: Used when no domain is given, examples: [Example Corp] }
+    fullName: { type: string, examples: [Jane Roe] }
+    firstName: { type: string, examples: [Jane] }
+    lastName: { type: string, examples: [Roe] }
+request:
+  method: POST
+  path: /v5.1/find-email/person
+  atMost: 3m
+  body:
+    domain: "${input.domain}"
+    company_name: "${input.company}"
+    full_name: "${input.fullName}"
+    first_name: "${input.firstName}"
+    last_name: "${input.lastName}"
+answer:
+  form: json
+  empty: "valid_email == null"
+  job:
+    email: valid_email
+    status: email_status
+price: { per: hit, amount: 1, unit: credit, usd: 0.0725, plan: "Standard, 400 credits a month for 29 USD", source: https://anymailfinder.com/pricing?currency=usd, checked: 2026-12-20, note: The same search again within 30 days is free. }
+example: examples/anymailfinder/email-find.json
+emptyExample: examples/anymailfinder/email-find-empty.json
+checked: 2026-12-20

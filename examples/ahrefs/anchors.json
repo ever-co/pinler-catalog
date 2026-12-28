@@ -1,0 +1,36 @@
+{
+  "input": {
+    "target": "example.com",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.ahrefs.com/v3/site-explorer/anchors?target=example.com&mode=subdomains&select=anchor%2Clinks_to_target%2Crefdomains&order_by=refdomains%3Adesc&limit=2"
+  },
+  "answer": {
+    "anchors": [
+      {
+        "anchor": "Example Corp",
+        "links_to_target": 4120,
+        "refdomains": 610
+      },
+      {
+        "anchor": "standing desk",
+        "links_to_target": 380,
+        "refdomains": 72
+      }
+    ]
+  },
+  "job": [
+    {
+      "text": "Example Corp",
+      "links": 4120,
+      "linkingSites": 610
+    },
+    {
+      "text": "standing desk",
+      "links": 380,
+      "linkingSites": 72
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+kind: provider
+version: 1
+id: apollo
+title: Apollo
+about: A large database of companies and business contacts, with company search, people search by role and the work address and work history of a person.
+home: https://www.apollo.io
+docs: https://docs.apollo.io/reference/apollo-api
+openapi: https://docs.apollo.io/openapi/apollo-rest-api.json
+areas: [companies, people, contacts]
+origin: https://api.apollo.io
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Made under Settings, Integrations, API Keys in Apollo" }
+  send: { header: x-api-key, as: "${key}" }
+# Failed calls answer { error_details: { code, message } }.
+errors:
+  - { status: 401, is: keyRefused, say: error_details.message }
+  - { status: 403, is: keyRefused, say: error_details.message }
+  - { status: [400, 422], is: inputRefused, say: error_details.message }
+  - { status: 429, is: tooManyRequests, say: error_details.message }
+pace: { note: "Limits depend on the plan and the endpoint; the usage page of the account shows them." }
+terms:
+  resale: ownKeyOnly
+  source: https://www.apollo.io/terms
+  checked: 2026-12-21
+  note: "Passing on the database or access to the API is not allowed, so it runs only on the customer's own key for the customer's own work."
+checked: 2026-12-21

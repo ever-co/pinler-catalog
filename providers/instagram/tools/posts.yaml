@@ -1,0 +1,48 @@
+kind: tool
+version: 1
+id: instagram.posts
+does: own.social
+title: List the own Instagram posts
+about: >-
+  Lists the newest posts of the signed-in professional account, with address, time, likes and comments. Stories are not
+  included, and the caption is not given through Instagram Login.
+docs: https://developers.facebook.com/docs/instagram-platform/reference/instagram-media
+effect: read
+needs: [instagram_business_basic]
+input:
+  type: object
+  required: [ account ]
+  properties:
+    account:
+      type: string
+      pattern: "^[0-9]+$"
+      description: Number of the Instagram account, as the account tool gives it
+      examples: [ "17841400000000001" ]
+    since: { type: string, format: date }
+    until: { type: string, format: date }
+    limit: { type: integer, minimum: 1, maximum: 200, default: 25 }
+request:
+  method: GET
+  path: /${input.account}/media
+  query:
+    fields: id,permalink,timestamp,like_count,comments_count,media_type
+    since: { $from: input.since, $as: seconds }
+    until: { $from: input.until, $as: seconds }
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: data
+  job:
+    id: id
+    url: permalink
+    postedAt: timestamp
+    likes: like_count
+    comments: comments_count
+price:
+  per: free
+  source: https://developers.facebook.com/docs/instagram-platform/reference/instagram-media
+  checked: 2026-12-21
+  note: Meta charges nothing for the Instagram API. Too many calls in a short time are refused for a while.
+next: { url: paging.next }
+example: examples/instagram/posts.json
+checked: 2026-12-21

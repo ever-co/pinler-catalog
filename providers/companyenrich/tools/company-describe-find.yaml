@@ -1,0 +1,53 @@
+kind: tool
+version: 1
+id: companyenrich.company-describe-find
+does: company.find
+title: Find companies from a plain description
+about: Finds companies that fit a description in normal words, such as software for dentists in Spain. Place, size and age named in the text become filters. Twice the price of a filter search.
+docs: https://docs.companyenrich.com/docs/semantic-company-search-api
+effect: read
+input:
+  type: object
+  required: [search]
+  properties:
+    search: { type: string, description: "What to look for, in normal words", examples: [software companies for dentists] }
+    countries: { type: array, items: { type: string }, description: Two-letter country codes, examples: [[DE, FR]] }
+    sizes:
+      type: array
+      items: { type: string, enum: [1-10, 11-50, 51-200, 201-500, 501-1K, 1K-5K, 5K-10K, over-10K] }
+      description: Size ranges by number of employees
+      examples: [[51-200]]
+    limit: { type: integer, minimum: 1, maximum: 100, default: 25 }
+request:
+  method: POST
+  path: /v2/companies/search
+  body:
+    semantic: { query: "${input.search}" }
+    filter:
+      country: "${input.countries}"
+      employees: "${input.sizes}"
+    pageSize: "${input.limit}"
+answer:
+  form: json
+  rows: items
+  job:
+    name: name
+    domain: domain
+    website: website
+    description: description
+    industry: industry
+    employeesRange: employees
+    revenueRange: revenue
+    founded: foundedYear
+    kind: type
+    city: location.city.name
+    region: location.state.name
+    country: location.country.code
+    phone: location.phone
+    linkedin: socials.linkedinUrl
+    logo: logoUrl
+    id: id
+price: { per: row, amount: 2, unit: credit, usd: 0.0196, plan: "Starter, 5,000 credits a month for 49 USD", most: input.limit, actualHeader: x-credit-cost, source: https://docs.companyenrich.com/docs/credits, checked: 2026-12-20, note: "Two credits per company on the page. A page with no company costs two credits. Dollars from companyenrich.com/pricing." }
+next: { cursor: nextCursor, into: body.cursor }
+example: examples/companyenrich/company-describe-find.json
+checked: 2026-12-20

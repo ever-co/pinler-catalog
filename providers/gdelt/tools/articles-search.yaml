@@ -1,0 +1,34 @@
+kind: tool
+version: 1
+id: gdelt.articles-search
+does: search.news
+title: Search world news of the last three months
+about: Finds news articles in many languages from the last three months that match words, newest index first, and gives the title and address of each.
+docs: https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query:
+      type: string
+      description: Words to find; a phrase goes in double quotes
+      examples: [electric delivery vans]
+    limit: { type: integer, minimum: 1, maximum: 250, default: 10 }
+request:
+  method: GET
+  path: /doc/doc
+  query:
+    query: "${input.query}"
+    mode: ArtList
+    format: jsonfeed
+    maxrecords: "${input.limit}"
+answer:
+  form: json
+  rows: items
+  job:
+    title: title
+    url: url
+price: { per: free, source: https://www.gdeltproject.org/about.html, checked: 2026-12-20 }
+example: examples/gdelt/articles-search.json
+checked: 2026-12-20

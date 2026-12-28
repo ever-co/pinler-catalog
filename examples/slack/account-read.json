@@ -1,0 +1,21 @@
+{
+  "input": {},
+  "call": {
+    "method": "POST",
+    "url": "https://slack.com/api/auth.test"
+  },
+  "answer": {
+    "ok": true,
+    "url": "https://example-corp.slack.com/",
+    "team": "Example Corp",
+    "user": "pinler",
+    "team_id": "T0123456789",
+    "user_id": "U0123456789",
+    "bot_id": "B0123456789"
+  },
+  "job": {
+    "workspace": "Example Corp",
+    "url": "https://example-corp.slack.com/",
+    "workspaceId": "T0123456789"
+  }
+}

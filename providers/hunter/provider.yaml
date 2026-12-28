@@ -1,0 +1,32 @@
+kind: provider
+version: 1
+id: hunter
+title: Hunter
+about: Finds the work addresses of people at a company, finds one person's address from a name and a domain, and checks addresses you already have. A search that finds nothing costs nothing.
+home: https://hunter.io
+docs: https://hunter.io/api-documentation/v2
+openapi: https://api.hunter.io/openapi.json
+areas: [contacts]
+origin: https://api.hunter.io/v2
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Shown on the API keys page of the Hunter account" }
+  send: { header: X-API-KEY, as: "${key}" }
+# Failed answers carry errors[0].details; older ones carry error. 403 is the rate limit and 429 the end of the plan's credits.
+errors:
+  - { status: 403, is: tooManyRequests, say: "errors[0].details || error" }
+  - { status: 429, is: outOfCredit, say: "errors[0].details || error" }
+  - { status: 451, is: inputRefused, say: "errors[0].details || error" }
+  - { status: 222, is: busy, say: "errors[0].details || error" }
+pace: { perSecond: 10, note: "15 calls a second and 500 a minute for searches; 10 a second and 300 a minute for checks." }
+terms:
+  resale: unclear
+  source: https://hunter.io/terms-of-service
+  checked: 2026-12-21
+  note: >-
+    The terms forbid building a competing service without Hunter's consent and say nothing clear about showing results to
+    one's own customers, so the service runs on the customer's own key until Hunter says yes in writing. A person may ask
+    Hunter not to process their data; such a search then answers 451.
+probe: { tool: hunter.account-read }
+checked: 2026-12-21

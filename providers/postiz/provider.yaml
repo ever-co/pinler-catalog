@@ -1,0 +1,22 @@
+kind: provider
+version: 1
+id: postiz
+title: Postiz
+about: A service that schedules and publishes posts to many social networks from one account. Pinler sends a post the person approved to a channel the customer connected there.
+home: https://postiz.com
+docs: https://docs.postiz.com/public-api/introduction
+openapi: https://docs.postiz.com/public-api/openapi.json
+areas: [publishing]
+origin: https://api.postiz.com/public/v1
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "In the settings of the Postiz account, under the public API" }
+  send: { header: Authorization, as: "${key}" }
+terms:
+  resale: ownKeyOnly
+  source: https://postiz.com/terms-of-service
+  checked: 2026-12-21
+  note: Passing the service on needs a written agreement, so it runs only on the customer's own account and key.
+probe: { tool: postiz.account-read }
+checked: 2026-12-21

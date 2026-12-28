@@ -1,0 +1,20 @@
+kind: tool
+version: 1
+id: hirebase.account-read
+title: Read the balance
+about: Shows the prepaid balance in US dollars and roughly how many jobs it still buys. It costs nothing and proves that a key works.
+docs: https://www.hirebase.org/docs/guides/pay-as-you-go
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [usd]
+  properties:
+    usd: { type: number, description: The prepaid balance in US dollars }
+    jobs: { type: integer, description: About how many jobs the balance buys }
+request: { method: GET, path: /v2/billing/balance }
+answer: { form: json, job: { usd: balance_usd, jobs: estimated_remaining.jobs } }
+price: { per: free, source: https://www.hirebase.org/docs/guides/pay-as-you-go, checked: 2026-12-20, note: The page says this call is free and not metered. }
+example: examples/hirebase/account-read.json
+checked: 2026-12-20

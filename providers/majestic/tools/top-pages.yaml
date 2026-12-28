@@ -1,0 +1,43 @@
+kind: tool
+version: 1
+id: majestic.top-pages
+does: link.pages
+title: List the most linked pages of a site
+about: >-
+  Lists the top pages of a domain or subdomain in Majestic's fresh index, with title, number of external links, linking
+  sites and Trust Flow.
+docs: https://developer-support.majestic.com/api/commands/get-top-pages.shtml
+effect: read
+input:
+  type: object
+  required: [ domain ]
+  properties:
+    domain: { type: string, format: hostname, examples: [ example.com ] }
+    limit: { type: integer, minimum: 1, maximum: 10000, default: 50 }
+request:
+  method: GET
+  path: /api/json
+  query:
+    cmd: GetTopPages
+    datasource: fresh
+    Query: "${input.domain}"
+    Count: "${input.limit}"
+answer:
+  form: json
+  rows: DataTables.Matches.Data
+  total: TotalMatches
+  job:
+    url: URL
+    title: Title
+    links: ExtBackLinks
+    linkingSites: RefDomains
+    strength: TrustFlow
+price:
+  per: plan
+  source: https://majestic.com/plans-pricing
+  checked: 2026-12-21
+  note: >-
+    5,000 analysis units a call and one retrieval unit for each page given, from the 100 million analysis and 20 million
+    retrieval units a month of the API plan, which the developer site gives as 399.99 USD a month.
+example: examples/majestic/top-pages.json
+checked: 2026-12-21

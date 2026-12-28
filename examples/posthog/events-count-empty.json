@@ -1,0 +1,38 @@
+{
+  "input": {
+    "project": "12345",
+    "since": "2026-12-01",
+    "until": "2026-12-07"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://us.posthog.com/api/projects/12345/query/",
+    "body": {
+      "query": {
+        "kind": "HogQLQuery",
+        "query": "SELECT event, toDate(timestamp) AS day, count() AS total FROM events WHERE toDate(timestamp) >= toDate({since}) AND toDate(timestamp) <= toDate({until}) GROUP BY event, day ORDER BY day, total DESC",
+        "values": {
+          "since": "2026-12-01",
+          "until": "2026-12-07"
+        },
+        "limit": 100
+      },
+      "name": "Pinler event count"
+    }
+  },
+  "answer": {
+    "columns": [
+      "event",
+      "day",
+      "total"
+    ],
+    "types": [
+      "String",
+      "Date",
+      "UInt64"
+    ],
+    "results": [],
+    "hasMore": false,
+    "is_cached": false
+  }
+}

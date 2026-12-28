@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:software-advice",
+  "kind": "directory",
+  "name": "Software Advice",
+  "url": "https://www.softwareadvice.com/vendor-listing-faq/",
+  "description": "A business software advice site with reviews, run by Gartner Digital Markets.",
+  "topics": [
+    "software reviews",
+    "saas"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "desktop-app"
+  ],
+  "operator": {
+    "id": "gartner-digital-markets",
+    "name": "Gartner Digital Markets, which runs Capterra, GetApp and Software Advice"
+  },
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.softwareadvice.com/vendor-listing-faq/"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Ask for a free listing if the product fits the site. Their paid program sends qualified leads.",
+      "Reviews collected here also show on Capterra and GetApp.",
+      "Their pages refuse automated reads, so a person sends the request."
+    ]
+  },
+  "cost": "freemium",
+  "verifiedAt": "2026-12-22"
+}

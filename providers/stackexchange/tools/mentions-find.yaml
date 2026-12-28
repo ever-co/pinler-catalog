@@ -1,0 +1,46 @@
+kind: tool
+version: 1
+id: stackexchange.mentions-find
+does: code.mentions
+title: Find Stack Overflow questions about a product
+about: "Finds questions on Stack Overflow that mention a product or library, newest or best match first, with score, number of answers and tags. The text comes as HTML."
+docs: https://api.stackexchange.com/docs/advanced-search
+effect: read
+input:
+  type: object
+  required: [ query ]
+  properties:
+    query: { type: string, examples: [ example api ] }
+    since: { type: string, format: date }
+    sort: { type: string, enum: [ newest, best ] }
+    limit: { type: integer, minimum: 1, maximum: 100, default: 20 }
+request:
+  method: GET
+  path: /search/advanced
+  query:
+    site: stackoverflow
+    filter: withbody
+    q: "${input.query}"
+    fromdate: { $from: input.since, $as: seconds }
+    sort: { $from: input.sort, $words: { newest: creation, best: relevance } }
+    pagesize: "${input.limit}"
+answer:
+  form: json
+  rows: items
+  job:
+    title: title
+    url: link
+    source: "'Stack Overflow'"
+    text: body
+    postedAt: { $from: creation_date, $as: date }
+    score: score
+    comments: answer_count
+    tags: tags
+price:
+  per: free
+  source: https://api.stackexchange.com/docs/throttle
+  checked: 2026-12-20
+  note: "Free. Without a key, the calls from one address share a daily quota; an app key raises it to 10,000 calls a day by default. Each answer says how many calls are left."
+next: { page: query.page, first: 1, more: has_more }
+example: examples/stackexchange/mentions-find.json
+checked: 2026-12-20

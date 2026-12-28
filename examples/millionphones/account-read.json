@@ -1,0 +1,16 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://millionphones.com/v1/credits"
+  },
+  "answer": {
+    "remaining": 990,
+    "used": 10,
+    "plan": "free"
+  },
+  "job": {
+    "plan": "free",
+    "credits": 990
+  }
+}

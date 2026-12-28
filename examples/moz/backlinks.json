@@ -1,0 +1,147 @@
+{
+  "input": {
+    "target": "example.com",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.moz.com/jsonrpc",
+    "body": {
+      "jsonrpc": "2.0",
+      "id": "00000000-0000-4000-8000-000000000000",
+      "method": "data.site.link.list",
+      "params": {
+        "data": {
+          "site_query": {
+            "query": "example.com",
+            "scope": "domain"
+          },
+          "options": {
+            "sort": "source_page_authority",
+            "filters": [
+              "external"
+            ]
+          },
+          "offset": {
+            "limit": 2
+          }
+        }
+      }
+    }
+  },
+  "answer": {
+    "id": "00000000-0000-4000-8000-000000000000",
+    "jsonrpc": "2.0",
+    "result": {
+      "site_query": {
+        "query": "example.com",
+        "scope": "domain"
+      },
+      "offset": {
+        "provided_token": null,
+        "token": "AAAAAQAAAAIAAAADc2l0ZS1saW5rcy0y",
+        "limit": 2
+      },
+      "links": [
+        {
+          "source_site_metrics": {
+            "page": "blog.example.net/home-office",
+            "subdomain": "blog.example.net",
+            "root_domain": "example.net",
+            "title": "Our home office in 2026",
+            "last_crawled": "2026-11-28",
+            "http_code": 200,
+            "page_authority": 38,
+            "domain_authority": 61,
+            "spam_score": 2
+          },
+          "target_site_metrics": {
+            "page": "example.com/desks/oak",
+            "subdomain": "example.com",
+            "root_domain": "example.com",
+            "title": "Oak standing desks",
+            "last_crawled": "2026-12-01",
+            "http_code": 200,
+            "page_authority": 29,
+            "domain_authority": 42,
+            "spam_score": 3
+          },
+          "anchor_text": "the oak desk we use",
+          "date_first_seen": "2025-03-15",
+          "date_last_seen": "2026-11-28",
+          "date_disappeared": null,
+          "nofollow": false,
+          "redirect": false,
+          "rel_canonical": false,
+          "via_redirect": false,
+          "via_rel_canonical": false
+        },
+        {
+          "source_site_metrics": {
+            "page": "forum.example.org/t/standing-desks",
+            "subdomain": "forum.example.org",
+            "root_domain": "example.org",
+            "title": "Which standing desk did you buy?",
+            "last_crawled": "2026-11-20",
+            "http_code": 200,
+            "page_authority": 22,
+            "domain_authority": 38,
+            "spam_score": 5
+          },
+          "target_site_metrics": {
+            "page": "example.com/",
+            "subdomain": "example.com",
+            "root_domain": "example.com",
+            "title": "Example Corp - Desks and lamps",
+            "last_crawled": "2026-12-02",
+            "http_code": 200,
+            "page_authority": 47,
+            "domain_authority": 42,
+            "spam_score": 3
+          },
+          "anchor_text": "example corp",
+          "date_first_seen": "2024-07-22",
+          "date_last_seen": "2026-10-04",
+          "date_disappeared": "2026-10-11",
+          "nofollow": true,
+          "redirect": false,
+          "rel_canonical": false,
+          "via_redirect": false,
+          "via_rel_canonical": false
+        }
+      ],
+      "options": {
+        "scope": "page",
+        "subdomains_limited_to_one": [],
+        "sort": "source_page_authority",
+        "filters": [
+          "external"
+        ]
+      }
+    }
+  },
+  "job": [
+    {
+      "page": "blog.example.net/home-office",
+      "title": "Our home office in 2026",
+      "target": "example.com/desks/oak",
+      "text": "the oak desk we use",
+      "followed": true,
+      "strength": 38,
+      "firstSeen": "2025-03-15T00:00:00Z",
+      "lastSeen": "2026-11-28T00:00:00Z",
+      "lost": false
+    },
+    {
+      "page": "forum.example.org/t/standing-desks",
+      "title": "Which standing desk did you buy?",
+      "target": "example.com/",
+      "text": "example corp",
+      "followed": false,
+      "strength": 22,
+      "firstSeen": "2024-07-22T00:00:00Z",
+      "lastSeen": "2026-10-04T00:00:00Z",
+      "lost": true
+    }
+  ]
+}

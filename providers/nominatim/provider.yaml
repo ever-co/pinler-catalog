@@ -1,0 +1,19 @@
+kind: provider
+version: 1
+id: nominatim
+title: OpenStreetMap Nominatim
+about: The place search of OpenStreetMap. Its public server turns the name of a town, region or address into its kind, centre and address parts, without a key, for light use.
+home: https://www.openstreetmap.org
+docs: https://nominatim.org/release-docs/latest/api/Overview/
+areas: [local]
+origin: https://nominatim.openstreetmap.org
+access: { way: none }
+pace: { perSecond: 1, atOnce: 1, note: "The public server allows at most one call a second from one app, no bulk lists and no search-as-you-type." }
+terms:
+  resale: allowed
+  source: https://operations.osmfoundation.org/policies/nominatim/
+  checked: 2026-12-20
+  note: The data is open under the ODbL, which asks for credit and for shared alike databases. The public server is for light use started by people; it forbids listing all places of a kind, bulk jobs and selling its results on. Heavy use needs an own server.
+  credit: "Map data from OpenStreetMap contributors, under the ODbL: https://www.openstreetmap.org/copyright"
+probe: { tool: nominatim.place-search, input: { query: London, limit: 1 } }
+checked: 2026-12-20

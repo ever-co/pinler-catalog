@@ -1,0 +1,64 @@
+{
+  "input": {
+    "firstName": "Jane",
+    "lastName": "Roe",
+    "domain": "example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.dropcontact.com/v1/enrich/all",
+    "body": {
+      "data": [
+        {
+          "first_name": "Jane",
+          "last_name": "Roe",
+          "website": "example.com"
+        }
+      ],
+      "language": "en"
+    }
+  },
+  "started": {
+    "error": false,
+    "success": true,
+    "credits_left": 499,
+    "request_id": "abcdefghijklmno"
+  },
+  "answer": {
+    "data": [
+      {
+        "first_name": "Jane",
+        "last_name": "Roe",
+        "full_name": "Jane Roe",
+        "civility": "Mrs",
+        "email": [
+          {
+            "email": "jane@example.org",
+            "qualification": "nominative@perso"
+          },
+          {
+            "email": "jane.roe@example.com",
+            "qualification": "nominative@pro"
+          }
+        ],
+        "job": "Head of Sales",
+        "location": "Springfield",
+        "company": "Example Corp",
+        "website": "www.example.com",
+        "country": "United States",
+        "nb_employees": "10-19"
+      }
+    ],
+    "credits_left": 498,
+    "error": false,
+    "success": true
+  },
+  "job": {
+    "email": "jane.roe@example.com",
+    "status": "valid",
+    "fullName": "Jane Roe",
+    "title": "Head of Sales",
+    "company": "Example Corp",
+    "domain": "example.com"
+  }
+}

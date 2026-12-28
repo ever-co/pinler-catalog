@@ -1,0 +1,116 @@
+{
+  "input": {
+    "domain": "example.com",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.hirebase.org/v2/jobs/search",
+    "body": {
+      "company_domain": [
+        "example.com"
+      ],
+      "sort_by": "date_posted",
+      "limit": 2
+    }
+  },
+  "answer": {
+    "jobs": [
+      {
+        "_id": "6760a1b2c3d4e5f600000001",
+        "job_title": "Sales Manager",
+        "description": "<p>Lead a small team that sells to mid-sized firms.</p>",
+        "application_link": "https://jobs.example.com/sales-manager",
+        "job_categories": [
+          "Sales Jobs"
+        ],
+        "job_type": "Full Time",
+        "location_type": "Remote",
+        "location_raw": "Remote, United States",
+        "locations": [
+          {
+            "city": null,
+            "region": null,
+            "country": "United States"
+          }
+        ],
+        "salary_range": {
+          "min": 90000,
+          "max": 120000,
+          "currency": "USD",
+          "period": "yearly"
+        },
+        "team": "Sales",
+        "technologies": [
+          "Example CRM"
+        ],
+        "date_posted": "2026-12-15",
+        "job_board": "greenhouse",
+        "company_name": "Example Corp",
+        "company_slug": "example-corp",
+        "company_link": "https://example.com",
+        "contact_email": null,
+        "contact_phone": null
+      },
+      {
+        "_id": "6760a1b2c3d4e5f600000002",
+        "job_title": "Regional Sales Manager",
+        "description": "<p>Grow accounts in the west.</p>",
+        "application_link": "https://careers.example.org/jobs/2",
+        "job_type": "Full Time",
+        "location_type": "Remote",
+        "location_raw": "Remote",
+        "locations": [],
+        "salary_range": null,
+        "team": null,
+        "technologies": [],
+        "date_posted": "2026-12-12",
+        "job_board": "lever",
+        "company_name": "Sample Systems",
+        "company_slug": "sample-systems",
+        "company_link": "sample.example.org"
+      }
+    ],
+    "total_count": 318,
+    "company_count": 250,
+    "page": 1,
+    "limit": 2,
+    "total_pages": 159,
+    "next_cursor": "c1.example-cursor-page-2",
+    "title_fallback": null
+  },
+  "job": [
+    {
+      "title": "Sales Manager",
+      "company": "Example Corp",
+      "domain": "example.com",
+      "location": "Remote, United States",
+      "country": "United States",
+      "remote": true,
+      "kind": "Full Time",
+      "department": "Sales",
+      "salary": "90000 - 120000 USD yearly",
+      "description": "<p>Lead a small team that sells to mid-sized firms.</p>",
+      "url": "https://jobs.example.com/sales-manager",
+      "publishedAt": "2026-12-15",
+      "technologies": [
+        "Example CRM"
+      ],
+      "id": "6760a1b2c3d4e5f600000001"
+    },
+    {
+      "title": "Regional Sales Manager",
+      "company": "Sample Systems",
+      "domain": "sample.example.org",
+      "location": "Remote",
+      "remote": true,
+      "kind": "Full Time",
+      "description": "<p>Grow accounts in the west.</p>",
+      "url": "https://careers.example.org/jobs/2",
+      "publishedAt": "2026-12-12",
+      "technologies": [],
+      "id": "6760a1b2c3d4e5f600000002"
+    }
+  ],
+  "total": 318
+}

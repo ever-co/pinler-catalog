@@ -1,0 +1,45 @@
+kind: tool
+version: 1
+id: anymailfinder.email-role
+does: email.role
+title: Find the address of a decision maker
+about: Finds the person who leads an area such as sales, finance or the whole company at a domain, with a checked work address and job title. Two credits when an address is found, nothing otherwise.
+docs: https://anymailfinder.com/email-finder-api/docs/find-decision-maker-email
+effect: read
+personal: true
+input:
+  type: object
+  required: [roles]
+  anyOf:
+    - required: [domain]
+    - required: [company]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+    company: { type: string, description: Used when no domain is given, examples: [Example Corp] }
+    roles:
+      type: array
+      items: { type: string, enum: [ceo, engineering, finance, hr, it, logistics, marketing, operations, buyer, sales] }
+      minItems: 1
+      maxItems: 10
+      examples: [[marketing]]
+request:
+  method: POST
+  path: /v5.1/find-email/decision-maker
+  atMost: 3m
+  body:
+    domain: "${input.domain}"
+    company_name: "${input.company}"
+    decision_maker_category: "${input.roles}"
+answer:
+  form: json
+  empty: "valid_email == null"
+  rows: "[@]"
+  job:
+    email: valid_email
+    fullName: person_full_name
+    title: person_job_title
+    status: email_status
+    linkedin: person_linkedin_url
+price: { per: hit, amount: 2, unit: credit, usd: 0.145, plan: "Standard, 400 credits a month for 29 USD", source: https://anymailfinder.com/pricing?currency=usd, checked: 2026-12-20, note: The same person found again within 30 days is free. }
+example: examples/anymailfinder/email-role.json
+checked: 2026-12-20

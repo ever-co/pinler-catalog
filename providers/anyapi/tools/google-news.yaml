@@ -1,0 +1,38 @@
+kind: tool
+version: 1
+id: anyapi.google-news
+does: search.news
+title: Find news on Google News
+about: Searches Google News for words in a country and language and gives up to twenty recent articles with headline, publisher, link and time.
+docs: https://getanyapi.com/api/google/news
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, examples: [electric delivery vans] }
+    country: { type: string, description: Two-letter country code, examples: [US] }
+    language: { type: string, description: Two-letter language code, examples: [en] }
+    limit: { type: integer, minimum: 1, maximum: 20, default: 10 }
+request:
+  method: POST
+  path: /v1/run/google.news
+  body:
+    query: "${input.query}"
+    gl: { $from: input.country, $as: lower }
+    hl: "${input.language}"
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: output.data.items
+  empty: "output.found == `false`"
+  job:
+    title: title
+    url: url
+    source: source
+    publishedAt: { $from: createdUtc, $as: date }
+    snippet: snippet
+    image: image
+price: { per: call, amount: 0.00053, unit: USD, usd: 0.00053, plan: "Prepaid wallet in US dollars, no subscription", actual: costUsd, source: https://getanyapi.com/api/google/news, checked: 2026-12-20, note: "0.53 USD for 1,000 calls, however many articles come back." }
+example: examples/anyapi/google-news.json
+checked: 2026-12-20

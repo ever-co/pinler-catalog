@@ -1,0 +1,56 @@
+{
+  "input": {
+    "domain": "example.com",
+    "country": "US"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/google/company/ads?domain=example.com&region=US"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24958,
+    "credits_charged": 1,
+    "ads": [
+      {
+        "advertiserId": "AR00000000000000000001",
+        "creativeId": "CR00000000000000000001",
+        "format": "image",
+        "adUrl": "https://adstransparency.google.com/advertiser/AR00000000000000000001/creative/CR00000000000000000001",
+        "advertiserName": "Example Corp",
+        "firstShown": "2026-11-01T10:00:00.000Z",
+        "lastShown": "2026-12-18T10:00:00.000Z"
+      },
+      {
+        "advertiserId": "AR00000000000000000001",
+        "creativeId": "CR00000000000000000002",
+        "format": "video",
+        "adUrl": "https://adstransparency.google.com/advertiser/AR00000000000000000001/creative/CR00000000000000000002",
+        "advertiserName": "Example Corp",
+        "firstShown": "2026-12-01T10:00:00.000Z",
+        "lastShown": "2026-12-19T10:00:00.000Z"
+      }
+    ],
+    "cursor": "example-cursor-2",
+    "number_of_ads_estimate": 40
+  },
+  "job": [
+    {
+      "id": "CR00000000000000000001",
+      "url": "https://adstransparency.google.com/advertiser/AR00000000000000000001/creative/CR00000000000000000001",
+      "advertiser": "Example Corp",
+      "format": "image",
+      "startedAt": "2026-11-01T10:00:00Z",
+      "endedAt": "2026-12-18T10:00:00Z"
+    },
+    {
+      "id": "CR00000000000000000002",
+      "url": "https://adstransparency.google.com/advertiser/AR00000000000000000001/creative/CR00000000000000000002",
+      "advertiser": "Example Corp",
+      "format": "video",
+      "startedAt": "2026-12-01T10:00:00Z",
+      "endedAt": "2026-12-19T10:00:00Z"
+    }
+  ],
+  "total": 40
+}

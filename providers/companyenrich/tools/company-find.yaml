@@ -1,0 +1,62 @@
+kind: tool
+version: 1
+id: companyenrich.company-find
+does: company.find
+title: Find companies by country, size, age and software
+about: Lists companies by head office country, size range, founding year, the software they use, words that describe them and their business model. An empty page still costs one credit, so count first.
+docs: https://docs.companyenrich.com/docs/company-search-api-filters
+effect: read
+input:
+  type: object
+  properties:
+    countries: { type: array, items: { type: string }, description: Two-letter country codes, examples: [[DE, FR]] }
+    sizes:
+      type: array
+      items: { type: string, enum: [1-10, 11-50, 51-200, 201-500, 501-1K, 1K-5K, 5K-10K, over-10K] }
+      description: Size ranges by number of employees
+      examples: [[51-200]]
+    foundedFrom: { type: integer }
+    foundedTo: { type: integer }
+    technologies: { type: array, items: { type: string }, description: "Software the company uses, all of them must match", examples: [[PostgreSQL]] }
+    keywords: { type: array, items: { type: string }, description: "Words that describe the company, all of them must match" }
+    models:
+      type: array
+      items: { type: string, enum: [b2b, b2c, b2g, e-commerce, media, service-provider, mobile, saas, local-business] }
+      description: "Business models, all of them must match"
+    limit: { type: integer, minimum: 1, maximum: 100, default: 25 }
+request:
+  method: POST
+  path: /v2/companies/search
+  body:
+    filter:
+      country: "${input.countries}"
+      employees: "${input.sizes}"
+      foundedYear: { min: "${input.foundedFrom}", max: "${input.foundedTo}" }
+      technologies: "${input.technologies}"
+      keywords: "${input.keywords}"
+      categories: "${input.models}"
+    pageSize: "${input.limit}"
+answer:
+  form: json
+  rows: items
+  job:
+    name: name
+    domain: domain
+    website: website
+    description: description
+    industry: industry
+    employeesRange: employees
+    revenueRange: revenue
+    founded: foundedYear
+    kind: type
+    city: location.city.name
+    region: location.state.name
+    country: location.country.code
+    phone: location.phone
+    linkedin: socials.linkedinUrl
+    logo: logoUrl
+    id: id
+price: { per: row, amount: 1, unit: credit, usd: 0.0098, plan: "Starter, 5,000 credits a month for 49 USD", most: input.limit, actualHeader: x-credit-cost, source: https://docs.companyenrich.com/docs/credits, checked: 2026-12-20, note: "One credit per company on the page. A page with no company costs one credit. Dollars from companyenrich.com/pricing." }
+next: { cursor: nextCursor, into: body.cursor }
+example: examples/companyenrich/company-find.json
+checked: 2026-12-20

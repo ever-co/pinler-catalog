@@ -1,0 +1,79 @@
+{
+  "input": {
+    "query": "standing desk review",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.search.brave.com/res/v1/videos/search?q=standing+desk+review&count=2",
+    "headers": {
+      "Accept": "application/json"
+    }
+  },
+  "answer": {
+    "type": "videos",
+    "query": {
+      "original": "standing desk review"
+    },
+    "results": [
+      {
+        "type": "video_result",
+        "url": "https://video.example.com/watch/desk-review",
+        "title": "Standing desk review after one year",
+        "description": "Jane Roe tests an electric desk for a year of daily use.",
+        "age": "May 4, 2026",
+        "page_age": "2026-05-04T12:00:00",
+        "video": {
+          "duration": "12:41",
+          "views": 48210,
+          "creator": "Example Desk Reviews",
+          "publisher": "Example Video"
+        },
+        "meta_url": {
+          "scheme": "https",
+          "netloc": "video.example.com",
+          "hostname": "video.example.com",
+          "favicon": "https://imgs.search.brave.com/favicon-video.png",
+          "path": "› watch"
+        },
+        "thumbnail": {
+          "src": "https://imgs.search.brave.com/thumb-review.jpg",
+          "original": "https://video.example.com/thumbs/desk-review.jpg"
+        }
+      },
+      {
+        "type": "video_result",
+        "url": "https://www.example.net/videos/desk-setup",
+        "title": "How to set up a standing desk",
+        "description": "Height, monitor and cable tips.",
+        "video": {
+          "duration": "06:05"
+        },
+        "meta_url": {
+          "scheme": "https",
+          "netloc": "example.net",
+          "hostname": "www.example.net",
+          "path": "› videos"
+        }
+      }
+    ]
+  },
+  "job": [
+    {
+      "url": "https://video.example.com/watch/desk-review",
+      "title": "Standing desk review after one year",
+      "source": "video.example.com",
+      "channel": "Example Desk Reviews",
+      "duration": "12:41",
+      "publishedAt": "2026-05-04T12:00:00Z",
+      "snippet": "Jane Roe tests an electric desk for a year of daily use."
+    },
+    {
+      "url": "https://www.example.net/videos/desk-setup",
+      "title": "How to set up a standing desk",
+      "source": "www.example.net",
+      "duration": "06:05",
+      "snippet": "Height, monitor and cable tips."
+    }
+  ]
+}

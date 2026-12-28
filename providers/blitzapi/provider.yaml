@@ -1,0 +1,30 @@
+kind: provider
+version: 1
+id: blitzapi
+title: BlitzAPI
+about: A people and company data service paid by a monthly plan with a fair-use number of records. Pinler uses its work-address search from a profile address; a search that finds nothing counts nothing.
+home: https://www.blitz-api.ai
+docs: https://docs.blitz-api.ai/
+openapi: https://docs.blitz-api.ai/api-reference/v2.openapi.json
+areas: [contacts]
+origin: https://api.blitz-api.ai
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "From app.blitz-api.ai" }
+  send: { header: x-api-key, as: "${key}" }
+errors:
+  - { status: 401, is: keyRefused, say: message }
+  - { status: 402, is: outOfCredit, say: message }
+  - { status: 423, is: keyRefused, say: message }
+  - { status: 429, is: tooManyRequests, say: message }
+  - { status: [400, 422], is: inputRefused, say: message }
+  - { status: 503, is: busy, say: message }
+pace: { perSecond: 10, note: "Ten calls a second for each call type on the Start plan, 15 on Grow, 25 on Scale." }
+terms:
+  resale: ownKeyOnly
+  source: https://www.blitz-api.ai/legal/terms
+  checked: 2026-12-21
+  note: Passing the data on is forbidden; an agency may use it for its own clients. So it runs on the customer's own key.
+probe: { tool: blitzapi.account-read }
+checked: 2026-12-21

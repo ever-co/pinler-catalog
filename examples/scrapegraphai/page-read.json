@@ -1,0 +1,37 @@
+{
+  "input": {
+    "url": "https://example.com/pricing"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://v2-api.scrapegraphai.com/api/scrape",
+    "body": {
+      "url": "https://example.com/pricing",
+      "formats": [
+        {
+          "type": "markdown",
+          "mode": "reader"
+        }
+      ],
+      "fetchConfig": {
+        "mode": "js"
+      }
+    }
+  },
+  "answer": {
+    "id": "7bc67b9e-0000-4d7f-b378-000000000001",
+    "results": {
+      "markdown": {
+        "data": [
+          "# Pricing\n\nStarter costs 10 USD a month. Team costs 30 USD a month.\n"
+        ]
+      }
+    },
+    "metadata": {
+      "contentType": "text/html"
+    }
+  },
+  "job": {
+    "text": "# Pricing\n\nStarter costs 10 USD a month. Team costs 30 USD a month.\n"
+  }
+}

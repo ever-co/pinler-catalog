@@ -1,0 +1,42 @@
+{
+  "input": {
+    "url": "https://www.linkedin.com/company/examplecorp/"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/linkedin/company/posts?url=https%3A%2F%2Fwww.linkedin.com%2Fcompany%2Fexamplecorp%2F"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24971,
+    "credits_charged": 1,
+    "posts": [
+      {
+        "url": "https://www.linkedin.com/posts/examplecorp_example-activity-1",
+        "id": "7400000000000000101",
+        "datePublished": "2026-12-15T10:00:00.000Z",
+        "text": "Our new standing desk is out."
+      },
+      {
+        "url": "https://www.linkedin.com/posts/examplecorp_example-activity-2",
+        "id": "7400000000000000102",
+        "datePublished": "2026-12-08T09:30:00.000Z",
+        "text": "We are hiring a workshop lead."
+      }
+    ]
+  },
+  "job": [
+    {
+      "url": "https://www.linkedin.com/posts/examplecorp_example-activity-1",
+      "text": "Our new standing desk is out.",
+      "postedAt": "2026-12-15T10:00:00Z",
+      "id": "7400000000000000101"
+    },
+    {
+      "url": "https://www.linkedin.com/posts/examplecorp_example-activity-2",
+      "text": "We are hiring a workshop lead.",
+      "postedAt": "2026-12-08T09:30:00Z",
+      "id": "7400000000000000102"
+    }
+  ]
+}

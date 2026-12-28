@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:poweredbyai-app",
+  "kind": "directory",
+  "name": "PoweredByAI",
+  "url": "https://poweredbyai.app/submit-tool",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://poweredbyai.app/submit-tool",
+    "botCheck": true
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "The directory is for AI tools. Say what the product does with AI.",
+      "The plan and its price appear after the form is filled in.",
+      "A bot check protects the form, so a person sends it."
+    ]
+  },
+  "cost": "unknown",
+  "review": {
+    "days": 2,
+    "source": "https://poweredbyai.app/submit-tool",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

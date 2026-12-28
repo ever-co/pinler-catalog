@@ -1,0 +1,16 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.millionverifier.com/api/v3/credits"
+  },
+  "answer": {
+    "credits": 9999,
+    "bulk_credits": 9999,
+    "renewing_credits": 0,
+    "plan": 1
+  },
+  "job": {
+    "credits": 9999
+  }
+}

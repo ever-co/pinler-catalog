@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "revision": 2,
+  "id": "directory:mcpservers-org",
+  "kind": "directory",
+  "name": "mcpservers.org",
+  "url": "https://mcpservers.org",
+  "topics": [
+    "mcp",
+    "mcp servers"
+  ],
+  "accepts": [
+    "mcp-server"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://mcpservers.org/submit"
+  },
+  "search": {
+    "url": "https://mcpservers.org/search?query={{name|url}}",
+    "match": "href=\"/servers/{{fullName}}\""
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "The form asks for the server name, category, a short description, a link and a contact email.",
+      "Add the official MCP Registry name if the server is published there, and tick the remote box if it supports remote connections.",
+      "The free review takes up to 2 weeks. A paid review is optional."
+    ]
+  },
+  "cost": "freemium",
+  "verifiedAt": "2026-12-07"
+}

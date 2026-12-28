@@ -1,0 +1,93 @@
+{
+  "input": {
+    "company": "example",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://ares.gov.cz/ekonomicke-subjekty-v-be/rest/ekonomicke-subjekty/vyhledat",
+    "body": {
+      "obchodniJmeno": "example",
+      "start": 0,
+      "pocet": 2
+    }
+  },
+  "answer": {
+    "pocetCelkem": 2,
+    "ekonomickeSubjekty": [
+      {
+        "ico": "99900001",
+        "obchodniJmeno": "Example Corp s.r.o.",
+        "sidlo": {
+          "kodStatu": "CZ",
+          "nazevStatu": "Česká republika",
+          "nazevObce": "Praha",
+          "nazevUlice": "Example",
+          "cisloDomovni": 100,
+          "psc": 11000,
+          "textovaAdresa": "Example 100, 11000 Praha 1"
+        },
+        "pravniForma": "112",
+        "datumVzniku": "2015-03-02",
+        "datumAktualizace": "2026-12-04",
+        "icoId": "99900001",
+        "czNace2008": [
+          "620",
+          "631"
+        ],
+        "seznamRegistraci": {
+          "stavZdrojeRos": "AKTIVNI",
+          "stavZdrojeVr": "AKTIVNI"
+        },
+        "primarniZdroj": "ros"
+      },
+      {
+        "ico": "99900002",
+        "obchodniJmeno": "Example Trade a.s. v likvidaci",
+        "sidlo": {
+          "kodStatu": "CZ",
+          "nazevStatu": "Česká republika",
+          "nazevObce": "Brno",
+          "psc": 60200,
+          "textovaAdresa": "Example 2, 60200 Brno"
+        },
+        "pravniForma": "121",
+        "datumVzniku": "2001-01-15",
+        "datumZaniku": "2024-06-30",
+        "icoId": "99900002",
+        "czNace2008": [
+          "461"
+        ],
+        "primarniZdroj": "ros"
+      }
+    ]
+  },
+  "job": [
+    {
+      "name": "Example Corp s.r.o.",
+      "number": "99900001",
+      "status": "active",
+      "kind": "112",
+      "address": "Example 100, 11000 Praha 1",
+      "city": "Praha",
+      "postcode": "11000",
+      "country": "CZ",
+      "registeredAt": "2015-03-02",
+      "industry": "620, 631"
+    },
+    {
+      "name": "Example Trade a.s. v likvidaci",
+      "number": "99900002",
+      "status": "closed",
+      "kind": "121",
+      "address": "Example 2, 60200 Brno",
+      "city": "Brno",
+      "postcode": "60200",
+      "country": "CZ",
+      "registeredAt": "2001-01-15",
+      "closedAt": "2024-06-30",
+      "industry": "461"
+    }
+  ],
+  "total": 2
+}

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:punkpeye/awesome-mcp-servers",
+  "kind": "curated-list",
+  "name": "Awesome MCP Servers (punkpeye)",
+  "url": "https://github.com/punkpeye/awesome-mcp-servers",
+  "description": "The largest list of MCP servers. A server needs a Glama listing that passes its checks and a link back to that listing before the pull request is merged.",
+  "topics": [
+    "mcp",
+    "mcp servers",
+    "model context protocol",
+    "ai agents"
+  ],
+  "accepts": [
+    "mcp-server"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "punkpeye/awesome-mcp-servers",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "alphabetical"
+  },
+  "entry": {
+    "template": "[{{fullName}}]({{repositoryUrl}}) [![{{fullName}} MCP server](https://glama.ai/mcp/servers/{{fullName}}/badges/score.svg)](https://glama.ai/mcp/servers/{{fullName}}) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{fullName}}",
+    "body": "Adds {{fullName}}: {{summary}}\n\nGlama listing: https://glama.ai/mcp/servers/{{fullName}}\nBacklink to the Glama listing: {{repositoryUrl}}"
+  },
+  "eligibility": [
+    {
+      "fact": "repository.ageDays",
+      "present": true,
+      "reason": "The list accepts servers with a public GitHub repository."
+    }
+  ],
+  "requires": [
+    {
+      "destination": "directory:glama",
+      "state": "listed"
+    }
+  ],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/punkpeye/awesome-mcp-servers/blob/main/CONTRIBUTING.md",
+    "checklist": [
+      "List the server on Glama first and make sure it passes Glama's checks.",
+      "Link back to your Glama listing from your README or website, and say where that link is in the pull request description.",
+      "Add at least one of the list's legend emojis between the badge and the dash: language, scope or operating system.",
+      "Use the full owner/repo name as the link text.",
+      "The list takes servers hosted on GitHub that people install and run. A remote-only server belongs in the remote MCP servers list.",
+      "Keep alphabetical order inside the category. The list sorts by owner/repo, so check the position before sending."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 1427,
+    "openPullRequests": 6514,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

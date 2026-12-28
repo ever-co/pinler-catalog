@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:programmerneeds",
+  "kind": "directory",
+  "name": "ProgrammerNeeds",
+  "url": "https://programmerneeds.com/submit",
+  "topics": [
+    "developer tools",
+    "software directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "mobile-app",
+    "desktop-app",
+    "ai-agent",
+    "developer-tool",
+    "api",
+    "library",
+    "cli",
+    "plugin"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://programmerneeds.com/submit"
+  },
+  "signIn": {
+    "required": true,
+    "providers": [
+      "github",
+      "google"
+    ]
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free, after their badge is found.",
+      "Decide first whether you want their badge or a link to them on your site. The free route needs it, and taking it down can end the entry.",
+      "Their link to your site is followed.",
+      "Sign in with GitHub or Google."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free, after their badge is found",
+      "price": 0
+    }
+  ],
+  "linkKind": "followed",
+  "backlink": {
+    "required": "free-route",
+    "kind": "either"
+  },
+  "verifiedAt": "2026-12-20"
+}

@@ -1,0 +1,36 @@
+kind: tool
+version: 1
+id: postiz.post-telegram
+does: publish.social
+title: Schedule a post on a Telegram channel
+about: Schedules a text post on a Telegram channel through a channel connected in Postiz, for the time given. It runs only after the person said yes to the exact text and time.
+docs: https://docs.postiz.com/public-api/introduction
+effect: write
+input:
+  type: object
+  required: [account, text, at]
+  properties:
+    network: { type: string, enum: [telegram], default: telegram }
+    account: { type: string, description: The channel id that the channel list gives, examples: [cm4ab12cd0001example] }
+    text: { type: string, examples: [We opened a new shop in Berlin.] }
+    at: { type: string, format: date-time, examples: ["2026-12-28T10:00:00Z"] }
+request:
+  method: POST
+  path: /posts
+  body:
+    type: schedule
+    date: { $from: input.at, $as: date }
+    shortLink: false
+    tags: []
+    posts:
+      - integration: { id: "${input.account}" }
+        value: [{ content: "${input.text}" }]
+        settings: { __type: telegram }
+answer:
+  form: json
+  job:
+    id: "[0].postId"
+    state: "'scheduled'"
+price: { per: plan, plan: "Standard, 5 channels and unlimited posts for 29 USD a month", source: https://postiz.com/pricing, checked: 2026-12-21 }
+example: examples/postiz/post-telegram.json
+checked: 2026-12-21

@@ -1,0 +1,24 @@
+kind: provider
+version: 1
+id: scrapingbee
+title: ScrapingBee
+about: A service that opens public pages in a browser behind changing addresses and gives back what stands there. Failed calls cost nothing.
+home: https://www.scrapingbee.com
+docs: https://www.scrapingbee.com/documentation/
+areas: [pages]
+origin: https://app.scrapingbee.com/api
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "On the dashboard of the ScrapingBee account" }
+  send: { header: Authorization, as: "Bearer ${key}" }
+errors:
+  - { status: 401, is: keyRefused }
+  - { status: 429, is: tooManyRequests }
+  - { status: 500, is: failed }
+terms:
+  resale: ownKeyOnly
+  source: https://www.scrapingbee.com/terms-and-conditions/
+  checked: 2026-12-21
+  note: Runs on the customer's own key. The customer answers for the pages it reads and for the rules of each site.
+checked: 2026-12-21

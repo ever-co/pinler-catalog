@@ -1,0 +1,122 @@
+{
+  "input": {
+    "search": "standing desk",
+    "country": "US",
+    "active": true
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/facebook/adLibrary/search/ads?query=standing+desk&country=US&status=ACTIVE"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24961,
+    "credits_charged": 1,
+    "searchResults": [
+      {
+        "ad_archive_id": "1300000000000001",
+        "is_active": true,
+        "page_id": "100000000000001",
+        "page_name": "Example Corp",
+        "snapshot": {
+          "page_name": "Example Corp",
+          "body": {
+            "text": "Desks that go up in two seconds."
+          },
+          "caption": "example.com",
+          "cta_text": "Shop now",
+          "display_format": "IMAGE",
+          "images": [
+            {
+              "original_image_url": "https://scontent.xx.fbcdn.net/v/example-ad-1.jpg",
+              "resized_image_url": "https://scontent.xx.fbcdn.net/v/example-ad-1-small.jpg"
+            }
+          ],
+          "link_url": "https://example.com/desks",
+          "title": "The new oak desk"
+        },
+        "start_date": 1765497600,
+        "end_date": 1766016000,
+        "publisher_platform": [
+          "FACEBOOK",
+          "INSTAGRAM"
+        ],
+        "url": "https://www.facebook.com/ads/library?id=1300000000000001",
+        "start_date_string": "2025-12-12T00:00:00.000Z",
+        "end_date_string": "2025-12-18T00:00:00.000Z"
+      },
+      {
+        "ad_archive_id": "1300000000000002",
+        "is_active": true,
+        "page_id": "100000000000002",
+        "page_name": "Example Desks",
+        "snapshot": {
+          "page_name": "Example Desks",
+          "body": {
+            "text": "A standing desk for small rooms."
+          },
+          "cta_text": "Learn more",
+          "display_format": "VIDEO",
+          "videos": [
+            {
+              "video_hd_url": "https://video.xx.fbcdn.net/v/example-ad-2.mp4",
+              "video_preview_image_url": "https://scontent.xx.fbcdn.net/v/example-ad-2.jpg"
+            }
+          ],
+          "link_url": "https://example.org/desk",
+          "title": "Small room, big desk"
+        },
+        "start_date": 1765900800,
+        "end_date": 1766016000,
+        "publisher_platform": [
+          "FACEBOOK"
+        ],
+        "url": "https://www.facebook.com/ads/library?id=1300000000000002",
+        "start_date_string": "2025-12-16T16:00:00.000Z",
+        "end_date_string": "2025-12-18T00:00:00.000Z"
+      }
+    ],
+    "searchResultsCount": 2,
+    "cursor": "example-cursor-2"
+  },
+  "job": [
+    {
+      "id": "1300000000000001",
+      "url": "https://www.facebook.com/ads/library?id=1300000000000001",
+      "advertiser": "Example Corp",
+      "title": "The new oak desk",
+      "text": "Desks that go up in two seconds.",
+      "media": [
+        "https://scontent.xx.fbcdn.net/v/example-ad-1.jpg"
+      ],
+      "format": "IMAGE",
+      "landingPage": "https://example.com/desks",
+      "startedAt": "2025-12-12T00:00:00Z",
+      "endedAt": "2025-12-18T00:00:00Z",
+      "active": true,
+      "platforms": [
+        "FACEBOOK",
+        "INSTAGRAM"
+      ]
+    },
+    {
+      "id": "1300000000000002",
+      "url": "https://www.facebook.com/ads/library?id=1300000000000002",
+      "advertiser": "Example Desks",
+      "title": "Small room, big desk",
+      "text": "A standing desk for small rooms.",
+      "media": [
+        "https://video.xx.fbcdn.net/v/example-ad-2.mp4"
+      ],
+      "format": "VIDEO",
+      "landingPage": "https://example.org/desk",
+      "startedAt": "2025-12-16T16:00:00Z",
+      "endedAt": "2025-12-18T00:00:00Z",
+      "active": true,
+      "platforms": [
+        "FACEBOOK"
+      ]
+    }
+  ],
+  "total": 2
+}

@@ -1,0 +1,132 @@
+{
+  "input": {
+    "countries": [
+      "DE",
+      "AT"
+    ],
+    "sizes": [
+      "11-50",
+      "51-200"
+    ],
+    "technologies": [
+      "PostgreSQL"
+    ],
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.companyenrich.com/v2/companies/search",
+    "body": {
+      "filter": {
+        "country": [
+          "DE",
+          "AT"
+        ],
+        "employees": [
+          "11-50",
+          "51-200"
+        ],
+        "technologies": [
+          "PostgreSQL"
+        ]
+      },
+      "pageSize": 2
+    }
+  },
+  "answer": {
+    "items": [
+      {
+        "id": "ce-0001",
+        "name": "Example Corp",
+        "domain": "example.com",
+        "website": "https://www.example.com",
+        "logoUrl": "https://logos.example.com/example.com.png",
+        "description": "Example Corp makes planning software for dental practices.",
+        "type": "private",
+        "foundedYear": 2015,
+        "employees": "51-200",
+        "revenue": "10m-50m",
+        "industry": "Software Development",
+        "industries": [
+          "Software Development"
+        ],
+        "categories": [
+          {
+            "id": "saas",
+            "name": "SaaS"
+          }
+        ],
+        "location": {
+          "country": {
+            "code": "DE",
+            "name": "Germany"
+          },
+          "state": {
+            "id": 11,
+            "name": "Berlin",
+            "code": "DE-BE"
+          },
+          "city": {
+            "id": 2950159,
+            "name": "Berlin"
+          },
+          "address": "Example Street 1, 10115 Berlin, Germany",
+          "postalCode": "10115",
+          "phone": "+1 202 555 0142"
+        },
+        "socials": {
+          "linkedinUrl": "https://www.linkedin.com/company/example"
+        },
+        "updatedAt": "2026-12-01T10:00:00Z"
+      },
+      {
+        "id": "ce-0002",
+        "name": "Sample GmbH",
+        "domain": "sample.example",
+        "website": "https://sample.example",
+        "logoUrl": "https://logos.example.com/sample.example.png",
+        "type": "private",
+        "employees": "11-50",
+        "location": {
+          "country": {
+            "code": "AT",
+            "name": "Austria"
+          }
+        },
+        "socials": {},
+        "updatedAt": "2026-11-20T08:00:00Z"
+      }
+    ],
+    "nextCursor": "cursor-2"
+  },
+  "job": [
+    {
+      "name": "Example Corp",
+      "domain": "example.com",
+      "website": "https://www.example.com",
+      "description": "Example Corp makes planning software for dental practices.",
+      "industry": "Software Development",
+      "employeesRange": "51-200",
+      "revenueRange": "10m-50m",
+      "founded": 2015,
+      "kind": "private",
+      "city": "Berlin",
+      "region": "Berlin",
+      "country": "DE",
+      "phone": "+1 202 555 0142",
+      "linkedin": "https://www.linkedin.com/company/example",
+      "logo": "https://logos.example.com/example.com.png",
+      "id": "ce-0001"
+    },
+    {
+      "name": "Sample GmbH",
+      "domain": "sample.example",
+      "website": "https://sample.example",
+      "employeesRange": "11-50",
+      "kind": "private",
+      "country": "AT",
+      "logo": "https://logos.example.com/sample.example.png",
+      "id": "ce-0002"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "input": {
+    "network": "instagram",
+    "handle": "example.kitchen"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.leewou.com/v1/creators/report",
+    "body": {
+      "platform": "instagram",
+      "username": "example.kitchen"
+    }
+  },
+  "answer": {
+    "platform": "instagram",
+    "id": "c-1",
+    "username": "example.kitchen",
+    "full_name": "Example Kitchen",
+    "url": "https://www.instagram.com/example.kitchen",
+    "location": {
+      "city": "Lisbon",
+      "country": "PT"
+    },
+    "stats": {
+      "followers": 48200,
+      "following": 310,
+      "posts": 620,
+      "avg_likes": 1400,
+      "avg_comments": 52,
+      "avg_views": 9100,
+      "engagement_rate": 0.0312
+    },
+    "topics": [
+      {
+        "tag": "#vegan",
+        "relevance": 0.9,
+        "usage": 0.4
+      },
+      {
+        "tag": "#recipes",
+        "relevance": 0.7,
+        "usage": 0.2
+      }
+    ]
+  },
+  "job": {
+    "handle": "example.kitchen",
+    "name": "Example Kitchen",
+    "url": "https://www.instagram.com/example.kitchen",
+    "followers": 48200,
+    "engagement": 3.12,
+    "averageLikes": 1400,
+    "averageViews": 9100,
+    "averageComments": 52,
+    "posts": 620,
+    "country": "PT",
+    "topics": [
+      "#vegan",
+      "#recipes"
+    ]
+  }
+}

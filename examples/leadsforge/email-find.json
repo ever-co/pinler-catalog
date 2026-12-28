@@ -1,0 +1,25 @@
+{
+  "input": {
+    "firstName": "Jane",
+    "lastName": "Roe",
+    "domain": "example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.leadsforge.ai/public/v1/enrichment/email",
+    "body": {
+      "firstName": "Jane",
+      "lastName": "Roe",
+      "companyDomain": "example.com"
+    }
+  },
+  "answer": {
+    "channel": "email",
+    "email": "jane.roe@example.com",
+    "personID": "p_1",
+    "status": "succeeded"
+  },
+  "job": {
+    "email": "jane.roe@example.com"
+  }
+}

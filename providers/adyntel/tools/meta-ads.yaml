@@ -1,0 +1,72 @@
+kind: tool
+version: 1
+id: adyntel.meta-ads
+does: adlibrary.meta
+title: See the Facebook and Instagram ads of a company
+about: >-
+  Lists the ads a company runs on Facebook, Instagram and the other Meta apps, found by its website, its Facebook page
+  or the page number of the ad library, with text, pictures, landing page, dates and apps. About 30 ads come back per
+  call; by default only ads that run now.
+docs: https://docs.adyntel.com/ad-libraries/meta
+effect: read
+input:
+  type: object
+  anyOf:
+    - required: [ domain ]
+    - required: [ pageUrl ]
+    - required: [ pageId ]
+  properties:
+    domain:
+      type: string
+      format: hostname
+      description: "The company's own domain, without https:// and www."
+      examples: [ example.com ]
+    pageUrl:
+      type: string
+      format: uri
+      description: "Address of the Facebook page, starting with https://"
+      examples: [ https://www.facebook.com/examplecorp ]
+    pageId:
+      type: string
+      description: Number of the Facebook page, as the ad library shows it in view_all_page_id
+      examples: [ "100000000000001" ]
+    country: { type: string, description: Two-letter country code, examples: [ US ] }
+    active: { type: boolean, description: "Only ads that run now; false gives running and stopped ads", default: true }
+request:
+  method: POST
+  path: /facebook
+  body:
+    company_domain: "${input.domain}"
+    facebook_url: "${input.pageUrl}"
+    facebook_page_id: "${input.pageId}"
+    country_code: "${input.country}"
+    active_status: { $from: "input.active == `false` && 'all' || null" }
+answer:
+  form: json
+  emptyStatus: [ 204 ]
+  rows: "results[]"
+  total: number_of_ads
+  job:
+    id: ad_archive_id
+    advertiser: "page_name || snapshot.page_name"
+    title: snapshot.title
+    text: snapshot.body.text
+    media: "[snapshot.cards[].original_image_url, snapshot.images[].original_image_url, snapshot.videos[].video_hd_url][]"
+    format: snapshot.display_format
+    landingPage: snapshot.link_url
+    startedAt: { $from: start_date, $as: date }
+    endedAt: { $from: end_date, $as: date }
+    active: is_active
+    platforms: publisher_platform
+price:
+  per: hit
+  amount: 1
+  unit: credit
+  usd: 0.0088
+  plan: "5,000 credits a month for 44 USD"
+  source: https://www.adyntel.com/
+  checked: 2026-12-20
+  note: One credit for each call that finds ads. A call that finds nothing or fails costs nothing.
+next: { cursor: continuation_token, into: body.continuation_token }
+example: examples/adyntel/meta-ads.json
+checked: 2026-12-20

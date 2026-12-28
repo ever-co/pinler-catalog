@@ -1,0 +1,53 @@
+{
+  "input": {
+    "email": "jane.roe@example.com",
+    "firstName": "Jane",
+    "lastName": "Roe",
+    "company": "Example Corp"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.hubapi.com/crm/objects/2026-09/contacts/batch/upsert",
+    "body": {
+      "inputs": [
+        {
+          "idProperty": "email",
+          "id": "jane.roe@example.com",
+          "properties": {
+            "email": "jane.roe@example.com",
+            "firstname": "Jane",
+            "lastname": "Roe",
+            "company": "Example Corp"
+          }
+        }
+      ]
+    }
+  },
+  "answer": {
+    "status": "COMPLETE",
+    "results": [
+      {
+        "id": "100451",
+        "properties": {
+          "company": "Example Corp",
+          "createdate": "2026-12-20T09:00:00.000Z",
+          "email": "jane.roe@example.com",
+          "firstname": "Jane",
+          "hs_object_id": "100451",
+          "lastmodifieddate": "2026-12-20T09:00:00.000Z",
+          "lastname": "Roe"
+        },
+        "createdAt": "2026-12-20T09:00:00.000Z",
+        "updatedAt": "2026-12-20T09:00:00.000Z",
+        "archived": false,
+        "new": true
+      }
+    ],
+    "startedAt": "2026-12-20T09:00:00.000Z",
+    "completedAt": "2026-12-20T09:00:00.120Z"
+  },
+  "job": {
+    "id": "100451",
+    "state": "created"
+  }
+}

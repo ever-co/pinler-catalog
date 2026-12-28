@@ -1,0 +1,38 @@
+{
+  "input": {
+    "handle": "examplecorp"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/tiktok/user/audience?handle=examplecorp"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24974,
+    "credits_charged": 26,
+    "audienceLocations": [
+      {
+        "country": "United States",
+        "countryCode": "US",
+        "count": 120,
+        "percentage": "40.00%"
+      },
+      {
+        "country": "Canada",
+        "countryCode": "CA",
+        "count": 45,
+        "percentage": "15.00%"
+      }
+    ]
+  },
+  "job": [
+    {
+      "group": "United States",
+      "count": 120
+    },
+    {
+      "group": "Canada",
+      "count": 45
+    }
+  ]
+}

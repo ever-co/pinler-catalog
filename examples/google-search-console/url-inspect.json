@@ -1,0 +1,44 @@
+{
+  "input": {
+    "site": "sc-domain:example.com",
+    "url": "https://example.com/pricing"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",
+    "body": {
+      "inspectionUrl": "https://example.com/pricing",
+      "siteUrl": "sc-domain:example.com"
+    }
+  },
+  "answer": {
+    "inspectionResult": {
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:example.com&id=example",
+      "indexStatusResult": {
+        "verdict": "PASS",
+        "coverageState": "Submitted and indexed",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "lastCrawlTime": "2026-12-14T08:12:05Z",
+        "pageFetchState": "SUCCESSFUL",
+        "googleCanonical": "https://example.com/pricing",
+        "userCanonical": "https://example.com/pricing",
+        "sitemap": [
+          "https://example.com/sitemap.xml"
+        ],
+        "crawledAs": "MOBILE"
+      },
+      "mobileUsabilityResult": {
+        "verdict": "PASS"
+      }
+    }
+  },
+  "job": {
+    "indexed": true,
+    "state": "PASS",
+    "reason": "Submitted and indexed",
+    "crawledAt": "2026-12-14T08:12:05Z",
+    "canonical": "https://example.com/pricing",
+    "mobile": "PASS"
+  }
+}

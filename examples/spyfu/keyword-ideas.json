@@ -1,0 +1,90 @@
+{
+  "input": {
+    "query": "standing desk",
+    "country": "US",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.spyfu.com/apis/keyword_api/v2/related/getRelatedKeywords?query=standing+desk&countryCode=US&sortBy=SearchVolume&sortOrder=Descending&pageSize=2"
+  },
+  "answer": {
+    "resultCount": 2,
+    "totalMatchingResults": 1840,
+    "results": [
+      {
+        "keyword": "electric standing desk",
+        "searchVolume": 9900,
+        "liveSearchVolume": 10400,
+        "rankingDifficulty": 49,
+        "totalMonthlyClicks": 7100,
+        "percentMobileSearches": 0.52,
+        "percentDesktopSearches": 0.48,
+        "percentSearchesNotClicked": 0.27,
+        "percentPaidClicks": 0.14,
+        "percentOrganicClicks": 0.59,
+        "broadCostPerClick": 2.2,
+        "phraseCostPerClick": 2.05,
+        "exactCostPerClick": 1.9,
+        "broadMonthlyClicks": 990,
+        "phraseMonthlyClicks": 700,
+        "exactMonthlyClicks": 480,
+        "broadMonthlyCost": 2180,
+        "phraseMonthlyCost": 1435,
+        "exactMonthlyCost": 910,
+        "paidCompetitors": 19,
+        "distinctCompetitors": [
+          "example.com"
+        ],
+        "rankingHomepages": 0,
+        "serpFeaturesCsv": "shopping",
+        "serpFirstResult": "example.com",
+        "isQuestion": false,
+        "isNotSafeForWork": false
+      },
+      {
+        "keyword": "standing desk converter",
+        "searchVolume": 8100,
+        "liveSearchVolume": 7800,
+        "rankingDifficulty": 45,
+        "totalMonthlyClicks": 5900,
+        "percentMobileSearches": 0.49,
+        "percentDesktopSearches": 0.51,
+        "percentSearchesNotClicked": 0.3,
+        "percentPaidClicks": 0.13,
+        "percentOrganicClicks": 0.57,
+        "broadCostPerClick": 1.4,
+        "phraseCostPerClick": 1.3,
+        "exactCostPerClick": 1.22,
+        "broadMonthlyClicks": 760,
+        "phraseMonthlyClicks": 540,
+        "exactMonthlyClicks": 370,
+        "broadMonthlyCost": 1060,
+        "phraseMonthlyCost": 700,
+        "exactMonthlyCost": 450,
+        "paidCompetitors": 14,
+        "distinctCompetitors": [
+          "example.org"
+        ],
+        "rankingHomepages": 0,
+        "serpFeaturesCsv": "shopping,video",
+        "serpFirstResult": "example.org",
+        "isQuestion": false,
+        "isNotSafeForWork": false
+      }
+    ]
+  },
+  "job": [
+    {
+      "query": "electric standing desk",
+      "volume": 9900,
+      "difficulty": 49
+    },
+    {
+      "query": "standing desk converter",
+      "volume": 8100,
+      "difficulty": 45
+    }
+  ],
+  "total": 1840
+}

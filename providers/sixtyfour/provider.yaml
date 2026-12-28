@@ -1,0 +1,32 @@
+kind: provider
+version: 1
+id: sixtyfour
+title: Sixtyfour AI
+about: Research agents for people and companies, with work address finding and address checks, paid in credits.
+home: https://www.sixtyfour.ai
+docs: https://docs.sixtyfour.ai/introduction
+openapi: https://api.sixtyfour.ai/openapi.json
+areas: [people, contacts, companies]
+origin: https://api.sixtyfour.ai
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Made in the API keys settings of the Sixtyfour app" }
+  send: { header: x-api-key, as: "${key}" }
+# Failed calls answer { detail, code, correlation_id }.
+errors:
+  - { status: 401, is: keyRefused, say: detail }
+  - { status: 402, is: outOfCredit, say: detail }
+  - { status: 403, is: keyRefused, say: detail }
+  - { status: [400, 422], is: inputRefused, say: detail }
+  - { status: 429, is: tooManyRequests, say: detail }
+  - { status: 503, is: busy, say: detail }
+  - { status: 500, is: failed, say: detail }
+pace: { perMinute: 60, note: "60 a minute for the balance, 120 a minute for address checks; other endpoints have their own budgets." }
+terms:
+  resale: allowed
+  source: https://www.sixtyfour.ai/legal/terms-of-service
+  checked: 2026-12-21
+  note: "Showing results to our own customers inside our product is named as allowed."
+probe: { tool: sixtyfour.account-read }
+checked: 2026-12-21

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:findaikit",
+  "kind": "directory",
+  "name": "FindAIKit",
+  "url": "https://findaikit.com/submit-tool",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://findaikit.com/submit-tool",
+    "fields": [
+      {
+        "name": "name",
+        "max": 80
+      },
+      {
+        "name": "description",
+        "max": 2000
+      }
+    ]
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free.",
+      "The directory is for AI tools. Say what the product does with AI.",
+      "The form takes a name up to 80 characters and a description up to 2,000."
+    ]
+  },
+  "cost": "free",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    }
+  ],
+  "backlink": {
+    "required": "no"
+  },
+  "verifiedAt": "2026-12-20"
+}

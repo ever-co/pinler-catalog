@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "platform:qiklaunch",
+  "kind": "launch-platform",
+  "name": "QikLaunch",
+  "url": "https://www.qiklaunch.com/submit",
+  "topics": [
+    "product launch",
+    "startups"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "mobile-app",
+    "desktop-app",
+    "ai-agent",
+    "developer-tool",
+    "api"
+  ],
+  "method": "agent-api",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.qiklaunch.com/submit"
+  },
+  "agents": [
+    {
+      "kind": "mcp",
+      "docs": "https://www.qiklaunch.com/mcp-server",
+      "auth": "token"
+    }
+  ],
+  "signIn": {
+    "required": true
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Sign in first. The form opens after that.",
+      "Price: free with their badge, or $11.",
+      "Decide first whether you want their badge or a link to them on your site. The free route needs it, and taking it down can end the entry.",
+      "Their link to your site is followed while the badge stays.",
+      "An agent can send a launch over MCP with a token from the account.",
+      "The route for agents is described at https://www.qiklaunch.com/mcp-server"
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free with their badge",
+      "price": 0
+    },
+    {
+      "name": "$11",
+      "price": 11,
+      "currency": "USD"
+    }
+  ],
+  "linkKind": "followed-if",
+  "backlink": {
+    "required": "free-route",
+    "kind": "either"
+  },
+  "verifiedAt": "2026-12-20"
+}

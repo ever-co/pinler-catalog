@@ -1,0 +1,145 @@
+{
+  "input": {
+    "industries": [
+      "Software Development"
+    ],
+    "employeesMin": 50,
+    "employeesMax": 200
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.prospeo.io/search-company",
+    "body": {
+      "page": 1,
+      "filters": {
+        "company_industry": {
+          "include": [
+            "Software Development"
+          ]
+        },
+        "company_headcount_custom": {
+          "min": 50,
+          "max": 200
+        }
+      }
+    }
+  },
+  "answer": {
+    "error": false,
+    "free": false,
+    "results": [
+      {
+        "company": {
+          "company_id": "cccc0000000000000000001",
+          "name": "Example Corp",
+          "website": "https://example.com",
+          "domain": "example.com",
+          "description": "Example Corp makes software that plans shifts for small shops.",
+          "type": "Private",
+          "industry": "Software Development",
+          "employee_count": 120,
+          "employee_range": "51-200",
+          "location": {
+            "country": "Germany",
+            "country_code": "DE",
+            "state": "Berlin",
+            "city": "Berlin",
+            "raw_address": null
+          },
+          "linkedin_url": "https://www.linkedin.com/company/example",
+          "phone_hq": {
+            "phone_hq": "+12025550100",
+            "phone_hq_national": "(202) 555-0100",
+            "phone_hq_international": "+12025550100",
+            "phone_hq_country": "United States",
+            "phone_hq_country_code": "US"
+          },
+          "founded": 2015,
+          "revenue_range_printed": "10M",
+          "logo_url": "https://example.com/logo.png",
+          "technology": {
+            "count": 1,
+            "technology_names": [
+              "Example CMS"
+            ],
+            "technology_list": [
+              {
+                "name": "Example CMS",
+                "category": "CMS"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "company": {
+          "company_id": "cccc0000000000000000003",
+          "name": "Example Labs",
+          "website": "https://example.org",
+          "domain": "example.org",
+          "description": null,
+          "type": "Private",
+          "industry": "Software Development",
+          "employee_count": 60,
+          "employee_range": "51-200",
+          "location": {
+            "country": "France",
+            "country_code": "FR",
+            "state": null,
+            "city": "Paris",
+            "raw_address": null
+          },
+          "linkedin_url": null,
+          "phone_hq": null,
+          "founded": null,
+          "revenue_range_printed": null,
+          "logo_url": null,
+          "technology": null
+        }
+      }
+    ],
+    "pagination": {
+      "current_page": 1,
+      "per_page": 25,
+      "total_page": 4,
+      "total_count": 87
+    }
+  },
+  "job": [
+    {
+      "name": "Example Corp",
+      "domain": "example.com",
+      "website": "https://example.com",
+      "description": "Example Corp makes software that plans shifts for small shops.",
+      "industry": "Software Development",
+      "employees": 120,
+      "employeesRange": "51-200",
+      "revenueRange": "10M",
+      "founded": 2015,
+      "kind": "Private",
+      "city": "Berlin",
+      "region": "Berlin",
+      "country": "DE",
+      "phone": "+12025550100",
+      "linkedin": "https://www.linkedin.com/company/example",
+      "logo": "https://example.com/logo.png",
+      "technologies": [
+        "Example CMS"
+      ],
+      "id": "cccc0000000000000000001"
+    },
+    {
+      "name": "Example Labs",
+      "domain": "example.org",
+      "website": "https://example.org",
+      "industry": "Software Development",
+      "employees": 60,
+      "employeesRange": "51-200",
+      "kind": "Private",
+      "city": "Paris",
+      "country": "FR",
+      "id": "cccc0000000000000000003"
+    }
+  ],
+  "total": 87
+}

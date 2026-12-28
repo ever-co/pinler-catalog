@@ -1,0 +1,27 @@
+kind: tool
+version: 1
+id: search1api.site-map
+does: site.map
+title: List the pages of a site
+about: Reads the site maps a site declares, through its robots file and the usual places, and lists the page addresses in them.
+docs: https://s1.dev/docs
+effect: read
+input:
+  type: object
+  required: [domain]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+request:
+  method: POST
+  path: /sitemap
+  atMost: 2m
+  body:
+    url: "https://${input.domain}"
+answer:
+  form: json
+  rows: links
+  job:
+    url: "@"
+price: { per: call, amount: 1, unit: credit, usd: 0.00076, plan: "Basic, 25,000 credits a month for 19 USD", source: https://s1.dev/pricing, checked: 2026-12-21 }
+example: examples/search1api/site-map.json
+checked: 2026-12-21

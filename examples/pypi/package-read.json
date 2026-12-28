@@ -1,0 +1,51 @@
+{
+  "input": {
+    "registry": "pypi",
+    "package": "example-package"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://pypi.org/pypi/example-package/json"
+  },
+  "answer": {
+    "info": {
+      "author": "",
+      "author_email": "Jane Roe <jane.roe@example.com>",
+      "license": null,
+      "license_expression": "MIT",
+      "name": "example-package",
+      "package_url": "https://pypi.org/project/example-package/",
+      "project_url": "https://pypi.org/project/example-package/",
+      "project_urls": {
+        "Homepage": "https://example.com",
+        "Source": "https://git.example.com/example-package"
+      },
+      "requires_python": ">=3.10",
+      "summary": "Tools to read example files",
+      "version": "2.1.0",
+      "yanked": false
+    },
+    "last_serial": 1000001,
+    "urls": [
+      {
+        "filename": "example_package-2.1.0-py3-none-any.whl",
+        "packagetype": "bdist_wheel",
+        "size": 3795,
+        "upload_time": "2026-12-01T10:00:00",
+        "upload_time_iso_8601": "2026-12-01T10:00:00.000000Z",
+        "url": "https://files.example.org/example_package-2.1.0-py3-none-any.whl",
+        "yanked": false
+      }
+    ],
+    "vulnerabilities": []
+  },
+  "job": {
+    "name": "example-package",
+    "version": "2.1.0",
+    "description": "Tools to read example files",
+    "url": "https://pypi.org/project/example-package/",
+    "repository": "https://git.example.com/example-package",
+    "license": "MIT",
+    "updatedAt": "2026-12-01T10:00:00.000000Z"
+  }
+}

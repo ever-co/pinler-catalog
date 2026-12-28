@@ -1,0 +1,44 @@
+kind: tool
+version: 1
+id: contextdev.company-profile
+does: company.profile
+title: Describe a company from its domain or name
+about: Tells what a company does from its domain or its name, with industry, headcount, place, contact phone and address, logo and LinkedIn page.
+docs: https://docs.context.dev/api-reference/brand-intelligence/brand
+effect: read
+input:
+  type: object
+  anyOf:
+    - required: [domain]
+    - required: [company]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+    company: { type: string, description: "Name of the company, used when no domain is given", examples: [Example Corp] }
+request:
+  method: POST
+  path: /brand
+  atMost: 1m
+  body:
+    type: { $from: "input.domain && 'by_domain' || 'by_name'" }
+    domain: "${input.domain}"
+    name: { $from: "input.domain == null && input.company || null" }
+answer:
+  form: json
+  empty: "brand == null || brand.name == null"
+  job:
+    name: brand.name
+    domain: brand.domain
+    website: "brand.domain && join('', ['https://', brand.domain]) || null"
+    description: brand.description
+    industry: brand.industries[0].industry
+    employees: brand.employees.count
+    city: brand.address.city
+    region: brand.address.region
+    country: brand.address.country_code
+    phone: brand.phone
+    email: brand.email
+    linkedin: brand.socials.linkedin
+    logo: brand.logo.light.url || brand.logo.dark.url
+price: { per: call, amount: 10, unit: credit, usd: 0.02, plan: "Pay as you go, 2 USD for 1,000 credits", actualHeader: X-Credits-Used, source: https://docs.context.dev/account/credits, checked: 2026-12-20, note: "Ten credits a company; a company that is not found costs nothing. Dollars from context.dev/pricing." }
+example: examples/contextdev/company-profile.json
+checked: 2026-12-20

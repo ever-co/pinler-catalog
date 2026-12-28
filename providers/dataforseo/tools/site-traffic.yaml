@@ -1,0 +1,51 @@
+kind: tool
+version: 1
+id: dataforseo.site-traffic
+does: site.traffic
+title: Estimate the Google search visits of a site
+about: "Estimates how many visits a site gets each month from unpaid and paid Google results, for how many queries, and what those visits would cost as ads."
+docs: https://docs.dataforseo.com/v3/dataforseo_labs/google/domain_rank_overview/live/
+effect: read
+input:
+  type: object
+  required: [ domain ]
+  properties:
+    domain: { type: string, format: hostname, examples: [ example.com ] }
+    country:
+      type: string
+      description: "Two-letter country code; without one, all countries are added up"
+      examples: [ US ]
+request:
+  method: POST
+  path: /dataforseo_labs/google/domain_rank_overview/live
+  body:
+    - target: { $from: input.domain, $as: domain }
+      location_code: { $from: input.country, $words: countries }
+answer:
+  form: json
+  empty: "!(tasks[0].result[0].items)"
+  job:
+    domain: "tasks[0].result[0].target"
+    organicVisits: "sum(tasks[0].result[0].items[].metrics.organic.etv)"
+    paidVisits: "sum(tasks[0].result[0].items[].metrics.paid.etv)"
+    keywords: "sum(tasks[0].result[0].items[].metrics.organic.count)"
+    visitsUsd: "sum(tasks[0].result[0].items[].metrics.organic.estimated_paid_traffic_cost)"
+price:
+  - per: call
+    amount: 0.012
+    unit: USD
+    usd: 0.012
+    plan: "Pay as you go from a balance, first payment at least 50 USD"
+    note: "Each task costs this much, and each row it gives costs a little more."
+    source: https://dataforseo.com/pricing/dataforseo-labs/dataforseo-google-api
+    checked: 2026-12-20
+  - per: row
+    amount: 0.00012
+    unit: USD
+    usd: 0.00012
+    source: https://dataforseo.com/pricing/dataforseo-labs/dataforseo-google-api
+    checked: 2026-12-20
+    most: "input.country && `1` || `100`"
+    note: "One row for each country the site is found in, at most 100."
+example: examples/dataforseo/site-traffic.json
+checked: 2026-12-20

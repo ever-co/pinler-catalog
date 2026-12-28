@@ -1,0 +1,54 @@
+kind: tool
+version: 1
+id: leadmagic.place-find
+does: place.find
+title: List businesses in an area
+about: Lists local businesses of a kind in a country, town or around a point, 25 to a page, with address, phone, website and state. An address on the listing is given only when it sits on the business's own domain; others are not read. One credit for each page, even an empty one.
+docs: https://leadmagic.io/docs/api-reference/local-leads-search
+effect: read
+input:
+  type: object
+  required: [query]
+  anyOf:
+    - required: [country]
+    - required: [latitude, longitude]
+  properties:
+    query: { type: string, description: "Part of the category name, such as dentist", examples: [dentist] }
+    location: { type: string, description: A city name; needs the country, examples: [Valencia] }
+    country: { type: string, description: Two-letter country code, examples: [ES] }
+    latitude: { type: number, minimum: -90, maximum: 90 }
+    longitude: { type: number, minimum: -180, maximum: 180 }
+    radiusKm: { type: number, minimum: 0.001, maximum: 500 }
+request:
+  method: POST
+  path: /v3/local-leads/search
+  body:
+    category: "${input.query}"
+    city: "${input.location}"
+    country: "${input.country}"
+    lat: "${input.latitude}"
+    lon: "${input.longitude}"
+    radius_m: { $from: input.radiusKm, $times: 1000, $as: integer }
+answer:
+  form: json
+  rows: leads
+  total: total
+  job:
+    name: name
+    address: street
+    city: city
+    region: region
+    postcode: postal_code
+    country: country
+    phone: phone
+    website: website
+    category: category
+    latitude: lat
+    longitude: lon
+    email: "website_domain && email_domain == website_domain && email || `null`"
+    status: operating_status
+    id: id
+next: { cursor: next_cursor, into: body.cursor }
+price: { per: call, amount: 1, unit: credit, usd: 0.0198, plan: "Essential, 5,000 credits a month for 99 USD", source: https://leadmagic.io/docs/v1/credits, checked: 2026-12-20, note: "One credit for a page of up to 25 businesses. A page read again within 30 minutes is free, and the Professional and Ultimate plans include it." }
+example: examples/leadmagic/place-find.json
+checked: 2026-12-20

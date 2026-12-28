@@ -1,0 +1,48 @@
+kind: tool
+version: 1
+id: se-ranking.anchors
+does: link.texts
+title: List the link texts pointing to a site or page
+about: >-
+  Lists the texts of the live links to a site or page, the most used first, with how many links and linking sites use
+  each text.
+docs: https://seranking.com/api/data/backlinks/
+effect: read
+input:
+  type: object
+  required: [ target ]
+  properties:
+    target: { type: string, description: "A domain, a host or a page address", examples: [ example.com ] }
+    scope:
+      type: string
+      enum: [ domain, host, url ]
+      default: host
+      description: "domain with its subdomains, this host only, or this one page"
+    limit: { type: integer, minimum: 1, maximum: 10000, default: 50 }
+request:
+  method: GET
+  path: /v1/backlinks/anchors
+  query:
+    target: "${input.target}"
+    mode: "${input.scope}"
+    order_by: backlinks
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: anchors
+  job:
+    text: anchor
+    links: backlinks
+    linkingSites: refdomains
+price:
+  per: row
+  amount: 1
+  unit: credit
+  usd: 0.000179
+  most: input.limit
+  plan: "12 million credits a year for 2,148 USD"
+  source: https://seranking.com/api/data/getting-started/
+  checked: 2026-12-21
+  note: "1 credit for each text given. A 14-day trial gives 100,000 credits."
+example: examples/se-ranking/anchors.json
+checked: 2026-12-21

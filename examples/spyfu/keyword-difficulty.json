@@ -1,0 +1,55 @@
+{
+  "input": {
+    "queries": [
+      "heat pump"
+    ],
+    "country": "GB"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.spyfu.com/apis/keyword_api/v2/related/getKeywordInformation?keywords=heat+pump&countryCode=UK"
+  },
+  "answer": {
+    "resultCount": 1,
+    "totalMatchingResults": 1,
+    "results": [
+      {
+        "keyword": "heat pump",
+        "searchVolume": 49500,
+        "liveSearchVolume": 52000,
+        "rankingDifficulty": 73,
+        "totalMonthlyClicks": 30100,
+        "percentMobileSearches": 0.58,
+        "percentDesktopSearches": 0.42,
+        "percentSearchesNotClicked": 0.35,
+        "percentPaidClicks": 0.09,
+        "percentOrganicClicks": 0.56,
+        "broadCostPerClick": 2.35,
+        "phraseCostPerClick": 2.1,
+        "exactCostPerClick": 1.95,
+        "broadMonthlyClicks": 2700,
+        "phraseMonthlyClicks": 1900,
+        "exactMonthlyClicks": 1300,
+        "broadMonthlyCost": 6350,
+        "phraseMonthlyCost": 3990,
+        "exactMonthlyCost": 2540,
+        "paidCompetitors": 21,
+        "distinctCompetitors": [
+          "example.co.uk"
+        ],
+        "rankingHomepages": 1,
+        "serpFeaturesCsv": "people_also_ask,local_pack",
+        "serpFirstResult": "example.co.uk",
+        "isQuestion": false,
+        "isNotSafeForWork": false
+      }
+    ]
+  },
+  "job": [
+    {
+      "query": "heat pump",
+      "difficulty": 73,
+      "volume": 49500
+    }
+  ]
+}

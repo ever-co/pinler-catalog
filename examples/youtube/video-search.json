@@ -1,0 +1,104 @@
+{
+  "input": {
+    "query": "standing desk review",
+    "sort": "newest"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://youtube.googleapis.com/youtube/v3/search?part=snippet&type=video&q=standing+desk+review&order=date&maxResults=25"
+  },
+  "answer": {
+    "kind": "youtube#searchListResponse",
+    "etag": "example-etag-3",
+    "nextPageToken": "CAIQAA",
+    "regionCode": "US",
+    "pageInfo": {
+      "totalResults": 1000,
+      "resultsPerPage": 2
+    },
+    "items": [
+      {
+        "kind": "youtube#searchResult",
+        "etag": "example-etag-4",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "EXAMPLEv021"
+        },
+        "snippet": {
+          "publishedAt": "2026-12-18T10:00:00Z",
+          "channelId": "UCexample000000000000003",
+          "title": "Standing desk review after one year",
+          "description": "What held up and what did not after a year of daily use.",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/EXAMPLEv021/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/EXAMPLEv021/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "Desk Reviews Example",
+          "liveBroadcastContent": "none"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "example-etag-5",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "EXAMPLEv001"
+        },
+        "snippet": {
+          "publishedAt": "2026-12-15T10:00:00Z",
+          "channelId": "UCexample000000000000001",
+          "title": "Our new standing desk in two minutes",
+          "description": "How the desk goes up and down, and what it is made of.",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/EXAMPLEv001/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/EXAMPLEv001/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "Example Corp",
+          "liveBroadcastContent": "none"
+        }
+      }
+    ]
+  },
+  "job": [
+    {
+      "url": "https://www.youtube.com/watch?v=EXAMPLEv021",
+      "title": "Standing desk review after one year",
+      "text": "What held up and what did not after a year of daily use.",
+      "author": "Desk Reviews Example",
+      "postedAt": "2026-12-18T10:00:00Z",
+      "media": [
+        "https://i.ytimg.com/vi/EXAMPLEv021/hqdefault.jpg"
+      ],
+      "kind": "video",
+      "id": "EXAMPLEv021"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=EXAMPLEv001",
+      "title": "Our new standing desk in two minutes",
+      "text": "How the desk goes up and down, and what it is made of.",
+      "author": "Example Corp",
+      "postedAt": "2026-12-15T10:00:00Z",
+      "media": [
+        "https://i.ytimg.com/vi/EXAMPLEv001/hqdefault.jpg"
+      ],
+      "kind": "video",
+      "id": "EXAMPLEv001"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+kind: tool
+version: 1
+id: prospeo.company-profile
+does: company.profile
+title: Tell what a company is and does
+about: Gives the facts of one company from its domain or name, such as industry, size, revenue range, main phone and the software it uses. One credit when the company is found.
+docs: https://prospeo.io/api-docs/enrich-company
+effect: read
+input:
+  type: object
+  anyOf: [{ required: [domain] }, { required: [company] }]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+    company: { type: string, description: Name of the company, examples: [Example Corp] }
+request:
+  method: POST
+  path: /enrich-company
+  body:
+    data:
+      company_website: "${input.domain}"
+      company_name: "${input.company}"
+answer:
+  form: json
+  job:
+    name: company.name
+    domain: company.domain
+    website: company.website
+    description: company.description
+    industry: company.industry
+    employees: company.employee_count
+    employeesRange: company.employee_range
+    revenueRange: company.revenue_range_printed
+    founded: company.founded
+    kind: company.type
+    city: company.location.city
+    region: company.location.state
+    country: company.location.country_code
+    phone: company.phone_hq.phone_hq
+    linkedin: company.linkedin_url
+    logo: company.logo_url
+    technologies: company.technology.technology_names
+    id: company.company_id
+price: { per: hit, amount: 1, unit: credit, usd: 0.0245, plan: "Starter, 2,000 credits a month for 49 USD", source: https://prospeo.io/api-docs/enrich-company, checked: 2026-12-20, note: "The same company again within 90 days is free. Dollars from prospeo.io/pricing." }
+example: examples/prospeo/company-profile.json
+checked: 2026-12-20

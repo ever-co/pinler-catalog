@@ -1,0 +1,50 @@
+{
+  "input": {
+    "question": "What is the best CRM for a small team?",
+    "language": "en"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.cloro.dev/v1/monitor/aimode",
+    "body": {
+      "prompt": "What is the best CRM for a small team?",
+      "country": "US",
+      "hl": "en"
+    }
+  },
+  "answer": {
+    "success": true,
+    "result": {
+      "text": "Popular choices for small teams include Example CRM and Sample Desk.",
+      "sources": [
+        {
+          "position": 1,
+          "url": "https://blog.example.com/crm-for-small-teams",
+          "label": "CRM for small teams",
+          "description": "A comparison of simple CRM tools."
+        },
+        {
+          "position": 2,
+          "url": "https://www.example.org/reviews/sample-desk",
+          "label": "Sample Desk review",
+          "description": "Hands-on notes after one month."
+        }
+      ]
+    }
+  },
+  "job": {
+    "answer": "Popular choices for small teams include Example CRM and Sample Desk.",
+    "sources": [
+      {
+        "url": "https://blog.example.com/crm-for-small-teams",
+        "title": "CRM for small teams",
+        "text": "A comparison of simple CRM tools."
+      },
+      {
+        "url": "https://www.example.org/reviews/sample-desk",
+        "title": "Sample Desk review",
+        "text": "Hands-on notes after one month."
+      }
+    ]
+  }
+}

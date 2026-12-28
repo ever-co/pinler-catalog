@@ -1,0 +1,81 @@
+{
+  "input": {
+    "company": "Example",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.company-information.service.gov.uk/search/companies?q=Example&items_per_page=2"
+  },
+  "answer": {
+    "kind": "search#companies",
+    "items_per_page": 2,
+    "start_index": 0,
+    "total_results": 14,
+    "items": [
+      {
+        "kind": "searchresults#company",
+        "title": "EXAMPLE CORP LIMITED",
+        "company_number": "01234567",
+        "company_status": "active",
+        "company_type": "ltd",
+        "date_of_creation": "2015-03-02",
+        "address_snippet": "1 Example Street, Leeds, LS1 1AA",
+        "address": {
+          "address_line_1": "1 Example Street",
+          "locality": "Leeds",
+          "postal_code": "LS1 1AA",
+          "country": "England"
+        },
+        "description": "01234567 - Incorporated on  2 March 2015",
+        "links": {
+          "self": "/company/01234567"
+        }
+      },
+      {
+        "kind": "searchresults#company",
+        "title": "EXAMPLE TRADING LTD",
+        "company_number": "07654321",
+        "company_status": "dissolved",
+        "company_type": "ltd",
+        "date_of_creation": "2011-06-14",
+        "date_of_cessation": "2019-01-08",
+        "address_snippet": "2 Sample Road, Bristol, BS1 2BB",
+        "address": {
+          "address_line_1": "2 Sample Road",
+          "locality": "Bristol",
+          "postal_code": "BS1 2BB"
+        },
+        "links": {
+          "self": "/company/07654321"
+        }
+      }
+    ]
+  },
+  "job": [
+    {
+      "name": "EXAMPLE CORP LIMITED",
+      "number": "01234567",
+      "status": "active",
+      "kind": "ltd",
+      "address": "1 Example Street, Leeds, LS1 1AA",
+      "city": "Leeds",
+      "postcode": "LS1 1AA",
+      "country": "GB",
+      "registeredAt": "2015-03-02"
+    },
+    {
+      "name": "EXAMPLE TRADING LTD",
+      "number": "07654321",
+      "status": "dissolved",
+      "kind": "ltd",
+      "address": "2 Sample Road, Bristol, BS1 2BB",
+      "city": "Bristol",
+      "postcode": "BS1 2BB",
+      "country": "GB",
+      "registeredAt": "2011-06-14",
+      "closedAt": "2019-01-08"
+    }
+  ],
+  "total": 14
+}

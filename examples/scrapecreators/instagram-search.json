@@ -1,0 +1,78 @@
+{
+  "input": {
+    "query": "standing desk"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v2/instagram/reels/search?query=standing+desk"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24982,
+    "credits_charged": 1,
+    "reels": [
+      {
+        "id": "3700000000000000021",
+        "shortcode": "EXAMPLE0021",
+        "url": "https://www.instagram.com/reel/EXAMPLE0021/",
+        "caption": "Is a standing desk worth it?",
+        "display_url": "https://scontent.cdninstagram.com/v/example-reel-21.jpg",
+        "is_video": true,
+        "owner": {
+          "id": "1000000003",
+          "username": "deskreviews.example",
+          "full_name": "Desk Reviews Example",
+          "follower_count": 830
+        },
+        "taken_at": "2026-12-15T10:00:00.000Z",
+        "like_count": 230,
+        "comment_count": 12
+      },
+      {
+        "id": "3700000000000000001",
+        "shortcode": "EXAMPLE0001",
+        "url": "https://www.instagram.com/reel/EXAMPLE0001/",
+        "caption": "Our new standing desk, now in oak",
+        "display_url": "https://scontent.cdninstagram.com/v/example-post-1.jpg",
+        "is_video": true,
+        "owner": {
+          "id": "1000000001",
+          "username": "examplecorp",
+          "full_name": "Example Corp",
+          "follower_count": 8400
+        },
+        "taken_at": "2026-12-15T12:00:00.000Z",
+        "like_count": 310,
+        "comment_count": 14
+      }
+    ]
+  },
+  "job": [
+    {
+      "url": "https://www.instagram.com/reel/EXAMPLE0021/",
+      "text": "Is a standing desk worth it?",
+      "author": "deskreviews.example",
+      "postedAt": "2026-12-15T10:00:00Z",
+      "likes": 230,
+      "comments": 12,
+      "media": [
+        "https://scontent.cdninstagram.com/v/example-reel-21.jpg"
+      ],
+      "kind": "reel",
+      "id": "3700000000000000021"
+    },
+    {
+      "url": "https://www.instagram.com/reel/EXAMPLE0001/",
+      "text": "Our new standing desk, now in oak",
+      "author": "examplecorp",
+      "postedAt": "2026-12-15T12:00:00Z",
+      "likes": 310,
+      "comments": 14,
+      "media": [
+        "https://scontent.cdninstagram.com/v/example-post-1.jpg"
+      ],
+      "kind": "reel",
+      "id": "3700000000000000001"
+    }
+  ]
+}

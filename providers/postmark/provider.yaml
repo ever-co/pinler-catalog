@@ -1,0 +1,26 @@
+kind: provider
+version: 1
+id: postmark
+title: Postmark
+about: A service that sends email from a sender address the customer has confirmed. Pinler uses it to send messages the person has written or approved, from the customer's own server at Postmark.
+home: https://postmarkapp.com
+docs: https://postmarkapp.com/developer
+areas: [outreach]
+origin: https://api.postmarkapp.com
+access:
+  way: key
+  fields:
+    - { id: key, label: Server API token, secret: true, help: "On the API Tokens tab of a server in the Postmark account" }
+  send: { header: X-Postmark-Server-Token, as: "${key}" }
+headers: { Accept: application/json }
+# A refused message answers with ErrorCode and Message.
+errors:
+  - { status: [406, 422], is: inputRefused, say: Message }
+terms:
+  resale: ownKeyOnly
+  source: https://postmarkapp.com/terms-of-service
+  checked: 2026-12-21
+  note: >-
+    Runs only on the customer's own account and confirmed sender, so nothing is passed on. The customer answers for having
+    the right to write to each address.
+checked: 2026-12-21

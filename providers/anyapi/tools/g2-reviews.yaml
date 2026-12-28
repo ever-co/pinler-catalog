@@ -1,0 +1,46 @@
+kind: tool
+version: 1
+id: anyapi.g2-reviews
+does: review.list
+title: Collect the G2 reviews of a software product
+about: Collects fifty to a hundred G2 reviews of one software product, newest, best or worst first, with stars, title, what the reviewer liked and disliked, date and helpful votes.
+docs: https://getanyapi.com/api/g2/reviews
+effect: read
+input:
+  type: object
+  required: [site, business]
+  properties:
+    site: { type: string, enum: [g2], default: g2 }
+    business:
+      type: string
+      description: The G2 name of the product as in its address, or the whole address
+      examples: [example-crm]
+    sort: { type: string, enum: [newest, best, worst], default: newest }
+    limit: { type: integer, minimum: 50, maximum: 100, default: 50, description: G2 gives at least fifty reviews a call }
+request:
+  method: POST
+  path: /v1/run/g2.reviews
+  atMost: 1m
+  body:
+    product: "${input.business}"
+    sortBy: { $from: input.sort, $words: { newest: recent, best: highest, worst: lowest } }
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: output.data.items
+  empty: "output.found == `false`"
+  job:
+    rating: rating
+    title: title
+    text: "join('\n\n', [likes, dislikes][?@])"
+    postedAt: { $from: createdUtc, $as: date }
+    url: url
+    helpful: helpfulVotes
+    id: id
+    product: productName
+    source: "'g2'"
+price:
+  - { per: call, amount: 0.00016, unit: USD, usd: 0.00016, plan: "Prepaid wallet in US dollars, no subscription", actual: costUsd, source: https://getanyapi.com/api/g2/reviews, checked: 2026-12-20, note: "0.16 USD for 1,000 calls, plus the price of each review." }
+  - { per: row, amount: 0.00005, unit: USD, usd: 0.00005, most: input.limit, source: https://getanyapi.com/api/g2/reviews, checked: 2026-12-20, note: "0.05 USD for 1,000 reviews that come back." }
+example: examples/anyapi/g2-reviews.json
+checked: 2026-12-20

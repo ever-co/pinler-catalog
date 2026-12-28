@@ -1,0 +1,55 @@
+{
+  "input": {
+    "query": "standing desk lang:en",
+    "sort": "newest"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.getxapi.com/twitter/tweet/advanced_search?q=standing+desk+lang%3Aen&product=Latest"
+  },
+  "answer": {
+    "has_more": true,
+    "next_cursor": "c-2",
+    "query": "standing desk lang:en",
+    "tweet_count": 1,
+    "tweets": [
+      {
+        "type": "tweet",
+        "id": "1900000000000000001",
+        "url": "https://x.com/example/status/1900000000000000001",
+        "text": "Our new standing desk ships next week.",
+        "retweetCount": 3,
+        "replyCount": 5,
+        "likeCount": 42,
+        "viewCount": 1800,
+        "createdAt": "Thu Dec 17 10:00:00 +0000 2026",
+        "lang": "en",
+        "author": {
+          "userName": "example",
+          "name": "Example Corp"
+        },
+        "media": [
+          {
+            "type": "photo",
+            "url": "https://media.example.com/desk.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  "job": [
+    {
+      "id": "1900000000000000001",
+      "url": "https://x.com/example/status/1900000000000000001",
+      "text": "Our new standing desk ships next week.",
+      "author": "example",
+      "likes": 42,
+      "comments": 5,
+      "shares": 3,
+      "views": 1800,
+      "media": [
+        "https://media.example.com/desk.jpg"
+      ]
+    }
+  ]
+}

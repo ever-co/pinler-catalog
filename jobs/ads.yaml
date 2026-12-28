@@ -1,0 +1,311 @@
+kind: jobs
+version: 1
+area: ads
+title: Ads
+about: "Ads other brands run, and reports of the own accounts."
+jobs:
+  - id: adlibrary.meta
+    title: See the ads a brand runs on Facebook and Instagram
+    about: Lists ads from the public ad library of Facebook and Instagram.
+    words: [ facebook ads library, competitor ads ]
+    asks: [ What ads does Example Corp run on Instagram? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      properties:
+        search:
+          type: string
+          description: Words in the ads
+          examples: [ standing desk ]
+        advertiser:
+          type: string
+          description: Name or page of the brand
+          examples: [ Example Corp ]
+        domain: { type: string, format: hostname, examples: [ example.com ] }
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        active: { type: boolean, description: Only ads that run now }
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 25 }
+    output:
+      type: object
+      required: [ id ]
+      properties:
+        id: { type: string }
+        url: { type: string }
+        advertiser: { type: string }
+        title: { type: string }
+        text: { type: string }
+        media: { type: array, items: { type: string } }
+        format: { type: string }
+        landingPage: { type: string }
+        startedAt: { type: string }
+        endedAt: { type: string }
+        active: { type: boolean }
+        reach: { type: string }
+        platforms: { type: array, items: { type: string } }
+        countries: { type: array, items: { type: string } }
+        spend: { type: string }
+  - id: adlibrary.google
+    title: See the ads a brand runs on Google
+    about: Lists ads from the public ads transparency pages of Google.
+    words: [ google ads transparency, youtube ads ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      properties:
+        search:
+          type: string
+          description: Words in the ads
+          examples: [ standing desk ]
+        advertiser:
+          type: string
+          description: Name or page of the brand
+          examples: [ Example Corp ]
+        domain: { type: string, format: hostname, examples: [ example.com ] }
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        active: { type: boolean, description: Only ads that run now }
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 25 }
+    output:
+      type: object
+      required: [ id ]
+      properties:
+        id: { type: string }
+        url: { type: string }
+        advertiser: { type: string }
+        title: { type: string }
+        text: { type: string }
+        media: { type: array, items: { type: string } }
+        format: { type: string }
+        landingPage: { type: string }
+        startedAt: { type: string }
+        endedAt: { type: string }
+        active: { type: boolean }
+        reach: { type: string }
+        platforms: { type: array, items: { type: string } }
+        countries: { type: array, items: { type: string } }
+        spend: { type: string }
+  - id: adlibrary.linkedin
+    title: See the ads a brand runs on LinkedIn
+    about: Lists ads from the public ad library of LinkedIn.
+    words: [ linkedin ad library, b2b ads ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      properties:
+        search:
+          type: string
+          description: Words in the ads
+          examples: [ standing desk ]
+        advertiser:
+          type: string
+          description: Name or page of the brand
+          examples: [ Example Corp ]
+        domain: { type: string, format: hostname, examples: [ example.com ] }
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        active: { type: boolean, description: Only ads that run now }
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 25 }
+    output:
+      type: object
+      required: [ id ]
+      properties:
+        id: { type: string }
+        url: { type: string }
+        advertiser: { type: string }
+        title: { type: string }
+        text: { type: string }
+        media: { type: array, items: { type: string } }
+        format: { type: string }
+        landingPage: { type: string }
+        startedAt: { type: string }
+        endedAt: { type: string }
+        active: { type: boolean }
+        reach: { type: string }
+        platforms: { type: array, items: { type: string } }
+        countries: { type: array, items: { type: string } }
+        spend: { type: string }
+  - id: adlibrary.tiktok
+    title: See the ads a brand runs on TikTok
+    about: Lists ads from the public ad library of TikTok.
+    words: [ tiktok ads, spark ads ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      properties:
+        search:
+          type: string
+          description: Words in the ads
+          examples: [ standing desk ]
+        advertiser:
+          type: string
+          description: Name or page of the brand
+          examples: [ Example Corp ]
+        domain: { type: string, format: hostname, examples: [ example.com ] }
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        active: { type: boolean, description: Only ads that run now }
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 25 }
+    output:
+      type: object
+      required: [ id ]
+      properties:
+        id: { type: string }
+        url: { type: string }
+        advertiser: { type: string }
+        title: { type: string }
+        text: { type: string }
+        media: { type: array, items: { type: string } }
+        format: { type: string }
+        landingPage: { type: string }
+        startedAt: { type: string }
+        endedAt: { type: string }
+        active: { type: boolean }
+        reach: { type: string }
+        platforms: { type: array, items: { type: string } }
+        countries: { type: array, items: { type: string } }
+        spend: { type: string }
+  - id: adlibrary.brands
+    title: Find a brand in an ad library
+    about: "Finds the pages and advertisers with a given name, to ask for their ads."
+    words: [ advertiser search, page id ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ network, query ]
+      properties:
+        network: { type: string, enum: [ meta, google, linkedin, tiktok ] }
+        query: { type: string, examples: [ Example ] }
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        limit: { type: integer, minimum: 1, maximum: 100, default: 10 }
+    output:
+      type: object
+      required: [ id ]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        url: { type: string }
+        followers: { type: integer }
+        verified: { type: boolean }
+        country: { type: string }
+  - id: ad.breakdown
+    title: Explain why an ad works
+    about: "Says what an ad promises, to whom, with what proof and what it asks people to do."
+    words: [ ad analysis, creative teardown, hook ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      anyOf: [ { required: [ url ] }, { required: [ text ] }, { required: [ media ] } ]
+      properties:
+        url: { type: string, format: uri, examples: [ https://example.com ] }
+        text: { type: string }
+        media:
+          type: string
+          description: Address of the picture or video of the ad
+          format: uri
+    output:
+      type: object
+      required: [ promise ]
+      properties:
+        promise: { type: string }
+        hook: { type: string }
+        proof: { type: string }
+        call: { type: string }
+        audience: { type: string }
+        format: { type: string }
+        similar: { type: array, items: { type: string } }
+  - id: adaccount.change
+    title: Change an own ad
+    about: "Changes the budget, state or text of an ad, group or campaign in an own account, after a preview and a yes."
+    words: [ pause campaign, change budget, edit ad ]
+    effect: write
+    gives: one
+    input:
+      type: object
+      required: [ account, target, change ]
+      properties:
+        account: { type: string, description: Number of the ad account }
+        target: { type: string, description: "Id of the campaign, group or ad" }
+        change:
+          type: object
+          description: The fields to change and their new values
+          examples: [ { dailyBudget: 50 } ]
+    output:
+      type: object
+      required: [ state ]
+      properties:
+        state: { type: string, enum: [ done, refused ] }
+        before: { type: object }
+        after: { type: object }
+        reason: { type: string }
+  - id: adaccount.list
+    title: List the own ad accounts
+    about: Lists the ad accounts the signed-in person can read.
+    words: [ ad accounts, customers ]
+    effect: read
+    gives: list
+    input: { type: object, properties: { limit: { type: integer, minimum: 1, maximum: 1000, default: 100 } } }
+    output:
+      type: object
+      required: [ id ]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        currency: { type: string }
+        timezone: { type: string }
+        status: { type: string }
+  - id: adaccount.report
+    title: Show spend and results of an ad account
+    about: "Gives spend, views, clicks and conversions by day and campaign."
+    words: [ ad performance, roas, campaign report ]
+    asks: [ How did our Google Ads campaigns do last month? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ account, since, until ]
+      properties:
+        account: { type: string, description: Number of the ad account }
+        since: { type: string, format: date }
+        until: { type: string, format: date }
+        split: { type: string, enum: [ campaign, group, ad, day ], default: campaign }
+        limit: { type: integer, minimum: 1, maximum: 10000, default: 100 }
+    output:
+      type: object
+      required: [ name ]
+      properties:
+        name: { type: string }
+        id: { type: string }
+        date: { type: string }
+        spend: { type: number }
+        currency: { type: string }
+        views: { type: integer }
+        clicks: { type: integer }
+        conversions: { type: number }
+        value: { type: number, description: Money the conversions brought }
+  - id: adaccount.campaigns
+    title: List the campaigns of an ad account
+    about: Lists campaigns with state and budget.
+    words: [ campaign list, budgets ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ account ]
+      properties:
+        account: { type: string, description: Number of the ad account }
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 100 }
+    output:
+      type: object
+      required: [ id ]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        status: { type: string }
+        objective: { type: string }
+        dailyBudget: { type: number }
+        currency: { type: string }
+        startsAt: { type: string }
+        endsAt: { type: string }

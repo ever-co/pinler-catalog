@@ -1,0 +1,50 @@
+kind: tool
+version: 1
+id: stackexchange.questions-find
+does: signal.community
+title: Find questions on Stack Exchange sites
+about: "Finds questions on one Stack Exchange site, Stack Overflow by default, that match some words: newest or best match first, with text, score and number of answers. The text comes as HTML."
+docs: https://api.stackexchange.com/docs/advanced-search
+effect: read
+input:
+  type: object
+  required: [ query ]
+  properties:
+    query: { type: string, examples: [ looking for a crm ] }
+    place:
+      type: string
+      description: "The site, by its short name such as stackoverflow, superuser or webapps, or its domain"
+      default: stackoverflow
+      examples: [ webapps ]
+    since: { type: string, format: date }
+    sort: { type: string, enum: [ newest, best ] }
+    limit: { type: integer, minimum: 1, maximum: 100, default: 25 }
+request:
+  method: GET
+  path: /search/advanced
+  query:
+    filter: withbody
+    q: "${input.query}"
+    site: "${input.place}"
+    fromdate: { $from: input.since, $as: seconds }
+    sort: { $from: input.sort, $words: { newest: creation, best: relevance } }
+    pagesize: "${input.limit}"
+answer:
+  form: json
+  rows: items
+  job:
+    title: title
+    url: link
+    place: { $from: link, $as: domain }
+    text: body
+    publishedAt: { $from: creation_date, $as: date }
+    score: score
+    comments: answer_count
+price:
+  per: free
+  source: https://api.stackexchange.com/docs/throttle
+  checked: 2026-12-20
+  note: "Free. Without a key, the calls from one address share a daily quota; an app key raises it to 10,000 calls a day by default. Each answer says how many calls are left."
+next: { page: query.page, first: 1, more: has_more }
+example: examples/stackexchange/questions-find.json
+checked: 2026-12-20

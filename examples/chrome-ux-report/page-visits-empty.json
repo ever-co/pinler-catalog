@@ -1,0 +1,21 @@
+{
+  "input": {
+    "url": "https://example.com/rare-page"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://chromeuxreport.googleapis.com/v1/records:queryRecord",
+    "body": {
+      "url": "https://example.com/rare-page",
+      "formFactor": "PHONE"
+    }
+  },
+  "status": 404,
+  "answer": {
+    "error": {
+      "code": 404,
+      "message": "chrome ux report data not found",
+      "status": "NOT_FOUND"
+    }
+  }
+}

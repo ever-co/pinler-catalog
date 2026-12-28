@@ -1,0 +1,54 @@
+{
+  "input": {
+    "query": "how to choose a crm",
+    "country": "US"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.cloro.dev/v1/monitor/google",
+    "body": {
+      "query": "how to choose a crm",
+      "country": "US",
+      "device": "desktop",
+      "include": {
+        "aioverview": {
+          "markdown": false
+        }
+      }
+    }
+  },
+  "answer": {
+    "success": true,
+    "result": {
+      "organicResults": [
+        {
+          "position": 1,
+          "title": "Choosing a CRM",
+          "link": "https://blog.example.com/choosing-a-crm",
+          "snippet": "What to look at first."
+        }
+      ],
+      "aioverview": {
+        "text": "To choose a CRM, list what your team needs, compare the price per seat and try two tools for a week.",
+        "sources": [
+          {
+            "position": 1,
+            "url": "https://blog.example.com/choosing-a-crm",
+            "label": "Choosing a CRM",
+            "description": "What to look at first."
+          }
+        ]
+      }
+    }
+  },
+  "job": {
+    "answer": "To choose a CRM, list what your team needs, compare the price per seat and try two tools for a week.",
+    "sources": [
+      {
+        "url": "https://blog.example.com/choosing-a-crm",
+        "title": "Choosing a CRM",
+        "text": "What to look at first."
+      }
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:launcholio",
+  "kind": "directory",
+  "name": "Launcholio",
+  "url": "https://launcholio.com/submit",
+  "topics": [
+    "software directory",
+    "saas"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "mobile-app",
+    "desktop-app",
+    "ai-agent",
+    "developer-tool",
+    "api"
+  ],
+  "method": "agent-api",
+  "automation": "prepared",
+  "form": {
+    "url": "https://launcholio.com/submit"
+  },
+  "agents": [
+    {
+      "kind": "rest",
+      "docs": "https://launcholio.com/agents"
+    },
+    {
+      "kind": "mcp",
+      "docs": "https://launcholio.com/agents"
+    }
+  ],
+  "signIn": {
+    "required": true
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Sign in first. The form opens after that.",
+      "Price: free without a badge, or $9.90 once.",
+      "One active product per free account.",
+      "An agent can send the entry over MCP or the API. The site wants a check of the website done first.",
+      "The route for agents is described at https://launcholio.com/agents"
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free without a badge",
+      "price": 0
+    },
+    {
+      "name": "$9.90 once",
+      "price": 9.9,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "backlink": {
+    "required": "no"
+  },
+  "verifiedAt": "2026-12-20"
+}

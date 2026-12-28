@@ -1,0 +1,37 @@
+kind: tool
+version: 1
+id: serpapi.bing-search
+does: search.bing
+title: Show the Bing results for a query
+about: Reads the first Bing result page for a query as seen from one town or country, with the unpaid results in order.
+docs: https://serpapi.com/bing-search-api
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, examples: [project management software] }
+    country: { type: string, pattern: "^[A-Za-z]{2}$", description: Two-letter country code, examples: [US] }
+    location: { type: string, description: "A town or region in words", examples: ["Austin, Texas, United States"] }
+request:
+  method: GET
+  path: /search
+  query:
+    engine: bing
+    q: "${input.query}"
+    location: "${input.location}"
+    cc: { $from: input.country, $as: lower }
+answer:
+  form: json
+  rows: "organic_results"
+  empty: "!(organic_results)"
+  job:
+    url: link
+    position: position
+    title: title
+    domain: { $from: link, $as: domain }
+    snippet: snippet
+    kind: "'organic'"
+price: { per: call, amount: 1, unit: search, usd: 0.025, plan: "Starter, 1,000 searches a month for 25 USD", source: https://serpapi.com/pricing, checked: 2026-12-21, note: "One search for each answer, however many results it holds; cached, failed and errored searches are free. The free plan gives 250 searches a month." }
+example: examples/serpapi/bing-search.json
+checked: 2026-12-21

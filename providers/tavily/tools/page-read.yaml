@@ -1,0 +1,32 @@
+kind: tool
+version: 1
+id: tavily.page-read
+does: page.read
+title: Read a page as Markdown
+about: Reads one public page and gives its text as Markdown, with the date it was published when one is found.
+docs: https://docs.tavily.com/documentation/api-reference/endpoint/extract
+effect: read
+input:
+  type: object
+  required: [url]
+  properties:
+    url: { type: string, format: uri, examples: [https://example.com] }
+request:
+  method: POST
+  path: /extract
+  body:
+    urls: "${input.url}"
+    extract_depth: basic
+    format: markdown
+    include_published_date: true
+answer:
+  form: json
+  empty: "!(results[0].raw_content)"
+  job:
+    text: "results[0].raw_content"
+    url: "results[0].url"
+    publishedAt: { $from: "results[0].published_date", $as: date }
+price: { per: hit, amount: 1, unit: credit, usd: 0.008, plan: "Pay as you go at 0.008 USD a credit, after 1,000 free credits a month", source: https://docs.tavily.com/documentation/api-credits, checked: 2026-12-20, note: "One credit covers up to five pages read; a page that cannot be read costs nothing." }
+example: examples/tavily/page-read.json
+emptyExample: examples/tavily/page-read-empty.json
+checked: 2026-12-20

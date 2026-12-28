@@ -1,0 +1,105 @@
+{
+  "input": {
+    "domain": "example.com",
+    "query": "crm software"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.dataforseo.com/v3/serp/google/organic/live/advanced",
+    "body": [
+      {
+        "keyword": "crm software",
+        "location_code": 2840,
+        "language_code": "en",
+        "device": "desktop",
+        "depth": 100,
+        "target": "example.com"
+      }
+    ]
+  },
+  "answer": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0.02,
+    "tasks": [
+      {
+        "id": "12201205-1535-0139-0000-4d5e6f708192",
+        "status_code": 20000,
+        "status_message": "Ok.",
+        "time": "4.2 sec.",
+        "cost": 0.02,
+        "result_count": 1,
+        "path": [
+          "v3",
+          "serp",
+          "google",
+          "organic",
+          "live",
+          "advanced"
+        ],
+        "data": {
+          "api": "serp",
+          "function": "live",
+          "se": "google",
+          "se_type": "organic",
+          "keyword": "crm software",
+          "location_code": 2840,
+          "language_code": "en",
+          "device": "desktop",
+          "os": "windows",
+          "depth": 100,
+          "target": "example.com"
+        },
+        "result": [
+          {
+            "keyword": "crm software",
+            "type": "organic",
+            "se_domain": "google.com",
+            "location_code": 2840,
+            "language_code": "en",
+            "datetime": "2026-12-20 09:19:00 +00:00",
+            "item_types": [
+              "organic"
+            ],
+            "se_results_count": 980000000,
+            "items_count": 2,
+            "items": [
+              {
+                "type": "organic",
+                "rank_group": 7,
+                "rank_absolute": 9,
+                "page": 1,
+                "position": "left",
+                "domain": "www.example.com",
+                "title": "CRM for Small Teams - Example Corp",
+                "url": "https://www.example.com/crm",
+                "description": "Keep every customer in one place."
+              },
+              {
+                "type": "organic",
+                "rank_group": 23,
+                "rank_absolute": 26,
+                "page": 3,
+                "position": "left",
+                "domain": "www.example.com",
+                "title": "What Is a CRM? - Example Corp",
+                "url": "https://www.example.com/blog/what-is-crm",
+                "description": "A short guide for owners."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "job": {
+    "position": 7,
+    "url": "https://www.example.com/crm",
+    "title": "CRM for Small Teams - Example Corp",
+    "checkedAt": "2026-12-20T09:19:00Z"
+  }
+}

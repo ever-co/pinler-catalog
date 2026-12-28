@@ -1,0 +1,80 @@
+{
+  "input": {
+    "query": "how do buyers choose a crm",
+    "limit": 2,
+    "excludeDomains": [
+      "example.net"
+    ]
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.valyu.ai/v1/search",
+    "body": {
+      "query": "how do buyers choose a crm",
+      "search_type": "web",
+      "max_num_results": 2,
+      "excluded_sources": [
+        "example.net"
+      ]
+    }
+  },
+  "answer": {
+    "success": true,
+    "error": "",
+    "tx_id": "tx_12345678-abcd-4ef0-9876-123456789abc",
+    "query": "how do buyers choose a crm",
+    "results": [
+      {
+        "id": "https://blog.example.com/choosing-a-crm",
+        "title": "Choosing a CRM for a small sales team",
+        "url": "https://blog.example.com/choosing-a-crm",
+        "content": "# Choosing a CRM\n\nMost small teams start from the pipeline view and the price per seat.",
+        "description": "A short guide for small teams.",
+        "source": "web",
+        "price": 0.000625,
+        "length": 86,
+        "image_url": null,
+        "relevance_score": 0.91,
+        "data_type": "unstructured",
+        "source_type": "website",
+        "publication_date": "2026-11-14"
+      },
+      {
+        "id": "https://www.example.org/guides/crm",
+        "title": "CRM buying guide",
+        "url": "https://www.example.org/guides/crm",
+        "content": "Buyers compare data import, reports and how long the setup takes.",
+        "description": "",
+        "source": "web",
+        "price": 0.000625,
+        "length": 65,
+        "image_url": null,
+        "relevance_score": 0.84,
+        "data_type": "unstructured",
+        "source_type": "website",
+        "publication_date": ""
+      }
+    ],
+    "results_by_source": {
+      "web": 2,
+      "proprietary": 0
+    },
+    "total_deduction_dollars": 0.00125,
+    "total_characters": 151
+  },
+  "job": [
+    {
+      "url": "https://blog.example.com/choosing-a-crm",
+      "title": "Choosing a CRM for a small sales team",
+      "text": "# Choosing a CRM\n\nMost small teams start from the pipeline view and the price per seat.",
+      "publishedAt": "2026-11-14T00:00:00Z",
+      "score": 0.91
+    },
+    {
+      "url": "https://www.example.org/guides/crm",
+      "title": "CRM buying guide",
+      "text": "Buyers compare data import, reports and how long the setup takes.",
+      "score": 0.84
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.dropcontact.com/v1/account/credits"
+  },
+  "answer": {
+    "credits": 499
+  },
+  "job": {
+    "credits": 499
+  }
+}

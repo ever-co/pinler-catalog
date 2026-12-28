@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:falcoscan",
+  "kind": "directory",
+  "name": "FalcoScan",
+  "url": "https://falcoscan.com/submit",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://falcoscan.com/submit",
+    "fields": [
+      {
+        "name": "name",
+        "max": 60
+      },
+      {
+        "name": "tagline",
+        "max": 80
+      },
+      {
+        "name": "description",
+        "max": 400
+      }
+    ]
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: $11 once.",
+      "The directory is for AI tools. Say what the product does with AI.",
+      "The form takes a name up to 60 characters, a tagline up to 80 and a description up to 400.",
+      "The fee is refunded when the tool is not approved."
+    ]
+  },
+  "cost": "paid",
+  "plans": [
+    {
+      "name": "$11 once",
+      "price": 11,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "backlink": {
+    "required": "no"
+  },
+  "verifiedAt": "2026-12-20"
+}

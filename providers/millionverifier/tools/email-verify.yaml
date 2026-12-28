@@ -1,0 +1,33 @@
+kind: tool
+version: 1
+id: millionverifier.email-verify
+does: email.verify
+title: Check an address
+about: Says whether an address can receive mail, with the reason, and tells domains that accept every address, throwaway domains, role addresses such as info@ and free mail services apart. One credit per check.
+docs: https://developer.millionverifier.com/
+effect: read
+input:
+  type: object
+  required: [email]
+  properties:
+    email: { type: string, format: email, examples: ["jane.roe@example.com"] }
+request:
+  method: GET
+  path: /api/v3/
+  query:
+    email: "${input.email}"
+    timeout: "20"
+answer:
+  form: json
+  job:
+    status: { $from: result, $words: { ok: valid, catch_all: risky, disposable: risky, invalid: invalid, "*": unknown } }
+    email: email
+    reason: subresult
+    acceptsAll: "result == 'catch_all'"
+    disposable: "result == 'disposable'"
+    role: role
+    free: free
+    suggestion: didyoumean
+price: { per: call, amount: 1, unit: credit, usd: 0.0039, plan: "Pay as you go, 10,000 credits for 39 USD", source: https://www.millionverifier.com/#pricing, checked: 2026-12-20, note: "Credits do not expire. The service refunds checks it could not settle with certainty." }
+example: examples/millionverifier/email-verify.json
+checked: 2026-12-20

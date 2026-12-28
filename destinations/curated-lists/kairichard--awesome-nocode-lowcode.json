@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:kairichard/awesome-nocode-lowcode",
+  "kind": "curated-list",
+  "name": "Awesome No-Code Low-Code",
+  "url": "https://github.com/kairichard/awesome-nocode-lowcode",
+  "topics": [
+    "no-code",
+    "low-code",
+    "saas"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "developer-tool"
+  ],
+  "method": "github-pull-request",
+  "automation": "automatic",
+  "target": {
+    "repository": "kairichard/awesome-nocode-lowcode",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "alphabetical"
+  },
+  "entry": {
+    "template": "[{{name}}]({{url}}) - {{summary}}",
+    "summaryMaxLength": 400
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/kairichard/awesome-nocode-lowcode/blob/master/CONTRIBUTING.md",
+    "checklist": [
+      "Keep the name to 80 characters.",
+      "Pull requests with 1 to 3 single-line entries merge by themselves once the format, duplicate, placement and link checks pass."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 137,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

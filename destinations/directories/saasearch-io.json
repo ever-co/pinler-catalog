@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:saasearch-io",
+  "kind": "directory",
+  "name": "SaaSearch",
+  "url": "https://saasearch.io/submit",
+  "topics": [
+    "saas",
+    "software directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "api",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://saasearch.io/submit",
+    "fields": [
+      {
+        "name": "name",
+        "max": 80
+      },
+      {
+        "name": "tagline",
+        "max": 90
+      },
+      {
+        "name": "description",
+        "max": 1500
+      }
+    ]
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free launch, with paid ways to move up.",
+      "The form takes a name up to 80 characters, a tagline up to 90 and a description up to 1,500."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free launch",
+      "price": 0
+    },
+    {
+      "name": "With paid ways to move up"
+    }
+  ],
+  "verifiedAt": "2026-12-20"
+}

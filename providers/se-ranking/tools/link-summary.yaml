@@ -1,0 +1,48 @@
+kind: tool
+version: 1
+id: se-ranking.link-summary
+does: link.summary
+title: Sum up the links to a site or page
+about: >-
+  Gives the number of live links to a site or page, how many sites they come from, how many are followed, and SE
+  Ranking's Domain InLink Rank and InLink Rank scores.
+docs: https://seranking.com/api/data/backlinks/
+effect: read
+input:
+  type: object
+  required: [ target ]
+  properties:
+    target: { type: string, description: "A domain, a host or a page address", examples: [ example.com ] }
+    scope:
+      type: string
+      enum: [ domain, host, url ]
+      default: host
+      description: "domain with its subdomains, this host only, or this one page"
+request:
+  method: GET
+  path: /v1/backlinks/summary
+  query:
+    target: "${input.target}"
+    mode: "${input.scope}"
+answer:
+  form: json
+  empty: "length(summary) == `0`"
+  job:
+    target: "summary[0].target"
+    links: "summary[0].backlinks"
+    linkingSites: "summary[0].refdomains"
+    followedLinks: "summary[0].dofollow_backlinks"
+    strength: "summary[0].domain_inlink_rank"
+    strengthName: "'Domain InLink Rank'"
+    pageStrength: "summary[0].inlink_rank"
+price:
+  per: call
+  amount: 100
+  unit: credit
+  usd: 0.0179
+  plan: "12 million credits a year for 2,148 USD"
+  source: https://seranking.com/api/data/getting-started/
+  checked: 2026-12-21
+  note: "100 credits for each target. A 14-day trial gives 100,000 credits."
+example: examples/se-ranking/link-summary.json
+checked: 2026-12-21

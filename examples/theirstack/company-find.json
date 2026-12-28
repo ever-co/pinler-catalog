@@ -1,0 +1,97 @@
+{
+  "input": {
+    "industries": [
+      "Software Development"
+    ],
+    "countries": [
+      "DE"
+    ],
+    "employeesMin": 50,
+    "employeesMax": 200,
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.theirstack.com/v1/companies/search",
+    "body": {
+      "industry_or": [
+        "Software Development"
+      ],
+      "company_country_code_or": [
+        "DE"
+      ],
+      "min_employee_count": 50,
+      "max_employee_count": 200,
+      "limit": 2,
+      "page": 0
+    }
+  },
+  "answer": {
+    "metadata": {
+      "total_results": null
+    },
+    "data": [
+      {
+        "id": "c-1",
+        "name": "Example Corp",
+        "domain": "example.com",
+        "url": "https://www.example.com",
+        "industry": "Software Development",
+        "country": "Germany",
+        "country_code": "DE",
+        "city": "Berlin",
+        "employee_count": 120,
+        "employee_count_range": "51-200",
+        "annual_revenue_usd_readable": "10M",
+        "founded_year": 2015,
+        "linkedin_url": "https://www.linkedin.com/company/example",
+        "logo": "https://logos.example.com/example-corp.png",
+        "long_description": "Example Corp makes planning software for dental practices.",
+        "technology_names": [
+          "PostgreSQL",
+          "Example CRM"
+        ]
+      },
+      {
+        "id": "c-2",
+        "name": "Sample GmbH",
+        "domain": "sample.example",
+        "industry": "Software Development",
+        "country_code": "DE",
+        "employee_count": 75,
+        "seo_description": "Sample GmbH builds booking tools."
+      }
+    ]
+  },
+  "job": [
+    {
+      "name": "Example Corp",
+      "domain": "example.com",
+      "website": "https://www.example.com",
+      "description": "Example Corp makes planning software for dental practices.",
+      "industry": "Software Development",
+      "employees": 120,
+      "employeesRange": "51-200",
+      "revenueRange": "10M",
+      "founded": 2015,
+      "city": "Berlin",
+      "country": "DE",
+      "linkedin": "https://www.linkedin.com/company/example",
+      "logo": "https://logos.example.com/example-corp.png",
+      "technologies": [
+        "PostgreSQL",
+        "Example CRM"
+      ],
+      "id": "c-1"
+    },
+    {
+      "name": "Sample GmbH",
+      "domain": "sample.example",
+      "description": "Sample GmbH builds booking tools.",
+      "industry": "Software Development",
+      "employees": 75,
+      "country": "DE",
+      "id": "c-2"
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "input": {
+    "query": "standing desk",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.dataforseo.com/v3/dataforseo_labs/google/keyword_ideas/live",
+    "body": [
+      {
+        "keywords": [
+          "standing desk"
+        ],
+        "location_code": 2840,
+        "limit": 2
+      }
+    ]
+  },
+  "answer": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0.01224,
+    "tasks": [
+      {
+        "id": "12201206-1535-0139-0000-5e6f708192a3",
+        "status_code": 20000,
+        "status_message": "Ok.",
+        "time": "1.4 sec.",
+        "cost": 0.01224,
+        "result_count": 1,
+        "path": [
+          "v3",
+          "dataforseo_labs",
+          "google",
+          "keyword_ideas",
+          "live"
+        ],
+        "data": {
+          "api": "dataforseo_labs",
+          "function": "keyword_ideas",
+          "se_type": "google",
+          "keywords": [
+            "standing desk"
+          ],
+          "location_code": 2840,
+          "limit": 2
+        },
+        "result": [
+          {
+            "se_type": "google",
+            "seed_keywords": [
+              "standing desk"
+            ],
+            "location_code": 2840,
+            "language_code": "en",
+            "total_count": 1840,
+            "items_count": 2,
+            "offset": 0,
+            "items": [
+              {
+                "keyword": "electric standing desk",
+                "location_code": 2840,
+                "language_code": "en",
+                "keyword_info": {
+                  "competition": 1,
+                  "competition_level": "HIGH",
+                  "cpc": 1.85,
+                  "search_volume": 40500,
+                  "monthly_searches": [
+                    {
+                      "year": 2026,
+                      "month": 11,
+                      "search_volume": 49500
+                    },
+                    {
+                      "year": 2026,
+                      "month": 10,
+                      "search_volume": 40500
+                    }
+                  ]
+                },
+                "keyword_properties": {
+                  "core_keyword": null,
+                  "keyword_difficulty": 61,
+                  "detected_language": "en",
+                  "is_another_language": false
+                },
+                "search_intent_info": {
+                  "main_intent": "commercial",
+                  "foreign_intent": [
+                    "transactional"
+                  ]
+                }
+              },
+              {
+                "keyword": "standing desk converter",
+                "location_code": 2840,
+                "language_code": "en",
+                "keyword_info": {
+                  "competition": 0.98,
+                  "competition_level": "HIGH",
+                  "cpc": 1.12,
+                  "search_volume": 12100,
+                  "monthly_searches": [
+                    {
+                      "year": 2026,
+                      "month": 11,
+                      "search_volume": 14800
+                    }
+                  ]
+                },
+                "keyword_properties": {
+                  "core_keyword": null,
+                  "keyword_difficulty": 38,
+                  "detected_language": "en",
+                  "is_another_language": false
+                },
+                "search_intent_info": {
+                  "main_intent": "transactional",
+                  "foreign_intent": null
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "job": [
+    {
+      "query": "electric standing desk",
+      "volume": 40500,
+      "clickPriceUsd": 1.85,
+      "competition": 1,
+      "difficulty": 61,
+      "intent": "commercial",
+      "trend": [
+        {
+          "month": "2026-11",
+          "volume": 49500
+        },
+        {
+          "month": "2026-10",
+          "volume": 40500
+        }
+      ]
+    },
+    {
+      "query": "standing desk converter",
+      "volume": 12100,
+      "clickPriceUsd": 1.12,
+      "competition": 0.98,
+      "difficulty": 38,
+      "intent": "transactional",
+      "trend": [
+        {
+          "month": "2026-11",
+          "volume": 14800
+        }
+      ]
+    }
+  ],
+  "total": 1840
+}

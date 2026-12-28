@@ -1,0 +1,27 @@
+kind: provider
+version: 1
+id: anymailfinder
+title: Anymail Finder
+about: Finds checked work addresses from a name and a company, from a company domain or from a role such as the head of sales, and checks addresses you already have. Searches cost credits only when an address is found.
+home: https://anymailfinder.com
+docs: https://anymailfinder.com/email-finder-api/docs
+openapi: https://api.anymailfinder.com/openapi.json
+areas: [contacts]
+origin: https://api.anymailfinder.com
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Shown on the API page of the account settings" }
+  send: { header: Authorization, as: "${key}" }
+# Failed answers carry error (such as bad_request) and message.
+errors:
+  - { status: 400, is: inputRefused, say: message }
+  - { status: 401, is: keyRefused, say: message }
+  - { status: 402, is: outOfCredit, say: message }
+terms:
+  resale: allowed
+  source: https://anymailfinder.com/legal/terms-of-service
+  checked: 2026-12-20
+  note: "Results may be used and resold as part of our own product, and kept after the plan ends, but not sold as a data product of their own. A key may not be shared with another business. Use is for business contact only, within data protection and anti-spam law, and the customer answers for that. The service may tell a person who looked up their address."
+probe: { tool: anymailfinder.account-read }
+checked: 2026-12-20

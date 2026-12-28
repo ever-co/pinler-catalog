@@ -1,0 +1,47 @@
+kind: tool
+version: 1
+id: search1api.places-search
+does: place.find
+title: List businesses from Google Maps
+about: Reads one page of up to 20 Google Maps places for a search phrase, with address, phone, site, category, rating, opening hours and position.
+docs: https://s1.dev/docs
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, description: "What kind of business, and where", examples: [dentist in Austin] }
+    country: { type: string, pattern: "^[A-Za-z]{2}$", description: Two-letter country code, examples: [US] }
+    language: { type: string, description: "Language of the results, such as en or de", examples: [en] }
+    latitude: { type: number, minimum: -90, maximum: 90, description: "With longitude, the point to search around" }
+    longitude: { type: number, minimum: -180, maximum: 180 }
+    limit: { type: integer, minimum: 1, maximum: 20, default: 20 }
+request:
+  method: POST
+  path: /maps
+  atMost: 1m
+  body:
+    query: "${input.query}"
+    country: { $from: input.country, $as: lower }
+    language: "${input.language}"
+    location: { latitude: "${input.latitude}", longitude: "${input.longitude}" }
+    max_results: "${input.limit}"
+answer:
+  form: json
+  rows: results
+  job:
+    name: name
+    address: address
+    phone: phone
+    website: website
+    category: category
+    rating: rating
+    reviews: review_count
+    latitude: coordinates.latitude
+    longitude: coordinates.longitude
+    status: open_state
+    url: maps_url
+    id: place_id
+price: { per: call, amount: 3, unit: credit, usd: 0.00228, plan: "Basic, 25,000 credits a month for 19 USD", source: https://s1.dev/pricing, checked: 2026-12-21 }
+example: examples/search1api/places-search.json
+checked: 2026-12-21

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:ftify",
+  "kind": "directory",
+  "name": "Ftify",
+  "url": "https://ftify.com/submit",
+  "topics": [
+    "software directory",
+    "saas"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "mobile-app",
+    "desktop-app",
+    "ai-agent",
+    "developer-tool",
+    "api"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://ftify.com/submit"
+  },
+  "signIn": {
+    "required": true
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Sign in first. The form opens after that.",
+      "Price: free, or a paid launch without the wait.",
+      "Their badge or a link to them is optional. Add it only if you want what it brings.",
+      "Their link to your site is not followed until their badge is on your site.",
+      "One free entry per account. On 2026-12-20 the next free day was April 17."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    },
+    {
+      "name": "A paid launch without the wait"
+    }
+  ],
+  "linkKind": "followed-if",
+  "backlink": {
+    "required": "optional",
+    "kind": "either"
+  },
+  "review": {
+    "days": 118,
+    "source": "https://ftify.com/pricing",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

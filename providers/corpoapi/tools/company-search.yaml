@@ -1,0 +1,42 @@
+kind: tool
+version: 1
+id: corpoapi.company-search
+does: company.register
+title: Look a company up in an official register
+about: Finds companies in the register of a country, or of a US state, by name or register number, with the legal name, number and state. It costs nothing.
+docs: https://docs.corpoapi.com/endpoints/searchcompanies
+effect: read
+input:
+  type: object
+  required: [country]
+  anyOf:
+    - required: [company]
+    - required: [number]
+  properties:
+    company: { type: string, minLength: 2, description: Name or a part of it, examples: [Example] }
+    number: { type: string, minLength: 2, description: Number in the register }
+    country:
+      type: string
+      pattern: "^[A-Za-z]{2}(-[A-Za-z]{2})?$"
+      description: "Two-letter country code, or us- and the state for the United States, such as us-de"
+      examples: [gb]
+    limit: { type: integer, minimum: 1, maximum: 100, default: 10 }
+request:
+  method: GET
+  path: /v1/search
+  query:
+    q: { $from: "input.company || input.number" }
+    jurisdiction: { $from: input.country, $as: lower }
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: data
+  job:
+    name: legal_name
+    number: company_number
+    status: status
+    country: { $from: jurisdiction, $as: upper }
+next: { cursor: pagination.next_cursor, into: query.cursor }
+price: { per: free, source: https://corpoapi.com/pricing, checked: 2026-12-20 }
+example: examples/corpoapi/company-search.json
+checked: 2026-12-20

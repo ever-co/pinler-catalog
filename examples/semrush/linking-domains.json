@@ -1,0 +1,68 @@
+{
+  "input": {
+    "target": "example.com",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.semrush.com/apis/v4/backlinks/v1/ref-domains?url=example.com&scope=ROOT_DOMAIN&limit=2"
+  },
+  "answer": {
+    "meta": {
+      "request_id": "ba2b3c4d5e6f70818293a4b5c6d7e8f9",
+      "status_code": 200,
+      "success": true,
+      "total": 1310,
+      "url": "example.com",
+      "scope": "ROOT_DOMAIN",
+      "direction": "DESC",
+      "order_by": "backlinks_count",
+      "limit": "2",
+      "offset": 0,
+      "filter": ""
+    },
+    "data": [
+      {
+        "backlinks_count": 245,
+        "country": "US",
+        "domain": "example.net",
+        "domain_score": 61,
+        "first_seen_at": "2025-03-15T10:22:05",
+        "ip_address": "192.0.2.20",
+        "is_follow": true,
+        "is_lost": false,
+        "is_new": false,
+        "last_seen_at": "2026-12-12T14:10:33"
+      },
+      {
+        "backlinks_count": 156,
+        "country": "GB",
+        "domain": "example.org",
+        "domain_score": 38,
+        "first_seen_at": "2024-07-22T08:45:12",
+        "ip_address": "192.0.2.30",
+        "is_follow": false,
+        "is_lost": false,
+        "is_new": false,
+        "last_seen_at": "2026-12-10T22:45:10"
+      }
+    ]
+  },
+  "job": [
+    {
+      "domain": "example.net",
+      "links": 245,
+      "strength": 61,
+      "firstSeen": "2025-03-15T10:22:05Z",
+      "lastSeen": "2026-12-12T14:10:33Z"
+    },
+    {
+      "domain": "example.org",
+      "links": 156,
+      "strength": 38,
+      "firstSeen": "2024-07-22T08:45:12Z",
+      "lastSeen": "2026-12-10T22:45:10Z"
+    }
+  ],
+  "total": 1310
+}

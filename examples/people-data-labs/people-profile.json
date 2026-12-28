@@ -1,0 +1,99 @@
+{
+  "input": {
+    "firstName": "Jane",
+    "lastName": "Roe",
+    "domain": "example.com"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.peopledatalabs.com/v5/person/enrich?first_name=Jane&last_name=Roe&company=example.com&data_include=id%2Cfull_name%2Cfirst_name%2Clast_name%2Cheadline%2Cjob_title%2Cjob_title_levels%2Cjob_title_role%2Cjob_company_name%2Cjob_company_website%2Clinkedin_url%2Cwork_email%2Cskills%2Cexperience"
+  },
+  "answer": {
+    "status": 200,
+    "likelihood": 9,
+    "data": {
+      "id": "exAmPLEpers0nId0000000001",
+      "full_name": "jane roe",
+      "first_name": "jane",
+      "last_name": "roe",
+      "headline": "head of sales at example corp",
+      "job_title": "head of sales",
+      "job_title_levels": [
+        "director"
+      ],
+      "job_title_role": "sales",
+      "job_company_name": "example corp",
+      "job_company_website": "example.com",
+      "linkedin_url": "linkedin.com/in/example-person",
+      "work_email": "jane.roe@example.com",
+      "skills": [
+        "negotiation",
+        "forecasting"
+      ],
+      "experience": [
+        {
+          "company": {
+            "name": "example corp",
+            "website": "example.com"
+          },
+          "start_date": "2021-03",
+          "end_date": null,
+          "title": {
+            "name": "head of sales",
+            "levels": [
+              "director"
+            ]
+          },
+          "is_primary": true
+        },
+        {
+          "company": {
+            "name": "sample labs",
+            "website": "sample.test"
+          },
+          "start_date": "2017-01",
+          "end_date": "2021-02",
+          "title": {
+            "name": "account executive",
+            "levels": []
+          },
+          "is_primary": false
+        }
+      ]
+    }
+  },
+  "job": {
+    "fullName": "jane roe",
+    "firstName": "jane",
+    "lastName": "roe",
+    "title": "head of sales",
+    "level": "director",
+    "department": "sales",
+    "company": "example corp",
+    "domain": "example.com",
+    "linkedin": "linkedin.com/in/example-person",
+    "email": "jane.roe@example.com",
+    "id": "exAmPLEpers0nId0000000001",
+    "headline": "head of sales at example corp",
+    "skills": [
+      "negotiation",
+      "forecasting"
+    ],
+    "jobs": [
+      {
+        "title": "head of sales",
+        "company": "example corp",
+        "domain": "example.com",
+        "since": "2021-03",
+        "until": ""
+      },
+      {
+        "title": "account executive",
+        "company": "sample labs",
+        "domain": "sample.test",
+        "since": "2017-01",
+        "until": "2021-02"
+      }
+    ]
+  }
+}

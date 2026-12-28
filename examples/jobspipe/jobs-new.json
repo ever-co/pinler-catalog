@@ -1,0 +1,78 @@
+{
+  "input": {
+    "domains": [
+      "example.com"
+    ],
+    "query": "engineer",
+    "since": "2026-12-01",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.jobspipe.dev/v1/jobs/search",
+    "body": {
+      "company_domain_or": [
+        "example.com"
+      ],
+      "job_title_or": [
+        "engineer"
+      ],
+      "posted_at_gte": "2026-12-01",
+      "limit": 2
+    }
+  },
+  "answer": {
+    "metadata": {
+      "total_results": 1,
+      "next_cursor": "cursor-page-2",
+      "credits_charged": 1,
+      "jobs_already_paid": 0
+    },
+    "data": [
+      {
+        "id": 4100000002,
+        "job_title": "Backend Engineer",
+        "company": "Example Corp",
+        "company_domain": "example.com",
+        "location": "Remote",
+        "country_code": "US",
+        "remote": true,
+        "employment_statuses": [
+          "full_time"
+        ],
+        "date_posted": "2026-12-10T00:00:00Z",
+        "status": "active",
+        "url": "https://jobs.example.com/postings/4100000002",
+        "salary_string": "$120K - $150K a year",
+        "technology_slugs": [
+          "python",
+          "example-db"
+        ],
+        "job_function": "Engineering",
+        "description": "Build the services behind our product."
+      }
+    ]
+  },
+  "job": [
+    {
+      "title": "Backend Engineer",
+      "company": "Example Corp",
+      "domain": "example.com",
+      "location": "Remote",
+      "country": "US",
+      "remote": true,
+      "kind": "full_time",
+      "department": "Engineering",
+      "salary": "$120K - $150K a year",
+      "description": "Build the services behind our product.",
+      "url": "https://jobs.example.com/postings/4100000002",
+      "publishedAt": "2026-12-10T00:00:00Z",
+      "technologies": [
+        "python",
+        "example-db"
+      ],
+      "id": "4100000002"
+    }
+  ],
+  "total": 1
+}

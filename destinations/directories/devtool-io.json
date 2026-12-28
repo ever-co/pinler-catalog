@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:devtool-io",
+  "kind": "directory",
+  "name": "DevTool.io",
+  "url": "https://devtool.io/submit-tool",
+  "topics": [
+    "developer tools",
+    "software directory"
+  ],
+  "accepts": [
+    "developer-tool",
+    "api",
+    "library",
+    "cli",
+    "saas",
+    "web-app"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://devtool.io/submit-tool",
+    "botCheck": true
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free with their badge, or a paid route.",
+      "Decide first whether you want their badge or a link to them on your site. The free route needs it, and taking it down can end the entry.",
+      "Their link to your site is followed on the paid route.",
+      "Only tools built for developers are approved.",
+      "A bot check protects the form, so a person sends it."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free with their badge",
+      "price": 0
+    },
+    {
+      "name": "A paid route",
+      "linkKind": "followed"
+    }
+  ],
+  "linkKind": "followed-if",
+  "backlink": {
+    "required": "free-route",
+    "kind": "either"
+  },
+  "verifiedAt": "2026-12-20"
+}

@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:super-launch-app",
+  "kind": "directory",
+  "name": "Super Launch",
+  "url": "https://super-launch.app/submit",
+  "topics": [
+    "software directory",
+    "saas"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "mobile-app",
+    "desktop-app",
+    "ai-agent",
+    "developer-tool",
+    "api"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://super-launch.app/submit",
+    "fields": [
+      {
+        "name": "name",
+        "max": 100
+      },
+      {
+        "name": "tagline",
+        "max": 160
+      },
+      {
+        "name": "description",
+        "max": 5000
+      }
+    ]
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free with their badge, or a paid plan.",
+      "Decide first whether you want their badge or a link to them on your site. The free route needs it, and taking it down can end the entry.",
+      "Their link to your site is followed.",
+      "The form takes a name up to 100 characters, a tagline up to 160 and a description up to 5,000."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free with their badge",
+      "price": 0
+    },
+    {
+      "name": "A paid plan"
+    }
+  ],
+  "linkKind": "followed",
+  "backlink": {
+    "required": "free-route",
+    "kind": "either"
+  },
+  "review": {
+    "days": 30,
+    "source": "https://super-launch.app/pricing",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

@@ -1,0 +1,46 @@
+{
+  "input": {
+    "domain": "example.com",
+    "country": "US"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.seranking.com/v1/domain/competitors?source=us&domain=example.com&type=organic"
+  },
+  "answer": [
+    {
+      "domain": "example.org",
+      "common_keywords": 1840,
+      "domain_relevance": 8.4,
+      "total_keywords": 5210,
+      "missing_keywords": 3370,
+      "traffic_sum": 12400,
+      "price_sum": 18350.5
+    },
+    {
+      "domain": "example.net",
+      "common_keywords": 960,
+      "domain_relevance": 3.1,
+      "total_keywords": 2400,
+      "missing_keywords": 1440,
+      "traffic_sum": 4100,
+      "price_sum": 5020.25
+    }
+  ],
+  "job": [
+    {
+      "domain": "example.org",
+      "sharedKeywords": 1840,
+      "keywords": 5210,
+      "visits": 12400,
+      "overlap": 8.4
+    },
+    {
+      "domain": "example.net",
+      "sharedKeywords": 960,
+      "keywords": 2400,
+      "visits": 4100,
+      "overlap": 3.1
+    }
+  ]
+}

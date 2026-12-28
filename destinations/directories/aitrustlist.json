@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:aitrustlist",
+  "kind": "directory",
+  "name": "AITrustList",
+  "url": "https://aitrustlist.com/submit",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://aitrustlist.com/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free community review, or $29.70 once.",
+      "Their link to your site is followed on the paid route.",
+      "The directory is for AI tools. Say what the product does with AI.",
+      "Writing the text yourself speeds up the review."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free community review",
+      "price": 0
+    },
+    {
+      "name": "$29.70 once",
+      "price": 29.7,
+      "currency": "USD",
+      "period": "once",
+      "linkKind": "followed"
+    }
+  ],
+  "linkKind": "followed-if",
+  "backlink": {
+    "required": "no"
+  },
+  "verifiedAt": "2026-12-20"
+}

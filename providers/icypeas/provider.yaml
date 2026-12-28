@@ -1,0 +1,29 @@
+kind: provider
+version: 1
+id: icypeas
+title: Icypeas
+about: Finds the work address of a person from the name and the company, and checks addresses you already have. Each search runs for a few seconds and is then read back.
+home: https://www.icypeas.com
+docs: https://api-doc.icypeas.com/overview
+openapi: https://api-doc.icypeas.com/openapi.json
+areas: [contacts]
+origin: https://app.icypeas.com/api
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Shown on the API page of the app once API access is on" }
+  send: { header: Authorization, as: "${key}" }
+# Wrong input comes back with status 200, success false and a list of validationErrors.
+# A finished search can still say that credits ran out or that the input could not be used.
+errors:
+  - { status: 200, when: "success == `false`", is: inputRefused, say: "validationErrors[0].message" }
+  - { status: 200, when: "items[0].status == 'INSUFFICIENT_FUNDS'", is: outOfCredit }
+  - { status: 200, when: "items[0].status == 'BAD_INPUT'", is: inputRefused }
+  - { status: 401, is: keyRefused, say: message }
+pace: { perSecond: 10, note: "For starting a search. Reading a result allows only 30 calls a minute." }
+terms:
+  resale: allowed
+  source: https://www.icypeas.com/legal/terms-of-service
+  checked: 2026-12-20
+  note: "Results may be resold and built into our own product. Everyone who receives them must be bound in writing to the same data protection duties, opt-out notices must be passed on within 30 days, and a list of recipients must be kept. Use is for business contact only: at first contact the sender names the source and offers a free way out."
+checked: 2026-12-20

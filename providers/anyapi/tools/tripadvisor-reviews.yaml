@@ -1,0 +1,46 @@
+kind: tool
+version: 1
+id: anyapi.tripadvisor-reviews
+does: review.list
+title: Collect the Tripadvisor reviews of a place
+about: Collects one page of up to twenty Tripadvisor reviews of a hotel, restaurant or sight, newest first, with stars, title, text, date, language, helpful votes and the reply of the owner.
+docs: https://getanyapi.com/api/tripadvisor/reviews
+effect: read
+input:
+  type: object
+  required: [site, business]
+  properties:
+    site: { type: string, enum: [tripadvisor], default: tripadvisor }
+    business:
+      type: string
+      description: The address of the place on Tripadvisor, with its -d number
+      examples: [https://www.tripadvisor.com/Hotel_Review-g100-d100001-Reviews-Example_Hotel.html]
+    since: { type: string, format: date, description: Only reviews newer than this day }
+    limit: { type: integer, minimum: 1, maximum: 20, default: 20 }
+request:
+  method: POST
+  path: /v1/run/tripadvisor.reviews
+  atMost: 1m
+  body:
+    url: "${input.business}"
+    since: "${input.since}"
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: output.data.items
+  empty: "output.found == `false`"
+  job:
+    rating: rating
+    title: title
+    text: text
+    postedAt: { $from: createdUtc, $as: date }
+    url: url
+    reply: ownerResponseText
+    helpful: helpfulVotes
+    language: language
+    id: id
+    source: "'tripadvisor'"
+next: { cursor: output.data.nextCursor, into: body.cursor }
+price: { per: call, amount: 0.00045, unit: USD, usd: 0.00045, plan: "Prepaid wallet in US dollars, no subscription", actual: costUsd, source: https://getanyapi.com/api/tripadvisor/reviews, checked: 2026-12-20, note: "0.45 USD for 1,000 pages of reviews." }
+example: examples/anyapi/tripadvisor-reviews.json
+checked: 2026-12-20

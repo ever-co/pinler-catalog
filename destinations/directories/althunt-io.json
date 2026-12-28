@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:althunt-io",
+  "kind": "directory",
+  "name": "AltHunt",
+  "url": "https://althunt.io/new",
+  "topics": [
+    "saas",
+    "software directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "api",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://althunt.io/new"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free with their badge, or a paid plan.",
+      "Decide first whether you want their badge or a link to them on your site. The free route needs it, and taking it down can end the entry.",
+      "The entry is a page that compares your product with a known one. Check every claim about the other product before you send it."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free with their badge",
+      "price": 0
+    },
+    {
+      "name": "A paid plan"
+    }
+  ],
+  "backlink": {
+    "required": "free-route",
+    "kind": "either"
+  },
+  "verifiedAt": "2026-12-20"
+}

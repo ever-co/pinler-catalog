@@ -1,0 +1,51 @@
+{
+  "input": {
+    "url": "https://example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.firecrawl.dev/v2/scrape",
+    "body": {
+      "url": "https://example.com",
+      "formats": [
+        {
+          "type": "markdown"
+        },
+        {
+          "type": "links"
+        }
+      ],
+      "onlyMainContent": true
+    }
+  },
+  "answer": {
+    "success": true,
+    "data": {
+      "markdown": "# Plans and prices\n\nStarter costs 9 USD a month for one person. Team costs 29 USD a month for up to ten people.",
+      "links": [
+        "https://example.com/about",
+        "https://example.com/contact"
+      ],
+      "metadata": {
+        "title": "Example Corp - Plans and prices",
+        "description": "Plans for small sales teams.",
+        "language": "en",
+        "sourceURL": "https://example.com",
+        "url": "https://example.com/",
+        "statusCode": 200,
+        "contentType": "text/html; charset=utf-8"
+      }
+    }
+  },
+  "job": {
+    "text": "# Plans and prices\n\nStarter costs 9 USD a month for one person. Team costs 29 USD a month for up to ten people.",
+    "url": "https://example.com/",
+    "title": "Example Corp - Plans and prices",
+    "description": "Plans for small sales teams.",
+    "language": "en",
+    "links": [
+      "https://example.com/about",
+      "https://example.com/contact"
+    ]
+  }
+}

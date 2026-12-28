@@ -1,0 +1,31 @@
+kind: recipe
+version: 1
+id: recruiting-list
+title: People who fit a role
+about: "Lists people whose public profile fits a job title and a place, with the profile each one shows. It gives no contact data: a person picks the few to contact and looks those up one at a time."
+words: [sourcing, candidates, talent search]
+input:
+  type: object
+  required: [titles]
+  properties:
+    titles: { type: array, items: { type: string }, minItems: 1, examples: [[Rust Developer]] }
+    countries: { type: array, items: { type: string }, examples: [[DE]] }
+    locations: { type: array, items: { type: string }, examples: [[Berlin]] }
+    industries: { type: array, items: { type: string } }
+    limit: { type: integer, minimum: 1, maximum: 50, default: 25 }
+steps:
+  - id: people
+    title: Find the people
+    job: people.find
+    with: { titles: "${input.titles}", countries: "${input.countries}", locations: "${input.locations}", industries: "${input.industries}", limit: "${input.limit}" }
+  - id: profiles
+    title: Read their public profiles
+    job: people.profile
+    each: people.rows[?linkedin]
+    most: 50
+    with: { profileUrl: "${item.linkedin}" }
+    optional: true
+result:
+  rows: people.rows
+  key: [fullName, company]
+  join: { profile: profiles }

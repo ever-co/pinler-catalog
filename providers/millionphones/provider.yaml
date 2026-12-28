@@ -1,0 +1,28 @@
+kind: provider
+version: 1
+id: millionphones
+title: MillionPhones
+about: A finder of business phone numbers and work addresses. A free account has 1,000 credits; a number found costs 10 credits, an address one, and a miss nothing.
+home: https://millionphones.com
+docs: https://millionphones.com/docs
+openapi: https://millionphones.com/v1/openapi.json
+areas: [contacts]
+origin: https://millionphones.com/v1
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, pattern: "^mp_live_", help: "From millionphones.com/api-keys; a free account needs no card" }
+  send: { header: x-api-key, as: "${key}" }
+errors:
+  - { status: 401, is: keyRefused, say: "message || error" }
+  - { status: 402, is: outOfCredit, say: "message || error" }
+  - { status: 429, is: tooManyRequests, say: "message || error" }
+  - { status: 400, is: inputRefused, say: "message || error" }
+  - { status: 503, is: busy, say: "message || error" }
+terms:
+  resale: ownKeyOnly
+  source: https://millionphones.com/terms
+  checked: 2026-12-21
+  note: No resale or passing on, so it runs on the customer's own key.
+probe: { tool: millionphones.account-read }
+checked: 2026-12-21

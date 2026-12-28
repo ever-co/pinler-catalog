@@ -1,0 +1,43 @@
+kind: tool
+version: 1
+id: theirstack.technology-users
+does: site.technology.users
+title: Find companies whose job posts name a product
+about: Lists companies that named a given software in their job posts, by country and head count, with the days it was first and last named.
+docs: https://theirstack.com/en/docs/api-reference/companies/search_companies_v1
+effect: read
+input:
+  type: object
+  required: [technology]
+  properties:
+    technology: { type: string, description: "Its slug in the TheirStack catalog, as the tool theirstack.technology-find gives it" }
+    countries: { type: array, items: { type: string }, description: Two-letter country codes of the head office, examples: [[DE, FR]] }
+    employeesMin: { type: integer, minimum: 0 }
+    employeesMax: { type: integer, minimum: 1 }
+    limit: { type: integer, minimum: 1, maximum: 500, default: 25, description: The free plan gives at most 25 }
+request:
+  method: POST
+  path: /v1/companies/search
+  body:
+    company_technology_slug_or: ["${input.technology}"]
+    expand_technology_slugs: ["${input.technology}"]
+    company_country_code_or: "${input.countries}"
+    min_employee_count: "${input.employeesMin}"
+    max_employee_count: "${input.employeesMax}"
+    limit: "${input.limit}"
+    page: 0
+answer:
+  form: json
+  rows: data
+  job:
+    name: name
+    domain: domain
+    country: country_code
+    industry: industry
+    employees: employee_count
+    firstSeen: "technologies_found[0].first_date_found"
+    lastSeen: "technologies_found[0].last_date_found"
+price: { per: row, amount: 3, unit: credit, usd: 0.038, plan: "1,500 credits a month for 19 USD", most: input.limit, actualHeader: X-Credits-Charged, source: https://theirstack.com/en/pricing, checked: 2026-12-20, note: A search that finds nothing costs nothing. }
+next: { page: body.page, first: 0 }
+example: examples/theirstack/technology-users.json
+checked: 2026-12-20

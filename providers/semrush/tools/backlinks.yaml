@@ -1,0 +1,52 @@
+kind: tool
+version: 1
+id: semrush.backlinks
+does: link.list
+title: List the links to a site
+about: >-
+  Lists the pages that link to a domain or page, with the link text, the page linked to, whether the link is followed,
+  the score of the linking page and when the link was first and last seen.
+docs: https://developer.semrush.com/api/v4/seo/backlinks/
+effect: read
+input:
+  type: object
+  required: [ target ]
+  properties:
+    target:
+      type: string
+      description: A domain or the address of one page
+      examples: [ example.com ]
+    scope:
+      type: string
+      description: Which part of the target counts
+      enum: [ domain, subdomain, folder, page ]
+      default: domain
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+request:
+  method: GET
+  path: /backlinks/v1/links
+  query:
+    url: "${input.target}"
+    scope: { $from: input.scope, $words: { domain: ROOT_DOMAIN, subdomain: SUBDOMAIN, folder: SUBFOLDER, page: PAGE } }
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: data
+  total: meta.total
+  job:
+    page: source_url
+    title: source_title
+    target: target_url
+    text: anchor
+    followed: "!is_nofollow"
+    strength: page_score
+    firstSeen: { $from: first_seen_at, $as: date }
+    lastSeen: { $from: last_seen_at, $as: date }
+    lost: is_lost
+price:
+  per: plan
+  source: https://www.semrush.com/pricing/semrush-api/
+  checked: 2026-12-20
+  note: "45 API units for each link given, from the 1,000,000 units a month of the SEO API plan, which costs 575 EUR a month."
+example: examples/semrush/backlinks.json
+checked: 2026-12-20

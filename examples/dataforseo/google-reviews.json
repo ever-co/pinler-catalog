@@ -1,0 +1,180 @@
+{
+  "input": {
+    "business": "Example Bakery Berlin",
+    "country": "DE",
+    "sort": "newest",
+    "limit": 10
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.dataforseo.com/v3/business_data/google/reviews/task_post",
+    "body": [
+      {
+        "keyword": "Example Bakery Berlin",
+        "location_code": 2276,
+        "language_code": "en",
+        "depth": 10,
+        "sort_by": "newest",
+        "priority": 2
+      }
+    ]
+  },
+  "started": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0,
+    "tasks": [
+      {
+        "id": "12201215-1535-0139-0000-5d2e8f0a1b2c",
+        "status_code": 20100,
+        "status_message": "Task Created.",
+        "time": "0.01 sec.",
+        "cost": 0,
+        "result_count": 0,
+        "path": [
+          "v3",
+          "task_post"
+        ],
+        "data": {},
+        "result": null
+      }
+    ]
+  },
+  "answer": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0,
+    "tasks": [
+      {
+        "id": "12201215-1535-0139-0000-5d2e8f0a1b2c",
+        "status_code": 20000,
+        "status_message": "Ok.",
+        "time": "0.1 sec.",
+        "cost": 0,
+        "result_count": 1,
+        "path": [
+          "v3",
+          "business_data",
+          "google",
+          "reviews",
+          "task_get",
+          "12201215-1535-0139-0000-5d2e8f0a1b2c"
+        ],
+        "data": {
+          "api": "business_data",
+          "function": "reviews",
+          "se": "google",
+          "keyword": "Example Bakery Berlin",
+          "location_code": 2276,
+          "language_code": "en",
+          "depth": 10,
+          "sort_by": "newest",
+          "priority": 2
+        },
+        "result": [
+          {
+            "keyword": "Example Bakery Berlin",
+            "type": "reviews",
+            "se_domain": "google.com",
+            "location_code": 2276,
+            "language_code": "en",
+            "datetime": "2026-12-20 09:31:00 +00:00",
+            "title": "Example Bakery",
+            "rating": {
+              "rating_type": "Max5",
+              "value": 4.6,
+              "votes_count": 530,
+              "rating_max": null
+            },
+            "place_id": "ChIJexample0003",
+            "cid": "1000000000000000003",
+            "reviews_count": 530,
+            "items_count": 2,
+            "items": [
+              {
+                "type": "google_reviews_search",
+                "rank_group": 1,
+                "rank_absolute": 1,
+                "review_text": "Great bread, long queue.",
+                "original_review_text": null,
+                "original_language": "en",
+                "time_ago": "2 days ago",
+                "timestamp": "2026-12-18 08:12:00 +00:00",
+                "rating": {
+                  "rating_type": "Max5",
+                  "value": 5,
+                  "votes_count": null,
+                  "rating_max": 5
+                },
+                "reviews_count": 14,
+                "photos_count": 0,
+                "local_guide": false,
+                "profile_name": "Jane Roe",
+                "profile_url": "https://maps.example.com/contrib/1",
+                "review_url": "https://maps.example.com/review/1",
+                "owner_answer": "Thank you, see you soon.",
+                "owner_timestamp": "2026-12-18 12:00:00 +00:00",
+                "review_id": "review-0001"
+              },
+              {
+                "type": "google_reviews_search",
+                "rank_group": 2,
+                "rank_absolute": 2,
+                "review_text": "Cake was dry this time.",
+                "original_review_text": null,
+                "original_language": "en",
+                "time_ago": "4 days ago",
+                "timestamp": "2026-12-16 15:40:00 +00:00",
+                "rating": {
+                  "rating_type": "Max5",
+                  "value": 3,
+                  "votes_count": null,
+                  "rating_max": 5
+                },
+                "reviews_count": 3,
+                "photos_count": 1,
+                "local_guide": false,
+                "profile_name": "John Doe",
+                "profile_url": "https://maps.example.com/contrib/2",
+                "review_url": "https://maps.example.com/review/2",
+                "owner_answer": null,
+                "owner_timestamp": null,
+                "review_id": "review-0002"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "job": [
+    {
+      "rating": 5,
+      "text": "Great bread, long queue.",
+      "postedAt": "2026-12-18T08:12:00Z",
+      "url": "https://maps.example.com/review/1",
+      "reply": "Thank you, see you soon.",
+      "language": "en",
+      "id": "review-0001",
+      "source": "google"
+    },
+    {
+      "rating": 3,
+      "text": "Cake was dry this time.",
+      "postedAt": "2026-12-16T15:40:00Z",
+      "url": "https://maps.example.com/review/2",
+      "language": "en",
+      "id": "review-0002",
+      "source": "google"
+    }
+  ],
+  "total": 530
+}

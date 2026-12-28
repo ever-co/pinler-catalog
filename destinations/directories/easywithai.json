@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:easywithai",
+  "kind": "directory",
+  "name": "Easy With AI",
+  "url": "https://easywithai.com/submit-tool/",
+  "description": "AI tools by category, from writing and images to coding and education.",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "developer-tool",
+    "mobile-app",
+    "desktop-app"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://easywithai.com/submit-tool/"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://easywithai.com/terms/",
+    "checklist": [
+      "Price: $125 once, and the tool stays listed for good.",
+      "Home page and category features are sold apart.",
+      "The directory is for AI tools. Say what the product does with AI."
+    ]
+  },
+  "cost": "paid",
+  "plans": [
+    {
+      "name": "Listing",
+      "price": 125,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "verifiedAt": "2026-12-22"
+}

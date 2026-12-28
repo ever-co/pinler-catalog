@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:openpr",
+  "kind": "directory",
+  "name": "openPR",
+  "url": "https://www.openpr.com",
+  "description": "A press release portal run from Germany, free for one release a month.",
+  "topics": [
+    "press release",
+    "germany",
+    "europe"
+  ],
+  "accepts": [
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.openpr.com/news/submit.html"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://www.openpr.com/news/terms.html",
+    "checklist": [
+      "One free release every 30 days. More releases need paid credits, from EUR 49 for one plus VAT.",
+      "Releases go live on weekdays only, not at once.",
+      "At most three links. No insulting or untrue claims, erotic content, gambling, pharmacies or spam.",
+      "An account is needed, and the site may refuse a release."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free, one release every 30 days",
+      "price": 0
+    },
+    {
+      "name": "One credit",
+      "price": 49,
+      "currency": "EUR",
+      "period": "once"
+    },
+    {
+      "name": "Ten credits",
+      "price": 169,
+      "currency": "EUR",
+      "period": "once"
+    }
+  ],
+  "verifiedAt": "2026-12-22"
+}

@@ -1,0 +1,49 @@
+kind: tool
+version: 1
+id: adyntel.meta-ad-search
+does: adlibrary.meta
+title: Search Facebook and Instagram ads by words
+about: >-
+  Lists ads from the Meta ad library that hold some words, from any advertiser, with page, text, pictures, landing page,
+  dates and apps. One call gives one page of results.
+docs: https://docs.adyntel.com/ad-libraries/meta-ad-search
+effect: read
+input:
+  type: object
+  required: [ search ]
+  properties:
+    search: { type: string, description: Words in the ads, examples: [ standing desk ] }
+    country: { type: string, description: Two-letter country code, examples: [ US ] }
+request:
+  method: POST
+  path: /facebook_ad_search
+  body:
+    keyword: "${input.search}"
+    country_code: "${input.country}"
+answer:
+  form: json
+  rows: "results[]"
+  total: number_of_ads
+  job:
+    id: adArchiveID
+    advertiser: "pageName || snapshot.page_name"
+    title: snapshot.title
+    text: snapshot.body.markup.__html
+    media: "[snapshot.cards[].original_image_url, snapshot.images[].original_image_url][]"
+    format: snapshot.display_format
+    landingPage: snapshot.link_url
+    startedAt: { $from: startDate, $as: date }
+    endedAt: { $from: endDate, $as: date }
+    active: isActive
+    platforms: publisherPlatform
+price:
+  per: hit
+  amount: 1
+  unit: credit
+  usd: 0.0088
+  plan: "5,000 credits a month for 44 USD"
+  source: https://www.adyntel.com/
+  checked: 2026-12-20
+  note: One credit for each call that finds ads. A call that finds nothing or fails costs nothing.
+example: examples/adyntel/meta-ad-search.json
+checked: 2026-12-20

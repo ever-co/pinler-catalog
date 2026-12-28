@@ -1,0 +1,18 @@
+kind: provider
+version: 1
+id: gleif
+title: GLEIF
+about: The global register of Legal Entity Identifiers. It gives the legal name, address, register number and state of each entity that holds an LEI, without a key.
+home: https://www.gleif.org
+docs: https://documenter.getpostman.com/view/7679680/SVYrrxuU
+areas: [companies]
+origin: https://api.gleif.org/api/v1
+access: { way: none }
+pace: { perMinute: 60 }
+terms:
+  resale: allowed
+  source: https://www.gleif.org/en/meta/lei-data-terms-of-use
+  checked: 2026-12-20
+  note: The LEI data is offered under a public domain licence, free to use and pass on.
+probe: { tool: gleif.lei-search, input: { number: 529900W18LQJJN6SJ336 } }
+checked: 2026-12-20

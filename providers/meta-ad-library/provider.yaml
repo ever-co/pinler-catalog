@@ -1,0 +1,37 @@
+kind: provider
+version: 1
+id: meta-ad-library
+title: Meta Ad Library API
+about: >-
+  Meta's own API for its public ad archive: ads about politics and social issues everywhere, and every ad that reached
+  people in the European Union. The person signs in with a Facebook account that has passed Meta's identity check.
+home: https://www.facebook.com/ads/library/
+docs: https://developers.facebook.com/docs/graph-api/reference/ads_archive/
+areas: [ads]
+origin: https://graph.facebook.com/v27.0
+access:
+  way: oauth
+  oauth:
+    grant: person
+    authorize: https://www.facebook.com/v27.0/dialog/oauth
+    token: https://graph.facebook.com/v27.0/oauth/access_token
+    # The reference of the archive names no permission beyond a signed-in person.
+    scopes: []
+    pkce: false
+    clientHelp: https://developers.facebook.com/docs/facebook-login/guides/advanced/manual-flow
+  send: { query: access_token, as: "${token}" }
+# The Graph API puts its own code and sentence under error: 190 is a refused token, 613 too many calls.
+errors:
+  - { when: "error.code == `190`", is: keyRefused, say: error.message }
+  - { when: "error.code == `613`", is: tooManyRequests, say: error.message }
+  - { when: "contains([`100`, `1009`, `2500`], error.code)", is: inputRefused, say: error.message }
+terms:
+  resale: ownKeyOnly
+  source: https://developers.facebook.com/terms/
+  checked: 2026-12-20
+  note: >-
+    Each person uses the archive with a Facebook account of their own that passed Meta's identity check. Meta's platform
+    terms forbid selling or licensing the data, let a provider work with it only for and on behalf of its client, and ask
+    for the data to be deleted once it is no longer needed. The ad library's own API page refused our script.
+probe: { tool: meta-ad-library.ads-search, input: { search: example, country: DE, limit: 1 } }
+checked: 2026-12-20

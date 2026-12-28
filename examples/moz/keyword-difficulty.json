@@ -1,0 +1,58 @@
+{
+  "input": {
+    "queries": [
+      "heat pump"
+    ],
+    "country": "GB",
+    "language": "en"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.moz.com/jsonrpc",
+    "body": {
+      "jsonrpc": "2.0",
+      "id": "00000000-0000-4000-8000-000000000000",
+      "method": "data.keyword.metrics.fetch",
+      "params": {
+        "data": {
+          "serp_query": {
+            "keyword": "heat pump",
+            "locale": "en-GB",
+            "device": "desktop",
+            "engine": "google"
+          }
+        }
+      }
+    }
+  },
+  "answer": {
+    "id": "00000000-0000-4000-8000-000000000000",
+    "jsonrpc": "2.0",
+    "result": {
+      "serp_query": {
+        "keyword": "heat pump",
+        "locale": "en-GB",
+        "device": "desktop",
+        "engine": "google",
+        "vicinity": ""
+      },
+      "keyword_metrics": {
+        "volume": 49500,
+        "difficulty": 71,
+        "organic_ctr": 54,
+        "priority": 68
+      },
+      "options": {
+        "include_intent": false,
+        "max_age": 31536000
+      }
+    }
+  },
+  "job": [
+    {
+      "query": "heat pump",
+      "difficulty": 71,
+      "volume": 49500
+    }
+  ]
+}

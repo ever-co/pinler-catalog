@@ -1,0 +1,82 @@
+kind: tool
+version: 1
+id: prospeo.people-find
+does: people.find
+title: Find people by role
+about: Lists people by job title, seniority, department, place and company, 25 to a page, with their current company. Addresses and numbers are not part of this answer. One credit for each page that holds at least one person.
+docs: https://prospeo.io/api-docs/search-person
+effect: read
+personal: true
+input:
+  type: object
+  anyOf:
+    - required: [titles]
+    - required: [levels]
+    - required: [departments]
+    - required: [locations]
+    - required: [domains]
+    - required: [company]
+    - required: [industries]
+  properties:
+    titles:
+      type: array
+      description: Parts of job titles
+      items: { type: string, minLength: 2, maxLength: 100 }
+      maxItems: 100
+      examples: [[Head of Marketing]]
+    levels:
+      type: array
+      items: { type: string, enum: [C-Suite, Vice President, Director, Head, Manager, Founder/Owner, Partner, Senior, Entry, Intern] }
+      examples: [[Director]]
+    departments:
+      type: array
+      description: Departments as the service names them, such as Sales or Marketing
+      items: { type: string }
+      examples: [[Marketing]]
+    locations:
+      type: array
+      description: Places written exactly as the service's own place suggestions give them, such as Berlin, Germany
+      items: { type: string }
+      maxItems: 100
+      examples: [["Berlin, Germany"]]
+    domains: { type: array, items: { type: string }, maxItems: 500, examples: [[example.com]] }
+    company: { type: string, examples: [Example Corp] }
+    industries: { type: array, items: { type: string }, examples: [[Software Development]] }
+    employeesMin: { type: integer, minimum: 1 }
+    employeesMax: { type: integer, minimum: 1, maximum: 999999 }
+request:
+  method: POST
+  path: /search-person
+  body:
+    page: 1
+    filters:
+      person_job_title: { include: "${input.titles}", match_mode: { $from: "input.titles && 'CONTAINS'" } }
+      person_seniority: { include: "${input.levels}" }
+      person_department: { include: "${input.departments}" }
+      person_location_search: { include: "${input.locations}" }
+      company:
+        websites: { include: "${input.domains}" }
+        names: { include: { $from: "input.company && [input.company]" } }
+      company_industry: { include: "${input.industries}" }
+      company_headcount_custom: { min: "${input.employeesMin}", max: "${input.employeesMax}" }
+answer:
+  form: json
+  rows: results
+  total: pagination.total_count
+  job:
+    fullName: person.full_name
+    firstName: person.first_name
+    lastName: person.last_name
+    title: person.current_job_title
+    level: "person.job_history[?current] | [0].seniority"
+    department: "person.job_history[?current] | [0].departments[0]"
+    company: company.name
+    domain: company.domain
+    city: person.location.city
+    country: person.location.country_code
+    linkedin: person.linkedin_url
+    id: person.person_id
+next: { page: body.page, first: 1, more: "pagination.current_page < pagination.total_page" }
+price: { per: hit, amount: 1, unit: credit, usd: 0.0245, plan: "Starter, 2,000 credits a month for 49 USD", source: https://prospeo.io/api-docs/search-person, checked: 2026-12-20, note: "One credit for a page of up to 25 people. The same page again within 30 days is free. Dollars from prospeo.io/pricing." }
+example: examples/prospeo/people-find.json
+checked: 2026-12-20

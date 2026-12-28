@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:findaifor-me",
+  "kind": "directory",
+  "name": "FindAIForMe",
+  "url": "https://findaifor.me/submit",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://findaifor.me/submit",
+    "fields": [
+      {
+        "name": "name",
+        "max": 80
+      },
+      {
+        "name": "tagline",
+        "max": 120
+      },
+      {
+        "name": "description",
+        "max": 1000
+      }
+    ]
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free, or $9.90 once.",
+      "Their badge or a link to them is optional. Add it only if you want what it brings.",
+      "Their link to your site is not followed on the free listing, followed with their badge.",
+      "The directory is for AI tools. Say what the product does with AI.",
+      "The form takes a name up to 80 characters, a tagline up to 120 and a description up to 1,000. A free entry shows up to 200 characters of the description."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    },
+    {
+      "name": "$9.90 once",
+      "price": 9.9,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "linkKind": "followed-if",
+  "backlink": {
+    "required": "optional",
+    "kind": "either"
+  },
+  "verifiedAt": "2026-12-20"
+}

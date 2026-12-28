@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:uno-directory",
+  "kind": "directory",
+  "name": "Uno Directory",
+  "url": "https://uno.directory/submit-tool",
+  "topics": [
+    "software directory",
+    "saas"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "mobile-app",
+    "desktop-app",
+    "ai-agent",
+    "developer-tool",
+    "api"
+  ],
+  "method": "agent-api",
+  "automation": "prepared",
+  "form": {
+    "url": "https://uno.directory/submit-tool"
+  },
+  "agents": [
+    {
+      "kind": "rest",
+      "docs": "https://uno.directory/docs",
+      "auth": "oauth",
+      "draftOnly": true
+    }
+  ],
+  "signIn": {
+    "required": true
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Sign in first. The form opens after that.",
+      "Price: free with their badge on the homepage, or $29 once.",
+      "Decide first whether you want their badge or a link to them on your site. The free route needs it, and taking it down can end the entry.",
+      "An agent can prepare a draft over the API once the person gives it access.",
+      "The route for agents is described at https://uno.directory/docs"
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free with their badge on the homepage",
+      "price": 0
+    },
+    {
+      "name": "$29 once",
+      "price": 29,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "backlink": {
+    "required": "free-route",
+    "kind": "either",
+    "where": "homepage"
+  },
+  "verifiedAt": "2026-12-20"
+}

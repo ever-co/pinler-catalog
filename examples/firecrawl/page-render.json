@@ -1,0 +1,61 @@
+{
+  "input": {
+    "url": "https://example.com/pricing",
+    "waitFor": "#prices",
+    "country": "DE"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.firecrawl.dev/v2/scrape",
+    "body": {
+      "url": "https://example.com/pricing",
+      "formats": [
+        {
+          "type": "markdown"
+        },
+        {
+          "type": "html"
+        },
+        {
+          "type": "links"
+        }
+      ],
+      "onlyMainContent": true,
+      "actions": [
+        {
+          "type": "wait",
+          "selector": "#prices"
+        }
+      ],
+      "location": {
+        "country": "DE"
+      }
+    }
+  },
+  "answer": {
+    "success": true,
+    "data": {
+      "markdown": "# Prices\n\n| Plan | Per month |\n| --- | --- |\n| Starter | 9 EUR |\n| Team | 29 EUR |",
+      "html": "<h1>Prices</h1><table id=\"prices\"><tr><td>Starter</td><td>9 EUR</td></tr><tr><td>Team</td><td>29 EUR</td></tr></table>",
+      "links": [
+        "https://example.com/signup"
+      ],
+      "metadata": {
+        "title": "Prices - Example Corp",
+        "language": "de",
+        "sourceURL": "https://example.com/pricing",
+        "url": "https://example.com/pricing",
+        "statusCode": 200
+      }
+    }
+  },
+  "job": {
+    "text": "# Prices\n\n| Plan | Per month |\n| --- | --- |\n| Starter | 9 EUR |\n| Team | 29 EUR |",
+    "url": "https://example.com/pricing",
+    "title": "Prices - Example Corp",
+    "html": "<h1>Prices</h1><table id=\"prices\"><tr><td>Starter</td><td>9 EUR</td></tr><tr><td>Team</td><td>29 EUR</td></tr></table>",
+    "links": [
+      "https://example.com/signup"
+    ]
+  }
+}

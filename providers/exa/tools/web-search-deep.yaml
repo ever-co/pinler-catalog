@@ -1,0 +1,47 @@
+kind: tool
+version: 1
+id: exa.web-search-deep
+does: search.web
+title: Search the web in depth
+about: Lets Exa widen the question into several searches and gives the best ten pages or fewer, each with its passages. Slower, and almost twice the price of a normal search.
+docs: https://docs.exa.ai/reference/search
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, minLength: 1, examples: [how do buyers choose a crm] }
+    limit: { type: integer, minimum: 1, maximum: 10, default: 10, description: One search includes up to ten results }
+    since: { type: string, format: date, description: Only pages published from this day on }
+    until: { type: string, format: date, description: Only pages published up to this day }
+    includeDomains: { type: array, maxItems: 1200, items: { type: string }, description: Only results from these sites, examples: [[example.com]] }
+    excludeDomains: { type: array, maxItems: 1200, items: { type: string }, description: No results from these sites }
+    country: { type: string, pattern: "^[A-Za-z]{2}$", description: Two-letter country code of the person searching, examples: [US] }
+request:
+  method: POST
+  path: /search
+  atMost: 2m
+  body:
+    query: "${input.query}"
+    type: deep
+    numResults: "${input.limit}"
+    startPublishedDate: { $from: input.since, $as: date }
+    endPublishedDate: { $from: input.until, $as: date }
+    includeDomains: "${input.includeDomains}"
+    excludeDomains: "${input.excludeDomains}"
+    userLocation: { $from: input.country, $as: upper }
+    contents: { highlights: true }
+answer:
+  form: json
+  rows: results
+  job:
+    url: url
+    title: title
+    text: "join(' ', highlights || `[]`) || text"
+    publishedAt: publishedDate
+    author: author
+price:
+  - { per: call, amount: 0.012, unit: USD, usd: 0.012, plan: "Pay as you go from prepaid credit, with 10 USD free each month on the Starter plan", actual: costDollars.total, source: https://exa.ai/pricing, checked: 2026-12-20, note: "12 USD for 1,000 deep searches, with up to ten results each." }
+  - { per: row, amount: 0.001, unit: USD, usd: 0.001, most: input.limit, source: https://exa.ai/pricing, checked: 2026-12-20, note: "The passages cost 1 USD for 1,000 pages." }
+example: examples/exa/web-search-deep.json
+checked: 2026-12-20

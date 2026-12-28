@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "revision": 2,
+  "id": "directory:dang-ai",
+  "kind": "directory",
+  "name": "Dang.ai",
+  "url": "https://dang.ai/submit",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://dang.ai/submit"
+  },
+  "signIn": {
+    "required": true,
+    "providers": [
+      "email"
+    ]
+  },
+  "plans": [
+    {
+      "name": "Free with a link back",
+      "price": 0
+    },
+    {
+      "name": "$49 once",
+      "price": 49,
+      "currency": "USD",
+      "period": "once"
+    },
+    {
+      "name": "$30 at first, then $19 a month",
+      "currency": "USD",
+      "period": "month"
+    }
+  ],
+  "backlink": {
+    "required": "free-route",
+    "kind": "link"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Sign in with your email first.",
+      "The free route needs a crawlable link back to Dang.ai from your site and can take up to 4 weeks.",
+      "Prepare listing details, images and categories."
+    ]
+  },
+  "cost": "freemium",
+  "verifiedAt": "2026-12-20"
+}

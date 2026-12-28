@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:theresanaiforthat",
+  "kind": "directory",
+  "name": "There's An AI For That",
+  "url": "https://theresanaiforthat.com/launch/",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://theresanaiforthat.com/launch/"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Listing is paid. There is one free slot in a monthly social thread.",
+      "Review takes 1 to 2 days."
+    ]
+  },
+  "cost": "paid",
+  "verifiedAt": "2026-12-07"
+}

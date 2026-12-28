@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:awesome-selfhosted/awesome-selfhosted-data",
+  "kind": "curated-list",
+  "name": "Awesome Self-Hosted",
+  "url": "https://github.com/awesome-selfhosted/awesome-selfhosted-data",
+  "description": "The data behind the awesome-selfhosted list and awesome-selfhosted.net. One YAML file per project; the README is generated from it.",
+  "topics": [
+    "self-hosted",
+    "open source",
+    "web apps"
+  ],
+  "accepts": [
+    "web-app"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "awesome-selfhosted/awesome-selfhosted-data",
+    "layout": "file-per-entry",
+    "path": "software/{{slug}}.yml",
+    "content": "name: {{name|json}}\nwebsite_url: {{url|json}}\nsource_code_url: {{repositoryUrl|json}}\ndescription: {{summary|json}}\nlicenses:\n  - {{license}}\nplatforms: []\ntags:\n  - {{category}}"
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [
+    {
+      "fact": "repository.firstReleaseAgeDays",
+      "min": 122,
+      "reason": "The list accepts software first released more than 4 months ago."
+    },
+    {
+      "fact": "repository.license",
+      "present": true,
+      "reason": "The list accepts projects with a license."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "forbidden",
+    "rulesUrl": "https://github.com/awesome-selfhosted/awesome-selfhosted-data/blob/master/CONTRIBUTING.md",
+    "checklist": [
+      "This list bans machine or LLM written contributions. Check every line, then open the pull request yourself.",
+      "Fill in platforms with the language or runtime, for example PHP. The profile does not hold it.",
+      "Use a license name from the list's licenses.yml, and a tag that matches an existing category.",
+      "Keep the description under 250 characters, in sentence case, without words like open-source, free or self-hosted.",
+      "The software must be actively maintained and have working install instructions.",
+      "Libraries, SDKs, PaaS and software that depends on a cloud provider are not accepted.",
+      "Submit one item per pull request. Merges happen about a week after approval."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 88,
+    "openPullRequests": 157,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

@@ -1,0 +1,110 @@
+{
+  "input": {
+    "query": "dentist",
+    "location": "Valencia",
+    "country": "ES"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.leadmagic.io/v3/local-leads/search",
+    "body": {
+      "category": "dentist",
+      "city": "Valencia",
+      "country": "ES"
+    }
+  },
+  "answer": {
+    "message": "Local leads found",
+    "credits_consumed": 1,
+    "count": 2,
+    "page_size": 25,
+    "total": 140,
+    "has_more": true,
+    "next_cursor": "cursor-2",
+    "leads": [
+      {
+        "id": "lead-1",
+        "name": "Example Dental",
+        "kind": "business",
+        "is_chain": false,
+        "category": "Dentist",
+        "category_group": "health",
+        "street": "1 Example Street",
+        "city": "Valencia",
+        "region": "Valencia",
+        "region_code": "VC",
+        "postal_code": "46001",
+        "country": "ES",
+        "lat": 39.47,
+        "lon": -0.376,
+        "phone": "+12025550101",
+        "email": "info@example.com",
+        "email_domain": "example.com",
+        "website": "https://example.com",
+        "website_domain": "example.com",
+        "has_email": true,
+        "has_phone": true,
+        "has_website": true,
+        "has_business_email": true,
+        "confidence": 0.93,
+        "confidence_tier": "high",
+        "operating_status": "open"
+      },
+      {
+        "id": "lead-2",
+        "name": "Example Smile Clinic",
+        "kind": "business",
+        "is_chain": false,
+        "category": "Dentist",
+        "street": "2 Example Street",
+        "city": "Valencia",
+        "postal_code": "46002",
+        "country": "ES",
+        "lat": 39.48,
+        "lon": -0.38,
+        "phone": "+12025550102",
+        "email": "smile@mail.example",
+        "email_domain": "mail.example",
+        "website": "https://example.net",
+        "website_domain": "example.net",
+        "has_business_email": false,
+        "confidence": 0.81,
+        "confidence_tier": "medium",
+        "operating_status": "open"
+      }
+    ]
+  },
+  "job": [
+    {
+      "name": "Example Dental",
+      "address": "1 Example Street",
+      "city": "Valencia",
+      "region": "Valencia",
+      "postcode": "46001",
+      "country": "ES",
+      "phone": "+12025550101",
+      "website": "https://example.com",
+      "category": "Dentist",
+      "latitude": 39.47,
+      "longitude": -0.376,
+      "email": "info@example.com",
+      "status": "open",
+      "id": "lead-1"
+    },
+    {
+      "name": "Example Smile Clinic",
+      "address": "2 Example Street",
+      "city": "Valencia",
+      "postcode": "46002",
+      "country": "ES",
+      "phone": "+12025550102",
+      "website": "https://example.net",
+      "category": "Dentist",
+      "latitude": 39.48,
+      "longitude": -0.38,
+      "status": "open",
+      "id": "lead-2"
+    }
+  ],
+  "total": 140
+}

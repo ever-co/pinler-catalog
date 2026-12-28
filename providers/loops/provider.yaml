@@ -1,0 +1,26 @@
+kind: provider
+version: 1
+id: loops
+title: Loops
+about: An email service for product and marketing mail. Pinler adds or updates contacts in the customer's own audience there; the mail itself is written and sent in Loops.
+home: https://loops.so
+docs: https://loops.so/docs/api-reference/intro
+openapi: https://app.loops.so/openapi.json
+areas: [outreach]
+origin: https://app.loops.so/api
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Under Settings, API in the Loops app" }
+  send: { header: Authorization, as: "Bearer ${key}" }
+errors:
+  - { status: 401, is: keyRefused, say: message }
+  - { status: 429, is: tooManyRequests, say: message }
+  - { status: 400, is: inputRefused, say: message }
+terms:
+  resale: ownKeyOnly
+  source: https://loops.so/terms
+  checked: 2026-12-21
+  note: Runs only on the customer's own account; the people in the audience must have agreed to get its mail.
+probe: { tool: loops.account-read }
+checked: 2026-12-21

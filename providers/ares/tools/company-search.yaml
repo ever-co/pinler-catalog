@@ -1,0 +1,43 @@
+kind: tool
+version: 1
+id: ares.company-search
+does: company.register
+title: Search Czech companies by name or number
+about: Finds companies, sole traders and other bodies registered in Czechia by name or by their identification number (IČO) of eight digits, with seat address, legal form code, activity codes and the days they started and ended.
+docs: https://ares.gov.cz/swagger-ui/
+effect: read
+input:
+  type: object
+  anyOf: [{ required: [company] }, { required: [number] }]
+  properties:
+    company: { type: string, description: Name or a part of it, examples: [Example] }
+    number: { type: string, pattern: "^[0-9]{8}$", description: The identification number (IČO) of eight digits, examples: ["12345678"] }
+    country: { type: string, enum: [CZ], default: CZ }
+    limit: { type: integer, minimum: 1, maximum: 100, default: 10 }
+request:
+  method: POST
+  path: /ekonomicke-subjekty/vyhledat
+  body:
+    obchodniJmeno: { $from: "input.number == null && input.company || `null`" }
+    ico: ["${input.number}"]
+    start: 0
+    pocet: "${input.limit}"
+answer:
+  form: json
+  rows: ekonomickeSubjekty
+  total: pocetCelkem
+  job:
+    name: obchodniJmeno
+    number: ico
+    status: "datumZaniku && 'closed' || 'active'"
+    kind: pravniForma
+    address: sidlo.textovaAdresa
+    city: sidlo.nazevObce
+    postcode: "sidlo.psc && to_string(sidlo.psc) || sidlo.pscTxt"
+    country: sidlo.kodStatu
+    registeredAt: datumVzniku
+    closedAt: datumZaniku
+    industry: "czNace2008 && join(', ', czNace2008) || null"
+price: { per: free, source: https://ares.gov.cz/swagger-ui/, checked: 2026-12-20 }
+example: examples/ares/company-search.json
+checked: 2026-12-20

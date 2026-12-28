@@ -1,0 +1,49 @@
+kind: tool
+version: 1
+id: hirebase.jobs-company
+does: jobs.company
+title: List the open jobs of one company
+about: Lists the open job posts of one company, found by its domain or its name, newest first.
+docs: https://www.hirebase.org/docs/api-reference/jobs/search-post
+effect: read
+warning: "LinkedIn does not allow its pages to be read by script. This runs at the provider with your own key, and you answer for how it is used."
+input:
+  type: object
+  anyOf:
+    - required: [domain]
+    - required: [company]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+    company: { type: string, description: "The name of the company; case is ignored", examples: [Example Corp] }
+    limit: { type: integer, minimum: 1, maximum: 100, default: 100 }
+request:
+  method: POST
+  path: /v2/jobs/search
+  body:
+    company_domain: ["${input.domain}"]
+    company_name: { $from: "input.domain == null && input.company || `null`" }
+    sort_by: date_posted
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: jobs
+  total: total_count
+  job:
+    title: job_title
+    company: company_name
+    domain: { $from: company_link, $as: domain }
+    location: location_raw
+    country: locations[0].country
+    remote: "location_type == 'Remote'"
+    kind: job_type
+    department: team
+    salary: "salary_range.min && join('', [to_string(salary_range.min), ' - ', to_string(salary_range.max || salary_range.min), ' ', salary_range.currency || '', ' ', salary_range.period || '']) || null"
+    description: description
+    url: application_link
+    publishedAt: date_posted
+    technologies: technologies
+    id: _id
+next: { cursor: next_cursor, into: body.cursor }
+price: { per: row, amount: 0.005, unit: USD, usd: 0.005, plan: "Pay as you go, prepaid balance from 5 USD", most: input.limit, actualHeader: Hirebase-Request-Cost-Usd, source: https://www.hirebase.org/docs/guides/pay-as-you-go, checked: 2026-12-20, note: "5 USD for 1,000 jobs that come back, after a one-time free 1,000." }
+example: examples/hirebase/jobs-company.json
+checked: 2026-12-20

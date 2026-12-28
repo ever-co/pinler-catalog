@@ -1,0 +1,112 @@
+{
+  "input": {
+    "queries": [
+      "standing desk",
+      "desk lamp"
+    ],
+    "language": "en"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://googleads.googleapis.com/v26/customers/example:generateKeywordHistoricalMetrics",
+    "headers": {
+      "login-customer-id": "example"
+    },
+    "body": {
+      "keywords": [
+        "standing desk",
+        "desk lamp"
+      ],
+      "language": "languageConstants/1000",
+      "keywordPlanNetwork": "GOOGLE_SEARCH"
+    }
+  },
+  "answer": {
+    "results": [
+      {
+        "text": "standing desk",
+        "closeVariants": [
+          "standing desk",
+          "standing desks"
+        ],
+        "keywordMetrics": {
+          "monthlySearchVolumes": [
+            {
+              "month": "NOVEMBER",
+              "year": "2026",
+              "monthlySearches": "90500"
+            },
+            {
+              "month": "DECEMBER",
+              "year": "2026",
+              "monthlySearches": "110000"
+            }
+          ],
+          "competition": "HIGH",
+          "avgMonthlySearches": "90500",
+          "competitionIndex": "100",
+          "lowTopOfPageBidMicros": "1050000",
+          "highTopOfPageBidMicros": "3400000"
+        }
+      },
+      {
+        "text": "desk lamp",
+        "closeVariants": [
+          "desk lamp",
+          "desk lamps"
+        ],
+        "keywordMetrics": {
+          "monthlySearchVolumes": [
+            {
+              "month": "NOVEMBER",
+              "year": "2026",
+              "monthlySearches": "60500"
+            },
+            {
+              "month": "DECEMBER",
+              "year": "2026",
+              "monthlySearches": "74000"
+            }
+          ],
+          "competition": "HIGH",
+          "avgMonthlySearches": "60500",
+          "competitionIndex": "87",
+          "lowTopOfPageBidMicros": "410000",
+          "highTopOfPageBidMicros": "1500000"
+        }
+      }
+    ]
+  },
+  "job": [
+    {
+      "query": "standing desk",
+      "volume": 90500,
+      "competition": 1,
+      "trend": [
+        {
+          "month": "2026-11",
+          "volume": 90500
+        },
+        {
+          "month": "2026-12",
+          "volume": 110000
+        }
+      ]
+    },
+    {
+      "query": "desk lamp",
+      "volume": 60500,
+      "competition": 0.87,
+      "trend": [
+        {
+          "month": "2026-11",
+          "volume": 60500
+        },
+        {
+          "month": "2026-12",
+          "volume": 74000
+        }
+      ]
+    }
+  ]
+}

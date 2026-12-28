@@ -1,0 +1,63 @@
+kind: provider
+version: 1
+id: tavily
+title: Tavily
+about: >-
+  A web search service made for AI agents. It searches the web and the news, writes short answers with sources, reads
+  pages as Markdown, lists and crawls whole sites and runs longer research tasks. Calls cost credits from a monthly
+  allowance or are paid as you go.
+home: https://tavily.com/
+docs: https://docs.tavily.com/documentation/api-reference/introduction
+openapi: https://docs.tavily.com/documentation/api-reference/openapi.json
+areas: [search, pages, answers, signals]
+origin: https://api.tavily.com
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Shown in the Tavily app at app.tavily.com after a free sign-up, starts with tvly-" }
+  send: { header: Authorization, as: "Bearer ${key}" }
+# Refusals carry the sentence under detail.error, a refused field a list under detail. 432 and 433 mean that the plan
+# or the pay as you go limit is used up, 434 that the shared capacity is full.
+errors:
+  - { status: 401, is: keyRefused, say: "detail.error || detail" }
+  - { status: [432, 433], is: outOfCredit, say: "detail.error || detail" }
+  - { status: 434, is: busy, say: "detail.error || detail" }
+  - { status: 429, is: tooManyRequests, say: "detail.error || detail" }
+  - { status: 400, is: inputRefused, say: "detail.error || detail" }
+  - { status: 422, is: inputRefused, say: "detail[0].msg || detail.error" }
+pace: { perMinute: 100, note: "Search on the free plan; 1,000 a minute for search once pay as you go or a paid plan is on. Crawl and map 100 a minute, research 20 a minute, the usage call 10 in ten minutes." }
+words:
+  # Two-letter country codes to the lower case country names that the search call takes, from the list in its OpenAPI file.
+  countries: {
+    AD: andorra, AE: "united arab emirates", AF: afghanistan, AL: albania, AM: armenia, AO: angola, AR: argentina,
+    AT: austria, AU: australia, AZ: azerbaijan, BA: "bosnia and herzegovina", BB: barbados, BD: bangladesh,
+    BE: belgium, BF: "burkina faso", BG: bulgaria, BH: bahrain, BI: burundi, BJ: benin, BN: brunei, BO: bolivia,
+    BR: brazil, BS: bahamas, BT: bhutan, BW: botswana, BY: belarus, BZ: belize, CA: canada,
+    CF: "central african republic", CG: congo, CH: switzerland, CL: chile, CM: cameroon, CN: china, CO: colombia,
+    CR: "costa rica", CU: cuba, CV: "cape verde", CY: cyprus, CZ: "czech republic", DE: germany, DJ: djibouti,
+    DK: denmark, DO: "dominican republic", DZ: algeria, EC: ecuador, EE: estonia, EG: egypt, ER: eritrea, ES: spain,
+    ET: ethiopia, FI: finland, FJ: fiji, FR: france, GA: gabon, GB: "united kingdom", GE: georgia, GH: ghana,
+    GM: gambia, GN: guinea, GQ: "equatorial guinea", GR: greece, GT: guatemala, HN: honduras, HR: croatia, HT: haiti,
+    HU: hungary, ID: indonesia, IE: ireland, IL: israel, IN: india, IQ: iraq, IR: iran, IS: iceland, IT: italy,
+    JM: jamaica, JO: jordan, JP: japan, KE: kenya, KG: kyrgyzstan, KH: cambodia, KM: comoros, KP: "north korea",
+    KR: "south korea", KW: kuwait, KZ: kazakhstan, LB: lebanon, LI: liechtenstein, LK: "sri lanka", LR: liberia,
+    LS: lesotho, LT: lithuania, LU: luxembourg, LV: latvia, LY: libya, MA: morocco, MC: monaco, MD: moldova,
+    ME: montenegro, MG: madagascar, MK: "north macedonia", ML: mali, MM: myanmar, MN: mongolia, MR: mauritania,
+    MT: malta, MU: mauritius, MV: maldives, MW: malawi, MX: mexico, MY: malaysia, MZ: mozambique, NA: namibia,
+    NE: niger, NG: nigeria, NI: nicaragua, NL: netherlands, NO: norway, NP: nepal, NZ: "new zealand", OM: oman,
+    PA: panama, PE: peru, PG: "papua new guinea", PH: philippines, PK: pakistan, PL: poland, PT: portugal,
+    PY: paraguay, QA: qatar, RO: romania, RS: serbia, RU: russia, RW: rwanda, SA: "saudi arabia", SD: sudan,
+    SE: sweden, SG: singapore, SI: slovenia, SK: slovakia, SN: senegal, SO: somalia, SS: "south sudan",
+    SV: "el salvador", SY: syria, TD: chad, TG: togo, TH: thailand, TJ: tajikistan, TM: turkmenistan, TN: tunisia,
+    TR: turkey, TT: "trinidad and tobago", TW: taiwan, TZ: tanzania, UA: ukraine, UG: uganda, US: "united states",
+    UY: uruguay, UZ: uzbekistan, VE: venezuela, VN: vietnam, YE: yemen, ZA: "south africa", ZM: zambia, ZW: zimbabwe
+  }
+terms:
+  resale: unclear
+  source: https://www.tavily.com/terms
+  checked: 2026-12-20
+  note: >-
+    The service may be used inside our own applications for our own business, and a key may not be shared with others.
+    Nothing clear covers passing the results on to customers, so it runs on the customer's own key until Tavily agrees.
+probe: { tool: tavily.account-read }
+checked: 2026-12-20

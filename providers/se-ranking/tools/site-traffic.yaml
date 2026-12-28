@@ -1,0 +1,44 @@
+kind: tool
+version: 1
+id: se-ranking.site-traffic
+does: site.traffic
+title: Estimate the search visits of a site
+about: >-
+  Gives SE Ranking's estimate of the monthly visits a domain gets from unpaid Google results and from search ads in a
+  country, and the number of queries it ranks for.
+docs: https://seranking.com/api/data/domain-analysis/
+effect: read
+input:
+  type: object
+  required: [ domain ]
+  properties:
+    domain: { type: string, format: hostname, examples: [ example.com ] }
+    country:
+      type: string
+      description: Two-letter country code
+      default: US
+      examples: [ US ]
+request:
+  method: GET
+  path: /v1/domain/overview/db
+  query:
+    source: { $from: "input.country == 'GB' && 'uk' || input.country", $as: lower }
+    domain: "${input.domain}"
+answer:
+  form: json
+  job:
+    domain: organic.base_domain
+    organicVisits: organic.traffic_sum
+    paidVisits: adv.traffic_sum
+    keywords: organic.keywords_count
+price:
+  per: call
+  amount: 100
+  unit: credit
+  usd: 0.0179
+  plan: "12 million credits a year for 2,148 USD"
+  source: https://seranking.com/api/data/getting-started/
+  checked: 2026-12-21
+  note: "100 credits a call. A 14-day trial gives 100,000 credits."
+example: examples/se-ranking/site-traffic.json
+checked: 2026-12-21

@@ -1,0 +1,57 @@
+{
+  "input": {
+    "domain": "example.com",
+    "since": "2026-10-01",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.akta.pro/api/v1/news?company=https%3A%2F%2Fexample.com&start_date=2026-10-01&limit=2"
+  },
+  "answer": {
+    "status": "success",
+    "total": 1,
+    "count": 1,
+    "limit": 2,
+    "offset": 0,
+    "credits_consumed": 0.11,
+    "data": [
+      {
+        "title": "Example Corp raises a seed round",
+        "url": "https://news.example.com/2026/12/example-corp-seed",
+        "publisher": "Example News",
+        "published_date": "2026-12-15",
+        "sentiment": "positive",
+        "news_score": 0.8,
+        "ai_summary": "The Lisbon accounting start-up raised money to hire ten people.",
+        "types": [
+          {
+            "name": "Funding",
+            "code": "funding",
+            "is_primary": true
+          }
+        ],
+        "company_mentions": [
+          {
+            "company_id": "u-1",
+            "name": "Example Corp",
+            "website": "https://example.com",
+            "is_primary": true
+          }
+        ]
+      }
+    ]
+  },
+  "job": [
+    {
+      "title": "Example Corp raises a seed round",
+      "kind": "Funding",
+      "publishedAt": "2026-12-15T00:00:00Z",
+      "summary": "The Lisbon accounting start-up raised money to hire ten people.",
+      "url": "https://news.example.com/2026/12/example-corp-seed",
+      "company": "Example Corp",
+      "domain": "example.com"
+    }
+  ],
+  "total": 1
+}

@@ -1,0 +1,38 @@
+kind: tool
+version: 1
+id: slack.message-send
+does: send.alert
+title: Post a message into a Slack channel
+about: >-
+  Posts one plain message as our app into a channel of the own workspace. It runs only after the person says yes. The
+  app must be a member of the channel; a private channel takes its id, a public one its id or name.
+docs: https://docs.slack.dev/reference/methods/chat.postMessage
+effect: write
+needs: ["chat:write"]
+input:
+  type: object
+  required: [channel, text]
+  properties:
+    channel:
+      type: string
+      description: Id of the channel, such as C0123456789, or the name of a public channel
+      examples: [C0123456789]
+    text: { type: string, minLength: 1, examples: [Five new leads today.] }
+request:
+  method: POST
+  path: /chat.postMessage
+  body:
+    channel: "${input.channel}"
+    text: "${input.text}"
+answer:
+  form: json
+  job:
+    id: ts
+    state: "ok && 'sent'"
+price:
+  per: free
+  source: https://docs.slack.dev/reference/methods/chat.postMessage
+  checked: 2026-12-20
+  note: No charge. About one message a second into the same channel.
+example: examples/slack/message-send.json
+checked: 2026-12-20

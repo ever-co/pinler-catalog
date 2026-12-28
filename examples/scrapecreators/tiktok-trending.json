@@ -1,0 +1,80 @@
+{
+  "input": {
+    "country": "US"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/tiktok/get-trending-feed?region=US"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24990,
+    "credits_charged": 1,
+    "aweme_list": [
+      {
+        "aweme_id": "7400000000000000031",
+        "desc": "Five minute desk stretch #office",
+        "create_time": 1766000000,
+        "url": "https://www.tiktok.com/@janeroe.example/video/7400000000000000031",
+        "statistics": {
+          "aweme_id": "7400000000000000031",
+          "comment_count": 640,
+          "digg_count": 71000,
+          "play_count": 1400000,
+          "share_count": 8400
+        },
+        "author": {
+          "uid": "7000000000000000101",
+          "nickname": "Jane Roe",
+          "region": "US"
+        }
+      },
+      {
+        "aweme_id": "7400000000000000032",
+        "desc": "Our office before and after #makeover",
+        "create_time": 1766010000,
+        "url": "https://www.tiktok.com/@examplecorp/photo/7400000000000000032",
+        "image_post_info": {
+          "title": "Office makeover",
+          "images": [
+            {
+              "display_image": {
+                "url_list": [
+                  "https://p16-sign.tiktokcdn-us.com/tos-useast5-p-0068-tx/example-photo-32"
+                ]
+              }
+            }
+          ]
+        },
+        "statistics": {
+          "aweme_id": "7400000000000000032",
+          "comment_count": 90,
+          "digg_count": 9000,
+          "play_count": 210000,
+          "share_count": 300
+        },
+        "author": {
+          "uid": "7000000000000000001",
+          "nickname": "Example Corp",
+          "region": "US"
+        }
+      }
+    ]
+  },
+  "job": [
+    {
+      "title": "Five minute desk stretch #office",
+      "url": "https://www.tiktok.com/@janeroe.example/video/7400000000000000031",
+      "kind": "video",
+      "views": 1400000,
+      "author": "Jane Roe"
+    },
+    {
+      "title": "Our office before and after #makeover",
+      "url": "https://www.tiktok.com/@examplecorp/photo/7400000000000000032",
+      "kind": "photo",
+      "views": 210000,
+      "author": "Example Corp"
+    }
+  ]
+}

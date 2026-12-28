@@ -1,0 +1,29 @@
+kind: provider
+version: 1
+id: adyntel
+title: Adyntel
+about: >-
+  A paid service that collects the ads a company runs from the public ad libraries of Meta, Google, LinkedIn and TikTok,
+  found by the company's own domain, page or by words. Each call that finds ads takes one credit.
+home: https://www.adyntel.com/
+docs: https://docs.adyntel.com/
+areas: [ads]
+origin: https://api.adyntel.com
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "In the Adyntel app: profile, then integrations" }
+    - { id: email, label: Account email, secret: false, format: email, help: "The email address of the Adyntel account the key belongs to" }
+  # Both go inside the JSON body of every call.
+  send:
+    - { body: api_key, as: "${key}" }
+    - { body: email, as: "${email}" }
+terms:
+  resale: ownKeyOnly
+  source: https://www.adyntel.com/terms/
+  checked: 2026-12-20
+  note: >-
+    The licence is for the account holder and may not be passed on, and nothing in the terms lets results be given to
+    the account holder's own customers. It runs only on the customer's own key.
+probe: { tool: adyntel.account-read }
+checked: 2026-12-20

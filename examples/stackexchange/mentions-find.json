@@ -1,0 +1,95 @@
+{
+  "input": {
+    "query": "example api",
+    "sort": "newest"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.stackexchange.com/2.3/search/advanced?site=stackoverflow&filter=withbody&q=example+api&sort=creation&pagesize=20"
+  },
+  "answer": {
+    "items": [
+      {
+        "tags": [
+          "example-api",
+          "rest"
+        ],
+        "owner": {
+          "account_id": 900001,
+          "reputation": 1200,
+          "user_id": 800001,
+          "user_type": "registered",
+          "display_name": "Jane Roe",
+          "link": "https://stackoverflow.com/users/800001/jane-roe"
+        },
+        "is_answered": true,
+        "view_count": 540,
+        "answer_count": 1,
+        "score": 3,
+        "last_activity_date": 1765900000,
+        "creation_date": 1765800000,
+        "question_id": 79000001,
+        "content_license": "CC BY-SA 4.0",
+        "link": "https://stackoverflow.com/questions/79000001/example-api-returns-401-after-token-refresh",
+        "title": "Example API returns 401 after token refresh",
+        "body": "<p>After I refresh the token, every call to the Example API gives 401. What am I missing?</p>"
+      },
+      {
+        "tags": [
+          "example-api",
+          "python"
+        ],
+        "owner": {
+          "account_id": 900002,
+          "reputation": 300,
+          "user_id": 800002,
+          "user_type": "registered",
+          "display_name": "John Doe",
+          "link": "https://stackoverflow.com/users/800002/john-doe"
+        },
+        "is_answered": false,
+        "view_count": 75,
+        "answer_count": 0,
+        "score": 0,
+        "last_activity_date": 1765700000,
+        "creation_date": 1765600000,
+        "question_id": 79000002,
+        "content_license": "CC BY-SA 4.0",
+        "link": "https://stackoverflow.com/questions/79000002/paging-through-example-api-results-in-python",
+        "title": "Paging through Example API results in Python",
+        "body": "<p>How do I read all pages of a list from the Example API?</p>"
+      }
+    ],
+    "has_more": false,
+    "quota_max": 10000,
+    "quota_remaining": 9989
+  },
+  "job": [
+    {
+      "title": "Example API returns 401 after token refresh",
+      "url": "https://stackoverflow.com/questions/79000001/example-api-returns-401-after-token-refresh",
+      "source": "Stack Overflow",
+      "text": "<p>After I refresh the token, every call to the Example API gives 401. What am I missing?</p>",
+      "postedAt": "2025-12-15T12:00:00Z",
+      "score": 3,
+      "comments": 1,
+      "tags": [
+        "example-api",
+        "rest"
+      ]
+    },
+    {
+      "title": "Paging through Example API results in Python",
+      "url": "https://stackoverflow.com/questions/79000002/paging-through-example-api-results-in-python",
+      "source": "Stack Overflow",
+      "text": "<p>How do I read all pages of a list from the Example API?</p>",
+      "postedAt": "2025-12-13T04:26:40Z",
+      "score": 0,
+      "comments": 0,
+      "tags": [
+        "example-api",
+        "python"
+      ]
+    }
+  ]
+}

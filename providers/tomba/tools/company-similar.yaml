@@ -1,0 +1,31 @@
+kind: tool
+version: 1
+id: tomba.company-similar
+does: company.similar
+title: Find companies like a given one
+about: Names companies similar to one domain, such as competitors, with their industry, 25 a page. One search credit per page.
+docs: https://docs.tomba.io/api/domain#similar
+effect: read
+input:
+  type: object
+  required: [domains]
+  properties:
+    domains: { type: array, items: { type: string }, minItems: 1, maxItems: 1, examples: [[example.com]] }
+request:
+  method: GET
+  path: /v1/similar
+  query:
+    domain: { $from: "input.domains[0]" }
+    page: "1"
+answer:
+  form: json
+  rows: "data || `[]`"
+  total: meta.total
+  job:
+    name: name
+    domain: website_url
+    industry: industries
+next: { page: query.page, first: 1, more: "meta.current < meta.total_pages" }
+price: { per: call, amount: 1, unit: search credit, usd: 0.0196, plan: "Basic, 49 USD a month for 2,500 searches and 2,500 checks", source: https://tomba.io/pricing, checked: 2026-12-21, note: "One search credit for each page of up to 25 companies." }
+example: examples/tomba/company-similar.json
+checked: 2026-12-21

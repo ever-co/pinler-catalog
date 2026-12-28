@@ -1,0 +1,37 @@
+kind: provider
+version: 1
+id: tinyfish
+title: TinyFish
+about: >-
+  A web service with free web, news and paper search and free page reading on its Hobby plan, up to a daily allowance,
+  plus paid research reports. The Builder plan lifts the limits and charges each search and page from a prepaid
+  wallet.
+home: https://www.tinyfish.ai/
+docs: https://docs.tinyfish.ai/
+openapi: https://agent.tinyfish.ai/v1/openapi/main
+areas: [search, pages]
+origin: https://api.search.tinyfish.ai
+extraOrigins: [https://api.fetch.tinyfish.ai, https://agent.tinyfish.ai]
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Made on the API Keys page at agent.tinyfish.ai after a free sign-up" }
+  send: { header: X-API-Key, as: "${key}" }
+# Refusals carry error.code and error.message. A 429 is either the per-minute limit or the end of the daily free allowance.
+errors:
+  - { status: 401, is: keyRefused, say: error.message }
+  - { status: 402, is: outOfCredit, say: error.message }
+  - { status: 429, when: "error.details.reason == 'free_allowance_exhausted'", is: outOfCredit, say: error.message }
+  - { status: 429, is: tooManyRequests, say: error.message }
+  - { status: [400, 422], is: inputRefused, say: error.message }
+  - { status: [500, 503], is: busy, say: error.message }
+pace: { perMinute: 30, note: "Searches on the Hobby plan; 150 a minute on Builder. Page reading allows 150 addresses a minute on Hobby and 250 on Builder." }
+terms:
+  resale: ownKeyOnly
+  source: https://www.tinyfish.ai/terms
+  checked: 2026-12-21
+  note: >-
+    The service is for the customer's own business use and may not be passed on as a service to others. Each customer
+    connects an own key.
+probe: { tool: tinyfish.web-search, input: { query: example } }
+checked: 2026-12-21

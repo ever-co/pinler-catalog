@@ -1,0 +1,43 @@
+kind: tool
+version: 1
+id: scrapecreators.x-profile
+does: social.profile
+title: Show an X profile
+about: "Gives the public facts of one X account: name, text, picture, website, counts of followers, follows and posts, and whether it pays for a check mark."
+docs: https://docs.scrapecreators.com/v1/twitter/profile
+effect: read
+personal: true
+input:
+  type: object
+  required: [ handle ]
+  properties:
+    network: { type: string, enum: [ x ], default: x }
+    handle: { type: string, description: "The handle without @", examples: [ examplecorp ] }
+request: { method: GET, path: /v1/twitter/profile, query: { handle: "${input.handle}" } }
+answer:
+  form: json
+  emptyStatus: [ 404 ]
+  job:
+    handle: legacy.screen_name
+    name: legacy.name
+    url: "legacy.screen_name && join('', ['https://x.com/', legacy.screen_name])"
+    bio: legacy.description
+    followers: legacy.followers_count
+    following: legacy.friends_count
+    posts: legacy.statuses_count
+    verified: is_blue_verified
+    image: legacy.profile_image_url_https
+    website: "legacy.entities.url.urls[0].expanded_url"
+    id: rest_id
+price:
+  per: call
+  amount: 1
+  unit: credit
+  usd: 0.00188
+  actual: credits_charged
+  plan: "Freelance, 25,000 prepaid credits for 47 USD that do not expire"
+  source: https://scrapecreators.com/pricing
+  checked: 2026-12-20
+  note: "One credit for each call that succeeds, also when it finds nothing. Failed calls cost nothing."
+example: examples/scrapecreators/x-profile.json
+checked: 2026-12-20

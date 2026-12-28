@@ -1,0 +1,39 @@
+kind: tool
+version: 1
+id: scrapecreators.twitch-profile
+does: social.profile
+title: Show a Twitch channel
+about: "Gives the public facts of one Twitch channel: name, text, picture and follower count."
+docs: https://docs.scrapecreators.com/v1/twitch/profile
+effect: read
+personal: true
+input:
+  type: object
+  required: [ handle ]
+  properties:
+    network: { type: string, enum: [ twitch ], default: twitch }
+    handle: { type: string, examples: [ examplecorp ] }
+request: { method: GET, path: /v1/twitch/profile, query: { handle: "${input.handle}" } }
+answer:
+  form: json
+  emptyStatus: [ 404 ]
+  job:
+    handle: handle
+    name: displayName
+    url: "handle && join('', ['https://www.twitch.tv/', handle])"
+    bio: description
+    followers: followers
+    image: profileImageURL
+    id: id
+price:
+  per: call
+  amount: 1
+  unit: credit
+  usd: 0.00188
+  actual: credits_charged
+  plan: "Freelance, 25,000 prepaid credits for 47 USD that do not expire"
+  source: https://scrapecreators.com/pricing
+  checked: 2026-12-20
+  note: "One credit for each call that succeeds, also when it finds nothing. Failed calls cost nothing."
+example: examples/scrapecreators/twitch-profile.json
+checked: 2026-12-20

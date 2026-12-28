@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:aigclist",
+  "kind": "directory",
+  "name": "AIGCLIST",
+  "url": "https://aigclist.com/submit",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "agent-api",
+  "automation": "prepared",
+  "form": {
+    "url": "https://aigclist.com/submit"
+  },
+  "agents": [
+    {
+      "kind": "rest",
+      "docs": "https://aigclist.com/llms.txt"
+    },
+    {
+      "kind": "mcp",
+      "docs": "https://aigclist.com/llms.txt"
+    }
+  ],
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free, or $19 once.",
+      "Their badge or a link to them is optional. Add it only if you want what it brings.",
+      "Their link to your site is not followed on the free listing, followed with their badge.",
+      "The directory is for AI tools. Say what the product does with AI.",
+      "One account can send 5 free entries.",
+      "The site also takes entries from agents. The route is described at https://aigclist.com/llms.txt"
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    },
+    {
+      "name": "$19 once",
+      "price": 19,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "linkKind": "followed-if",
+  "backlink": {
+    "required": "optional",
+    "kind": "either"
+  },
+  "verifiedAt": "2026-12-20"
+}

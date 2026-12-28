@@ -1,0 +1,27 @@
+kind: provider
+version: 1
+id: descovo
+title: Descovo
+about: People and company data paid by monthly credits. Pinler uses its company match, two credits a look-up; a free account starts with 500 credits.
+home: https://descovo.com
+docs: https://descovo.com/docs/rest
+openapi: https://api.descovo.com/v1/openapi.json
+areas: [companies]
+origin: https://api.descovo.com
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "From the Descovo dashboard; the free plan has 500 credits to start" }
+  send: { header: x-api-key, as: "${key}" }
+errors:
+  - { status: 401, is: keyRefused, say: "message || error" }
+  - { status: 402, is: outOfCredit, say: "message || error" }
+  - { status: 429, is: tooManyRequests, say: "message || error" }
+  - { status: 400, is: inputRefused, say: "message || error" }
+terms:
+  resale: ownKeyOnly
+  source: https://descovo.com/terms
+  checked: 2026-12-21
+  note: Resale needs written permission, so it runs on the customer's own key.
+probe: { tool: descovo.account-read }
+checked: 2026-12-21

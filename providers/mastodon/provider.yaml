@@ -1,0 +1,28 @@
+kind: provider
+version: 1
+id: mastodon
+title: Mastodon
+about: >-
+  Free software for a social network of many independent servers. Every server offers the same API, and most let
+  anyone read public posts, tags and account search without an account.
+home: https://joinmastodon.org/
+docs: https://docs.joinmastodon.org/api/
+areas: [social]
+origin: ${access.server}
+access:
+  way: key
+  fields:
+    - { id: server, label: Server address, secret: false, format: origin, help: "The address of the Mastodon server to read, such as https://mastodon.example" }
+    - { id: apiToken, label: Access token, secret: true, optional: true, help: "Leave empty for most servers. Only a server that allows no reads without an account needs a token of an account there." }
+  send: { header: Authorization, as: "Bearer ${apiToken}" }
+pace: { perMinute: 60, note: "By default a server allows 300 calls in five minutes from one address or account. Each server may set its own limits." }
+terms:
+  resale: unclear
+  source: https://docs.joinmastodon.org/api/
+  checked: 2026-12-20
+  note: >-
+    The software sets no terms for its API. Each server has its own rules, privacy policy and sometimes terms of
+    service, which the server shows on its about page; read those of the server you use. Posts belong to the people
+    who wrote them.
+probe: { tool: mastodon.trending }
+checked: 2026-12-20

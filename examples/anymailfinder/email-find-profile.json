@@ -1,0 +1,33 @@
+{
+  "input": {
+    "profileUrl": "https://www.linkedin.com/in/example-person"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.anymailfinder.com/v5.1/find-email/person",
+    "body": {
+      "linkedin_url": "https://www.linkedin.com/in/example-person"
+    }
+  },
+  "answer": {
+    "input": {
+      "linkedin_url": "https://www.linkedin.com/in/example-person"
+    },
+    "credits_charged": 1,
+    "email": "jane.roe@example.com",
+    "email_status": "valid",
+    "mx_domain": "example.net",
+    "mx_host": "mx1.example.net",
+    "person_company_name": "Example Corp",
+    "person_full_name": "Jane Roe",
+    "person_job_title": "Head of Marketing",
+    "valid_email": "jane.roe@example.com"
+  },
+  "job": {
+    "email": "jane.roe@example.com",
+    "status": "valid",
+    "fullName": "Jane Roe",
+    "title": "Head of Marketing",
+    "company": "Example Corp"
+  }
+}

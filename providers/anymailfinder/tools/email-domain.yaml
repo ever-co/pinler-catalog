@@ -1,0 +1,30 @@
+kind: tool
+version: 1
+id: anymailfinder.email-domain
+does: email.domain
+title: List checked addresses at a company
+about: Lists up to 20 checked addresses at a company domain, or only addresses such as info@ when asked. One credit for the whole list, and nothing when no address is found.
+docs: https://anymailfinder.com/email-finder-api/docs/find-company-email
+effect: read
+personal: true
+input:
+  type: object
+  required: [domain]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+    role: { type: boolean, description: "Only addresses such as info@ when true" }
+request:
+  method: POST
+  path: /v5.1/find-email/company
+  atMost: 3m
+  body:
+    domain: "${input.domain}"
+    email_type: { $from: "input.role && 'generic' || 'any'" }
+answer:
+  form: json
+  rows: valid_emails
+  job:
+    email: "@"
+price: { per: hit, amount: 1, unit: credit, usd: 0.0725, plan: "Standard, 400 credits a month for 29 USD", source: https://anymailfinder.com/pricing?currency=usd, checked: 2026-12-20, note: "One credit for up to 20 addresses. The same search again within 30 days is free." }
+example: examples/anymailfinder/email-domain.json
+checked: 2026-12-20

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:aicentralresources",
+  "kind": "directory",
+  "name": "AICentralResources",
+  "url": "https://www.aicentralresources.com/submit-tool",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.aicentralresources.com/submit-tool"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free, with paid faster options.",
+      "They give 2 to 3 business days for the check.",
+      "The directory is for AI tools. Say what the product does with AI."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    },
+    {
+      "name": "With paid faster options"
+    }
+  ],
+  "backlink": {
+    "required": "no"
+  },
+  "review": {
+    "days": 3,
+    "unit": "business-days",
+    "source": "https://www.aicentralresources.com/submit-tool",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

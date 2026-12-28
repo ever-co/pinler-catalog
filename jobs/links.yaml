@@ -1,0 +1,202 @@
+kind: jobs
+version: 1
+area: links
+title: Links
+about: "Who links to a site, how strong those links are, and where links are missing."
+jobs:
+  - id: link.summary
+    title: Show how many sites link to a site
+    about: Counts the links and the linking sites of a domain or page and gives the strength figures of the source.
+    words: [ backlink checker, domain authority, referring domains ]
+    asks: [ How strong is the domain example.com? ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ target ]
+      properties:
+        target:
+          type: string
+          description: A domain or the address of one page
+          examples: [ example.com ]
+    output:
+      type: object
+      required: [ target ]
+      properties:
+        target: { type: string }
+        links: { type: integer }
+        linkingSites: { type: integer }
+        followedLinks: { type: integer }
+        strength: { type: number, description: "Score of the source, usually 0 to 100" }
+        strengthName: { type: string, description: What the source calls the score }
+        pageStrength: { type: number }
+        spamScore: { type: number }
+        newSites: { type: integer }
+        lostSites: { type: integer }
+  - id: link.list
+    title: List the links to a site
+    about: "Lists the pages that link to a domain or page, with the link text."
+    words: [ backlinks, inbound links ]
+    asks: [ Who links to example.com? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ target ]
+      properties:
+        target:
+          type: string
+          description: A domain or the address of one page
+          examples: [ example.com ]
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+    output:
+      type: object
+      required: [ page ]
+      properties:
+        page: { type: string, description: The page that holds the link }
+        title: { type: string }
+        target: { type: string }
+        text: { type: string }
+        followed: { type: boolean }
+        strength: { type: number }
+        firstSeen: { type: string }
+        lastSeen: { type: string }
+        lost: { type: boolean }
+  - id: link.sites
+    title: List the sites that link to a site
+    about: "Lists the linking sites of a domain or page, one row for each site."
+    words: [ referring domains ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ target ]
+      properties:
+        target:
+          type: string
+          description: A domain or the address of one page
+          examples: [ example.com ]
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+    output:
+      type: object
+      required: [ domain ]
+      properties:
+        domain: { type: string }
+        links: { type: integer }
+        strength: { type: number }
+        spamScore: { type: number }
+        firstSeen: { type: string }
+        lastSeen: { type: string }
+  - id: link.texts
+    title: List the words others use to link to a site
+    about: Lists the link texts that point to a domain or page and how often each is used.
+    words: [ anchor text ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ target ]
+      properties:
+        target:
+          type: string
+          description: A domain or the address of one page
+          examples: [ example.com ]
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+    output:
+      type: object
+      required: [ text ]
+      properties:
+        text: { type: string }
+        links: { type: integer }
+        linkingSites: { type: integer }
+  - id: link.pages
+    title: List the most linked pages of a site
+    about: Lists the pages of a site that get the most links from others.
+    words: [ top pages by links, link magnets ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ domain ]
+      properties:
+        domain: { type: string, format: hostname, examples: [ example.com ] }
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+    output:
+      type: object
+      required: [ url ]
+      properties:
+        url: { type: string }
+        title: { type: string }
+        links: { type: integer }
+        linkingSites: { type: integer }
+        strength: { type: number }
+        status: { type: integer }
+  - id: link.gap
+    title: Find sites that link to competitors but not to us
+    about: Compares sites and lists those that link to competitors and not to the own site.
+    words: [ link intersect, backlink gap ]
+    asks: [ Which sites link to our competitors but not to us? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ competitors ]
+      properties:
+        competitors:
+          type: array
+          items: { type: string }
+          minItems: 1
+          maxItems: 20
+          examples: [ [ example.net, example.org ] ]
+        domain:
+          type: string
+          description: The own site
+          format: hostname
+          examples: [ example.com ]
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+    output:
+      type: object
+      required: [ domain ]
+      properties:
+        domain: { type: string }
+        strength: { type: number }
+        links: { type: integer }
+        matches: { type: integer, description: How many of the competitors it links to }
+  - id: link.verify
+    title: Check that a promised link is live
+    about: "Looks whether a page really links to a given address, and how."
+    words: [ link check, nofollow check ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ page, target ]
+      properties: { page: { type: string, format: uri }, target: { type: string } }
+    output:
+      type: object
+      required: [ live ]
+      properties:
+        live: { type: boolean }
+        text: { type: string }
+        followed: { type: boolean }
+        status: { type: integer }
+  - id: link.track
+    title: Build a campaign link
+    about: Adds campaign facts to an address and says what is wrong with them.
+    words: [ utm builder, campaign url ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ url, source, medium, campaign ]
+      properties:
+        url: { type: string, format: uri, examples: [ https://example.com ] }
+        source: { type: string, examples: [ newsletter ] }
+        medium: { type: string, examples: [ email ] }
+        campaign: { type: string, examples: [ spring-sale ] }
+        term: { type: string }
+        content: { type: string }
+    output:
+      type: object
+      required: [ url ]
+      properties: { url: { type: string }, problems: { type: array, items: { type: string } } }

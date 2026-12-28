@@ -1,0 +1,30 @@
+kind: tool
+version: 1
+id: google-search-console.sites-list
+does: own.sites
+title: List the Search Console sites
+about: >-
+  Lists the sites the signed-in person can see in Search Console, with the level of access. Domain sites start with
+  sc-domain:, the others are the full address with a slash at the end. Costs nothing and shows that the sign-in works.
+docs: https://developers.google.com/webmaster-tools/v1/sites/list
+effect: read
+needs: [https://www.googleapis.com/auth/webmasters.readonly]
+input: { type: object, properties: {} }
+request: { method: GET, path: /webmasters/v3/sites }
+answer:
+  form: json
+  rows: siteEntry
+  empty: "length(siteEntry || `[]`) == `0`"
+  job:
+    id: siteUrl
+    name: siteUrl
+    url: siteUrl
+    access: permissionLevel
+price:
+  per: free
+  source: https://developers.google.com/webmaster-tools/limits
+  checked: 2026-12-20
+  note: No charge. Up to 20 calls a second and 200 a minute per signed-in person.
+example: examples/google-search-console/sites-list.json
+emptyExample: examples/google-search-console/sites-list-empty.json
+checked: 2026-12-20

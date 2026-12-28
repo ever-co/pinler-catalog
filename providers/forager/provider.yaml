@@ -1,0 +1,27 @@
+kind: provider
+version: 1
+id: forager
+title: Forager
+about: People and company data paid by monthly credits. Pinler uses its company search; one company costs one credit. New accounts get 5 USD to try.
+home: https://www.forager.ai
+docs: https://docs.forager.ai/
+openapi: https://docs.forager.ai/_bundle/openapi.yaml
+areas: [companies]
+origin: https://api-v2.forager.ai
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "From the Forager account, under API keys" }
+    - { id: account, label: Account number, secret: false, pattern: "^[0-9]+$", help: "The number of the Forager account, shown with the API key" }
+  send: { header: X-API-KEY, as: "${key}" }
+errors:
+  - { status: [401, 403], is: keyRefused, say: "detail || message" }
+  - { status: 402, is: outOfCredit, say: "detail || message" }
+  - { status: 429, is: tooManyRequests, say: "detail || message" }
+  - { status: 400, is: inputRefused, say: "detail || message" }
+terms:
+  resale: ownKeyOnly
+  source: https://www.forager.ai/terms-conditions
+  checked: 2026-12-21
+  note: Passing data on needs a separate store-and-resell licence, which the service sells. Without it, the customer's own key.
+checked: 2026-12-21

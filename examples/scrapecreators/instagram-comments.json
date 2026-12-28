@@ -1,0 +1,48 @@
+{
+  "input": {
+    "url": "https://www.instagram.com/reel/EXAMPLE0001/"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v2/instagram/post/comments?url=https%3A%2F%2Fwww.instagram.com%2Freel%2FEXAMPLE0001%2F"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24980,
+    "credits_charged": 1,
+    "comment_count": null,
+    "comments": [
+      {
+        "id": "18000000000000001",
+        "text": "Does it come in white?",
+        "created_at": "2026-12-15T13:00:00.000Z",
+        "user": {
+          "id": "1000000101",
+          "username": "janeroe.example"
+        }
+      },
+      {
+        "id": "18000000000000002",
+        "text": "Mine arrived last week, very solid.",
+        "created_at": "2026-12-15T14:10:00.000Z",
+        "user": {
+          "id": "1000000102",
+          "username": "johndoe.example"
+        }
+      }
+    ],
+    "cursor": "example-cursor-2"
+  },
+  "job": [
+    {
+      "text": "Does it come in white?",
+      "postedAt": "2026-12-15T13:00:00Z",
+      "id": "18000000000000001"
+    },
+    {
+      "text": "Mine arrived last week, very solid.",
+      "postedAt": "2026-12-15T14:10:00Z",
+      "id": "18000000000000002"
+    }
+  ]
+}

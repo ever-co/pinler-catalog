@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:aitoolslister",
+  "kind": "directory",
+  "name": "AI Tools Lister",
+  "url": "https://aitoolslister.com/submit",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://aitoolslister.com/submit"
+  },
+  "signIn": {
+    "required": true
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Sign in first. The form opens after that.",
+      "Price: free, or a paid plan charged only when accepted.",
+      "Their badge or a link to them is optional. Add it only if you want what it brings.",
+      "Their link to your site is not followed on the free listing, followed while their badge is on your site.",
+      "The directory is for AI tools. Say what the product does with AI."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    },
+    {
+      "name": "A paid plan charged only when accepted"
+    }
+  ],
+  "linkKind": "followed-if",
+  "backlink": {
+    "required": "optional",
+    "kind": "either"
+  },
+  "verifiedAt": "2026-12-20"
+}

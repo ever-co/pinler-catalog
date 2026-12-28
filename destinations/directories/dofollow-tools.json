@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:dofollow-tools",
+  "kind": "directory",
+  "name": "Dofollow.Tools",
+  "url": "https://dofollow.tools/submit",
+  "topics": [
+    "software directory",
+    "saas"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "mobile-app",
+    "desktop-app",
+    "ai-agent",
+    "developer-tool",
+    "api"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://dofollow.tools/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free with their badge, or $19 once.",
+      "Decide first whether you want their badge or a link to them on your site. The free route needs it, and taking it down can end the entry.",
+      "Their link to your site is followed while the badge stays.",
+      "There are 5 free places a day."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free with their badge",
+      "price": 0
+    },
+    {
+      "name": "$19 once",
+      "price": 19,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "linkKind": "followed-if",
+  "backlink": {
+    "required": "free-route",
+    "kind": "either"
+  },
+  "review": {
+    "days": 7,
+    "source": "https://dofollow.tools/pricing",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

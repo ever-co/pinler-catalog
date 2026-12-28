@@ -1,0 +1,46 @@
+kind: tool
+version: 1
+id: moz.link-summary
+does: link.summary
+title: Count the links to a domain
+about: >-
+  Gives for the root domain of an address the pages from other sites that link to it, the linking domains, its Domain
+  Authority, the Page Authority of its home page and its spam score.
+docs: https://moz.com/api/docs/methods/DataSiteMetricsFetchAction
+effect: read
+input:
+  type: object
+  required: [ target ]
+  properties:
+    target: { type: string, description: A domain or any address on it, examples: [ example.com ] }
+request:
+  method: POST
+  path: /jsonrpc
+  body:
+    jsonrpc: "2.0"
+    id: 00000000-0000-4000-8000-000000000000
+    method: data.site.metrics.fetch
+    params:
+      data:
+        site_query: { query: "${input.target}", scope: domain }
+answer:
+  form: json
+  job:
+    target: result.site_metrics.root_domain
+    links: result.site_metrics.external_pages_to_root_domain
+    linkingSites: result.site_metrics.root_domains_to_root_domain
+    strength: result.site_metrics.domain_authority
+    strengthName: "'Domain Authority'"
+    pageStrength: result.site_metrics.page_authority
+    spamScore: "result.site_metrics.spam_score >= `0` && result.site_metrics.spam_score || null"
+price:
+  per: call
+  amount: 1
+  unit: row
+  usd: 0.0067
+  plan: "3,000 rows a month for 20 USD"
+  source: https://moz.com/products/api/pricing
+  checked: 2026-12-21
+  note: One row for each call.
+example: examples/moz/link-summary.json
+checked: 2026-12-21

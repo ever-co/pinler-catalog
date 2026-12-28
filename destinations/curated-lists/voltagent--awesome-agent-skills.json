@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:voltagent/awesome-agent-skills",
+  "kind": "curated-list",
+  "name": "Awesome Agent Skills (VoltAgent)",
+  "url": "https://github.com/VoltAgent/awesome-agent-skills",
+  "topics": [
+    "agent skills",
+    "ai agents",
+    "skills"
+  ],
+  "accepts": [
+    "plugin"
+  ],
+  "method": "github-pull-request",
+  "automation": "automatic",
+  "target": {
+    "repository": "VoltAgent/awesome-agent-skills",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "append"
+  },
+  "entry": {
+    "template": "**[{{fullName}}]({{repositoryUrl}})** - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add skill: {{fullName}}"
+  },
+  "eligibility": [
+    {
+      "fact": "repository.ageDays",
+      "present": true,
+      "reason": "The list accepts skills with a public GitHub repository."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/VoltAgent/awesome-agent-skills/blob/main/CONTRIBUTING.md",
+    "checklist": [
+      "Keep the description to 10 words or fewer.",
+      "Add the entry at the end of the matching category. Community skills go under Community Skills, and Other takes what fits nowhere else.",
+      "The repository needs a working skill and a README or SKILL.md.",
+      "Brand new skills are not accepted. The skill needs real community usage."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 215,
+    "openPullRequests": 88,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

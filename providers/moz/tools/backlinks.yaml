@@ -1,0 +1,60 @@
+kind: tool
+version: 1
+id: moz.backlinks
+does: link.list
+title: List the links to a site
+about: >-
+  Lists links from other sites to a domain, subdomain, folder or page, with the linking page and its Page Authority,
+  the page linked to, the link text, whether it is followed and when it was first and last seen. The pages with the
+  highest Page Authority come first.
+docs: https://moz.com/api/docs/methods/DataSiteLinkListAction
+effect: read
+input:
+  type: object
+  required: [ target ]
+  properties:
+    target: { type: string, description: A domain or the address of a folder or page, examples: [ example.com ] }
+    scope:
+      type: string
+      description: Which part of the target counts
+      enum: [ domain, subdomain, subfolder, url ]
+      default: domain
+    limit: { type: integer, minimum: 1, maximum: 50, default: 50 }
+request:
+  method: POST
+  path: /jsonrpc
+  body:
+    jsonrpc: "2.0"
+    id: 00000000-0000-4000-8000-000000000000
+    method: data.site.link.list
+    params:
+      data:
+        site_query: { query: "${input.target}", scope: "${input.scope}" }
+        options: { sort: source_page_authority, filters: [ external ] }
+        offset: { limit: "${input.limit}" }
+answer:
+  form: json
+  rows: result.links
+  job:
+    page: source_site_metrics.page
+    title: source_site_metrics.title
+    target: target_site_metrics.page
+    text: anchor_text
+    followed: "!nofollow"
+    strength: source_site_metrics.page_authority
+    firstSeen: { $from: date_first_seen, $as: date }
+    lastSeen: { $from: date_last_seen, $as: date }
+    lost: "date_disappeared != null"
+next: { cursor: result.offset.token, into: body.params.data.offset.token }
+price:
+  per: row
+  amount: 1
+  unit: row
+  usd: 0.0067
+  most: input.limit
+  plan: "3,000 rows a month for 20 USD"
+  source: https://moz.com/products/api/pricing
+  checked: 2026-12-21
+  note: One row for each link given.
+example: examples/moz/backlinks.json
+checked: 2026-12-21

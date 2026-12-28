@@ -1,0 +1,48 @@
+{
+  "input": {
+    "app": "1000000001"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://itunes.apple.com/lookup?id=1000000001"
+  },
+  "answer": {
+    "resultCount": 1,
+    "results": [
+      {
+        "kind": "software",
+        "trackId": 1000000001,
+        "trackName": "Example Timer",
+        "trackViewUrl": "https://apps.apple.com/us/app/example-timer/id1000000001?uo=4",
+        "artistName": "Example Corp",
+        "sellerName": "Example Corp",
+        "sellerUrl": "https://example.com",
+        "averageUserRating": 4.6,
+        "userRatingCount": 1832,
+        "price": 0,
+        "currency": "USD",
+        "primaryGenreName": "Productivity",
+        "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/example/100x100bb.jpg",
+        "description": "Track your hours with one tap.",
+        "version": "3.2.1",
+        "currentVersionReleaseDate": "2026-11-30T08:00:00Z"
+      }
+    ]
+  },
+  "job": {
+    "name": "Example Timer",
+    "id": "1000000001",
+    "url": "https://apps.apple.com/us/app/example-timer/id1000000001?uo=4",
+    "maker": "Example Corp",
+    "makerSite": "https://example.com",
+    "rating": 4.6,
+    "ratings": 1832,
+    "price": 0,
+    "currency": "USD",
+    "category": "Productivity",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/example/100x100bb.jpg",
+    "description": "Track your hours with one tap.",
+    "version": "3.2.1",
+    "updatedAt": "2026-11-30T08:00:00Z"
+  }
+}

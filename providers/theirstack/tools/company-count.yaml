@@ -1,0 +1,34 @@
+kind: tool
+version: 1
+id: theirstack.company-count
+does: company.count
+title: Count matching companies first
+about: Says how many companies match the same filters as the company search, before anybody pays for the list. The count is close, not exact.
+docs: https://theirstack.com/en/docs/api-reference/features/count-results
+effect: read
+input:
+  type: object
+  properties:
+    industries: { type: array, items: { type: string }, description: Industry names as the service lists them, examples: [[Software Development]] }
+    countries: { type: array, items: { type: string }, description: Two-letter country codes of the head office, examples: [[DE, FR]] }
+    employeesMin: { type: integer, minimum: 0 }
+    employeesMax: { type: integer, minimum: 1 }
+    technologies: { type: array, items: { type: string }, description: "Technology slugs from the TheirStack catalog, as the tool theirstack.technology-find gives them" }
+    keywords: { type: array, items: { type: string }, description: Words that describe what the company does }
+request:
+  method: POST
+  path: /v1/companies/search/count
+  body:
+    industry_or: "${input.industries}"
+    company_country_code_or: "${input.countries}"
+    min_employee_count: "${input.employeesMin}"
+    max_employee_count: "${input.employeesMax}"
+    company_technology_slug_or: "${input.technologies}"
+    company_tags_or: "${input.keywords}"
+answer:
+  form: json
+  job:
+    count: count
+price: { per: hit, amount: 1, unit: credit, usd: 0.0127, plan: "1,500 credits a month for 19 USD", actualHeader: X-Credits-Charged, source: https://theirstack.com/en/docs/api-reference/features/count-results, checked: 2026-12-20, note: One credit whatever the count. Nothing when no company matches. }
+example: examples/theirstack/company-count.json
+checked: 2026-12-20

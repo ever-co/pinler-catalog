@@ -1,0 +1,33 @@
+kind: tool
+version: 1
+id: twilio.message-send
+does: send.message
+title: Send a text message
+about: Sends one text message from a number of the customer's account to a phone. It runs only after the person said yes to the exact text and the number. Twilio queues it and sends it at the pace of the account.
+docs: https://www.twilio.com/docs/messaging/api/message-resource
+effect: write
+personal: true
+input:
+  type: object
+  required: [to, text, from]
+  properties:
+    to: { type: string, pattern: "^\\+[1-9][0-9]{6,14}$", description: "The number in international form, with a plus", examples: ["+12025550123"] }
+    text: { type: string, maxLength: 1600, examples: [Your order is ready.] }
+    from: { type: string, description: "A number of the account in international form, or the SID of a messaging service (MG...)", examples: ["+12025550188"] }
+request:
+  method: POST
+  path: /2010-04-01/Accounts/${access.accountSid}/Messages.json
+  form:
+    To: "${input.to}"
+    Body: "${input.text}"
+    From: { $from: "starts_with(input.from, '+') && input.from || null" }
+    MessagingServiceSid: { $from: "starts_with(input.from, 'MG') && input.from || null" }
+answer:
+  form: json
+  job:
+    id: sid
+    state: status
+    price: { $from: "price && abs(to_number(price))" }
+price: { per: call, amount: 1, unit: message part, usd: 0.0083, plan: "Pay as you go; one US message part of 160 characters, plus the fee of the receiving network", source: https://www.twilio.com/en-us/sms/pricing/us, checked: 2026-12-21, note: "The price differs by country. In the US each part also carries a network fee of 0.0035 to 0.005 USD, and a number costs 1.15 USD a month." }
+example: examples/twilio/message-send.json
+checked: 2026-12-21

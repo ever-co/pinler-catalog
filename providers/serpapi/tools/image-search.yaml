@@ -1,0 +1,39 @@
+kind: tool
+version: 1
+id: serpapi.image-search
+does: search.images
+title: Search Google Images
+about: Reads the Google Images results for some words, with the full size of each picture and the page that shows it.
+docs: https://serpapi.com/google-images-api
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, examples: [standing desk] }
+    country: { type: string, pattern: "^[A-Za-z]{2}$", description: Two-letter country code, examples: [US] }
+    location: { type: string, description: "A town or region in words", examples: ["Austin, Texas, United States"] }
+    language: { type: string, pattern: "^[a-z]{2,3}(-[a-zA-Z]{2,3})?$", description: Two-letter language code, examples: [en] }
+request:
+  method: GET
+  path: /search
+  query:
+    engine: google_images
+    q: "${input.query}"
+    location: "${input.location}"
+    gl: { $from: input.country, $as: lower }
+    hl: "${input.language}"
+answer:
+  form: json
+  rows: "images_results"
+  empty: "!(images_results)"
+  job:
+    image: original
+    title: title
+    page: link
+    source: source
+    width: original_width
+    height: original_height
+price: { per: call, amount: 1, unit: search, usd: 0.025, plan: "Starter, 1,000 searches a month for 25 USD", source: https://serpapi.com/pricing, checked: 2026-12-21, note: "One search for each answer, however many results it holds; cached, failed and errored searches are free. The free plan gives 250 searches a month." }
+example: examples/serpapi/image-search.json
+checked: 2026-12-21

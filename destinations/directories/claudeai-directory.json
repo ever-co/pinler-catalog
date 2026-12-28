@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:claudeai-directory",
+  "kind": "directory",
+  "name": "Claude AI Directory",
+  "url": "https://www.claudeai.directory/submit",
+  "topics": [
+    "claude",
+    "mcp servers",
+    "agent skills"
+  ],
+  "accepts": [
+    "mcp-server",
+    "ai-agent",
+    "plugin",
+    "web-app",
+    "saas"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.claudeai.directory/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free.",
+      "MCP servers, agents and skills are read from a GitHub repository. An app needs its website."
+    ]
+  },
+  "cost": "free",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    }
+  ],
+  "backlink": {
+    "required": "no"
+  },
+  "verifiedAt": "2026-12-20"
+}

@@ -1,0 +1,38 @@
+kind: tool
+version: 1
+id: ahrefs.account-read
+title: Read the Ahrefs API units
+about: >-
+  Gives the plan, the API units used this month by the key and by the workspace, their limits and the day the count
+  starts again. It costs nothing and shows that the key works.
+docs: https://docs.ahrefs.com/reference/subscription-info.json
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [ plan ]
+  properties:
+    plan: { type: string }
+    keyUnitsUsed: { type: integer }
+    keyUnitsLimit: { type: integer, description: Empty when the key has no limit of its own }
+    workspaceUnitsUsed: { type: integer }
+    workspaceUnitsLimit: { type: integer }
+    resetsOn: { type: string, format: date }
+request: { method: GET, path: /subscription-info/limits-and-usage }
+answer:
+  form: json
+  job:
+    plan: limits_and_usage.subscription
+    keyUnitsUsed: limits_and_usage.units_usage_api_key
+    keyUnitsLimit: limits_and_usage.units_limit_api_key
+    workspaceUnitsUsed: limits_and_usage.units_usage_workspace
+    workspaceUnitsLimit: limits_and_usage.units_limit_workspace
+    resetsOn: limits_and_usage.usage_reset_date
+price:
+  per: free
+  source: https://docs.ahrefs.com/api/docs/limits-consumption.md
+  checked: 2026-12-21
+  note: The reference marks this call as free.
+example: examples/ahrefs/account-read.json
+checked: 2026-12-21

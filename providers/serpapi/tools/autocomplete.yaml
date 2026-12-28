@@ -1,0 +1,33 @@
+kind: tool
+version: 1
+id: serpapi.autocomplete
+does: keyword.suggest
+title: List the Google suggestions
+about: Reads what the Google search box suggests for the beginning of a query in one country and language.
+docs: https://serpapi.com/google-autocomplete-api
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, examples: [how to choose a] }
+    engine: { type: string, enum: [google], default: google }
+    country: { type: string, pattern: "^[A-Za-z]{2}$", description: Two-letter country code, examples: [US] }
+    language: { type: string, pattern: "^[a-z]{2,3}(-[a-zA-Z]{2,3})?$", description: Two-letter language code, examples: [en] }
+request:
+  method: GET
+  path: /search
+  query:
+    engine: google_autocomplete
+    q: "${input.query}"
+    gl: { $from: input.country, $as: lower }
+    hl: "${input.language}"
+answer:
+  form: json
+  rows: "suggestions"
+  empty: "!(suggestions)"
+  job:
+    query: value
+price: { per: call, amount: 1, unit: search, usd: 0.025, plan: "Starter, 1,000 searches a month for 25 USD", source: https://serpapi.com/pricing, checked: 2026-12-21, note: "One search for each answer, however many results it holds; cached, failed and errored searches are free. The free plan gives 250 searches a month." }
+example: examples/serpapi/autocomplete.json
+checked: 2026-12-21

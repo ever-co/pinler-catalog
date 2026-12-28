@@ -1,0 +1,38 @@
+kind: tool
+version: 1
+id: tinyfish.research-deep
+does: research.deep
+title: Write a research report
+about: Plans searches, reads the sources and writes a report with the addresses it cites. A report takes 5 to 45 minutes, and research has to be turned on for the account.
+docs: https://docs.tinyfish.ai/tinyresearch/reference
+effect: read
+input:
+  type: object
+  required: [question]
+  properties:
+    question: { type: string, maxLength: 10000, examples: [How do small firms choose a CRM?] }
+    depth: { type: string, enum: [low, medium, high], default: medium, description: "high asks for the larger mode, which costs more" }
+    language: { type: string, description: "Language of the report, such as en or pt-BR", examples: [en] }
+request:
+  method: POST
+  origin: https://agent.tinyfish.ai
+  path: /v1/automation/run-research-async
+  body:
+    query: "${input.question}"
+    mode: { $from: input.depth, $words: { low: deep, medium: deep, high: max } }
+    output_language: "${input.language}"
+wait:
+  id: research_run_id
+  poll: /v1/research-run/${id}
+  every: 30s
+  until: "status == 'COMPLETED'"
+  failed: "status == 'FAILED' || status == 'CANCELLED' || status == 'TIMED_OUT'"
+  atMost: 50m
+answer:
+  form: json
+  job:
+    report: deep_result.result
+    sources: "deep_result.citations[].{url: @}"
+price: { per: unit, amount: 1, unit: USD, usd: 1, most: "input.depth == 'high' && `3` || `2`", source: https://www.tinyfish.ai/pricing, checked: 2026-12-21, note: "2 USD for each finished report and 3 USD in the larger mode, from a prepaid wallet; failed, cancelled and timed-out runs are free." }
+example: examples/tinyfish/research-deep.json
+checked: 2026-12-21

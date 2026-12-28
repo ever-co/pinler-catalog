@@ -1,0 +1,22 @@
+kind: tool
+version: 1
+id: enrichlayer.account-read
+title: Read the credits left
+about: Shows the credits left. It costs nothing and proves that a key works.
+docs: https://enrichlayer.com/docs
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [credits]
+  properties:
+    credits: { type: number, description: Credits left }
+request: { method: GET, path: /api/v2/credit-balance }
+answer:
+  form: json
+  job:
+    credits: credit_balance
+price: { per: free, source: https://enrichlayer.com/docs/api/v2/openapi.json, checked: 2026-12-21 }
+example: examples/enrichlayer/account-read.json
+checked: 2026-12-21

@@ -1,0 +1,38 @@
+kind: tool
+version: 1
+id: scrapecreators.tiktok-people
+does: social.people
+title: Search for TikTok accounts
+about: "Finds TikTok accounts by words, with their name and follower count."
+docs: https://docs.scrapecreators.com/v1/tiktok/search/users
+effect: read
+personal: true
+input:
+  type: object
+  required: [ query ]
+  properties:
+    network: { type: string, enum: [ tiktok ], default: tiktok }
+    query: { type: string, examples: [ standing desk ] }
+request: { method: GET, path: /v1/tiktok/search/users, query: { query: "${input.query}" } }
+answer:
+  form: json
+  emptyStatus: [ 404 ]
+  rows: users
+  job:
+    handle: unique_id
+    name: nickname
+    url: "unique_id && join('', ['https://www.tiktok.com/@', unique_id])"
+    followers: follower_count
+price:
+  per: call
+  amount: 1
+  unit: credit
+  usd: 0.00188
+  actual: credits_charged
+  plan: "Freelance, 25,000 prepaid credits for 47 USD that do not expire"
+  source: https://scrapecreators.com/pricing
+  checked: 2026-12-20
+  note: "One credit for each call that succeeds, also when it finds nothing. Failed calls cost nothing."
+next: { cursor: cursor, into: query.cursor }
+example: examples/scrapecreators/tiktok-people.json
+checked: 2026-12-20

@@ -1,0 +1,32 @@
+kind: tool
+version: 1
+id: trestleiq.phone-check
+does: phone.check
+title: Check a phone number
+about: Tells whether a phone number is valid, its line type, carrier and country, whether it is prepaid, and an activity score from 0 to 100 for how much it was used in the last year.
+docs: https://docs.trestleiq.com/api-reference/phone-validation-api
+effect: read
+input:
+  type: object
+  required: [phone]
+  properties:
+    phone: { type: string, description: "With the country code in front, or in local form with a country", examples: ["+12025550123"] }
+    country: { type: string, description: Two-letter country code to read a local number, examples: [US] }
+request:
+  method: GET
+  path: /3.0/phone_intel
+  query:
+    phone: "${input.phone}"
+    phone.country_hint: "${input.country}"
+answer:
+  form: json
+  job:
+    valid: is_valid
+    phone: phone_number
+    country: country_code
+    kind: { $from: line_type, $as: lower }
+    carrier: carrier
+    risk: "activity_score != null && join('', ['activity ', to_string(activity_score), ' of 100']) || null"
+price: { per: call, amount: 0.015, unit: USD, usd: 0.015, plan: "Self-serve, paid per call", source: https://trestleiq.com/pricing/, checked: 2026-12-20, note: "0.015 USD for each phone check." }
+example: examples/trestleiq/phone-check.json
+checked: 2026-12-20

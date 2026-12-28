@@ -1,0 +1,18 @@
+kind: provider
+version: 1
+id: lever
+title: Lever job boards
+about: Hiring software whose customers publish their open jobs on public boards. The postings API reads those boards without a key.
+home: https://www.lever.co
+docs: https://github.com/lever/postings-api
+areas: [hiring]
+origin: https://api.lever.co
+extraOrigins: [https://api.eu.lever.co]
+access: { way: none }
+terms:
+  resale: unclear
+  source: https://github.com/lever/postings-api
+  checked: 2026-12-20
+  note: Published postings are public and the docs expect others to read them, but no licence for the data is given. Keep links and short facts only.
+probe: { tool: lever.jobs-list, input: { board: lever } }
+checked: 2026-12-20

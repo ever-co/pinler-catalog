@@ -1,0 +1,23 @@
+kind: provider
+version: 1
+id: companies-house
+title: UK Companies House
+about: The official register of companies in the United Kingdom. Its public data service gives company records, directors, owners and filed papers with a free key.
+home: https://www.gov.uk/government/organisations/companies-house
+docs: https://developer-specs.company-information.service.gov.uk/companies-house-public-data-api/reference
+openapi: https://developer-specs.company-information.service.gov.uk/api.ch.gov.uk-specifications/swagger-2.0/spec/swagger.json
+areas: [companies]
+origin: https://api.company-information.service.gov.uk
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Free: sign in to the Companies House developer hub, make an application and add a key for the REST API" }
+  send: { user: "${key}", password: "" }
+pace: { perMinute: 120, note: At most 600 calls in five minutes; after that every call gets status 429 until the five minutes are over. }
+terms:
+  resale: unclear
+  source: https://developer.company-information.service.gov.uk/developer-guidelines
+  checked: 2026-12-20
+  note: The register is public, but the developer pages give no licence text for passing the data on. Read the guidelines before bulk use.
+probe: { tool: companies-house.company-read, input: { number: "00000006" } }
+checked: 2026-12-20

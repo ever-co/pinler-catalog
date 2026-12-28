@@ -1,0 +1,45 @@
+kind: tool
+version: 1
+id: adyntel.tiktok-ad-search
+does: adlibrary.tiktok
+title: Search TikTok ads by words
+about: >-
+  Lists ads from TikTok's public ad library that match some words, with advertiser, pictures, videos, the first and last
+  day shown and the estimated audience. The library covers the European countries TikTok reports on.
+docs: https://docs.adyntel.com/ad-libraries/tiktok-search
+effect: read
+input:
+  type: object
+  required: [ search ]
+  properties:
+    search: { type: string, description: Words in the ads, examples: [ standing desk ] }
+    country: { type: string, description: Two-letter country code, examples: [ DE ] }
+request:
+  method: POST
+  path: /tiktok_search
+  body:
+    keyword: "${input.search}"
+    country_code: "${input.country}"
+answer:
+  form: json
+  rows: data
+  total: total
+  job:
+    id: id
+    advertiser: name
+    media: "[image_urls[], videos[].video_url][]"
+    startedAt: { $from: first_shown_date, $as: date }
+    endedAt: { $from: last_shown_date, $as: date }
+    reach: estimated_audience
+    spend: spent
+price:
+  per: hit
+  amount: 1
+  unit: credit
+  usd: 0.0088
+  plan: "5,000 credits a month for 44 USD"
+  source: https://www.adyntel.com/
+  checked: 2026-12-20
+  note: One credit for each call that finds ads. A call that finds nothing or fails costs nothing.
+example: examples/adyntel/tiktok-ad-search.json
+checked: 2026-12-20

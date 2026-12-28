@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:aixlist",
+  "kind": "directory",
+  "name": "AIXList",
+  "url": "https://aixlist.com/submit",
+  "topics": [
+    "ai tools",
+    "mcp servers"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool",
+    "mcp-server"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://aixlist.com/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free with a link on your homepage, or a paid listing within 24 hours.",
+      "Decide first whether you want their badge or a link to them on your site. The free route needs it, and taking it down can end the entry.",
+      "The directory is for AI tools. Say what the product does with AI.",
+      "The description can have up to 1,000 characters."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free with a link on your homepage",
+      "price": 0
+    },
+    {
+      "name": "A paid listing within 24 hours"
+    }
+  ],
+  "backlink": {
+    "required": "free-route",
+    "kind": "either",
+    "where": "homepage"
+  },
+  "verifiedAt": "2026-12-20"
+}

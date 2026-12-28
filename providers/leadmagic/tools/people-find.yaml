@@ -1,0 +1,61 @@
+kind: tool
+version: 1
+id: leadmagic.people-find
+does: people.find
+title: Find people by role
+about: Lists people by job title, level, department, country of work and company, with where they work. Addresses and numbers are not part of this answer, and the home region and the personal notes in it are not read. One credit for each person given.
+docs: https://leadmagic.io/docs/api-reference/people-search
+effect: read
+personal: true
+input:
+  type: object
+  anyOf:
+    - required: [search]
+    - required: [titles]
+    - required: [levels]
+    - required: [departments]
+    - required: [domains]
+    - required: [company]
+    - required: [countries]
+  properties:
+    search: { type: string, description: "Who to look for, in normal words", examples: [marketing heads of software companies] }
+    titles: { type: array, items: { type: string }, maxItems: 12, examples: [[Head of Marketing]] }
+    levels:
+      type: array
+      items: { type: string, enum: [C-Team, VP, Director, Manager, Staff] }
+      examples: [[Director]]
+    departments: { type: array, description: "Job functions such as Sales or Marketing", items: { type: string }, examples: [[Marketing]] }
+    countries: { type: array, description: Two-letter country codes of the place of work, items: { type: string }, examples: [[DE, FR]] }
+    domains: { type: array, items: { type: string }, examples: [[example.com]] }
+    company: { type: string, examples: [Example Corp] }
+    limit: { type: integer, minimum: 1, maximum: 50, default: 25 }
+request:
+  method: POST
+  path: /v3/people/search
+  body:
+    query: "${input.search}"
+    titles: "${input.titles}"
+    company_name: "${input.company}"
+    company_filters: { company_domains: "${input.domains}" }
+    people_filters: { contact_job_level: "${input.levels}", contact_job_function: "${input.departments}", contact_job_country_code: "${input.countries}" }
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: people
+  total: count
+  job:
+    fullName: contact_full_name
+    firstName: contact_first_name
+    lastName: contact_last_name
+    title: contact_job_title
+    level: contact_job_level
+    department: contact_job_function
+    company: contact_company_name
+    domain: company_domain
+    city: contact_job_city
+    country: contact_job_country_code
+    linkedin: contact_linkedin_url
+next: { cursor: next_cursor, into: body.cursor }
+price: { per: row, amount: 1, unit: credit, usd: 0.0198, plan: "Essential, 5,000 credits a month for 99 USD", most: input.limit, source: https://leadmagic.io/docs/v1/credits, checked: 2026-12-20, note: "Nothing when no one is found. Included without credits on the Professional and Ultimate plans, within fair use." }
+example: examples/leadmagic/people-find.json
+checked: 2026-12-20

@@ -1,0 +1,33 @@
+kind: provider
+version: 1
+id: scrapegraphai
+title: ScrapeGraphAI
+about: >-
+  A paid service that reads public pages as Markdown or pictures, pulls facts out of a page with a request in plain
+  words, searches the web and crawls whole sites. Calls cost credits from a monthly plan.
+home: https://scrapegraphai.com/
+docs: https://docs.scrapegraphai.com/api-reference/introduction
+openapi: https://v2-api.scrapegraphai.com/api/openapi.json
+areas: [pages, search]
+origin: https://v2-api.scrapegraphai.com
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Shown in the ScrapeGraphAI dashboard after a free sign-up" }
+  send: { header: SGAI-APIKEY, as: "${key}" }
+# Every refusal is an object under error with a type and a message.
+errors:
+  - { status: [401, 403], is: keyRefused, say: error.message }
+  - { status: 402, is: outOfCredit, say: error.message }
+  - { status: [400, 404, 422], is: inputRefused, say: error.message }
+  - { status: 429, is: tooManyRequests, say: error.message }
+pace: { perMinute: 10, note: "On the free plan; 100 a minute on Starter, 500 on Growth and 5,000 on Pro." }
+terms:
+  resale: allowed
+  source: https://scrapegraphai.com/terms
+  checked: 2026-12-20
+  note: >-
+    The terms, last changed on 4 June 2026, claim no ownership of the results. The service may be offered to others as
+    long as it is not hidden who answers for their use; the account holder answers for all use under its key.
+probe: { tool: scrapegraphai.account-read }
+checked: 2026-12-20

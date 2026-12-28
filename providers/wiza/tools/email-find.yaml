@@ -1,0 +1,60 @@
+kind: tool
+version: 1
+id: wiza.email-find
+does: email.find
+title: Find the work address of a person
+about: Looks up a person's work address from the address of the LinkedIn profile, or from the full name with the company domain or name. Only work addresses are asked for, never private ones. Pinler asks every few seconds until the look-up is done.
+docs: https://wiza.co/api/api-docs/v1/openapi.yaml
+effect: read
+personal: true
+warning: "LinkedIn does not allow its pages to be read by script. This runs at the provider with your own key, and you answer for how it is used."
+input:
+  type: object
+  anyOf:
+    - required: [fullName, domain]
+    - required: [fullName, company]
+    - required: [firstName, lastName, domain]
+    - required: [firstName, lastName, company]
+    - required: [profileUrl]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+    company: { type: string, examples: [Example Corp] }
+    fullName: { type: string, examples: [Jane Roe] }
+    firstName: { type: string, examples: [Jane] }
+    lastName: { type: string, examples: [Roe] }
+    profileUrl: { type: string, format: uri, examples: ["https://www.linkedin.com/in/jane-roe-example"] }
+request:
+  method: POST
+  path: /api/individual_reveals
+  body:
+    individual_reveal:
+      profile_url: "${input.profileUrl}"
+      full_name: { $from: "input.fullName || (input.firstName && input.lastName && join(' ', [input.firstName, input.lastName]))" }
+      domain: "${input.domain}"
+      company: "${input.company}"
+    enrichment_level: partial
+    email_options:
+      accept_work: true
+      accept_personal: false
+wait:
+  id: data.id
+  poll: "/api/individual_reveals/${id}"
+  every: 5s
+  until: "data.status == 'finished' || data.status == 'failed'"
+  failed: "data.status == 'failed'"
+  atMost: 5m
+answer:
+  form: json
+  empty: "!(data.email) || data.email_type == 'personal' || data.email_status == 'unfound'"
+  job:
+    email: data.email
+    status: { $from: data.email_status, $words: { valid: valid, risky: risky, "*": unknown } }
+    fullName: data.name
+    title: data.title
+    company: data.company
+    domain: data.company_domain
+    linkedin: data.linkedin_profile_url
+price: { per: contract, plan: "Team plan, priced on request; the public plans do not list access by API", source: https://wiza.co/pricing, checked: 2026-12-21, note: "Outside a plan's own amount each extra valid address costs 0.15 USD; a risky address uses no credit." }
+example: examples/wiza/email-find.json
+emptyExample: examples/wiza/email-find-empty.json
+checked: 2026-12-21

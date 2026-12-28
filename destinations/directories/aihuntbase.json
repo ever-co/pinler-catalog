@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:aihuntbase",
+  "kind": "directory",
+  "name": "AI Hunt Base",
+  "url": "https://aihuntbase.com/submit",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://aihuntbase.com/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free with a followed link back.",
+      "Decide first whether you want their badge or a link to them on your site. The free route needs it, and taking it down can end the entry.",
+      "Their link to your site is followed.",
+      "They give 1 business day for the check.",
+      "The directory is for AI tools. Say what the product does with AI.",
+      "Links marked nofollow, sponsored or ugc do not count."
+    ]
+  },
+  "cost": "free",
+  "plans": [
+    {
+      "name": "Free with a followed link back",
+      "price": 0
+    }
+  ],
+  "linkKind": "followed",
+  "backlink": {
+    "required": "free-route",
+    "kind": "either"
+  },
+  "review": {
+    "days": 1,
+    "unit": "business-days",
+    "source": "https://aihuntbase.com/submit",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

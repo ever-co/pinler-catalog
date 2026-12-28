@@ -1,0 +1,38 @@
+kind: tool
+version: 1
+id: unsplash.photo-search
+does: media.image.find
+title: Find free photos
+about: Searches the free photos of Unsplash by words, optionally by orientation, and gives each photo's address, page, size and photographer. A photo must be shown from the given address with the photographer and Unsplash named.
+docs: https://unsplash.com/documentation#search-photos
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, examples: [small shop] }
+    orientation: { type: string, enum: [landscape, portrait, squarish] }
+    limit: { type: integer, minimum: 1, maximum: 30, default: 10 }
+request:
+  method: GET
+  path: /search/photos
+  query:
+    query: "${input.query}"
+    orientation: "${input.orientation}"
+    per_page: "${input.limit}"
+    content_filter: high
+answer:
+  form: json
+  rows: results
+  total: total
+  job:
+    image: urls.regular
+    page: links.html
+    author: user.name
+    authorUrl: user.links.html
+    description: "description || alt_description"
+    width: width
+    height: height
+price: { per: free, source: https://unsplash.com/documentation, checked: 2026-12-21, note: "Free within the hourly limit of the application." }
+example: examples/unsplash/photo-search.json
+checked: 2026-12-21

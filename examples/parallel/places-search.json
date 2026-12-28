@@ -1,0 +1,82 @@
+{
+  "input": {
+    "query": "ramen",
+    "location": "Austin",
+    "country": "US",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.parallel.ai/v1/places/search",
+    "body": {
+      "query": "ramen",
+      "location": {
+        "country_code": "US",
+        "near": "Austin"
+      },
+      "mode": "advanced",
+      "advanced_settings": {
+        "max_results": 2
+      }
+    }
+  },
+  "answer": {
+    "search_id": "search_2c3d4e5f60718293a4b5c6d7e8f9012a",
+    "session_id": "session_0a1b2c3d4e5f",
+    "results": [
+      {
+        "url": "https://ramen.example.com/",
+        "name": "Example Ramen House",
+        "address": "100 Example St, Austin, TX 78701",
+        "phone": "+1 202-555-0103",
+        "latitude": 30.2672,
+        "longitude": -97.7431,
+        "distance_km": 0.4,
+        "rating": "great",
+        "price_level": 2,
+        "timezone": "America/Chicago",
+        "open_now": true,
+        "description": "Small noodle bar with counter seats."
+      },
+      {
+        "url": "https://www.example.org/places/noodle-corner",
+        "name": "Noodle Corner",
+        "address": "200 Sample Ave, Austin, TX 78702",
+        "phone": null,
+        "latitude": 30.2611,
+        "longitude": -97.7255,
+        "distance_km": 1.8,
+        "rating": "good",
+        "price_level": 1,
+        "timezone": "America/Chicago",
+        "open_now": false
+      }
+    ],
+    "warnings": null,
+    "usage": [
+      {
+        "name": "sku_place_search",
+        "count": 1
+      }
+    ]
+  },
+  "job": [
+    {
+      "name": "Example Ramen House",
+      "address": "100 Example St, Austin, TX 78701",
+      "phone": "+1 202-555-0103",
+      "website": "https://ramen.example.com/",
+      "latitude": 30.2672,
+      "longitude": -97.7431,
+      "status": "open now"
+    },
+    {
+      "name": "Noodle Corner",
+      "address": "200 Sample Ave, Austin, TX 78702",
+      "website": "https://www.example.org/places/noodle-corner",
+      "latitude": 30.2611,
+      "longitude": -97.7255,
+      "status": "closed now"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "platform:betalist",
+  "kind": "launch-platform",
+  "name": "BetaList",
+  "url": "https://betalist.com/submit",
+  "topics": [
+    "startups",
+    "early access"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "mobile-app",
+    "desktop-app",
+    "ai-agent",
+    "developer-tool",
+    "api"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://betalist.com/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://betalist.com/help",
+    "checklist": [
+      "All submissions are paid. A startup that is not selected is refunded in full.",
+      "Keep the pitch to 75 characters and the description to 700.",
+      "Prepare up to 5 topics, a square icon of 512 px or more and up to 5 screenshots.",
+      "The product needs its own domain."
+    ]
+  },
+  "cost": "paid",
+  "verifiedAt": "2026-12-07"
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:claude-plugins",
+  "kind": "directory",
+  "name": "Claude plugin directory",
+  "url": "https://claude.com/docs/plugins/submit.md",
+  "topics": [
+    "claude",
+    "plugins",
+    "agent skills"
+  ],
+  "accepts": [
+    "plugin"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://claude.ai/directory/manage"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://claude.com/docs/plugins/submit.md",
+    "checklist": [
+      "Listing is free, but the portal needs a paid Claude plan.",
+      "Submit a plugin bundle from a GitHub repository you can push to.",
+      "The repository needs .claude-plugin/plugin.json, a README and a license.",
+      "Each version is validated and scanned, and a person reviews a new listing."
+    ]
+  },
+  "cost": "paid",
+  "verifiedAt": "2026-12-07"
+}

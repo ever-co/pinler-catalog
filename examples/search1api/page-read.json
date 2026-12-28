@@ -1,0 +1,28 @@
+{
+  "input": {
+    "url": "https://example.com/pricing"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.search1api.com/crawl",
+    "body": {
+      "url": "https://example.com/pricing"
+    }
+  },
+  "answer": {
+    "crawlParameters": {
+      "url": "https://example.com/pricing"
+    },
+    "results": {
+      "title": "Prices - Example Corp",
+      "link": "https://example.com/pricing",
+      "final_url": "https://www.example.com/pricing",
+      "content": "# Prices\n\nStarter costs 9 USD a month for one person. Team costs 29 USD a month for up to ten people."
+    }
+  },
+  "job": {
+    "text": "# Prices\n\nStarter costs 9 USD a month for one person. Team costs 29 USD a month for up to ten people.",
+    "url": "https://www.example.com/pricing",
+    "title": "Prices - Example Corp"
+  }
+}

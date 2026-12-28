@@ -1,0 +1,37 @@
+kind: provider
+version: 1
+id: spyfu
+title: SpyFu
+about: >-
+  A search marketing tool known for the paid and unpaid Google keywords of a domain, its competitors and the history of
+  its ads. Its API bills each row it returns, at a price per thousand rows that differs by endpoint.
+home: https://www.spyfu.com/
+docs: https://developer.spyfu.com/
+areas: [keywords, ads, pages]
+origin: https://api.spyfu.com
+access:
+  way: basic
+  fields:
+    - { id: apiId, label: API ID, secret: false, help: "In SpyFu, under Account settings, API usage" }
+    - { id: key, label: Secret key, secret: true, help: "On the same page as the API ID" }
+  send: { user: "${apiId}", password: "${key}" }
+errors:
+  - { status: 401, is: keyRefused }
+  - { status: 429, is: tooManyRequests, say: message }
+  - { status: 400, is: inputRefused }
+  - { status: 500, is: failed }
+# SpyFu names Britain UK; the rest are the usual two-letter codes, from its country list.
+words:
+  countries: {
+    AR: AR, AT: AT, AU: AU, BE: BE, BR: BR, CA: CA, CH: CH, DE: DE, DK: DK, ES: ES, FR: FR, IE: IE, IN: IN, IT: IT,
+    JP: JP, MX: MX, NL: NL, NO: NO, NZ: NZ, PL: PL, PT: PT, SE: SE, SG: SG, TR: TR, UA: UA, GB: UK, UK: UK, US: US,
+    ZA: ZA
+  }
+terms:
+  resale: unclear
+  source: https://www.spyfu.com/termsconditions
+  checked: 2026-12-21
+  note: >-
+    The terms page only loads in a browser and could not be read here. It runs only on the customer's own key and for
+    the customer's own work until the terms are checked.
+checked: 2026-12-21

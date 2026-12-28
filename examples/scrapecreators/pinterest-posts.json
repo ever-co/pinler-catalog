@@ -1,0 +1,74 @@
+{
+  "input": {
+    "handle": "examplecorp"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/pinterest/user/pins?handle=examplecorp"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24937,
+    "credits_charged": 1,
+    "pins": [
+      {
+        "id": "800000000000000101",
+        "url": "https://www.pinterest.com/pin/800000000000000101/",
+        "title": "Oak standing desk",
+        "description": "A small oak desk that goes up in two seconds.",
+        "created_at": "Mon, 15 Dec 2026 10:00:00 +0000",
+        "link": "https://example.com/desks",
+        "images": {
+          "orig": {
+            "url": "https://i.pinimg.com/originals/00/00/01/example1.jpg"
+          }
+        },
+        "pinner": {
+          "username": "examplecorp"
+        }
+      },
+      {
+        "id": "800000000000000102",
+        "url": "https://www.pinterest.com/pin/800000000000000102/",
+        "title": "Workshop corner",
+        "description": "How we keep tools in order.",
+        "created_at": "Mon, 08 Dec 2026 09:30:00 +0000",
+        "images": {
+          "orig": {
+            "url": "https://i.pinimg.com/originals/00/00/02/example2.jpg"
+          }
+        },
+        "pinner": {
+          "username": "examplecorp"
+        }
+      }
+    ],
+    "cursor": "example-cursor-2"
+  },
+  "job": [
+    {
+      "url": "https://www.pinterest.com/pin/800000000000000101/",
+      "title": "Oak standing desk",
+      "text": "A small oak desk that goes up in two seconds.",
+      "author": "examplecorp",
+      "postedAt": "2026-12-15T10:00:00Z",
+      "media": [
+        "https://i.pinimg.com/originals/00/00/01/example1.jpg"
+      ],
+      "kind": "pin",
+      "id": "800000000000000101"
+    },
+    {
+      "url": "https://www.pinterest.com/pin/800000000000000102/",
+      "title": "Workshop corner",
+      "text": "How we keep tools in order.",
+      "author": "examplecorp",
+      "postedAt": "2026-12-08T09:30:00Z",
+      "media": [
+        "https://i.pinimg.com/originals/00/00/02/example2.jpg"
+      ],
+      "kind": "pin",
+      "id": "800000000000000102"
+    }
+  ]
+}

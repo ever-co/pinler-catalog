@@ -1,0 +1,41 @@
+{
+  "input": {
+    "query": "standing desk",
+    "country": "US",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.ahrefs.com/v3/keywords-explorer/matching-terms?keywords=standing+desk&country=us&select=keyword%2Cvolume%2Ccpc%2Cdifficulty&order_by=volume%3Adesc&limit=2"
+  },
+  "answer": {
+    "keywords": [
+      {
+        "keyword": "standing desk",
+        "volume": 68000,
+        "cpc": 180,
+        "difficulty": 64
+      },
+      {
+        "keyword": "electric standing desk",
+        "volume": 9400,
+        "cpc": 210,
+        "difficulty": 41
+      }
+    ]
+  },
+  "job": [
+    {
+      "query": "standing desk",
+      "volume": 68000,
+      "clickPriceUsd": 1.8,
+      "difficulty": 64
+    },
+    {
+      "query": "electric standing desk",
+      "volume": 9400,
+      "clickPriceUsd": 2.1,
+      "difficulty": 41
+    }
+  ]
+}

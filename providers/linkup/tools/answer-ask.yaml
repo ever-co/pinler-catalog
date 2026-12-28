@@ -1,0 +1,30 @@
+kind: tool
+version: 1
+id: linkup.answer-ask
+does: answer.ask
+title: Get a short answer with its sources
+about: Searches the web for a question and writes a short answer, with the pages it rests on and a passage of each.
+docs: https://docs.linkup.so/pages/documentation/endpoints/search/reference
+effect: read
+input:
+  type: object
+  required: [question]
+  properties:
+    question: { type: string, examples: [What is the best CRM for a small team?] }
+    engine: { type: string, enum: [linkup], default: linkup }
+request:
+  method: POST
+  path: /search
+  body:
+    q: "${input.question}"
+    depth: fast
+    outputType: sourcedAnswer
+answer:
+  form: json
+  empty: "answer == null || answer == ''"
+  job:
+    answer: answer
+    sources: "sources[].{url: url, title: name, text: snippet}"
+price: { per: hit, amount: 0.006, unit: USD, usd: 0.006, plan: "Prepaid balance, accounts on a work address get 20 USD back each month", source: https://docs.linkup.so/pages/documentation/platform/pricing, checked: 2026-12-20, note: Nothing is taken when the search finds nothing or fails. }
+example: examples/linkup/answer-ask.json
+checked: 2026-12-20

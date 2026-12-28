@@ -1,0 +1,39 @@
+{
+  "input": {
+    "email": "jane.roe@example.com"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api-waterfall.bounceban.com/v1/verify/single?email=jane.roe%40example.com&timeout=120"
+  },
+  "answer": {
+    "id": "wf1a2b3c",
+    "status": "success",
+    "email": "jane.roe@example.com",
+    "result": "deliverable",
+    "score": 97,
+    "is_disposable": false,
+    "is_accept_all": true,
+    "is_role": false,
+    "is_free": false,
+    "mx_records": [
+      "mx1.example.net",
+      "mx2.example.net"
+    ],
+    "smtp_provider": "",
+    "mode": "regular",
+    "verify_at": "2026-12-21T09:00:00.000Z",
+    "credits_consumed": 1,
+    "credits_remaining": 9998
+  },
+  "job": {
+    "status": "valid",
+    "email": "jane.roe@example.com",
+    "score": 0.97,
+    "acceptsAll": true,
+    "disposable": false,
+    "role": false,
+    "free": false,
+    "mailServer": "mx1.example.net"
+  }
+}

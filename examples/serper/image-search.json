@@ -1,0 +1,65 @@
+{
+  "input": {
+    "query": "standing desk"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://google.serper.dev/images",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "q": "standing desk"
+    }
+  },
+  "answer": {
+    "searchParameters": {
+      "q": "standing desk",
+      "type": "images",
+      "engine": "google"
+    },
+    "images": [
+      {
+        "title": "Oak standing desk at full height",
+        "imageUrl": "https://shop.example.com/images/desk-oak.jpg",
+        "imageWidth": 1600,
+        "imageHeight": 1067,
+        "thumbnailUrl": "https://images.example.net/thumb/desk-oak.jpg",
+        "thumbnailWidth": 259,
+        "thumbnailHeight": 173,
+        "source": "Example Shop",
+        "domain": "shop.example.com",
+        "link": "https://shop.example.com/standing-desks/oak",
+        "position": 1
+      },
+      {
+        "title": "White standing desk with two monitors",
+        "imageUrl": "https://www.example.org/media/desk-white.png",
+        "imageWidth": 1200,
+        "imageHeight": 800,
+        "source": "Example Reviews",
+        "domain": "www.example.org",
+        "link": "https://www.example.org/reviews/desks",
+        "position": 2
+      }
+    ]
+  },
+  "job": [
+    {
+      "image": "https://shop.example.com/images/desk-oak.jpg",
+      "title": "Oak standing desk at full height",
+      "page": "https://shop.example.com/standing-desks/oak",
+      "source": "shop.example.com",
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "image": "https://www.example.org/media/desk-white.png",
+      "title": "White standing desk with two monitors",
+      "page": "https://www.example.org/reviews/desks",
+      "source": "www.example.org",
+      "width": 1200,
+      "height": 800
+    }
+  ]
+}

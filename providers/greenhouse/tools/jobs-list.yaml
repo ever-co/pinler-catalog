@@ -1,0 +1,36 @@
+kind: tool
+version: 1
+id: greenhouse.jobs-list
+does: jobs.company
+title: List the open jobs on a Greenhouse board
+about: Reads all open jobs on the public Greenhouse board of one company, with place, department and the full text of each post.
+docs: https://docs.greenhouse.io/job-board.html
+effect: read
+input:
+  type: object
+  required: [board]
+  properties:
+    board:
+      type: string
+      description: The name of the board, as in boards.greenhouse.io/<name>
+      examples: [example]
+request:
+  method: GET
+  path: /boards/${input.board}/jobs
+  query: { content: "true" }
+answer:
+  form: json
+  rows: jobs
+  total: meta.total
+  job:
+    title: title
+    company: company_name
+    location: location.name
+    department: departments[0].name
+    description: content
+    url: absolute_url
+    publishedAt: { $from: first_published, $as: date }
+    id: { $from: id, $as: text }
+price: { per: free, source: https://docs.greenhouse.io/job-board.html, checked: 2026-12-20 }
+example: examples/greenhouse/jobs-list.json
+checked: 2026-12-20

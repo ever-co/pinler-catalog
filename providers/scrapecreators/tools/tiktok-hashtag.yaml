@@ -1,0 +1,44 @@
+kind: tool
+version: 1
+id: scrapecreators.tiktok-hashtag
+does: social.hashtag
+title: Show TikTok videos with a tag
+about: "Lists public TikTok videos that carry one hashtag, with caption, time and counts of views, likes, comments and shares."
+docs: https://docs.scrapecreators.com/v1/tiktok/search/hashtag
+effect: read
+personal: true
+input:
+  type: object
+  required: [ tag ]
+  properties:
+    network: { type: string, enum: [ tiktok ], default: tiktok }
+    tag: { type: string, description: "Without #", examples: [ smallbusiness ] }
+request: { method: GET, path: /v1/tiktok/search/hashtag, query: { hashtag: "${input.tag}" } }
+answer:
+  form: json
+  emptyStatus: [ 404 ]
+  rows: aweme_list
+  job:
+    url: url
+    text: desc
+    author: author.unique_id
+    postedAt: { $from: create_time_utc, $as: date }
+    likes: statistics.digg_count
+    comments: statistics.comment_count
+    shares: statistics.share_count
+    views: statistics.play_count
+    media: "video.cover.url_list[:1]"
+    id: aweme_id
+price:
+  per: call
+  amount: 1
+  unit: credit
+  usd: 0.00188
+  actual: credits_charged
+  plan: "Freelance, 25,000 prepaid credits for 47 USD that do not expire"
+  source: https://scrapecreators.com/pricing
+  checked: 2026-12-20
+  note: "One credit for each call that succeeds, also when it finds nothing. Failed calls cost nothing."
+next: { cursor: cursor, into: query.cursor }
+example: examples/scrapecreators/tiktok-hashtag.json
+checked: 2026-12-20

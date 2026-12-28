@@ -1,0 +1,26 @@
+kind: tool
+version: 1
+id: tomba.account-read
+title: Read the credits used
+about: Shows the search and check credits used in the last 30 days. It costs nothing and proves that a key works.
+docs: https://docs.tomba.io/api/account
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  properties:
+    searchesUsed: { type: integer, description: Search credits used in the last 30 days }
+    checksUsed: { type: integer, description: Check credits used in the last 30 days }
+request:
+  method: GET
+  path: /v1/usage
+  query: { duration: "30" }
+answer:
+  form: json
+  job:
+    searchesUsed: total.search
+    checksUsed: total.verifier
+price: { per: free, source: https://docs.tomba.io/usage-and-quotas, checked: 2026-12-21 }
+example: examples/tomba/account-read.json
+checked: 2026-12-21

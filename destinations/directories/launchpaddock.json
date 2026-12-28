@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:launchpaddock",
+  "kind": "directory",
+  "name": "LaunchPaddock",
+  "url": "https://launchpaddock.com/submit",
+  "topics": [
+    "software directory",
+    "saas"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "mobile-app",
+    "desktop-app",
+    "ai-agent",
+    "developer-tool",
+    "api"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://launchpaddock.com/submit",
+    "fields": [
+      {
+        "name": "name",
+        "min": 2,
+        "max": 35
+      },
+      {
+        "name": "tagline",
+        "min": 15,
+        "max": 90
+      },
+      {
+        "name": "description",
+        "min": 60,
+        "max": 600
+      }
+    ]
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free with a link back, or a paid plan.",
+      "Decide first whether you want their badge or a link to them on your site. The free route needs it, and taking it down can end the entry.",
+      "Their link to your site is followed.",
+      "The form takes a name of 2 to 35 characters, a tagline of 15 to 90 and a description of 60 to 600."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free with a link back",
+      "price": 0
+    },
+    {
+      "name": "A paid plan"
+    }
+  ],
+  "linkKind": "followed",
+  "backlink": {
+    "required": "free-route",
+    "kind": "either"
+  },
+  "verifiedAt": "2026-12-20"
+}

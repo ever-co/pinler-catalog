@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:aihustle-tools",
+  "kind": "directory",
+  "name": "AI Hustle",
+  "url": "https://aihustle.tools/submit/",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://aihustle.tools/submit/"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "The directory is for AI tools. Say what the product does with AI."
+    ]
+  },
+  "cost": "unknown",
+  "verifiedAt": "2026-12-20"
+}

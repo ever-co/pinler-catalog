@@ -1,0 +1,38 @@
+kind: tool
+version: 1
+id: scrapecreators.reddit-comments
+does: social.comments
+title: Read the comments under a Reddit post
+about: "Lists the public comments under one Reddit post with their time and score, without the names of the writers."
+docs: https://docs.scrapecreators.com/v1/reddit/post/comments
+effect: read
+personal: true
+warning: "Reddit asks for an agreement before its data is used commercially. This runs at the provider with your own key, and you answer for how it is used."
+input:
+  type: object
+  required: [ url ]
+  properties:
+    network: { type: string, enum: [ reddit ], default: reddit }
+    url:
+      type: string
+      format: uri
+      examples: [ https://www.reddit.com/r/example/comments/1abcde/our_new_desk/ ]
+request: { method: GET, path: /v1/reddit/post/comments, query: { url: "${input.url}" } }
+answer:
+  form: json
+  emptyStatus: [ 404 ]
+  rows: comments
+  job: { text: body, postedAt: { $from: created_at_iso, $as: date }, likes: score, id: id }
+price:
+  per: call
+  amount: 1
+  unit: credit
+  usd: 0.00188
+  actual: credits_charged
+  plan: "Freelance, 25,000 prepaid credits for 47 USD that do not expire"
+  source: https://scrapecreators.com/pricing
+  checked: 2026-12-20
+  note: "One credit for each call that succeeds, also when it finds nothing. Failed calls cost nothing."
+next: { cursor: more.cursor, into: query.cursor, more: more.has_more }
+example: examples/scrapecreators/reddit-comments.json
+checked: 2026-12-20

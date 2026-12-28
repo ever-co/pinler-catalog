@@ -1,0 +1,58 @@
+{
+  "input": {
+    "query": "email open rate"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://google.serper.dev/scholar",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "q": "email open rate"
+    }
+  },
+  "answer": {
+    "searchParameters": {
+      "q": "email open rate",
+      "type": "scholar",
+      "engine": "google"
+    },
+    "organic": [
+      {
+        "title": "What makes people open a marketing email",
+        "link": "https://journal.example.org/articles/email-open-rate",
+        "publicationInfo": "J Roe, J Doe - Journal of Example Marketing, 2024 - journal.example.org",
+        "snippet": "We tested subject lines on 40,000 readers and measured how many opened each mail.",
+        "year": 2024,
+        "citedBy": 57
+      },
+      {
+        "title": "Send time and open rates in business mail",
+        "link": "https://papers.example.edu/send-time.pdf",
+        "publicationInfo": "J Roe - Example Conference on Commerce, 2022 - papers.example.edu",
+        "snippet": "Mails sent early in the week were opened more often.",
+        "year": 2022,
+        "citedBy": 12
+      }
+    ]
+  },
+  "job": [
+    {
+      "title": "What makes people open a marketing email",
+      "url": "https://journal.example.org/articles/email-open-rate",
+      "year": 2024,
+      "citations": 57,
+      "source": "J Roe, J Doe - Journal of Example Marketing, 2024 - journal.example.org",
+      "abstract": "We tested subject lines on 40,000 readers and measured how many opened each mail."
+    },
+    {
+      "title": "Send time and open rates in business mail",
+      "url": "https://papers.example.edu/send-time.pdf",
+      "year": 2022,
+      "citations": 12,
+      "source": "J Roe - Example Conference on Commerce, 2022 - papers.example.edu",
+      "abstract": "Mails sent early in the week were opened more often."
+    }
+  ]
+}

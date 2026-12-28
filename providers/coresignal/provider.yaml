@@ -1,0 +1,25 @@
+kind: provider
+version: 1
+id: coresignal
+title: Coresignal
+about: Company, employee and job records from many public sources, paid by monthly credits. Pinler uses its company look-up by website, ten credits for the core record; only answers that find a company are charged.
+home: https://coresignal.com
+docs: https://docs.coresignal.com/
+areas: [companies]
+origin: https://api.coresignal.com
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "From dashboard.coresignal.com; a seven-day trial has 2,000 credits" }
+  send: { header: apikey, as: "${key}" }
+errors:
+  - { status: 401, is: keyRefused, say: detail }
+  - { status: 402, is: outOfCredit, say: detail }
+  - { status: 429, is: tooManyRequests, say: detail }
+  - { status: [400, 422], is: inputRefused, say: "to_string(detail)" }
+terms:
+  resale: unclear
+  source: https://coresignal.com/terms-and-conditions/
+  checked: 2026-12-21
+  note: The public terms cover the web site; the data licence comes with the contract, so it runs on the customer's own key.
+checked: 2026-12-21

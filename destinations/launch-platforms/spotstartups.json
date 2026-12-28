@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "platform:spotstartups",
+  "kind": "launch-platform",
+  "name": "Spot Startups",
+  "url": "https://spotstartups.com/submit.php",
+  "topics": [
+    "product launch",
+    "startups"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "api",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://spotstartups.com/submit.php",
+    "botCheck": true
+  },
+  "signIn": {
+    "required": true
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Sign in first. The form opens after that.",
+      "Price: free.",
+      "Their badge or a link to them is optional. Add it only if you want what it brings.",
+      "Their badge moves the entry to a faster line.",
+      "A bot check protects the form, so a person sends it."
+    ]
+  },
+  "cost": "free",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    }
+  ],
+  "backlink": {
+    "required": "optional",
+    "kind": "either"
+  },
+  "verifiedAt": "2026-12-20"
+}

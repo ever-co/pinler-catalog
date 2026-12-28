@@ -1,0 +1,53 @@
+kind: tool
+version: 1
+id: scrapecreators.facebook-ads
+does: adlibrary.meta
+title: Search the Facebook and Instagram ad library
+about: "Lists ads from the public ad library of Facebook and Instagram that hold some words, with text, pictures, landing page, dates and where they ran."
+docs: https://docs.scrapecreators.com/v1/facebook/adLibrary/search/ads
+effect: read
+input:
+  type: object
+  required: [ search ]
+  properties:
+    search: { type: string, description: Words in the ads, examples: [ standing desk ] }
+    country: { type: string, description: Two-letter country code, examples: [ US ] }
+    active: { type: boolean, description: Only ads that run now }
+request:
+  method: GET
+  path: /v1/facebook/adLibrary/search/ads
+  query:
+    query: "${input.search}"
+    country: { $from: input.country, $as: upper }
+    status: { $from: input.active, $words: { "true": ACTIVE, "false": ALL } }
+answer:
+  form: json
+  emptyStatus: [ 404 ]
+  rows: searchResults
+  total: searchResultsCount
+  job:
+    id: ad_archive_id
+    url: url
+    advertiser: page_name
+    title: snapshot.title
+    text: snapshot.body.text
+    media: "[snapshot.images[].original_image_url, snapshot.videos[].video_hd_url][]"
+    format: snapshot.display_format
+    landingPage: snapshot.link_url
+    startedAt: { $from: start_date_string, $as: date }
+    endedAt: { $from: end_date_string, $as: date }
+    active: is_active
+    platforms: publisher_platform
+price:
+  per: call
+  amount: 1
+  unit: credit
+  usd: 0.00188
+  actual: credits_charged
+  plan: "Freelance, 25,000 prepaid credits for 47 USD that do not expire"
+  source: https://scrapecreators.com/pricing
+  checked: 2026-12-20
+  note: "One credit for each call that succeeds, also when it finds nothing. Failed calls cost nothing."
+next: { cursor: cursor, into: query.cursor }
+example: examples/scrapecreators/facebook-ads.json
+checked: 2026-12-20

@@ -1,0 +1,59 @@
+kind: tool
+version: 1
+id: prospeo.people-profile
+does: people.profile
+title: Tell the work history of a person
+about: Gives the current role, company, work history, skills and checked work address of one person, found from a profile address or from the name and company. The mobile number and the time zone in the answer are not read. One credit when a work address is found.
+docs: https://prospeo.io/api-docs/enrich-person
+effect: read
+personal: true
+warning: LinkedIn does not allow its pages to be read by script. This runs at the provider with your own key, and you answer for how it is used.
+input:
+  type: object
+  anyOf:
+    - required: [profileUrl]
+    - required: [fullName, domain]
+    - required: [fullName, company]
+    - required: [firstName, lastName, domain]
+    - required: [firstName, lastName, company]
+  properties:
+    profileUrl: { type: string, format: uri, examples: ["https://www.linkedin.com/in/example-person"] }
+    fullName: { type: string, examples: [Jane Roe] }
+    firstName: { type: string, examples: [Jane] }
+    lastName: { type: string, examples: [Roe] }
+    domain: { type: string, format: hostname, examples: [example.com] }
+    company: { type: string, examples: [Example Corp] }
+request:
+  method: POST
+  path: /enrich-person
+  body:
+    data:
+      linkedin_url: "${input.profileUrl}"
+      full_name: "${input.fullName}"
+      first_name: "${input.firstName}"
+      last_name: "${input.lastName}"
+      company_website: "${input.domain}"
+      company_name: "${input.company}"
+answer:
+  form: json
+  job:
+    fullName: person.full_name
+    firstName: person.first_name
+    lastName: person.last_name
+    title: person.current_job_title
+    level: "person.job_history[?current] | [0].seniority"
+    department: "person.job_history[?current] | [0].departments[0]"
+    company: company.name
+    domain: company.domain
+    city: person.location.city
+    country: person.location.country_code
+    linkedin: person.linkedin_url
+    email: "person.email.revealed && person.email.email"
+    emailStatus: "person.email.revealed && person.email.status"
+    id: person.person_id
+    headline: person.headline
+    skills: person.skills
+    jobs: "person.job_history[].{title: title, company: company_name, since: start_year && to_string(start_year) || '', until: end_year && to_string(end_year) || ''}"
+price: { per: hit, amount: 1, unit: credit, usd: 0.0245, plan: "Starter, 2,000 credits a month for 49 USD", source: https://prospeo.io/api-docs/enrich-person, checked: 2026-12-20, note: "The credit is taken when a work address is found. The same person again within 90 days is free. Dollars from prospeo.io/pricing." }
+example: examples/prospeo/people-profile.json
+checked: 2026-12-20

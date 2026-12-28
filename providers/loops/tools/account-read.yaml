@@ -1,0 +1,19 @@
+kind: tool
+version: 1
+id: loops.account-read
+title: Read the team of the key
+about: Shows the Loops team the key belongs to. It costs nothing and proves that a key works.
+docs: https://loops.so/docs/api-reference/api-key
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [team]
+  properties:
+    team: { type: string, description: Name of the team in Loops }
+request: { method: GET, path: /v1/api-key }
+answer: { form: json, job: { team: teamName } }
+price: { per: free, source: https://loops.so/pricing, checked: 2026-12-21 }
+example: examples/loops/account-read.json
+checked: 2026-12-21

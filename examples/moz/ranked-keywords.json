@@ -1,0 +1,81 @@
+{
+  "input": {
+    "domain": "example.com",
+    "country": "US",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.moz.com/jsonrpc",
+    "body": {
+      "jsonrpc": "2.0",
+      "id": "00000000-0000-4000-8000-000000000000",
+      "method": "data.site.ranking-keyword.list",
+      "params": {
+        "data": {
+          "target_query": {
+            "query": "example.com",
+            "scope": "domain",
+            "locale": "en-US"
+          },
+          "options": {
+            "sort": "volume"
+          },
+          "page": {
+            "n": 0,
+            "limit": 2
+          }
+        }
+      }
+    }
+  },
+  "answer": {
+    "id": "00000000-0000-4000-8000-000000000000",
+    "jsonrpc": "2.0",
+    "result": {
+      "ranking_keywords": [
+        {
+          "keyword": "oak standing desk",
+          "ranking_page": "https://example.com/desks/oak",
+          "rank_position": 3,
+          "difficulty": 44,
+          "volume": 2400
+        },
+        {
+          "keyword": "desk for small room",
+          "ranking_page": "https://example.com/desks/small",
+          "rank_position": 7,
+          "difficulty": null,
+          "volume": 880
+        }
+      ],
+      "target_query": {
+        "query": "example.com",
+        "scope": "domain",
+        "locale": "en-US"
+      },
+      "options": {
+        "sort": "volume"
+      },
+      "page": {
+        "n": 0,
+        "limit": 2
+      }
+    }
+  },
+  "job": [
+    {
+      "query": "oak standing desk",
+      "position": 3,
+      "url": "https://example.com/desks/oak",
+      "volume": 2400,
+      "difficulty": 44
+    },
+    {
+      "query": "desk for small room",
+      "position": 7,
+      "url": "https://example.com/desks/small",
+      "volume": 880
+    }
+  ]
+}

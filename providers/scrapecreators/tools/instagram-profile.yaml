@@ -1,0 +1,43 @@
+kind: tool
+version: 1
+id: scrapecreators.instagram-profile
+does: social.profile
+title: Show an Instagram profile
+about: "Gives the public facts of one Instagram account: name, text, picture, website, counts of followers, follows and posts, and whether it is verified."
+docs: https://docs.scrapecreators.com/v1/instagram/profile
+effect: read
+personal: true
+input:
+  type: object
+  required: [ handle ]
+  properties:
+    network: { type: string, enum: [ instagram ], default: instagram }
+    handle: { type: string, description: "The handle without @", examples: [ examplecorp ] }
+request: { method: GET, path: /v1/instagram/profile, query: { handle: "${input.handle}" } }
+answer:
+  form: json
+  emptyStatus: [ 404 ]
+  job:
+    handle: data.user.username
+    name: data.user.full_name
+    url: "data.user.username && join('', ['https://www.instagram.com/', data.user.username, '/'])"
+    bio: data.user.biography
+    followers: data.user.edge_followed_by.count
+    following: data.user.edge_follow.count
+    posts: data.user.edge_owner_to_timeline_media.count
+    verified: data.user.is_verified
+    image: data.user.profile_pic_url_hd
+    website: data.user.external_url
+    id: data.user.id
+price:
+  per: call
+  amount: 1
+  unit: credit
+  usd: 0.00188
+  actual: credits_charged
+  plan: "Freelance, 25,000 prepaid credits for 47 USD that do not expire"
+  source: https://scrapecreators.com/pricing
+  checked: 2026-12-20
+  note: "One credit for each call that succeeds, also when it finds nothing. Failed calls cost nothing."
+example: examples/scrapecreators/instagram-profile.json
+checked: 2026-12-20

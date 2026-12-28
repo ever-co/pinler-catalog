@@ -1,0 +1,48 @@
+kind: tool
+version: 1
+id: scrapecreators.linkedin-company
+does: linkedin.public
+title: Show the LinkedIn page of a company
+about: "Gives the public facts of one company page on LinkedIn: text, industry, size, website, place, founding year, specialities and logo."
+docs: https://docs.scrapecreators.com/v1/linkedin/company
+effect: read
+warning: "LinkedIn does not allow its pages to be read by script. This runs at the provider with your own key, and you answer for how it is used."
+input:
+  type: object
+  anyOf: [ { required: [ handle ] }, { required: [ url ] } ]
+  properties:
+    handle: { type: string, description: Last part of the page address, examples: [ examplecorp ] }
+    url: { type: string, format: uri, examples: [ https://www.linkedin.com/company/examplecorp/ ] }
+request:
+  method: GET
+  path: /v1/linkedin/company
+  query:
+    url: { $from: "input.url || join('', ['https://www.linkedin.com/company/', input.handle, '/'])" }
+answer:
+  form: json
+  emptyStatus: [ 404 ]
+  job:
+    name: name
+    about: description
+    industry: industry
+    employeesRange: size
+    employees: employeeCount
+    website: website
+    city: location.city
+    country: location.country
+    founded: founded
+    specialities: specialties
+    logo: logo
+    id: id
+price:
+  per: call
+  amount: 1
+  unit: credit
+  usd: 0.00188
+  actual: credits_charged
+  plan: "Freelance, 25,000 prepaid credits for 47 USD that do not expire"
+  source: https://scrapecreators.com/pricing
+  checked: 2026-12-20
+  note: "One credit for each call that succeeds, also when it finds nothing. Failed calls cost nothing."
+example: examples/scrapecreators/linkedin-company.json
+checked: 2026-12-20

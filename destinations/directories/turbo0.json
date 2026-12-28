@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:turbo0",
+  "kind": "directory",
+  "name": "Turbo0",
+  "url": "https://turbo0.com/submit",
+  "topics": [
+    "saas",
+    "software directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "api",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://turbo0.com/submit"
+  },
+  "signIn": {
+    "required": true
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Sign in first. The form opens after that.",
+      "Price: free with a link back, or $29.90.",
+      "Decide first whether you want their badge or a link to them on your site. The free route needs it, and taking it down can end the entry.",
+      "Their link to your site is followed.",
+      "The free route needs a Domain Rating above 10.",
+      "The directory is for tools that help people make content.",
+      "The site publishes its form fields and rules at https://turbo0.com/submit.md"
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free with a link back",
+      "price": 0
+    },
+    {
+      "name": "$29.90",
+      "price": 29.9,
+      "currency": "USD"
+    }
+  ],
+  "linkKind": "followed",
+  "backlink": {
+    "required": "free-route",
+    "kind": "either"
+  },
+  "review": {
+    "days": 14,
+    "source": "https://turbo0.com/pricing",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

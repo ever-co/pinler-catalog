@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:shipgrowth-dev",
+  "kind": "directory",
+  "name": "ShipGrowth",
+  "url": "https://shipgrowth.dev/submit",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://shipgrowth.dev/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free in a line, or a paid faster review.",
+      "The directory is for AI tools. Say what the product does with AI.",
+      "Free entries go out 3 a day."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free in a line",
+      "price": 0
+    },
+    {
+      "name": "A paid faster review"
+    }
+  ],
+  "backlink": {
+    "required": "no"
+  },
+  "verifiedAt": "2026-12-20"
+}

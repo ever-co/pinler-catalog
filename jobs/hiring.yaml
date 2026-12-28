@@ -1,0 +1,172 @@
+kind: jobs
+version: 1
+area: hiring
+title: Hiring
+about: "Open jobs: what companies look for says a lot about their plans."
+jobs:
+  - id: jobs.company
+    title: List the open jobs of a company
+    about: Lists the open jobs on the public board of one company.
+    words: [ job board, careers page, vacancies ]
+    asks: [ What jobs does Example Corp have open? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      properties:
+        company: { type: string, examples: [ Example Corp ] }
+        domain: { type: string, format: hostname, examples: [ example.com ] }
+        board:
+          type: string
+          description: Name of the company in the address of its job board
+          examples: [ example ]
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 100 }
+    output:
+      type: object
+      required: [ title ]
+      properties:
+        title: { type: string }
+        company: { type: string }
+        domain: { type: string }
+        location: { type: string }
+        country: { type: string }
+        remote: { type: boolean }
+        kind: { type: string, description: "full time, part time and so on" }
+        department: { type: string }
+        salary: { type: string, description: Pay as the post gives it }
+        description: { type: string }
+        url: { type: string }
+        publishedAt: { type: string }
+        technologies: { type: array, items: { type: string } }
+        id: { type: string }
+  - id: jobs.search
+    title: Search for open jobs
+    about: "Finds open jobs across companies by words, place and date."
+    words: [ job search, hiring intent, who is hiring ]
+    asks: [ Who is hiring sales managers in Berlin? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      properties:
+        query: { type: string, examples: [ sales manager ] }
+        countries:
+          type: array
+          description: Two-letter country codes
+          items: { type: string }
+          examples: [ [ DE, FR ] ]
+        location:
+          type: string
+          description: A city or region in words
+          examples: [ "Berlin, Germany" ]
+        since: { type: string, format: date }
+        companies:
+          type: array
+          description: Domains or names of companies
+          items: { type: string }
+          examples: [ [ example.com ] ]
+        technologies: { type: array, items: { type: string } }
+        language: { type: string, description: Two-letter language code, examples: [ en ] }
+        remote: { type: boolean }
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 25 }
+    output:
+      type: object
+      required: [ title ]
+      properties:
+        title: { type: string }
+        company: { type: string }
+        domain: { type: string }
+        location: { type: string }
+        country: { type: string }
+        remote: { type: boolean }
+        kind: { type: string, description: "full time, part time and so on" }
+        department: { type: string }
+        salary: { type: string, description: Pay as the post gives it }
+        description: { type: string }
+        url: { type: string }
+        publishedAt: { type: string }
+        technologies: { type: array, items: { type: string } }
+        id: { type: string }
+  - id: jobs.new
+    title: See who opened a role lately
+    about: Lists new jobs at given companies since a day.
+    words: [ new vacancies, hiring signal ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ domains ]
+      properties:
+        domains:
+          type: array
+          items: { type: string }
+          minItems: 1
+          maxItems: 100
+          examples: [ [ example.com ] ]
+        query: { type: string }
+        since: { type: string, format: date }
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 25 }
+    output:
+      type: object
+      required: [ title ]
+      properties:
+        title: { type: string }
+        company: { type: string }
+        domain: { type: string }
+        location: { type: string }
+        country: { type: string }
+        remote: { type: boolean }
+        kind: { type: string, description: "full time, part time and so on" }
+        department: { type: string }
+        salary: { type: string, description: Pay as the post gives it }
+        description: { type: string }
+        url: { type: string }
+        publishedAt: { type: string }
+        technologies: { type: array, items: { type: string } }
+        id: { type: string }
+  - id: jobs.technologies
+    title: Read which software a company uses from its job posts
+    about: "Names the products a company asks its new people to know, with the sentence as proof."
+    words: [ tech stack from jobs, technographics ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ domain ]
+      properties:
+        domain: { type: string, format: hostname, examples: [ example.com ] }
+        limit: { type: integer, minimum: 1, maximum: 500, default: 100 }
+    output:
+      type: object
+      required: [ name ]
+      properties:
+        name: { type: string }
+        category: { type: string }
+        proof: { type: string }
+        url: { type: string }
+        seenAt: { type: string }
+  - id: jobs.salary
+    title: Show the usual pay for a role
+    about: Gives the usual pay for a role in a place.
+    words: [ salary benchmark, compensation ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ query ]
+      properties:
+        query: { type: string, examples: [ sales manager ] }
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        location:
+          type: string
+          description: A city or region in words
+          examples: [ "Berlin, Germany" ]
+    output:
+      type: object
+      required: [ currency ]
+      properties:
+        median: { type: number }
+        low: { type: number }
+        high: { type: number }
+        currency: { type: string }
+        count: { type: integer }

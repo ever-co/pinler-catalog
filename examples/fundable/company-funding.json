@@ -1,0 +1,102 @@
+{
+  "input": {
+    "domain": "example.com",
+    "limit": 20
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://www.tryfundable.ai/api/v1/company/deals?domain=example.com&page_size=20"
+  },
+  "answer": {
+    "success": true,
+    "data": {
+      "deals": [
+        {
+          "id": "00000000-0000-4000-8000-000000000201",
+          "round_type": "SERIES_A",
+          "extension": false,
+          "intermediate": "NONE",
+          "pre": false,
+          "date": "2026-12-10",
+          "created_at": "2026-12-11T08:00:00Z",
+          "total_round_raised": 12000000,
+          "deal_descriptions": {
+            "short_description": "Series A for Example Corp."
+          },
+          "company_id": "00000000-0000-4000-8000-000000000112",
+          "investor_ids": [],
+          "angel_investor_ids": [],
+          "financings": [
+            {
+              "id": "f1",
+              "type": "EQUITY",
+              "size_usd": 12000000,
+              "size_native": 12000000,
+              "currency": "USD"
+            }
+          ],
+          "valuation": {
+            "valuation_currency": "USD",
+            "valuation_usd": 60000000,
+            "valuation_native": 60000000,
+            "type": "POST"
+          },
+          "articles": [
+            {
+              "link": "https://news.example.org/example-corp-series-a",
+              "date": "2026-12-10",
+              "is_primary": true
+            }
+          ]
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000203",
+          "round_type": "SEED",
+          "extension": false,
+          "intermediate": "NONE",
+          "pre": false,
+          "date": "2024-05-02",
+          "created_at": "2024-05-03T08:00:00Z",
+          "total_round_raised": 2000000,
+          "deal_descriptions": {
+            "short_description": "Seed round for Example Corp."
+          },
+          "company_id": "00000000-0000-4000-8000-000000000112",
+          "investor_ids": [],
+          "angel_investor_ids": [],
+          "financings": [],
+          "valuation": null,
+          "articles": [
+            {
+              "link": "https://news.example.org/example-corp-seed",
+              "date": "2024-05-02",
+              "is_primary": false
+            }
+          ]
+        }
+      ]
+    },
+    "meta": {
+      "total_count": 2,
+      "page": 0,
+      "page_size": 20,
+      "credits_used": 2
+    }
+  },
+  "job": [
+    {
+      "round": "SERIES_A",
+      "amountUsd": 12000000,
+      "announcedAt": "2026-12-10",
+      "valuationUsd": 60000000,
+      "source": "https://news.example.org/example-corp-series-a"
+    },
+    {
+      "round": "SEED",
+      "amountUsd": 2000000,
+      "announcedAt": "2024-05-02",
+      "source": "https://news.example.org/example-corp-seed"
+    }
+  ],
+  "total": 2
+}

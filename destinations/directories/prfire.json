@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:prfire",
+  "kind": "directory",
+  "name": "PR Fire",
+  "url": "https://www.prfire.co.uk",
+  "description": "A press release service in the United Kingdom, from guaranteed publishing to written and sent releases.",
+  "topics": [
+    "press release",
+    "united kingdom"
+  ],
+  "accepts": [
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://dashboard.prfire.co.uk/press_releases/build/plan"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://www.prfire.co.uk/editorial-guidelines/",
+    "checklist": [
+      "Write for people, not for search engines or language models.",
+      "Write 400 to 1500 words with a headline of at most 100 characters, a dateline, a name and a business email.",
+      "Add one jpg or png image.",
+      "Nothing published before, defamatory, aggressive, about legal cases or too promotional.",
+      "Prices are before VAT."
+    ]
+  },
+  "cost": "paid",
+  "plans": [
+    {
+      "name": "Guaranteed publishing",
+      "price": 45,
+      "currency": "GBP",
+      "period": "once",
+      "from": true
+    },
+    {
+      "name": "Distribution",
+      "price": 95,
+      "currency": "GBP",
+      "period": "once"
+    },
+    {
+      "name": "Writing and distribution",
+      "price": 290,
+      "currency": "GBP",
+      "period": "once"
+    }
+  ],
+  "review": {
+    "days": 0,
+    "unit": "business-days",
+    "source": "https://www.prfire.co.uk/pricing/",
+    "readAt": "2026-12-22"
+  },
+  "verifiedAt": "2026-12-22"
+}

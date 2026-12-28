@@ -1,0 +1,27 @@
+kind: tool
+version: 1
+id: scrapecreators.youtube-trending
+does: social.trending
+title: See which YouTube shorts are popular now
+about: "Lists YouTube shorts that are popular right now, with their channel and view count."
+docs: https://docs.scrapecreators.com/v1/youtube/shorts/trending
+effect: read
+input: { type: object, properties: { network: { type: string, enum: [ youtube ], default: youtube } } }
+request: { method: GET, path: /v1/youtube/shorts/trending }
+answer:
+  form: json
+  emptyStatus: [ 404 ]
+  rows: shorts
+  job: { title: title, url: url, kind: "'short'", views: viewCountInt, author: channel.handle }
+price:
+  per: call
+  amount: 1
+  unit: credit
+  usd: 0.00188
+  actual: credits_charged
+  plan: "Freelance, 25,000 prepaid credits for 47 USD that do not expire"
+  source: https://scrapecreators.com/pricing
+  checked: 2026-12-20
+  note: "One credit for each call that succeeds, also when it finds nothing. Failed calls cost nothing."
+example: examples/scrapecreators/youtube-trending.json
+checked: 2026-12-20

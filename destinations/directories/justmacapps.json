@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:justmacapps",
+  "kind": "directory",
+  "name": "JustMacApps",
+  "url": "https://justmacapps.com/submit/new",
+  "topics": [
+    "mac apps",
+    "software directory"
+  ],
+  "accepts": [
+    "desktop-app"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://justmacapps.com/submit/new"
+  },
+  "signIn": {
+    "required": true
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Sign in first. The form opens after that.",
+      "Price: free with their badge, or $29 per app.",
+      "Decide first whether you want their badge or a link to them on your site. The free route needs it, and taking it down can end the entry.",
+      "Mac apps only.",
+      "There are 7 free places a week."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free with their badge",
+      "price": 0
+    },
+    {
+      "name": "$29 per app",
+      "price": 29,
+      "currency": "USD"
+    }
+  ],
+  "backlink": {
+    "required": "free-route",
+    "kind": "either"
+  },
+  "verifiedAt": "2026-12-20"
+}

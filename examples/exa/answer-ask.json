@@ -1,0 +1,50 @@
+{
+  "input": {
+    "question": "What is the best CRM for a small team?",
+    "country": "US"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.exa.ai/answer",
+    "body": {
+      "query": "What is the best CRM for a small team?",
+      "userLocation": "US"
+    }
+  },
+  "answer": {
+    "requestId": "1d2c3b4a59687766554433221100ffee",
+    "answer": "Small teams mostly pick a CRM with a simple pipeline, a low price per seat and a good mail integration.",
+    "citations": [
+      {
+        "id": "https://blog.example.com/choosing-a-crm",
+        "title": "Choosing a CRM for a small sales team",
+        "url": "https://blog.example.com/choosing-a-crm",
+        "publishedDate": "2026-03-02T00:00:00.000Z",
+        "author": "Jane Roe"
+      },
+      {
+        "id": "https://www.example.org/guides/crm",
+        "title": "CRM buying guide",
+        "url": "https://www.example.org/guides/crm",
+        "publishedDate": null,
+        "author": null
+      }
+    ],
+    "costDollars": {
+      "total": 0.005
+    }
+  },
+  "job": {
+    "answer": "Small teams mostly pick a CRM with a simple pipeline, a low price per seat and a good mail integration.",
+    "sources": [
+      {
+        "url": "https://blog.example.com/choosing-a-crm",
+        "title": "Choosing a CRM for a small sales team"
+      },
+      {
+        "url": "https://www.example.org/guides/crm",
+        "title": "CRM buying guide"
+      }
+    ]
+  }
+}

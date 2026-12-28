@@ -1,0 +1,24 @@
+kind: provider
+version: 1
+id: telnyx
+title: Telnyx
+about: A service for text messages and phone numbers. Pinler sends a text message the person approved from a number of the customer's own account.
+home: https://telnyx.com
+docs: https://developers.telnyx.com/api-reference/messages/send-a-message
+areas: [outreach]
+origin: https://api.telnyx.com/v2
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Under API Keys in the Telnyx portal; it starts with KEY" }
+  send: { header: Authorization, as: "Bearer ${key}" }
+errors:
+  - { status: [401, 403], is: keyRefused, say: "errors[0].detail || errors[0].title" }
+  - { status: 429, is: tooManyRequests, say: "errors[0].detail || errors[0].title" }
+  - { status: [400, 404, 422], is: inputRefused, say: "errors[0].detail || errors[0].title" }
+terms:
+  resale: ownKeyOnly
+  source: https://telnyx.com/terms-and-conditions-of-service
+  checked: 2026-12-21
+  note: Runs on the customer's own account and numbers. The customer answers for having the consent of the people it writes to, and for the sender rules of each country.
+checked: 2026-12-21

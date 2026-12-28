@@ -1,0 +1,20 @@
+kind: tool
+version: 1
+id: typeform.account-read
+title: Read the account of the token
+about: Shows the Typeform account the token belongs to. It costs nothing and proves that a token works.
+docs: https://www.typeform.com/developers/create/reference/retrieve-own-account/
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [account]
+  properties:
+    account: { type: string, description: The name of the account }
+    language: { type: string }
+request: { method: GET, path: /me }
+answer: { form: json, job: { account: alias, language: language } }
+price: { per: free, source: https://www.typeform.com/developers/get-started/, checked: 2026-12-21 }
+example: examples/typeform/account-read.json
+checked: 2026-12-21

@@ -1,0 +1,35 @@
+kind: provider
+version: 1
+id: anyapi
+title: AnyAPI
+about: >-
+  A paid gateway that runs ready-made lookups on many outside sites under one key: pages, search results, maps and
+  review sites among them. Each call takes a small price in US dollars from a prepaid wallet, with no subscription.
+home: https://getanyapi.com/
+docs: https://getanyapi.com/docs
+openapi: https://api.getanyapi.com/openapi.json
+areas: [pages, search, answers, local, reviews]
+origin: https://api.getanyapi.com
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Made in the AnyAPI dashboard after a sign-up at getanyapi.com" }
+  send: { header: X-API-Key, as: "${key}" }
+# Every refusal carries the service's own sentence under error. A target that does not exist is no failure:
+# the call works and output.found is false.
+errors:
+  - { status: [401, 403], is: keyRefused, say: error }
+  - { status: 402, is: outOfCredit, say: error }
+  - { status: [400, 404, 422], is: inputRefused, say: error }
+  - { status: 429, is: tooManyRequests, say: error }
+  - { status: [500, 502], is: failed, say: error }
+terms:
+  resale: allowed
+  source: https://getanyapi.com/terms
+  checked: 2026-12-20
+  note: >-
+    The terms, last changed on 21 November 2026, say plainly that results may be resold, also as reports or through our
+    own API, while the account holder answers for how its customers use them. The service may change its rate limits
+    at any time. Results come from other sites, so their own rules still apply to what is shown.
+probe: { tool: anyapi.account-read }
+checked: 2026-12-20

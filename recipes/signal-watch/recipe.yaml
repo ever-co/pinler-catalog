@@ -1,0 +1,45 @@
+kind: recipe
+version: 1
+id: signal-watch
+title: Watch companies for signs to reach out
+about: For a list of company domains, looks for open jobs, company news and funding rounds, so a sales team knows when to write.
+words: [buying signals, trigger events, account watch]
+input:
+  type: object
+  required: [domains]
+  properties:
+    domains: { type: array, items: { type: string, format: hostname }, minItems: 1, maxItems: 50, examples: [[example.com, example.org]] }
+    since: { type: string, format: date, description: Only news on or after this day }
+steps:
+  - id: companies
+    title: Read each company
+    job: company.profile
+    each: input.domains
+    most: 50
+    with: { domain: "${item}" }
+  - id: openings
+    title: Find their open jobs
+    job: jobs.company
+    each: companies.rows[?domain]
+    most: 50
+    with: { domain: "${item.domain}", limit: 20 }
+    optional: true
+  - id: news
+    title: Find their news
+    job: news.company
+    each: companies.rows[?domain]
+    most: 50
+    with: { domain: "${item.domain}", since: "${input.since}", limit: 10 }
+    optional: true
+  - id: funding
+    title: Find their funding rounds
+    job: company.funding
+    each: companies.rows[?domain]
+    most: 50
+    with: { domain: "${item.domain}", limit: 5 }
+    optional: true
+result:
+  rows: companies.rows
+  key: [domain]
+  join: { openings: openings, news: news, funding: funding }
+schedule: { suggest: weekly }

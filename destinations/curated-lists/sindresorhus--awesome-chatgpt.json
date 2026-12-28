@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:sindresorhus/awesome-chatgpt",
+  "kind": "curated-list",
+  "name": "Awesome ChatGPT",
+  "url": "https://github.com/sindresorhus/awesome-chatgpt",
+  "description": "Submissions are paused because of too many low quality submissions.",
+  "topics": [
+    "chatgpt",
+    "ai apps"
+  ],
+  "accepts": [
+    "web-app",
+    "desktop-app",
+    "plugin",
+    "cli",
+    "library"
+  ],
+  "method": "none",
+  "automation": "closed",
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/sindresorhus/awesome-chatgpt/blob/main/contributing.md",
+    "checklist": [
+      "Submissions are paused. Check the repository description before trying again."
+    ]
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

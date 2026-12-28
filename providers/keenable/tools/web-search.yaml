@@ -1,0 +1,39 @@
+kind: tool
+version: 1
+id: keenable.web-search
+does: search.web
+title: Search the web
+about: Searches the web and gives up to 50 pages with title, a passage and the day they were published. One request; free for the first 100,000 of the month.
+docs: https://docs.keenable.ai/api-reference
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, examples: [how do buyers choose a crm] }
+    limit: { type: integer, minimum: 1, maximum: 50, default: 10 }
+    since: { type: string, format: date, description: Only pages published from this day on }
+    until: { type: string, format: date }
+    includeDomains: { type: array, maxItems: 1, items: { type: string }, description: Only results from this one site, examples: [[example.com]] }
+    excludeDomains: { type: array, items: { type: string }, maxItems: 2000 }
+request:
+  method: GET
+  path: /v1/search
+  query:
+    query: "${input.query}"
+    max_results: "${input.limit}"
+    published_after: { $from: input.since, $as: day }
+    published_before: { $from: input.until, $as: day }
+    site: { $from: "input.includeDomains[0]" }
+    exclude_domains: "${input.excludeDomains}"
+answer:
+  form: json
+  rows: results
+  job:
+    url: url
+    title: title
+    text: "snippet || description"
+    publishedAt: { $from: published_at, $as: date }
+price: { per: call, amount: 1, unit: request, usd: 0.004, plan: "Pay as you go, 100,000 requests free each month, then 4 USD for 1,000", actual: usage.amount, source: https://keenable.ai/pricing, checked: 2026-12-21, note: "Free within the monthly 100,000; the answer names its own cost in dollars too." }
+example: examples/keenable/web-search.json
+checked: 2026-12-21

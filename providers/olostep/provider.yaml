@@ -1,0 +1,33 @@
+kind: provider
+version: 1
+id: olostep
+title: Olostep
+about: >-
+  A paid service that reads public pages in a browser and gives them as Markdown, takes pictures of pages, lists the
+  addresses of a site and searches the web. Calls cost credits from a monthly plan, with 500 free credits to try it.
+home: https://www.olostep.com/
+docs: https://docs.olostep.com/
+openapi: https://docs.olostep.com/openapi/scrapes.json
+areas: [pages, search]
+origin: https://api.olostep.com
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Shown in the Olostep dashboard after a free sign-up" }
+  send: { header: Authorization, as: "Bearer ${key}" }
+# Refusals carry code, title and often detail.
+errors:
+  - { status: 401, is: keyRefused, say: "detail || title" }
+  - { status: 402, is: outOfCredit, say: "detail || title" }
+  - { status: 429, is: tooManyRequests, say: "detail || title" }
+  - { status: [400, 422], is: inputRefused, say: "detail || title" }
+  - { status: [500, 502, 504], is: busy, say: "detail || title" }
+terms:
+  resale: unclear
+  source: https://www.olostep.com/terms
+  checked: 2026-12-21
+  note: >-
+    The terms say nothing about passing results on to other people, and they forbid reading sites that refuse robots.
+    Use it on the customer's own key.
+probe: { tool: olostep.page-read, input: { url: "https://example.com" } }
+checked: 2026-12-21

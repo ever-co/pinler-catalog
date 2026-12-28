@@ -1,0 +1,40 @@
+kind: tool
+version: 1
+id: dataforseo.link-summary
+does: link.summary
+title: Show how many sites link to a site
+about: "Counts the links and linking sites of a domain or page in the link index of the service, with its rank from 0 to 100 and its spam score."
+docs: https://docs.dataforseo.com/v3/backlinks/summary/live/
+effect: read
+input:
+  type: object
+  required: [ target ]
+  properties:
+    target:
+      type: string
+      description: "A domain without https:// and www., or the full address of one page"
+      examples: [ example.com ]
+request:
+  method: POST
+  path: /backlinks/summary/live
+  body: [ { target: "${input.target}", rank_scale: one_hundred } ]
+answer:
+  form: json
+  job:
+    target: "tasks[0].result[0].target"
+    links: "tasks[0].result[0].backlinks"
+    linkingSites: "tasks[0].result[0].referring_domains"
+    strength: "tasks[0].result[0].rank"
+    strengthName: "'rank'"
+    spamScore: "tasks[0].result[0].info.target_spam_score"
+price:
+  per: call
+  amount: 0.024036
+  unit: USD
+  usd: 0.024036
+  plan: "Pay as you go from a balance, first payment at least 50 USD"
+  note: 0.024 USD for the request and 0.000036 USD for its one row.
+  source: https://dataforseo.com/pricing/backlinks/backlinks
+  checked: 2026-12-20
+example: examples/dataforseo/link-summary.json
+checked: 2026-12-20

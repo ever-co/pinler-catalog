@@ -1,0 +1,52 @@
+{
+  "input": {
+    "query": "how do buyers choose a crm",
+    "limit": 2,
+    "country": "US",
+    "language": "en"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.spider.cloud/search",
+    "body": {
+      "search": "how do buyers choose a crm",
+      "num": 2,
+      "country": "us",
+      "language": "en"
+    }
+  },
+  "answer": {
+    "content": [
+      {
+        "title": "Choosing a CRM for a small sales team",
+        "description": "Most small teams start from the pipeline view and the price per seat.",
+        "url": "https://blog.example.com/choosing-a-crm"
+      },
+      {
+        "title": "CRM buying guide",
+        "description": "Buyers compare data import, reports and how long the setup takes.",
+        "url": "https://www.example.org/guides/crm"
+      }
+    ],
+    "costs": {
+      "total_cost": 0.001,
+      "compute_cost": 0.001,
+      "ai_cost": 0,
+      "file_cost": 0,
+      "bytes_transferred_cost": 0,
+      "transform_cost": 0
+    }
+  },
+  "job": [
+    {
+      "url": "https://blog.example.com/choosing-a-crm",
+      "title": "Choosing a CRM for a small sales team",
+      "text": "Most small teams start from the pipeline view and the price per seat."
+    },
+    {
+      "url": "https://www.example.org/guides/crm",
+      "title": "CRM buying guide",
+      "text": "Buyers compare data import, reports and how long the setup takes."
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+kind: tool
+version: 1
+id: dataforseo.keyword-gap
+does: keyword.gap
+title: Find Google queries where a competitor ranks and we do not
+about: "Lists the queries for which the competitor stands in the Google results and the own site does not, with its position and page."
+docs: https://docs.dataforseo.com/v3/dataforseo_labs/google/domain_intersection/live/
+effect: read
+input:
+  type: object
+  required: [ domain, competitor ]
+  properties:
+    domain: { type: string, format: hostname, description: Our site, examples: [ example.com ] }
+    competitor: { type: string, format: hostname, examples: [ example.org ] }
+    country: { type: string, description: Two-letter country code, default: US, examples: [ US ] }
+    language: { type: string, description: Two-letter language code, examples: [ en ] }
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+request:
+  method: POST
+  path: /dataforseo_labs/google/domain_intersection/live
+  body:
+    - target1: { $from: input.competitor, $as: domain }
+      target2: { $from: input.domain, $as: domain }
+      intersections: false
+      item_types: [ organic ]
+      location_code: { $from: input.country, $words: countries }
+      language_code: "${input.language}"
+      limit: "${input.limit}"
+answer:
+  form: json
+  rows: "tasks[0].result[0].items"
+  total: "tasks[0].result[0].total_count"
+  job:
+    query: keyword_data.keyword
+    competitorPosition: first_domain_serp_element.rank_group
+    url: first_domain_serp_element.url
+    volume: keyword_data.keyword_info.search_volume
+    clickPriceUsd: keyword_data.keyword_info.cpc
+    difficulty: keyword_data.keyword_properties.keyword_difficulty
+price:
+  - per: call
+    amount: 0.012
+    unit: USD
+    usd: 0.012
+    plan: "Pay as you go from a balance, first payment at least 50 USD"
+    note: "Each task costs this much, and each row it gives costs a little more."
+    source: https://dataforseo.com/pricing/dataforseo-labs/dataforseo-google-api
+    checked: 2026-12-20
+  - per: row
+    amount: 0.00012
+    unit: USD
+    usd: 0.00012
+    source: https://dataforseo.com/pricing/dataforseo-labs/dataforseo-google-api
+    checked: 2026-12-20
+    most: input.limit
+example: examples/dataforseo/keyword-gap.json
+checked: 2026-12-20

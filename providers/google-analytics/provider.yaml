@@ -1,0 +1,43 @@
+kind: provider
+version: 1
+id: google-analytics
+title: Google Analytics
+about: >-
+  Google's web and app analytics. Its Data API gives visits, users, key events and revenue of an own property, split by
+  source, page, country, device, campaign or day. The person signs in with the Google account that can read the property.
+home: https://marketingplatform.google.com/about/analytics/
+docs: https://developers.google.com/analytics/devguides/reporting/data/v1
+areas: [own]
+origin: https://analyticsdata.googleapis.com
+# The list of properties comes from the Admin API on its own host.
+extraOrigins: [https://analyticsadmin.googleapis.com]
+access:
+  way: oauth
+  oauth:
+    grant: person
+    authorize: https://accounts.google.com/o/oauth2/v2/auth
+    token: https://oauth2.googleapis.com/token
+    scopes: [https://www.googleapis.com/auth/analytics.readonly]
+    pkce: false
+    clientHelp: https://developers.google.com/identity/protocols/oauth2/web-server
+  send: { header: Authorization, as: "Bearer ${token}" }
+# Google APIs answer a failed call with an error object that carries the reason under error.message.
+errors:
+  - { status: [401, 403], is: keyRefused, say: error.message }
+  - { status: 429, is: tooManyRequests, say: error.message }
+  - { status: [400, 404], is: inputRefused, say: error.message }
+pace:
+  atOnce: 10
+  note: >-
+    A standard property may use 200,000 tokens a day and 40,000 an hour, 14,000 an hour per app, with at most 10 reports
+    at once. Most reports use fewer than ten tokens.
+terms:
+  resale: ownKeyOnly
+  source: https://developers.google.com/terms
+  checked: 2026-12-20
+  note: >-
+    Each customer signs in with its own Google account through our registered app, and the figures stay with that customer.
+    The API may not be sublicensed or rebuilt as an API for others, returned content may not be kept as a permanent copy,
+    and the quotas may not be worked around.
+probe: { tool: google-analytics.properties-list }
+checked: 2026-12-20

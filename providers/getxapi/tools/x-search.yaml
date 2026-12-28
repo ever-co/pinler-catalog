@@ -1,0 +1,40 @@
+kind: tool
+version: 1
+id: getxapi.x-search
+does: social.search
+title: Search posts on X
+about: Searches public posts on X with the usual search words and operators, newest or best first, about 20 posts a call.
+docs: https://docs.getxapi.com
+effect: read
+personal: true
+input:
+  type: object
+  required: [query]
+  properties:
+    network: { type: string, enum: [x], default: x }
+    query: { type: string, examples: ["standing desk lang:en"] }
+    sort: { type: string, enum: [newest, best], default: newest }
+    limit: { type: integer, minimum: 1, maximum: 200, default: 20 }
+request:
+  method: GET
+  path: /twitter/tweet/advanced_search
+  query:
+    q: "${input.query}"
+    product: { $from: input.sort, $words: { best: Top, "*": Latest } }
+answer:
+  form: json
+  rows: tweets
+  job:
+    id: id
+    url: url
+    text: text
+    author: author.userName
+    likes: likeCount
+    comments: replyCount
+    shares: retweetCount
+    views: viewCount
+    media: "media[].url"
+next: { cursor: "has_more && next_cursor", into: query.cursor }
+price: { per: call, amount: 1, unit: call, usd: 0.001, plan: "Pay as you go, 1 USD for 1,000 calls", source: https://www.getxapi.com/pricing, checked: 2026-12-21, note: "About 20 posts a call." }
+example: examples/getxapi/x-search.json
+checked: 2026-12-21

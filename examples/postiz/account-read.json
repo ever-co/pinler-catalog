@@ -1,0 +1,17 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.postiz.com/public/v1/me"
+  },
+  "answer": {
+    "organization": {
+      "id": "org-1",
+      "name": "Example Corp"
+    },
+    "user": null
+  },
+  "job": {
+    "workspace": "Example Corp"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "input": {
+    "domain": "example.com",
+    "country": "US",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.spyfu.com/apis/cloud_ad_history_api/v2/domain/getDomainAdHistory?domain=example.com&countryCode=US&sortBy=SearchDateId&pageSize=2"
+  },
+  "answer": {
+    "resultCount": 2,
+    "results": [
+      {
+        "keywords": [
+          "standing desk sale",
+          "oak standing desk"
+        ],
+        "position": 1,
+        "searchDateId": 20261128,
+        "title": "Oak Standing Desks - Free Delivery",
+        "body": "Desks that go up in two seconds. Order today.",
+        "url": "https://example.com/desks",
+        "adId": 5512093
+      },
+      {
+        "keywords": [
+          "desk lamp"
+        ],
+        "position": 3,
+        "searchDateId": 20261102,
+        "title": "A Lamp For Long Days",
+        "body": "Warm light that follows your work hours.",
+        "url": "https://example.com/lamps",
+        "adId": 5498117
+      }
+    ]
+  },
+  "job": [
+    {
+      "id": "5512093",
+      "title": "Oak Standing Desks - Free Delivery",
+      "text": "Desks that go up in two seconds. Order today.",
+      "landingPage": "https://example.com/desks"
+    },
+    {
+      "id": "5498117",
+      "title": "A Lamp For Long Days",
+      "text": "Warm light that follows your work hours.",
+      "landingPage": "https://example.com/lamps"
+    }
+  ]
+}

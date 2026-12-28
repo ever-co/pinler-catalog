@@ -1,0 +1,38 @@
+{
+  "input": {
+    "handle": "examplecorp"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/threads/profile?handle=examplecorp"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24945,
+    "credits_charged": 1,
+    "pk": "60000000001",
+    "id": "60000000001",
+    "username": "examplecorp",
+    "full_name": "Example Corp",
+    "biography": "Desks and chairs for small offices.",
+    "profile_pic_url": "https://scontent.cdninstagram.com/v/example-avatar.jpg",
+    "follower_count": 2300,
+    "is_verified": false,
+    "bio_links": [
+      {
+        "url": "https://example.com"
+      }
+    ]
+  },
+  "job": {
+    "handle": "examplecorp",
+    "name": "Example Corp",
+    "url": "https://www.threads.com/@examplecorp",
+    "bio": "Desks and chairs for small offices.",
+    "followers": 2300,
+    "verified": false,
+    "image": "https://scontent.cdninstagram.com/v/example-avatar.jpg",
+    "website": "https://example.com",
+    "id": "60000000001"
+  }
+}

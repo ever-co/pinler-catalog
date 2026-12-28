@@ -1,0 +1,37 @@
+kind: provider
+version: 1
+id: hlrlookup
+title: HLR Lookup
+about: >-
+  A paid service that asks the phone networks whether a number is live, which network holds it now and whether it was
+  moved from another network. It also checks the form and type of a number. Paid with prepaid credit bundles.
+home: https://www.hlrlookup.com/
+docs: https://www.hlrlookup.com/knowledge
+openapi: https://www.hlrlookup.com/hlr-api-v2.openapi.json
+areas: [contacts]
+origin: https://api.hlrlookup.com
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Shown in the HLR Lookup account after sign-up" }
+    - { id: secret, label: API secret, secret: true, help: "Shown beside the API key" }
+  send:
+    - { body: api_key, as: "${key}" }
+    - { body: api_secret, as: "${secret}" }
+# Refusals of the whole call carry error and message; a refusal of one number comes back with 200 under results.
+errors:
+  - { status: 401, is: keyRefused, say: message }
+  - { status: 400, is: inputRefused, say: message }
+  - { status: 429, is: tooManyRequests }
+  - { when: "results[0].error == 'INSUFFICIENT_CREDIT'", is: outOfCredit, say: "results[0].error" }
+  - { when: "results[0].error == 'TOO_MANY_REQUESTS'", is: tooManyRequests, say: "results[0].error" }
+  - { when: "results[0].error == 'INTERNAL_ERROR'", is: failed, say: "results[0].error" }
+terms:
+  resale: unclear
+  source: https://www.hlrlookup.com/terms-of-service
+  checked: 2026-12-20
+  note: >-
+    The terms say nothing about offering the answers to others. They warn that the answers come from networks and other
+    third parties and must not be the only ground for a business decision.
+probe: { tool: hlrlookup.account-read }
+checked: 2026-12-20

@@ -1,0 +1,42 @@
+kind: tool
+version: 1
+id: companyenrich.company-profile
+does: company.profile
+title: Tell what a company is, from its domain
+about: Gives the profile of the company behind a domain, with what it does, its size and revenue range, its industry, its head office and its social pages.
+docs: https://docs.companyenrich.com/api-reference/v2/get-companies-enrich
+effect: read
+input:
+  type: object
+  required: [domain]
+  properties:
+    domain: { type: string, format: hostname, maxLength: 1024, examples: [example.com] }
+request:
+  method: GET
+  path: /v2/companies/enrich
+  query:
+    domain: "${input.domain}"
+answer:
+  form: json
+  emptyStatus: [404]
+  job:
+    name: name
+    domain: domain
+    website: website
+    description: description
+    industry: industry
+    employeesRange: employees
+    revenueRange: revenue
+    founded: foundedYear
+    kind: type
+    city: location.city.name
+    region: location.state.name
+    country: location.country.code
+    phone: location.phone
+    linkedin: socials.linkedinUrl
+    logo: logoUrl
+    id: id
+price: { per: hit, amount: 1, unit: credit, usd: 0.0098, plan: "Starter, 5,000 credits a month for 49 USD", actualHeader: x-credit-cost, source: https://docs.companyenrich.com/docs/credits, checked: 2026-12-20, note: A company that is not found costs nothing. Dollars from companyenrich.com/pricing. }
+example: examples/companyenrich/company-profile.json
+emptyExample: examples/companyenrich/company-profile-empty.json
+checked: 2026-12-20

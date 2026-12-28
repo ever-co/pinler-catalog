@@ -1,0 +1,30 @@
+{
+  "input": {
+    "handle": "examplecorp"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/snapchat/profile?handle=examplecorp"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24931,
+    "credits_charged": 1,
+    "userProfile": {
+      "username": "examplecorp",
+      "title": "Example Corp",
+      "bio": "Desks and chairs for small offices.",
+      "profilePictureUrl": "https://cf-st.sc-cdn.net/aps/bolt/example-avatar",
+      "hasCuratedHighlights": false,
+      "subscriberCount": "14500"
+    },
+    "spotlightHighlights": []
+  },
+  "job": {
+    "handle": "examplecorp",
+    "name": "Example Corp",
+    "bio": "Desks and chairs for small offices.",
+    "followers": 14500,
+    "image": "https://cf-st.sc-cdn.net/aps/bolt/example-avatar"
+  }
+}

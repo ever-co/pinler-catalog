@@ -1,0 +1,20 @@
+{
+  "input": {
+    "fullName": "John Doe",
+    "domain": "example.com"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.hunter.io/v2/email-finder?domain=example.com&full_name=John+Doe"
+  },
+  "status": 404,
+  "answer": {
+    "errors": [
+      {
+        "id": "email_not_found",
+        "code": 404,
+        "details": "No email address was found for this person."
+      }
+    ]
+  }
+}

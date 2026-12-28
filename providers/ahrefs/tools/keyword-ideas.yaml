@@ -1,0 +1,43 @@
+kind: tool
+version: 1
+id: ahrefs.keyword-ideas
+does: keyword.ideas
+title: Find queries that contain a term
+about: >-
+  Lists queries people search for that contain the words of a term, the most searched first, with monthly searches,
+  click price and how hard each is to rank for.
+docs: https://docs.ahrefs.com/reference/keywords-explorer.json
+effect: read
+input:
+  type: object
+  required: [ query ]
+  properties:
+    query: { type: string, examples: [ standing desk ] }
+    country: { type: string, description: Two-letter country code, default: US, examples: [ US ] }
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+request:
+  method: GET
+  path: /keywords-explorer/matching-terms
+  query:
+    keywords: "${input.query}"
+    country: { $from: input.country, $as: lower }
+    select: keyword,volume,cpc,difficulty
+    order_by: volume:desc
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: keywords
+  job:
+    query: keyword
+    volume: volume
+    clickPriceUsd: { $from: cpc, $times: 0.01 }
+    difficulty: difficulty
+price:
+  per: plan
+  source: https://ahrefs.com/pricing
+  checked: 2026-12-21
+  note: >-
+    22 API units for each query given and at least 50 a call, from the units of a paid plan with API access; the
+    cheapest, Lite, costs 119 EUR a month.
+example: examples/ahrefs/keyword-ideas.json
+checked: 2026-12-21

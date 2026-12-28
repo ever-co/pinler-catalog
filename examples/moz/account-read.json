@@ -1,0 +1,40 @@
+{
+  "input": {},
+  "call": {
+    "method": "POST",
+    "url": "https://api.moz.com/jsonrpc",
+    "body": {
+      "jsonrpc": "2.0",
+      "id": "00000000-0000-4000-8000-000000000000",
+      "method": "quota.lookup",
+      "params": {
+        "data": {
+          "path": "api.limits.data.rows"
+        }
+      }
+    }
+  },
+  "answer": {
+    "id": "00000000-0000-4000-8000-000000000000",
+    "jsonrpc": "2.0",
+    "result": {
+      "quota": {
+        "path": "api.limits.data.rows",
+        "account_id": 123456,
+        "allotted": 3000,
+        "used": 410,
+        "report": "month",
+        "reset": "month",
+        "overage": false,
+        "period_start": 1796083200,
+        "period_reset": 1798761600
+      }
+    }
+  },
+  "job": {
+    "allotted": 3000,
+    "used": 410,
+    "overage": false,
+    "resetsAt": "2027-01-01T00:00:00Z"
+  }
+}

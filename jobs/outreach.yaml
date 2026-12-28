@@ -1,0 +1,300 @@
+kind: jobs
+version: 1
+area: outreach
+title: Outreach and lists
+about: Messages to people and the lists behind them. Nothing goes out without a yes.
+jobs:
+  - id: send.email
+    title: Send an email
+    about: Sends one message from the own sending service or mailbox.
+    words: [ transactional email, mailbox ]
+    effect: write
+    personal: true
+    gives: one
+    input:
+      type: object
+      required: [ from, to, subject ]
+      anyOf: [ { required: [ text ] }, { required: [ html ] } ]
+      properties:
+        from: { type: string, format: email, examples: [ "team@example.com" ] }
+        to:
+          type: array
+          items: { type: string }
+          minItems: 1
+          maxItems: 50
+          examples: [ [ "jane.roe@example.com" ] ]
+        subject: { type: string, examples: [ Your question ] }
+        text: { type: string }
+        html: { type: string }
+        replyTo: { type: string, format: email }
+    output: { type: object, required: [ id ], properties: { id: { type: string }, state: { type: string } } }
+  - id: send.message
+    title: Send a short message
+    about: Sends a text message to a phone or a chat.
+    words: [ sms, whatsapp, telegram ]
+    effect: write
+    personal: true
+    gives: one
+    input:
+      type: object
+      required: [ to, text ]
+      properties:
+        to: { type: string, description: Number or chat, examples: [ "+12025550123" ] }
+        text: { type: string, examples: [ Your order is ready. ] }
+        from: { type: string }
+    output:
+      type: object
+      required: [ id ]
+      properties: { id: { type: string }, state: { type: string }, price: { type: number } }
+  - id: send.alert
+    title: Tell the team
+    about: Posts a message into a team channel.
+    words: [ slack message, discord, notify ]
+    asks: [ Send this report to our Slack channel ]
+    effect: write
+    gives: one
+    input:
+      type: object
+      required: [ text ]
+      properties:
+        channel:
+          type: string
+          description: Name or id of the channel
+          examples: [ "#marketing" ]
+        text: { type: string, examples: [ Five new leads today. ] }
+    output:
+      type: object
+      required: [ state ]
+      properties: { id: { type: string }, state: { type: string } }
+  - id: list.contacts
+    title: List the own contacts
+    about: Lists contacts from the own CRM or mailing tool.
+    words: [ crm contacts ]
+    effect: read
+    personal: true
+    gives: list
+    input:
+      type: object
+      properties:
+        search: { type: string }
+        since: { type: string, format: date }
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 100 }
+    output:
+      type: object
+      required: [ id ]
+      properties:
+        id: { type: string }
+        email: { type: string }
+        fullName: { type: string }
+        firstName: { type: string }
+        lastName: { type: string }
+        company: { type: string }
+        title: { type: string }
+        phone: { type: string }
+        createdAt: { type: string }
+        stage: { type: string }
+  - id: list.companies
+    title: List the own companies
+    about: Lists companies from the own CRM.
+    words: [ crm accounts ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      properties:
+        search: { type: string }
+        since: { type: string, format: date }
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 100 }
+    output:
+      type: object
+      required: [ id ]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        domain: { type: string }
+        industry: { type: string }
+        phone: { type: string }
+        city: { type: string }
+        country: { type: string }
+        createdAt: { type: string }
+        owner: { type: string }
+  - id: list.deals
+    title: List the own deals
+    about: Lists deals from the own CRM with stage and amount.
+    words: [ pipeline, opportunities ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      properties:
+        since: { type: string, format: date }
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 100 }
+    output:
+      type: object
+      required: [ id ]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        amount: { type: number }
+        currency: { type: string }
+        stage: { type: string }
+        createdAt: { type: string }
+        closesAt: { type: string }
+        status: { type: string }
+  - id: list.sync
+    title: Put a contact into the CRM or a list
+    about: "Adds or updates one contact in the own CRM, mailing tool or table."
+    words: [ create contact, subscribe, push to crm ]
+    effect: write
+    personal: true
+    gives: one
+    input:
+      type: object
+      required: [ email ]
+      properties:
+        email: { type: string, format: email, examples: [ "jane.roe@example.com" ] }
+        firstName: { type: string, examples: [ Jane ] }
+        lastName: { type: string, examples: [ Roe ] }
+        company: { type: string, examples: [ Example Corp ] }
+        phone: { type: string }
+        list: { type: string, description: Id of the list at the service }
+    output: { type: object, required: [ id ], properties: { id: { type: string }, state: { type: string } } }
+  - id: list.sync.company
+    title: Put a company into the CRM
+    about: Adds one company to the own CRM.
+    words: [ create account ]
+    effect: write
+    gives: one
+    input:
+      type: object
+      required: [ name ]
+      properties:
+        name: { type: string, examples: [ Example Corp ] }
+        domain: { type: string, examples: [ example.com ] }
+        phone: { type: string }
+    output: { type: object, required: [ id ], properties: { id: { type: string }, state: { type: string } } }
+  - id: list.campaign
+    title: Add a contact to an outreach campaign
+    about: Puts one contact into a campaign of the own sending tool.
+    words: [ sequence, cold email ]
+    effect: write
+    personal: true
+    gives: one
+    input:
+      type: object
+      required: [ campaign, email ]
+      properties:
+        campaign: { type: string, description: Id of the campaign at the service }
+        email: { type: string, format: email, examples: [ "jane.roe@example.com" ] }
+        firstName: { type: string, examples: [ Jane ] }
+        lastName: { type: string, examples: [ Roe ] }
+        company: { type: string, examples: [ Example Corp ] }
+    output:
+      type: object
+      required: [ state ]
+      properties: { id: { type: string }, state: { type: string } }
+  - id: list.campaigns
+    title: List the outreach campaigns
+    about: Lists campaigns of the own sending tool with their figures.
+    words: [ sequences, open rate ]
+    effect: read
+    gives: list
+    input: { type: object, properties: { limit: { type: integer, minimum: 1, maximum: 1000, default: 100 } } }
+    output:
+      type: object
+      required: [ id ]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        status: { type: string }
+        sent: { type: integer }
+        opened: { type: integer }
+        clicked: { type: integer }
+        replied: { type: integer }
+        bounced: { type: integer }
+        createdAt: { type: string }
+  - id: list.enrich
+    title: Add missing facts to a list
+    about: Fills the wanted facts into each row of a list and stops at a spending limit.
+    words: [ enrichment, waterfall, fill columns ]
+    asks: [ "Add the website and size to each company in this list, for at most 20 dollars" ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ rows, wanted ]
+      properties:
+        rows:
+          type: array
+          description: "The list, one object per row"
+          items:
+            type: object
+            properties:
+              name: { type: string }
+              domain: { type: string }
+              email: { type: string }
+              fullName: { type: string }
+              company: { type: string }
+        wanted:
+          type: array
+          items: { type: string }
+          minItems: 1
+          maxItems: 20
+          examples: [ [ domain, employees ] ]
+        spendUsd: { type: number, description: Stop when this much is spent, minimum: 0 }
+    output:
+      type: object
+      required: [ row ]
+      properties:
+        row: { type: object }
+        added: { type: object }
+        sources: { type: object }
+        priceUsd: { type: number }
+  - id: list.audience
+    title: Prepare an own customer list for ads
+    about: Turns an own list of people who agreed into the hashed form an ad network asks for.
+    words: [ customer match, custom audience, hashed list ]
+    effect: read
+    personal: true
+    gives: list
+    input:
+      type: object
+      required: [ rows, network ]
+      properties:
+        rows:
+          type: array
+          description: Only people who agreed to it
+          items:
+            type: object
+            properties:
+              email: { type: string }
+              phone: { type: string }
+              firstName: { type: string }
+              lastName: { type: string }
+              country: { type: string }
+        network: { type: string, enum: [ google, meta, linkedin, tiktok, microsoft ] }
+    output:
+      type: object
+      required: [ row, hashed ]
+      properties: { row: { type: string, description: Number of the row }, hashed: { type: object } }
+  - id: list.clean
+    title: Clean a list
+    about: Removes double and dead entries from a list and says why each went.
+    words: [ deduplicate, hygiene ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ rows ]
+      properties:
+        rows:
+          type: array
+          description: One entry per line
+          items: { type: string }
+          minItems: 1
+          maxItems: 100000
+          examples: [ [ "Jane Roe, jane.roe@example.com" ] ]
+    output:
+      type: object
+      required: [ row, keep ]
+      properties: { row: { type: string }, keep: { type: boolean }, reason: { type: string } }

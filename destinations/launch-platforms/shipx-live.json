@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "platform:shipx-live",
+  "kind": "launch-platform",
+  "name": "ShipX",
+  "url": "https://shipx.live/launch",
+  "topics": [
+    "product launch",
+    "startups"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "mobile-app",
+    "desktop-app",
+    "ai-agent",
+    "developer-tool",
+    "api"
+  ],
+  "method": "agent-api",
+  "automation": "prepared",
+  "form": {
+    "url": "https://shipx.live/launch"
+  },
+  "agents": [
+    {
+      "kind": "mcp",
+      "docs": "https://shipx.live/mcp",
+      "url": "https://shipx.live/mcp",
+      "auth": "token",
+      "draftOnly": true
+    }
+  ],
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free once per account, or $10.",
+      "Their badge or a link to them is optional. Add it only if you want what it brings.",
+      "A free launch needs their badge on the homepage or 5 votes for products of other makers.",
+      "An agent can save a draft over MCP with a token from the account.",
+      "The route for agents is described at https://shipx.live/mcp"
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free once per account",
+      "price": 0
+    },
+    {
+      "name": "$10",
+      "price": 10,
+      "currency": "USD"
+    }
+  ],
+  "backlink": {
+    "required": "optional",
+    "kind": "either"
+  },
+  "verifiedAt": "2026-12-20"
+}

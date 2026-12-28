@@ -1,0 +1,85 @@
+{
+  "input": {
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.hubapi.com/crm/objects/2026-09/deals/search",
+    "body": {
+      "sorts": [
+        {
+          "propertyName": "createdate",
+          "direction": "DESCENDING"
+        }
+      ],
+      "properties": [
+        "dealname",
+        "amount",
+        "dealstage",
+        "pipeline",
+        "closedate",
+        "createdate"
+      ],
+      "limit": 2
+    }
+  },
+  "answer": {
+    "total": 31,
+    "results": [
+      {
+        "id": "7310000001",
+        "properties": {
+          "amount": "12000.00",
+          "closedate": "2027-01-15T00:00:00Z",
+          "createdate": "2026-12-17T11:00:00.000Z",
+          "dealname": "Example Corp yearly plan",
+          "dealstage": "contractsent",
+          "hs_lastmodifieddate": "2026-12-19T09:12:00.000Z",
+          "hs_object_id": "7310000001",
+          "pipeline": "default"
+        },
+        "createdAt": "2026-12-17T11:00:00.000Z",
+        "updatedAt": "2026-12-19T09:12:00.000Z",
+        "archived": false
+      },
+      {
+        "id": "7310000002",
+        "properties": {
+          "amount": "2500.00",
+          "createdate": "2026-12-10T15:30:00.000Z",
+          "dealname": "Example Shop pilot",
+          "dealstage": "contractsent",
+          "hs_lastmodifieddate": "2026-12-10T15:30:00.000Z",
+          "hs_object_id": "7310000002",
+          "pipeline": "default"
+        },
+        "createdAt": "2026-12-10T15:30:00.000Z",
+        "updatedAt": "2026-12-10T15:30:00.000Z",
+        "archived": false
+      }
+    ],
+    "paging": {
+      "next": {
+        "after": "2"
+      }
+    }
+  },
+  "job": [
+    {
+      "id": "7310000001",
+      "name": "Example Corp yearly plan",
+      "amount": 12000,
+      "stage": "contractsent",
+      "createdAt": "2026-12-17T11:00:00Z",
+      "closesAt": "2027-01-15T00:00:00Z"
+    },
+    {
+      "id": "7310000002",
+      "name": "Example Shop pilot",
+      "amount": 2500,
+      "stage": "contractsent",
+      "createdAt": "2026-12-10T15:30:00Z"
+    }
+  ],
+  "total": 31
+}

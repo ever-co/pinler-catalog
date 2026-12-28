@@ -1,0 +1,30 @@
+openapi: 3.1.0
+info: { title: Example, version: "1" }
+paths:
+  /companies/{domain}/email:
+    get:
+      summary: Find email
+      parameters:
+        - { name: domain, in: path, required: true, schema: { type: string } }
+        - { name: full_name, in: query, required: true, schema: { $ref: "#/components/schemas/Name" } }
+        - { name: page_size, in: query, schema: { anyOf: [{ type: integer, minimum: 1, maximum: 50, default: 10 }, { type: "null" }] } }
+      responses:
+        "200":
+          content:
+            application/json:
+              schema: { type: object, properties: { email: { type: [string, "null"] }, tags: { type: array, items: { type: string } } } }
+  /people/search:
+    post:
+      summary: Search people
+      requestBody:
+        content:
+          application/json:
+            schema:
+              allOf:
+                - { type: object, required: [filters], properties: { filters: { $ref: "#/components/schemas/Filters" } } }
+                - { type: object, properties: { size: { type: integer, default: 25 } } }
+      responses: { "200": { content: { application/json: { schema: { type: object } } } } }
+components:
+  schemas:
+    Name: { type: string, maxLength: 80 }
+    Filters: { type: object, properties: { company: { type: object, properties: { domain: { type: string } } }, titles: { type: array, items: { type: string } } } }

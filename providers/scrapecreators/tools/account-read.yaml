@@ -1,0 +1,19 @@
+kind: tool
+version: 1
+id: scrapecreators.account-read
+title: Read the credit balance
+about: Shows how many credits are left on the account. It costs nothing and proves that a key works.
+docs: https://docs.scrapecreators.com/v1/account/credit-balance
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [credits]
+  properties:
+    credits: { type: integer, description: Credits left on the account }
+request: { method: GET, path: /v1/account/credit-balance }
+answer: { form: json, job: { credits: creditCount } }
+price: { per: free, source: https://docs.scrapecreators.com/api-keys-and-credits, checked: 2026-12-20, note: Checking the balance takes no credit. }
+example: examples/scrapecreators/account-read.json
+checked: 2026-12-20

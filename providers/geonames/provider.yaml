@@ -1,0 +1,26 @@
+kind: provider
+version: 1
+id: geonames
+title: GeoNames
+about: An open gazetteer of over eleven million place names. Free with a user name of one's own, 10,000 credits a day and 1,000 an hour; a place search is one credit.
+home: https://www.geonames.org
+docs: https://www.geonames.org/export/web-services.html
+areas: [local]
+origin: https://secure.geonames.org
+access:
+  way: key
+  fields:
+    - { id: key, label: User name, secret: true, help: "A free GeoNames account with web services turned on in its settings" }
+  send: { query: username, as: "${key}" }
+errors:
+  - { status: 200, when: "status.value == `10`", is: keyRefused, say: status.message }
+  - { status: 200, when: "contains([`18`, `19`, `20`], status.value)", is: outOfCredit, say: status.message }
+  - { status: 200, when: "status.value", is: inputRefused, say: status.message }
+pace: { perDay: 10000, note: "10,000 credits a day and 1,000 an hour for each user name." }
+terms:
+  resale: allowed
+  source: https://www.geonames.org/about.html
+  checked: 2026-12-21
+  note: The data is under the Creative Commons Attribution 4.0 licence; GeoNames is to be named with a link where its data is shown.
+  credit: "Place data: GeoNames, https://www.geonames.org"
+checked: 2026-12-21

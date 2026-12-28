@@ -1,0 +1,43 @@
+kind: tool
+version: 1
+id: anyapi.trustpilot-reviews
+does: review.list
+title: Collect the Trustpilot reviews of a company
+about: Collects up to two hundred Trustpilot reviews of a company, newest first if asked, with stars, title, text, date, language and the reply of the company.
+docs: https://getanyapi.com/api/trustpilot/reviews
+effect: read
+input:
+  type: object
+  required: [site, business]
+  properties:
+    site: { type: string, enum: [trustpilot], default: trustpilot }
+    business:
+      type: string
+      description: The brand name or the address of its Trustpilot review page
+      examples: [https://www.trustpilot.com/review/example.com]
+    sort: { type: string, enum: [newest], description: Without it the order of Trustpilot is kept }
+    limit: { type: integer, minimum: 1, maximum: 200, default: 50 }
+request:
+  method: POST
+  path: /v1/run/trustpilot.reviews
+  atMost: 1m
+  body:
+    company: "${input.business}"
+    sortBy: { $from: input.sort, $words: { newest: recent } }
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: output.data.items
+  empty: "output.found == `false`"
+  job:
+    rating: rating
+    title: title
+    text: text
+    postedAt: { $from: createdUtc, $as: date }
+    url: url
+    reply: ownerResponseText
+    language: language
+    source: "'trustpilot'"
+price: { per: call, amount: 0.0008, unit: USD, usd: 0.0008, plan: "Prepaid wallet in US dollars, no subscription", actual: costUsd, source: https://getanyapi.com/api/trustpilot/reviews, checked: 2026-12-20, note: "0.80 USD for 1,000 calls. Filters by country, language, date or verified reviews go to a dearer source, so this tool leaves them out." }
+example: examples/anyapi/trustpilot-reviews.json
+checked: 2026-12-20

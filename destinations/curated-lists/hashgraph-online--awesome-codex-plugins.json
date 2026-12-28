@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:hashgraph-online/awesome-codex-plugins",
+  "kind": "curated-list",
+  "name": "Awesome Codex Plugins",
+  "url": "https://github.com/hashgraph-online/awesome-codex-plugins",
+  "topics": [
+    "codex",
+    "plugins",
+    "ai coding"
+  ],
+  "accepts": [
+    "plugin"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "hashgraph-online/awesome-codex-plugins",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "alphabetical"
+  },
+  "entry": {
+    "template": "[{{name}}]({{repositoryUrl}}) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [
+    {
+      "fact": "repository.license",
+      "present": true,
+      "reason": "The list accepts projects with a license."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/hashgraph-online/awesome-codex-plugins/blob/main/CONTRIBUTING.md",
+    "checklist": [
+      "The plugin needs a normalized score of 75 out of 100 or more.",
+      "The source repository needs a plugin manifest, SECURITY.md and LICENSE.",
+      "Keep alphabetical order by display name. A check runs on it.",
+      "An issue form is also offered if you prefer not to edit the README."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 394,
+    "openPullRequests": 46,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

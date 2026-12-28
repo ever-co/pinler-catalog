@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:mcp-market",
+  "kind": "directory",
+  "name": "MCP Market",
+  "url": "https://mcpmarket.com/submit",
+  "topics": [
+    "mcp",
+    "mcp servers",
+    "agent skills"
+  ],
+  "accepts": [
+    "mcp-server",
+    "plugin"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://mcpmarket.com/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Choose the type (MCP server, agent skill or remote MCP) and give the full GitHub repository URL.",
+      "The free queue takes about 4 to 6 weeks. A paid option lists within 24 hours.",
+      "The site may already list your repository unclaimed."
+    ]
+  },
+  "cost": "freemium",
+  "verifiedAt": "2026-12-07"
+}

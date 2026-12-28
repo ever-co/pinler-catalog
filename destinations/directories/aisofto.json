@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:aisofto",
+  "kind": "directory",
+  "name": "AiSoftO.com",
+  "url": "https://aisofto.com/submit/",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://aisofto.com/submit/"
+  },
+  "signIn": {
+    "required": true
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Sign in first. The form opens after that.",
+      "The directory is for AI tools. Say what the product does with AI.",
+      "The tool must be public, with a free tier, a trial or a paid plan people can use."
+    ]
+  },
+  "cost": "unknown",
+  "verifiedAt": "2026-12-20"
+}

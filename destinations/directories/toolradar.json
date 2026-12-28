@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:toolradar",
+  "kind": "directory",
+  "name": "Toolradar",
+  "url": "https://toolradar.com/company/submit",
+  "topics": [
+    "software directory",
+    "saas"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "mobile-app",
+    "desktop-app",
+    "ai-agent",
+    "developer-tool",
+    "api"
+  ],
+  "method": "agent-api",
+  "automation": "prepared",
+  "form": {
+    "url": "https://toolradar.com/company/submit"
+  },
+  "agents": [
+    {
+      "kind": "rest",
+      "docs": "https://toolradar.com/llms.txt",
+      "draftOnly": true
+    },
+    {
+      "kind": "mcp",
+      "docs": "https://toolradar.com/llms.txt",
+      "draftOnly": true
+    }
+  ],
+  "signIn": {
+    "required": true
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Sign in first. The form opens after that.",
+      "Price: free.",
+      "They check every price against your own page, so keep it clear and current.",
+      "An agent can send the entry over MCP or the API. A dry run says what is missing, then the person confirms.",
+      "The route for agents is described at https://toolradar.com/llms.txt"
+    ]
+  },
+  "cost": "free",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    }
+  ],
+  "verifiedAt": "2026-12-20"
+}

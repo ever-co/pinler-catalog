@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:trendingdevtools-online",
+  "kind": "directory",
+  "name": "TrendingDevTools",
+  "url": "https://trendingdevtools.online/submit",
+  "topics": [
+    "ai tools",
+    "developer tools"
+  ],
+  "accepts": [
+    "ai-agent",
+    "developer-tool",
+    "api",
+    "library",
+    "cli",
+    "saas",
+    "web-app"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://trendingdevtools.online/submit"
+  },
+  "signIn": {
+    "required": true
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Sign in first. The form opens after that.",
+      "Price: free when you share the entry in a social post, or a paid plan.",
+      "Their link to your site is not followed on the free route."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free when you share the entry in a social post",
+      "price": 0,
+      "linkKind": "not-followed"
+    },
+    {
+      "name": "A paid plan"
+    }
+  ],
+  "linkKind": "followed-if",
+  "backlink": {
+    "required": "no"
+  },
+  "review": {
+    "days": 14,
+    "source": "https://trendingdevtools.online/pricing",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

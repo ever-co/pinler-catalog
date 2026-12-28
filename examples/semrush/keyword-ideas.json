@@ -1,0 +1,105 @@
+{
+  "input": {
+    "query": "standing desk",
+    "country": "US",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.semrush.com/apis/v4/keywords/v1/ideas/related?keyword=standing+desk&country=US&limit=2"
+  },
+  "answer": {
+    "meta": {
+      "country": "US",
+      "filter": "",
+      "is_question": false,
+      "keyword": "standing desk",
+      "limit": 2,
+      "offset": 0,
+      "request_id": "2a2b3c4d5e6f70818293a4b5c6d7e8f9",
+      "status_code": 200,
+      "success": true
+    },
+    "data": [
+      {
+        "keyword": "stand up desk",
+        "metrics": {
+          "search_volume": 40500,
+          "cpc": 171,
+          "keyword_difficulty": 66,
+          "competitive_density": 91,
+          "number_of_results": 210000000,
+          "intents": [
+            "COMMERCIAL"
+          ],
+          "trends": [
+            80,
+            78,
+            82,
+            85,
+            83,
+            88,
+            90,
+            94,
+            92,
+            96,
+            98,
+            100
+          ],
+          "serp_features": [
+            "SHOPPING_ADS"
+          ]
+        }
+      },
+      {
+        "keyword": "adjustable height desk",
+        "metrics": {
+          "search_volume": 14800,
+          "cpc": 205,
+          "keyword_difficulty": 54,
+          "competitive_density": 86,
+          "number_of_results": 95000000,
+          "intents": [
+            "COMMERCIAL",
+            "TRANSACTIONAL"
+          ],
+          "trends": [
+            70,
+            72,
+            75,
+            74,
+            78,
+            80,
+            83,
+            85,
+            88,
+            90,
+            94,
+            100
+          ],
+          "serp_features": [
+            "PEOPLE_ALSO_ASK"
+          ]
+        }
+      }
+    ]
+  },
+  "job": [
+    {
+      "query": "stand up desk",
+      "volume": 40500,
+      "clickPriceUsd": 1.71,
+      "competition": 0.91,
+      "difficulty": 66,
+      "intent": "COMMERCIAL"
+    },
+    {
+      "query": "adjustable height desk",
+      "volume": 14800,
+      "clickPriceUsd": 2.05,
+      "competition": 0.86,
+      "difficulty": 54,
+      "intent": "COMMERCIAL,TRANSACTIONAL"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:findgreatsites",
+  "kind": "directory",
+  "name": "FindGreatSites",
+  "url": "https://www.findgreatsites.com/my-websites/create/",
+  "topics": [
+    "web directory",
+    "websites"
+  ],
+  "accepts": [
+    "web-app",
+    "saas",
+    "api"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.findgreatsites.com/my-websites/create/"
+  },
+  "signIn": {
+    "required": true
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Sign in first. The form opens after that.",
+      "Price: free, or $10 once per account.",
+      "Their badge or a link to them is optional. Add it only if you want what it brings.",
+      "Their link to your site is followed with a link or badge on your homepage."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    },
+    {
+      "name": "$10 once per account",
+      "price": 10,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "linkKind": "followed-if",
+  "backlink": {
+    "required": "optional",
+    "kind": "either"
+  },
+  "verifiedAt": "2026-12-20"
+}

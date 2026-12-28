@@ -1,0 +1,156 @@
+{
+  "input": {
+    "domains": [
+      "example.com"
+    ],
+    "query": "engineer",
+    "since": "2026-12-01",
+    "limit": 25
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://predictleads.com/api/v3/discover/job_openings?company_domains=example.com&title=engineer&found_at_from=2026-12-01&limit=25"
+  },
+  "answer": {
+    "data": [
+      {
+        "id": "00000000-0000-4000-8000-000000000022",
+        "type": "job_opening",
+        "attributes": {
+          "title": "Support Engineer",
+          "translated_title": null,
+          "normalized_title": "Support Engineer",
+          "url": "https://example.com/careers/22",
+          "first_seen_at": "2026-12-01T09:00:00Z",
+          "last_seen_at": "2026-12-20T08:00:00Z",
+          "contract_types": [
+            "full time"
+          ],
+          "categories": [
+            "sales"
+          ],
+          "posted_at": null,
+          "recruiter_data": {
+            "name": null,
+            "title": null,
+            "contact": null
+          },
+          "salary": null,
+          "seniority": "mid_senior",
+          "status": "open",
+          "language": "en",
+          "location": "Lisbon, Portugal",
+          "location_data": [
+            {
+              "city": "Lisbon",
+              "state": null,
+              "country": "Portugal",
+              "fuzzy_match": false
+            }
+          ],
+          "tags": [
+            "SQL"
+          ]
+        },
+        "relationships": {
+          "company": {
+            "data": {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "type": "company"
+            }
+          }
+        }
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000023",
+        "type": "job_opening",
+        "attributes": {
+          "title": "Field Engineer",
+          "translated_title": null,
+          "normalized_title": "Field Engineer",
+          "url": "https://example.com/careers/23",
+          "first_seen_at": "2026-12-10T09:00:00Z",
+          "last_seen_at": "2026-12-20T08:00:00Z",
+          "contract_types": [
+            "full time"
+          ],
+          "categories": [
+            "sales"
+          ],
+          "posted_at": null,
+          "recruiter_data": {
+            "name": null,
+            "title": null,
+            "contact": null
+          },
+          "salary": "EUR 50000",
+          "seniority": "mid_senior",
+          "status": "open",
+          "language": "en",
+          "location": "Madrid, Spain",
+          "location_data": [
+            {
+              "city": "Madrid",
+              "state": null,
+              "country": "Spain",
+              "fuzzy_match": false
+            }
+          ],
+          "tags": [
+            "CRM"
+          ]
+        },
+        "relationships": {
+          "company": {
+            "data": {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "type": "company"
+            }
+          }
+        }
+      }
+    ],
+    "included": [
+      {
+        "id": "00000000-0000-4000-8000-000000000002",
+        "type": "company",
+        "attributes": {
+          "domain": "example.com",
+          "company_name": "Example Corp",
+          "ticker": null
+        }
+      }
+    ],
+    "meta": {
+      "schema_version": "3.3",
+      "record_state": "active"
+    }
+  },
+  "job": [
+    {
+      "title": "Support Engineer",
+      "location": "Lisbon, Portugal",
+      "country": "Portugal",
+      "kind": "full time",
+      "url": "https://example.com/careers/22",
+      "publishedAt": "2026-12-01T09:00:00Z",
+      "technologies": [
+        "SQL"
+      ],
+      "id": "00000000-0000-4000-8000-000000000022"
+    },
+    {
+      "title": "Field Engineer",
+      "location": "Madrid, Spain",
+      "country": "Spain",
+      "kind": "full time",
+      "salary": "EUR 50000",
+      "url": "https://example.com/careers/23",
+      "publishedAt": "2026-12-10T09:00:00Z",
+      "technologies": [
+        "CRM"
+      ],
+      "id": "00000000-0000-4000-8000-000000000023"
+    }
+  ]
+}

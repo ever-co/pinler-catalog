@@ -1,0 +1,30 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.context.dev/v1/org/usage"
+  },
+  "answer": {
+    "credits_remaining": 812,
+    "period": {
+      "start": "2026-12-01T00:00:00Z",
+      "credits_used": 188
+    },
+    "next_refill": {
+      "at": "2027-01-01T00:00:00Z",
+      "credits": 1000
+    },
+    "plan": {
+      "name": "Free",
+      "concurrent_requests": 2,
+      "requests_per_minute": 60
+    },
+    "plans_url": "https://www.context.dev/pricing",
+    "request_id": "req_example0001"
+  },
+  "job": {
+    "credits": 812,
+    "used": 188,
+    "plan": "Free"
+  }
+}

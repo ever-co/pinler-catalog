@@ -1,0 +1,19 @@
+kind: tool
+version: 1
+id: hlrlookup.account-read
+title: Read the credit balance
+about: Shows the credits left on the account. It costs nothing and proves that the key and secret work.
+docs: https://www.hlrlookup.com/hlr-api-v2.openapi.json
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [credits]
+  properties:
+    credits: { type: number, description: Credits left; one credit is one lookup }
+request: { method: POST, path: /apiv2/balance, body: {} }
+answer: { form: json, job: { credits: Credits } }
+price: { per: free, source: https://www.hlrlookup.com/hlr-api-v2.openapi.json, checked: 2026-12-20, note: The interface description lists the balance among the account calls that use no credits. }
+example: examples/hlrlookup/account-read.json
+checked: 2026-12-20

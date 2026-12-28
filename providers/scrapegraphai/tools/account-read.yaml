@@ -1,0 +1,21 @@
+kind: tool
+version: 1
+id: scrapegraphai.account-read
+title: Read the credit balance
+about: Shows the credits left, the credits used in this billing period and the plan. It costs nothing and proves that a key works.
+docs: https://docs.scrapegraphai.com/api-reference/endpoint/credits
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [credits]
+  properties:
+    credits: { type: number, description: Credits left }
+    used: { type: number, description: Credits used in this billing period }
+    plan: { type: string }
+request: { method: GET, path: /api/credits }
+answer: { form: json, job: { credits: remaining, used: used, plan: plan } }
+price: { per: free, source: https://docs.scrapegraphai.com/api-reference/endpoint/credits, checked: 2026-12-20, note: The page of this call says that it costs no credits. }
+example: examples/scrapegraphai/account-read.json
+checked: 2026-12-20

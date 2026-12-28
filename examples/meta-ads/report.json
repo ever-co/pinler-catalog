@@ -1,0 +1,77 @@
+{
+  "input": {
+    "account": "1234567890",
+    "since": "2026-11-01",
+    "until": "2026-11-30",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://graph.facebook.com/v27.0/act_1234567890/insights?level=campaign&fields=campaign_id%2Ccampaign_name%2Caccount_currency%2Cspend%2Cimpressions%2Cclicks%2Cconversions%2Cconversion_values&time_range=%7B%22since%22%3A%222026-11-01%22%2C%22until%22%3A%222026-11-30%22%7D&time_increment=all_days&limit=2"
+  },
+  "answer": {
+    "data": [
+      {
+        "campaign_id": "120200000000000001",
+        "campaign_name": "Desks sales",
+        "account_currency": "USD",
+        "spend": "1520.42",
+        "impressions": "184210",
+        "clicks": "2311",
+        "conversions": [
+          {
+            "action_type": "offsite_conversion.fb_pixel_purchase",
+            "value": "38"
+          }
+        ],
+        "conversion_values": [
+          {
+            "action_type": "offsite_conversion.fb_pixel_purchase",
+            "value": "7410.5"
+          }
+        ],
+        "date_start": "2026-11-01",
+        "date_stop": "2026-11-30"
+      },
+      {
+        "campaign_id": "120200000000000002",
+        "campaign_name": "Lamps traffic",
+        "account_currency": "USD",
+        "spend": "310.08",
+        "impressions": "90544",
+        "clicks": "1840",
+        "date_start": "2026-11-01",
+        "date_stop": "2026-11-30"
+      }
+    ],
+    "paging": {
+      "cursors": {
+        "before": "MAZDZD",
+        "after": "MQZDZD"
+      },
+      "next": "https://graph.facebook.com/v27.0/act_1234567890/insights?level=campaign&limit=2&after=MQZDZD"
+    }
+  },
+  "job": [
+    {
+      "name": "Desks sales",
+      "id": "120200000000000001",
+      "date": "2026-11-01",
+      "spend": 1520.42,
+      "currency": "USD",
+      "views": 184210,
+      "clicks": 2311,
+      "conversions": 38,
+      "value": 7410.5
+    },
+    {
+      "name": "Lamps traffic",
+      "id": "120200000000000002",
+      "date": "2026-11-01",
+      "spend": 310.08,
+      "currency": "USD",
+      "views": 90544,
+      "clicks": 1840
+    }
+  ]
+}

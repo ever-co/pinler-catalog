@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:utilo-io",
+  "kind": "directory",
+  "name": "utilo",
+  "url": "https://utilo.io/submit",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://utilo.io/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free, or $39.",
+      "The directory is for AI tools. Say what the product does with AI.",
+      "Their badge is optional on every plan."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    },
+    {
+      "name": "$39",
+      "price": 39,
+      "currency": "USD"
+    }
+  ],
+  "backlink": {
+    "required": "no"
+  },
+  "review": {
+    "days": 3,
+    "source": "https://utilo.io/submit",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

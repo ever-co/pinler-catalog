@@ -1,0 +1,51 @@
+{
+  "input": {
+    "domain": "example.com",
+    "country": "US"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.serpstat.com/v4/",
+    "body": {
+      "id": "1",
+      "method": "SerpstatDomainProcedure.getDomainsInfo",
+      "params": {
+        "domains": [
+          "example.com"
+        ],
+        "se": "g_us"
+      }
+    }
+  },
+  "answer": {
+    "id": "1",
+    "result": {
+      "data": [
+        {
+          "domain": "example.com",
+          "keywords": 3120,
+          "traff": 4850,
+          "new_keywords": 120,
+          "out_keywords": 60,
+          "rised_keywords": 140,
+          "down_keywords": 85,
+          "ad_keywords": 412,
+          "ads": 260,
+          "prev_date": "2026-11-15",
+          "traffic_ai": 5200,
+          "aio_keywords": 90,
+          "aio_citations": 12
+        }
+      ],
+      "summary_info": {
+        "page": 1,
+        "left_lines": 398724
+      }
+    }
+  },
+  "job": {
+    "domain": "example.com",
+    "organicVisits": 4850,
+    "keywords": 3120
+  }
+}

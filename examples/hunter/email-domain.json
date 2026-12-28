@@ -1,0 +1,99 @@
+{
+  "input": {
+    "domain": "example.com",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.hunter.io/v2/domain-search?domain=example.com&limit=2"
+  },
+  "answer": {
+    "data": {
+      "domain": "example.com",
+      "disposable": false,
+      "webmail": false,
+      "accept_all": false,
+      "pattern": "{first}.{last}",
+      "organization": "Example Corp",
+      "linked_domains": [],
+      "emails": [
+        {
+          "id": 1,
+          "value": "jane.roe@example.com",
+          "type": "personal",
+          "source_type": "found",
+          "provenance": "found",
+          "confidence": 94,
+          "sources": [],
+          "first_name": "Jane",
+          "last_name": "Roe",
+          "position": "Head of Marketing",
+          "position_raw": "Head of Marketing",
+          "seniority": "executive",
+          "department": "marketing",
+          "decision_maker": true,
+          "linkedin": "https://www.linkedin.com/in/example-person",
+          "twitter": null,
+          "phone_number": null,
+          "verification": {
+            "date": "2026-12-10",
+            "status": "valid"
+          }
+        },
+        {
+          "id": 2,
+          "value": "info@example.com",
+          "type": "generic",
+          "source_type": "found",
+          "provenance": "found",
+          "confidence": 88,
+          "sources": [],
+          "first_name": null,
+          "last_name": null,
+          "position": null,
+          "position_raw": null,
+          "seniority": null,
+          "department": "support",
+          "decision_maker": false,
+          "linkedin": null,
+          "twitter": null,
+          "phone_number": null,
+          "verification": {
+            "date": null,
+            "status": null
+          }
+        }
+      ]
+    },
+    "meta": {
+      "results": 2,
+      "limit": 2,
+      "offset": 0,
+      "params": {
+        "domain": "example.com",
+        "company": null,
+        "type": null,
+        "seniority": null,
+        "department": null
+      }
+    }
+  },
+  "job": [
+    {
+      "email": "jane.roe@example.com",
+      "kind": "personal",
+      "fullName": "Jane Roe",
+      "title": "Head of Marketing",
+      "department": "marketing",
+      "confidence": 0.94,
+      "status": "valid",
+      "linkedin": "https://www.linkedin.com/in/example-person"
+    },
+    {
+      "email": "info@example.com",
+      "kind": "role",
+      "department": "support",
+      "confidence": 0.88
+    }
+  ]
+}

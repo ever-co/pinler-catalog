@@ -1,0 +1,21 @@
+kind: tool
+version: 1
+id: slack.account-read
+title: Read the connected workspace
+about: Shows the name and address of the workspace the app is installed in. It costs nothing and proves that the sign-in works.
+docs: https://docs.slack.dev/reference/methods/auth.test
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [workspace]
+  properties:
+    workspace: { type: string, description: Name of the workspace }
+    url: { type: string, description: Address of the workspace }
+    workspaceId: { type: string }
+request: { method: POST, path: /auth.test }
+answer: { form: json, job: { workspace: team, url: url, workspaceId: team_id } }
+price: { per: free, source: https://docs.slack.dev/reference/methods/auth.test, checked: 2026-12-20 }
+example: examples/slack/account-read.json
+checked: 2026-12-20

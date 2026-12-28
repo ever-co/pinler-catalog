@@ -1,0 +1,50 @@
+{
+  "input": {
+    "number": "01234567"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.company-information.service.gov.uk/company/01234567/officers?items_per_page=35"
+  },
+  "answer": {
+    "kind": "officer-list",
+    "items_per_page": 35,
+    "start_index": 0,
+    "total_results": 2,
+    "active_count": 1,
+    "resigned_count": 1,
+    "items": [
+      {
+        "name": "ROE, Jane",
+        "officer_role": "director",
+        "appointed_on": "2015-03-02",
+        "links": {
+          "self": "/company/01234567/appointments/example-1"
+        }
+      },
+      {
+        "name": "DOE, John",
+        "officer_role": "secretary",
+        "appointed_on": "2015-03-02",
+        "resigned_on": "2020-07-31",
+        "links": {
+          "self": "/company/01234567/appointments/example-2"
+        }
+      }
+    ]
+  },
+  "job": [
+    {
+      "name": "ROE, Jane",
+      "role": "director",
+      "since": "2015-03-02"
+    },
+    {
+      "name": "DOE, John",
+      "role": "secretary",
+      "since": "2015-03-02",
+      "until": "2020-07-31"
+    }
+  ],
+  "total": 2
+}

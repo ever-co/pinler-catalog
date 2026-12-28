@@ -1,0 +1,28 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.corpoapi.com/v1/usage"
+  },
+  "answer": {
+    "period": {
+      "from": "2026-12-01",
+      "to": "2026-12-20"
+    },
+    "totals": {
+      "requests": 40,
+      "verified_companies": 0,
+      "free_used": 25,
+      "standard_billed": 10,
+      "premium_lookups": 0,
+      "charge_usd": "0.50"
+    },
+    "rows": []
+  },
+  "job": {
+    "requests": 40,
+    "free": 25,
+    "paid": 10,
+    "chargedUsd": "0.50"
+  }
+}

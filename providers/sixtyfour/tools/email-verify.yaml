@@ -1,0 +1,25 @@
+kind: tool
+version: 1
+id: sixtyfour.email-verify
+does: email.verify
+title: Check whether an address can receive mail
+about: Says whether one address can receive mail, with a score from the mail server's answer, mostly within a second. A tenth of a credit per check; an unclear answer costs nothing.
+docs: https://docs.sixtyfour.ai/api-reference/enrichment/verify-email
+effect: read
+input:
+  type: object
+  required: [email]
+  properties: { email: { type: string, format: email, examples: ["jane.roe@example.com"] } }
+request:
+  method: POST
+  path: /verify-email
+  body: { email: "${input.email}" }
+answer:
+  form: json
+  job:
+    status: { $from: status, $words: { OK: valid, RISKY: risky, INVALID: invalid, "*": unknown } }
+    email: email
+    score: { $from: "score >= `0` && score || `null`", $times: 0.01 }
+price: { per: contract, plan: "Credits bought from the service; the docs give 0.1 credit per check but no public price for a credit", source: https://docs.sixtyfour.ai/guides/credits-and-pricing, checked: 2026-12-21 }
+example: examples/sixtyfour/email-verify.json
+checked: 2026-12-21

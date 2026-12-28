@@ -1,0 +1,27 @@
+kind: provider
+version: 1
+id: fetchin
+title: Fetchin
+about: A service that reads public LinkedIn pages of companies, posts and job ads on the customer's key. One credit for most calls; failed calls cost nothing, but a page that is not found costs one credit.
+home: https://fetchin.io
+docs: https://docs.fetchin.io/
+openapi: https://docs.fetchin.io/api-reference/openapi.json
+areas: [companies, social, hiring]
+origin: https://api.fetchin.io
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "From the Fetchin dashboard; 20 free credits without a card, 1,000 once a card is added" }
+  send: { header: X-API-Key, as: "${key}" }
+errors:
+  - { status: 401, is: keyRefused, say: "message || error" }
+  - { status: 402, is: outOfCredit, say: "message || error" }
+  - { status: 429, is: tooManyRequests, say: "message || error" }
+  - { status: [400, 422], is: inputRefused, say: "message || error" }
+terms:
+  resale: allowed
+  source: https://fetchin.io/terms-of-use
+  checked: 2026-12-21
+  note: Passing the data to customers inside a product or an API is expressly allowed; building a competing raw data API is not. LinkedIn's own rules still apply to the customer.
+probe: { tool: fetchin.account-read }
+checked: 2026-12-21

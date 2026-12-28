@@ -1,0 +1,19 @@
+kind: tool
+version: 1
+id: bounceban.account-read
+title: Read the credits left
+about: Shows how many check credits are left. It costs nothing and proves that a key works.
+docs: https://bounceban.com/public/doc/api.html#tag/Account
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [credits]
+  properties:
+    credits: { type: number, description: Credits left }
+request: { method: GET, path: /v1/account }
+answer: { form: json, job: { credits: available_credits } }
+price: { per: free, source: https://bounceban.com/public/doc/api.html, checked: 2026-12-21 }
+example: examples/bounceban/account-read.json
+checked: 2026-12-21

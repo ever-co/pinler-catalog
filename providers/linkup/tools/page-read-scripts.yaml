@@ -1,0 +1,29 @@
+kind: tool
+version: 1
+id: linkup.page-read-scripts
+does: page.read
+title: Read a page after its scripts ran
+about: Opens one public page in a browser, lets its scripts run and gives the main text as Markdown. For pages that show little without scripts.
+docs: https://docs.linkup.so/pages/documentation/endpoints/fetch/reference
+effect: read
+input:
+  type: object
+  required: [url]
+  properties:
+    url: { type: string, format: uri, examples: [https://example.com] }
+request:
+  method: POST
+  path: /fetch
+  atMost: 1m
+  body:
+    url: "${input.url}"
+    mode: standard
+    renderJs: true
+answer:
+  form: json
+  empty: "markdown == null || markdown == ''"
+  job:
+    text: markdown
+price: { per: hit, amount: 0.005, unit: USD, usd: 0.005, plan: "Prepaid balance, accounts on a work address get 20 USD back each month", source: https://docs.linkup.so/pages/documentation/platform/pricing, checked: 2026-12-20, note: Nothing is taken when the page cannot be read. }
+example: examples/linkup/page-read-scripts.json
+checked: 2026-12-20

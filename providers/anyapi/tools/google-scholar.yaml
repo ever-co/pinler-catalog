@@ -1,0 +1,31 @@
+kind: tool
+version: 1
+id: anyapi.google-scholar
+does: search.scholar
+title: Find papers on Google Scholar
+about: Searches Google Scholar and gives the papers on the first page with title, link, year, citation count and a free PDF where one is known.
+docs: https://getanyapi.com/api/google/scholar
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, examples: [email open rate] }
+request:
+  method: POST
+  path: /v1/run/google.scholar
+  body:
+    query: "${input.query}"
+answer:
+  form: json
+  rows: output.data.results
+  empty: "output.found == `false`"
+  job:
+    title: title
+    url: link
+    year: year
+    citations: citedBy
+    freeCopy: pdfUrl
+price: { per: call, amount: 0.00085, unit: USD, usd: 0.00085, plan: "Prepaid wallet in US dollars, no subscription", actual: costUsd, source: https://getanyapi.com/api/google/scholar, checked: 2026-12-20, note: "0.85 USD for 1,000 calls." }
+example: examples/anyapi/google-scholar.json
+checked: 2026-12-20

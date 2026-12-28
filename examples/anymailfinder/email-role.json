@@ -1,0 +1,47 @@
+{
+  "input": {
+    "domain": "example.com",
+    "roles": [
+      "marketing"
+    ]
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.anymailfinder.com/v5.1/find-email/decision-maker",
+    "body": {
+      "domain": "example.com",
+      "decision_maker_category": [
+        "marketing"
+      ]
+    }
+  },
+  "answer": {
+    "input": {
+      "domain": "example.com",
+      "decision_maker_category": [
+        "marketing"
+      ]
+    },
+    "credits_charged": 2,
+    "decision_maker_category": "marketing",
+    "email": "jane.roe@example.com",
+    "email_status": "valid",
+    "mx_domain": "example.net",
+    "mx_host": "mx1.example.net",
+    "person_first_name": "Jane",
+    "person_full_name": "Jane Roe",
+    "person_job_title": "Head of Marketing",
+    "person_last_name": "Roe",
+    "person_linkedin_url": "https://www.linkedin.com/in/example-person",
+    "valid_email": "jane.roe@example.com"
+  },
+  "job": [
+    {
+      "email": "jane.roe@example.com",
+      "fullName": "Jane Roe",
+      "title": "Head of Marketing",
+      "status": "valid",
+      "linkedin": "https://www.linkedin.com/in/example-person"
+    }
+  ]
+}

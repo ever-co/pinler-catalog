@@ -1,0 +1,17 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.leadsforge.ai/public/v1/balance"
+  },
+  "answer": {
+    "availableCredits": 1880,
+    "reservedCredits": 0,
+    "emailEnrichmentPrice": 1,
+    "phoneNumberEnrichmentPrice": 10
+  },
+  "job": {
+    "credits": 1880,
+    "emailPrice": 1
+  }
+}

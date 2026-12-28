@@ -1,0 +1,72 @@
+{
+  "input": {
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.pipedrive.com/api/v2/organizations?sort_by=update_time&sort_direction=desc&limit=2"
+  },
+  "answer": {
+    "success": true,
+    "data": [
+      {
+        "id": 31,
+        "name": "Example Corp",
+        "owner_id": 7,
+        "add_time": "2026-10-20T10:00:00Z",
+        "update_time": "2026-12-18T14:02:11Z",
+        "is_deleted": false,
+        "visible_to": 3,
+        "address": {
+          "value": "1 Example Street, Springfield",
+          "country": "United States",
+          "locality": "Springfield",
+          "postal_code": "00000"
+        },
+        "label_ids": [],
+        "website": "https://www.example.com",
+        "linkedin": null,
+        "industry": 12,
+        "annual_revenue": null,
+        "employee_count": 40
+      },
+      {
+        "id": 32,
+        "name": "Example Shop Ltd",
+        "owner_id": 8,
+        "add_time": "2026-12-03T11:00:00Z",
+        "update_time": "2026-12-09T16:45:00Z",
+        "is_deleted": false,
+        "visible_to": 3,
+        "address": null,
+        "label_ids": [],
+        "website": "example.org",
+        "linkedin": null,
+        "industry": null,
+        "annual_revenue": null,
+        "employee_count": null
+      }
+    ],
+    "additional_data": {
+      "next_cursor": "eyJmaWVsZCI6ImlkIiwiaWQiOjMyfQ"
+    }
+  },
+  "job": [
+    {
+      "id": "31",
+      "name": "Example Corp",
+      "domain": "example.com",
+      "city": "Springfield",
+      "country": "United States",
+      "createdAt": "2026-10-20T10:00:00Z",
+      "owner": "7"
+    },
+    {
+      "id": "32",
+      "name": "Example Shop Ltd",
+      "domain": "example.org",
+      "createdAt": "2026-12-03T11:00:00Z",
+      "owner": "8"
+    }
+  ]
+}

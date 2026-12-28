@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:cline-mcp-marketplace",
+  "kind": "directory",
+  "name": "Cline MCP Marketplace",
+  "url": "https://github.com/cline/mcp-marketplace",
+  "topics": [
+    "mcp",
+    "cline",
+    "ai coding"
+  ],
+  "accepts": [
+    "mcp-server"
+  ],
+  "method": "github-issue",
+  "automation": "prepared",
+  "issue": {
+    "repository": "cline/mcp-marketplace",
+    "title": "Add {{name}}",
+    "form": ".github/ISSUE_TEMPLATE/mcp-server-submission.yml",
+    "body": "Repository: {{repositoryUrl}}\n\nWhy add it: {{summary}}"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Attach a 400x400 PNG logo for the server icon.",
+      "An llms-install.md file in the repository helps the install.",
+      "The team aims to review within a couple of days."
+    ]
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

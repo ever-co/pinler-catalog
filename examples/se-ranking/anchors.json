@@ -1,0 +1,44 @@
+{
+  "input": {
+    "target": "example.com",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.seranking.com/v1/backlinks/anchors?target=example.com&mode=host&order_by=backlinks&limit=2"
+  },
+  "answer": {
+    "anchors": [
+      {
+        "anchor": "Example Corp",
+        "backlinks": 2400,
+        "refdomains": 310,
+        "dofollow_backlinks": 2100,
+        "nofollow_backlinks": 300,
+        "first_seen": "2019-04-11",
+        "last_visited": "2026-12-14"
+      },
+      {
+        "anchor": "oak standing desks",
+        "backlinks": 380,
+        "refdomains": 42,
+        "dofollow_backlinks": 360,
+        "nofollow_backlinks": 20,
+        "first_seen": "2023-08-30",
+        "last_visited": "2026-12-09"
+      }
+    ]
+  },
+  "job": [
+    {
+      "text": "Example Corp",
+      "links": 2400,
+      "linkingSites": 310
+    },
+    {
+      "text": "oak standing desks",
+      "links": 380,
+      "linkingSites": 42
+    }
+  ]
+}

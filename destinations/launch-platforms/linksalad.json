@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "platform:linksalad",
+  "kind": "launch-platform",
+  "name": "LinkSalad",
+  "url": "https://linksalad.me/projects/submit",
+  "description": "Project launches with a trending feed, categories and maker profiles.",
+  "topics": [
+    "product launch",
+    "startups"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool",
+    "ai-agent",
+    "api"
+  ],
+  "operator": {
+    "id": "projects-submit-network",
+    "name": "One operator of more than 40 launch sites on one template"
+  },
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://linksalad.me/projects/submit"
+  },
+  "signIn": {
+    "required": true,
+    "providers": [
+      "google",
+      "github",
+      "email"
+    ]
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Sign in first, with Google, GitHub or an email address. The form opens after that.",
+      "Price: a free queue, or $9.90 or $12.90 once to launch sooner.",
+      "Paid launches get a permanent followed link. The pricing page does not say what the free queue gives.",
+      "Launches go live at 8:00 UTC.",
+      "One operator runs more than 40 launch sites with this same form. Pick one or two, because the same entry on all of them can look like link spam."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free queue",
+      "price": 0
+    },
+    {
+      "name": "Premium Launch",
+      "price": 9.9,
+      "currency": "USD",
+      "period": "once",
+      "linkKind": "followed"
+    },
+    {
+      "name": "Premium Plus",
+      "price": 12.9,
+      "currency": "USD",
+      "period": "once",
+      "linkKind": "followed"
+    }
+  ],
+  "launch": {
+    "kind": "date",
+    "cohort": "day"
+  },
+  "verifiedAt": "2026-12-22"
+}

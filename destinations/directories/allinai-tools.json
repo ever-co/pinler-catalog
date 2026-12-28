@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:allinai-tools",
+  "kind": "directory",
+  "name": "All in AI Tools",
+  "url": "https://allinai.tools/ai-tool-submit",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://allinai.tools/ai-tool-submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free, or $49 for review within 2 to 6 hours.",
+      "Their link to your site is followed on the paid route.",
+      "The directory is for AI tools. Say what the product does with AI."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    },
+    {
+      "name": "$49 for review within 2 to 6 hours",
+      "price": 49,
+      "currency": "USD",
+      "linkKind": "followed"
+    }
+  ],
+  "linkKind": "followed-if",
+  "backlink": {
+    "required": "no"
+  },
+  "review": {
+    "days": 90,
+    "source": "https://allinai.tools/ai-tool-submit",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

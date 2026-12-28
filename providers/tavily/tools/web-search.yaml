@@ -1,0 +1,44 @@
+kind: tool
+version: 1
+id: tavily.web-search
+does: search.web
+title: Search the web
+about: Searches the web once and gives up to 20 pages, each with the passages that fit the question best, a score and the date when one is found.
+docs: https://docs.tavily.com/documentation/api-reference/endpoint/search
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, examples: [how do buyers choose a crm] }
+    limit: { type: integer, minimum: 1, maximum: 20, default: 10 }
+    since: { type: string, format: date, description: Only pages from this day on }
+    until: { type: string, format: date, description: Only pages up to this day }
+    includeDomains: { type: array, items: { type: string }, description: Only results from these sites, examples: [[example.com]] }
+    excludeDomains: { type: array, items: { type: string }, description: No results from these sites }
+    country: { type: string, pattern: "^[A-Z]{2}$", description: "Two-letter country code, in capitals; results from that country come first", examples: [US] }
+request:
+  method: POST
+  path: /search
+  body:
+    query: "${input.query}"
+    search_depth: basic
+    max_results: "${input.limit}"
+    start_date: "${input.since}"
+    end_date: "${input.until}"
+    include_domains: "${input.includeDomains}"
+    exclude_domains: "${input.excludeDomains}"
+    country: { $from: input.country, $words: countries }
+    include_published_date: true
+answer:
+  form: json
+  rows: results
+  job:
+    url: url
+    title: title
+    text: content
+    publishedAt: { $from: published_date, $as: date }
+    score: score
+price: { per: call, amount: 1, unit: credit, usd: 0.008, plan: "Pay as you go at 0.008 USD a credit, after 1,000 free credits a month", source: https://docs.tavily.com/documentation/api-credits, checked: 2026-12-20, note: A basic search costs one credit. }
+example: examples/tavily/web-search.json
+checked: 2026-12-20

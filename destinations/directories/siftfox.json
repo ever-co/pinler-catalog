@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:siftfox",
+  "kind": "directory",
+  "name": "SiftFox",
+  "url": "https://siftfox.com/submit",
+  "topics": [
+    "saas",
+    "software directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "api",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://siftfox.com/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free, or $19.",
+      "Their badge or a link to them is optional. Add it only if you want what it brings.",
+      "Their link to your site is followed on the paid route.",
+      "Approved entries go out in the next Monday group."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    },
+    {
+      "name": "$19",
+      "price": 19,
+      "currency": "USD",
+      "linkKind": "followed"
+    }
+  ],
+  "linkKind": "followed-if",
+  "backlink": {
+    "required": "optional",
+    "kind": "either"
+  },
+  "verifiedAt": "2026-12-20"
+}

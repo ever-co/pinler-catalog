@@ -1,0 +1,49 @@
+{
+  "input": {
+    "firstName": "Jane",
+    "lastName": "Roe",
+    "domain": "example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.filtrat.io/v1/finder/search",
+    "body": {
+      "domain": "example.com",
+      "first_name": "Jane",
+      "last_name": "Roe"
+    }
+  },
+  "answer": {
+    "found_email": "jane.roe@example.com",
+    "email": "jane.roe@example.com",
+    "status": "found",
+    "confidence": 98,
+    "pattern_used": "{first}.{last}",
+    "domain": "example.com",
+    "domain_intelligence": {
+      "mx_provider": "Example Mail",
+      "catch_all": false,
+      "deliverability_index": "high",
+      "patterns": []
+    },
+    "verification": {
+      "result": "valid",
+      "method": "smtp",
+      "catch_all_domain": false,
+      "catch_all_resolved": false
+    },
+    "domain_correction": null,
+    "message": null,
+    "candidates": [],
+    "diagnosis": "Confirmed by the mail server.",
+    "credits_used": 20,
+    "credits_list": 0,
+    "credits_remaining": 24979,
+    "catchall_unverified": false
+  },
+  "job": {
+    "email": "jane.roe@example.com",
+    "status": "valid",
+    "domain": "example.com"
+  }
+}

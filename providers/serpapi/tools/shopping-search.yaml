@@ -1,0 +1,43 @@
+kind: tool
+version: 1
+id: serpapi.shopping-search
+does: shop.search
+title: Find products on Google Shopping
+about: Reads the Google Shopping results for some words, with the price, shop, rating, delivery and picture of each offer.
+docs: https://serpapi.com/google-shopping-api
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, examples: [standing desk] }
+    shop: { type: string, enum: [google], default: google }
+    country: { type: string, pattern: "^[A-Za-z]{2}$", description: Two-letter country code, examples: [US] }
+    location: { type: string, description: "A town or region in words", examples: ["Austin, Texas, United States"] }
+    language: { type: string, pattern: "^[a-z]{2,3}(-[a-zA-Z]{2,3})?$", description: Two-letter language code, examples: [en] }
+request:
+  method: GET
+  path: /search
+  query:
+    engine: google_shopping
+    q: "${input.query}"
+    location: "${input.location}"
+    gl: { $from: input.country, $as: lower }
+    hl: "${input.language}"
+answer:
+  form: json
+  rows: "shopping_results"
+  empty: "!(shopping_results)"
+  job:
+    title: title
+    price: extracted_price
+    seller: source
+    url: product_link
+    rating: rating
+    reviews: reviews
+    image: thumbnail
+    delivery: delivery
+    id: product_id
+price: { per: call, amount: 1, unit: search, usd: 0.025, plan: "Starter, 1,000 searches a month for 25 USD", source: https://serpapi.com/pricing, checked: 2026-12-21, note: "One search for each answer, however many results it holds; cached, failed and errored searches are free. The free plan gives 250 searches a month." }
+example: examples/serpapi/shopping-search.json
+checked: 2026-12-21

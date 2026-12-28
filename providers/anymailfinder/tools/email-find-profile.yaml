@@ -1,0 +1,33 @@
+kind: tool
+version: 1
+id: anymailfinder.email-find-profile
+does: email.find
+title: Find the work address of a person from a profile page
+about: Finds the work address of a person from the address of their profile page, and gives the name, company and job title read there. A search that finds nothing is free.
+docs: https://anymailfinder.com/email-finder-api/docs/find-person-email
+effect: read
+personal: true
+warning: LinkedIn does not allow its pages to be read by script. This runs at the provider with your own key, and you answer for how it is used.
+input:
+  type: object
+  required: [profileUrl]
+  properties:
+    profileUrl: { type: string, format: uri, examples: ["https://www.linkedin.com/in/example-person"] }
+request:
+  method: POST
+  path: /v5.1/find-email/person
+  atMost: 3m
+  body:
+    linkedin_url: "${input.profileUrl}"
+answer:
+  form: json
+  empty: "valid_email == null"
+  job:
+    email: valid_email
+    status: email_status
+    fullName: person_full_name
+    title: person_job_title
+    company: person_company_name
+price: { per: hit, amount: 1, unit: credit, usd: 0.0725, plan: "Standard, 400 credits a month for 29 USD", source: https://anymailfinder.com/pricing?currency=usd, checked: 2026-12-20, note: The same search again within 30 days is free. }
+example: examples/anymailfinder/email-find-profile.json
+checked: 2026-12-20

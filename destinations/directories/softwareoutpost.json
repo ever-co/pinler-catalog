@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:softwareoutpost",
+  "kind": "directory",
+  "name": "Software Outpost",
+  "url": "https://softwareoutpost.com/get-started",
+  "topics": [
+    "software directory",
+    "saas"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "mobile-app",
+    "desktop-app",
+    "ai-agent",
+    "developer-tool",
+    "api"
+  ],
+  "operator": {
+    "id": "get-started-network",
+    "name": "One operator of 97 directories on one template"
+  },
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://softwareoutpost.com/get-started"
+  },
+  "signIn": {
+    "required": true,
+    "providers": [
+      "google"
+    ]
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Sign in with Google first. The site offers no other way in, and the plans with their prices are shown only after that.",
+      "Some entries are refused or taken down later. Their terms forbid duplicate entries and more than one account.",
+      "One operator runs 97 sites with this same form. Pick the few that fit, because the same entry on all of them can look like link spam."
+    ]
+  },
+  "cost": "unknown",
+  "verifiedAt": "2026-12-20"
+}

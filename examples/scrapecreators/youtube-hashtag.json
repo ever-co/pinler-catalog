@@ -1,0 +1,77 @@
+{
+  "input": {
+    "tag": "smallbusiness"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/youtube/search/hashtag?hashtag=smallbusiness"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24975,
+    "credits_charged": 1,
+    "videos": [
+      {
+        "type": "video",
+        "id": "EXAMPLEv031",
+        "url": "https://www.youtube.com/watch?v=EXAMPLEv031",
+        "title": "Packing orders on a Monday #smallbusiness",
+        "thumbnail": "https://i.ytimg.com/vi/EXAMPLEv031/hqdefault.jpg",
+        "channel": {
+          "id": "UCexample000000000000101",
+          "title": "Jane Roe"
+        },
+        "viewCountText": "40,000 views",
+        "viewCountInt": 40000,
+        "publishedTimeText": "6 days ago",
+        "publishedTime": "2026-12-14T09:00:00.000Z",
+        "lengthText": "0:45",
+        "lengthSeconds": 45
+      },
+      {
+        "type": "video",
+        "id": "EXAMPLEv032",
+        "url": "https://www.youtube.com/watch?v=EXAMPLEv032",
+        "title": "Our stall at the winter market #smallbusiness",
+        "thumbnail": "https://i.ytimg.com/vi/EXAMPLEv032/hqdefault.jpg",
+        "channel": {
+          "id": "UCexample000000000000001",
+          "title": "Example Corp"
+        },
+        "viewCountText": "3,100 views",
+        "viewCountInt": 3100,
+        "publishedTimeText": "1 week ago",
+        "publishedTime": "2026-12-12T15:30:00.000Z",
+        "lengthText": "1:00",
+        "lengthSeconds": 60
+      }
+    ],
+    "continuationToken": "example-token-2"
+  },
+  "job": [
+    {
+      "url": "https://www.youtube.com/watch?v=EXAMPLEv031",
+      "title": "Packing orders on a Monday #smallbusiness",
+      "author": "Jane Roe",
+      "postedAt": "2026-12-14T09:00:00Z",
+      "views": 40000,
+      "media": [
+        "https://i.ytimg.com/vi/EXAMPLEv031/hqdefault.jpg"
+      ],
+      "kind": "video",
+      "id": "EXAMPLEv031"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=EXAMPLEv032",
+      "title": "Our stall at the winter market #smallbusiness",
+      "author": "Example Corp",
+      "postedAt": "2026-12-12T15:30:00Z",
+      "views": 3100,
+      "media": [
+        "https://i.ytimg.com/vi/EXAMPLEv032/hqdefault.jpg"
+      ],
+      "kind": "video",
+      "id": "EXAMPLEv032"
+    }
+  ]
+}

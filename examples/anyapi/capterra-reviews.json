@@ -1,0 +1,89 @@
+{
+  "input": {
+    "business": "https://www.capterra.com/p/100001/Example-CRM/",
+    "sort": "newest",
+    "limit": 10
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.getanyapi.com/v1/run/capterra.reviews",
+    "body": {
+      "product": "https://www.capterra.com/p/100001/Example-CRM/",
+      "sortBy": "recent",
+      "limit": 10
+    }
+  },
+  "answer": {
+    "costUsd": 0.00768,
+    "items": 2,
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "id": "capterra-0001",
+            "author": "Jane R.",
+            "authorTitle": "Office Manager",
+            "authorIndustry": "Retail",
+            "authorCompanySize": "11-50 employees",
+            "anonymous": false,
+            "validated": true,
+            "rating": 5,
+            "easeOfUseRating": 5,
+            "customerSupportRating": 4,
+            "valueForMoneyRating": 5,
+            "functionalityRating": 4,
+            "recommendationScore": 9,
+            "title": "Does what we need",
+            "comments": "We use it every day for our customers.",
+            "pros": "Simple screens.",
+            "cons": "The phone app is slow.",
+            "ownerResponse": "Thanks, a faster app is on the way.",
+            "createdUtc": 1766044800,
+            "timeUsedProduct": "1-2 years",
+            "sourceSite": "Capterra",
+            "incentivized": false,
+            "productUrl": "https://www.capterra.com/p/100001/Example-CRM/"
+          },
+          {
+            "id": "capterra-0002",
+            "author": "John D.",
+            "anonymous": true,
+            "rating": 3,
+            "title": "Fine for a start",
+            "comments": "",
+            "pros": "Cheap.",
+            "cons": "Few reports.",
+            "createdUtc": 1765958400,
+            "sourceSite": "GetApp",
+            "productUrl": "https://www.capterra.com/p/100001/Example-CRM/"
+          }
+        ]
+      }
+    },
+    "provider": "capterra",
+    "replayed": false,
+    "resultId": "res_example0015"
+  },
+  "job": [
+    {
+      "rating": 5,
+      "title": "Does what we need",
+      "text": "We use it every day for our customers.\n\nSimple screens.\n\nThe phone app is slow.",
+      "postedAt": "2025-12-18T08:00:00Z",
+      "url": "https://www.capterra.com/p/100001/Example-CRM/#capterra-0001",
+      "reply": "Thanks, a faster app is on the way.",
+      "id": "capterra-0001",
+      "source": "capterra"
+    },
+    {
+      "rating": 3,
+      "title": "Fine for a start",
+      "text": "Cheap.\n\nFew reports.",
+      "postedAt": "2025-12-17T08:00:00Z",
+      "url": "https://www.capterra.com/p/100001/Example-CRM/#capterra-0002",
+      "id": "capterra-0002",
+      "source": "capterra"
+    }
+  ]
+}

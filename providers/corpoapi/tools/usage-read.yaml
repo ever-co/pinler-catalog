@@ -1,0 +1,22 @@
+kind: tool
+version: 1
+id: corpoapi.usage-read
+title: Read this month's use and charges
+about: Shows how many calls were made this month, how many were free or paid, and what was charged in dollars. It costs nothing and proves that a key works.
+docs: https://docs.corpoapi.com/endpoints/getusage
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [requests]
+  properties:
+    requests: { type: integer, description: Calls made this month }
+    free: { type: integer, description: Calls paid by the free start }
+    paid: { type: integer, description: Calls charged }
+    chargedUsd: { type: string, description: Dollars charged this month }
+request: { method: GET, path: /v1/usage }
+answer: { form: json, job: { requests: totals.requests, free: totals.free_used, paid: totals.standard_billed, chargedUsd: totals.charge_usd } }
+price: { per: free, source: https://corpoapi.com/pricing, checked: 2026-12-20 }
+example: examples/corpoapi/usage-read.json
+checked: 2026-12-20

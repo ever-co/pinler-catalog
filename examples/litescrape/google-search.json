@@ -1,0 +1,84 @@
+{
+  "input": {
+    "query": "project management software",
+    "country": "US"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.litescrape.com/api/google/search?q=project+management+software&gl=us&device=desktop&num=10"
+  },
+  "answer": {
+    "search_metadata": {
+      "status": "Success",
+      "created_at": "2026-12-20 09:40:00 +00:00",
+      "processed_at": "2026-12-20 09:40:04 +00:00",
+      "total_time_taken": 4.1,
+      "id": "6a1b2c3d4e5f60718293a4b5",
+      "google_url": "https://www.google.com/search?q=project%20management%20software&hl=en&gl=us",
+      "json_endpoint": "https://api.litescrape.com/api/google/search?device=desktop&gl=us&google_domain=google.com&hl=en&q=project+management+software&start=0"
+    },
+    "search_parameters": {
+      "q": "project management software",
+      "device": "desktop",
+      "google_domain": "google.com",
+      "gl": "us",
+      "hl": "en",
+      "start": "0"
+    },
+    "search_information": {
+      "query_displayed": "project management software",
+      "total_results": 1230000000,
+      "organic_results_state": "Results for exact spelling"
+    },
+    "ads": [
+      {
+        "position": 1,
+        "position_absolute": 1,
+        "title": "Plan Every Project - Example Org",
+        "link": "https://www.example.org/plan",
+        "displayed_link": "https://www.example.org",
+        "source": "Example Org",
+        "snippet": "Boards, timelines and reports for every team."
+      }
+    ],
+    "organic_results": [
+      {
+        "title": "The 10 Best Project Tools - Example Corp",
+        "link": "https://www.example.com/best-project-tools",
+        "displayed_link": "https://www.example.com › best-project-tools",
+        "source": "Example Corp",
+        "snippet": "We compared ten tools for planning work in teams.",
+        "snippet_highlighted_words": [
+          "planning work in teams"
+        ],
+        "date": "Nov 2, 2026",
+        "position": 1,
+        "position_absolute": 2
+      }
+    ],
+    "pagination": {
+      "next_page_token": "token-0002",
+      "next": "https://api.litescrape.com/api/google/search?page_token=token-0002"
+    },
+    "billed": true
+  },
+  "job": [
+    {
+      "url": "https://www.example.org/plan",
+      "position": 1,
+      "title": "Plan Every Project - Example Org",
+      "domain": "example.org",
+      "snippet": "Boards, timelines and reports for every team.",
+      "kind": "ad"
+    },
+    {
+      "url": "https://www.example.com/best-project-tools",
+      "position": 1,
+      "title": "The 10 Best Project Tools - Example Corp",
+      "domain": "example.com",
+      "snippet": "We compared ten tools for planning work in teams.",
+      "kind": "organic"
+    }
+  ],
+  "total": 1230000000
+}

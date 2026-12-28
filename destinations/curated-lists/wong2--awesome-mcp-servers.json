@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:wong2/awesome-mcp-servers",
+  "kind": "curated-list",
+  "name": "Awesome MCP Servers (wong2)",
+  "url": "https://github.com/wong2/awesome-mcp-servers",
+  "description": "Every pull request is closed on opening and pointed to the mcpservers.org form.",
+  "topics": [
+    "mcp",
+    "mcp servers"
+  ],
+  "accepts": [
+    "mcp-server"
+  ],
+  "method": "none",
+  "automation": "closed",
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/wong2/awesome-mcp-servers/blob/main/.github/workflows/main.yml",
+    "checklist": [
+      "This list closes every pull request. Use the mcpservers.org form instead."
+    ]
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

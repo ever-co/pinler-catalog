@@ -1,0 +1,19 @@
+kind: provider
+version: 1
+id: pypi
+title: PyPI
+about: The free index of public Python packages. It gives the facts of a package at its latest version, without a key.
+home: https://pypi.org/
+docs: https://docs.pypi.org/api/json/
+areas: [developers]
+origin: https://pypi.org
+access: { way: none }
+terms:
+  resale: unclear
+  source: https://docs.pypi.org/api/
+  checked: 2026-12-20
+  note: >-
+    The docs ask heavy users to name themselves in the user agent and to keep copies rather than ask again; they give
+    no licence for the data, and each package keeps its own licence.
+probe: { tool: pypi.package-read, input: { registry: pypi, package: sampleproject } }
+checked: 2026-12-20

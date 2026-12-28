@@ -1,0 +1,16 @@
+{
+  "input": {
+    "domain": "unknown.example"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.companyenrich.com/v2/companies/enrich?domain=unknown.example"
+  },
+  "status": 404,
+  "answer": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Not Found",
+    "status": 404,
+    "detail": "Company not found"
+  }
+}

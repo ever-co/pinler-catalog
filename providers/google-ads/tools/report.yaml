@@ -1,0 +1,57 @@
+kind: tool
+version: 1
+id: google-ads.report
+does: adaccount.report
+title: Show spend and results of a Google Ads account
+about: >-
+  Gives cost in the account's currency, views, clicks, conversions and conversion value of one account between two days,
+  by campaign, ad group, ad or day. The biggest spend comes first, days come in order.
+docs: https://developers.google.com/google-ads/api/docs/reporting/overview
+effect: read
+needs: [https://www.googleapis.com/auth/adwords]
+input:
+  type: object
+  required: [ account, since, until ]
+  properties:
+    account:
+      type: string
+      pattern: "^[0-9]{10}$"
+      description: Ten digits of the ad account, without dashes
+      examples: [ "2345678901" ]
+    since: { type: string, format: date, examples: [ "2026-11-01" ] }
+    until: { type: string, format: date, examples: [ "2026-11-30" ] }
+    split: { type: string, enum: [ campaign, group, ad, day ], default: campaign }
+    limit: { type: integer, minimum: 1, maximum: 10000, default: 100 }
+request:
+  method: POST
+  path: /v26/customers/${input.account}/googleAds:search
+  body:
+    query:
+      $from: >-
+        join('', ['SELECT ',
+        input.split == 'group' && 'ad_group.id, ad_group.name' || input.split == 'ad' && 'ad_group_ad.ad.id, ad_group_ad.ad.name' || input.split == 'day' && 'segments.date' || 'campaign.id, campaign.name',
+        ', customer.currency_code, metrics.cost_micros, metrics.impressions, metrics.clicks, metrics.conversions, metrics.conversions_value FROM ',
+        input.split == 'group' && 'ad_group' || input.split == 'ad' && 'ad_group_ad' || input.split == 'day' && 'customer' || 'campaign',
+        ' WHERE segments.date BETWEEN "', input.since, '" AND "', input.until, '" ORDER BY ',
+        input.split == 'day' && 'segments.date' || 'metrics.cost_micros DESC',
+        ' LIMIT ', to_string(input.limit)])
+answer:
+  form: json
+  rows: results
+  job:
+    name: "segments.date || campaign.name || adGroup.name || adGroupAd.ad.name || adGroupAd.ad.id"
+    id: "campaign.id || adGroup.id || adGroupAd.ad.id"
+    date: segments.date
+    spend: { $from: metrics.costMicros, $times: 0.000001 }
+    currency: customer.currencyCode
+    views: { $from: metrics.impressions, $as: integer }
+    clicks: { $from: metrics.clicks, $as: integer }
+    conversions: metrics.conversions
+    value: metrics.conversionsValue
+price:
+  per: free
+  source: https://developers.google.com/google-ads/api/docs/api-policy/access-levels
+  checked: 2026-12-21
+  note: No charge. Each call counts against the daily operations of the app's access level.
+example: examples/google-ads/report.json
+checked: 2026-12-21

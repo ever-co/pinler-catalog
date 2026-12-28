@@ -1,0 +1,62 @@
+kind: tool
+version: 1
+id: meta-ads.report
+does: adaccount.report
+title: Show spend and results of a Meta ad account
+about: >-
+  Gives spend in the account's currency, views, clicks, conversions and conversion value of one ad account between two
+  days, by campaign, ad set, ad or day. Spend and reach are Meta's estimates.
+docs: https://developers.facebook.com/docs/marketing-api/reference/ad-account/insights/
+effect: read
+needs: [ads_read]
+input:
+  type: object
+  required: [ account, since, until ]
+  properties:
+    account:
+      type: string
+      pattern: "^[0-9]+$"
+      description: Number of the ad account, the digits after act_
+      examples: [ "1234567890" ]
+    since: { type: string, format: date, examples: [ "2026-11-01" ] }
+    until: { type: string, format: date, examples: [ "2026-11-30" ] }
+    split: { type: string, enum: [ campaign, group, ad, day ], default: campaign }
+    limit: { type: integer, minimum: 1, maximum: 10000, default: 100 }
+request:
+  method: GET
+  path: /act_${input.account}/insights
+  query:
+    level:
+      $from: input.split
+      $words: { campaign: campaign, group: adset, ad: ad, day: account }
+    fields:
+      $from: input.split
+      $words:
+        campaign: campaign_id,campaign_name,account_currency,spend,impressions,clicks,conversions,conversion_values
+        group: adset_id,adset_name,account_currency,spend,impressions,clicks,conversions,conversion_values
+        ad: ad_id,ad_name,account_currency,spend,impressions,clicks,conversions,conversion_values
+        day: account_currency,spend,impressions,clicks,conversions,conversion_values
+    time_range: '{"since":"${input.since}","until":"${input.until}"}'
+    time_increment: { $from: "input.split == 'day' && '1' || 'all_days'" }
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: data
+  job:
+    name: "ad_name || adset_name || campaign_name || date_start"
+    id: "ad_id || adset_id || campaign_id"
+    date: date_start
+    spend: { $from: spend, $as: number }
+    currency: account_currency
+    views: { $from: impressions, $as: integer }
+    clicks: { $from: clicks, $as: integer }
+    conversions: "conversions && sum(conversions[].to_number(value))"
+    value: "conversion_values && sum(conversion_values[].to_number(value))"
+price:
+  per: free
+  source: https://developers.facebook.com/docs/marketing-api/reference/ad-account/insights/
+  checked: 2026-12-21
+  note: Meta charges nothing for the Marketing API. Too many calls on one ad account are refused for a while.
+next: { url: paging.next }
+example: examples/meta-ads/report.json
+checked: 2026-12-21

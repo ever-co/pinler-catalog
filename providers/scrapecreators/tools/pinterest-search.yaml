@@ -1,0 +1,41 @@
+kind: tool
+version: 1
+id: scrapecreators.pinterest-search
+does: social.search
+title: Search Pinterest pins
+about: "Finds public pins about some words, with text, time, author and picture."
+docs: https://docs.scrapecreators.com/v1/pinterest/search
+effect: read
+personal: true
+input:
+  type: object
+  required: [ query ]
+  properties:
+    network: { type: string, enum: [ pinterest ], default: pinterest }
+    query: { type: string, examples: [ standing desk ] }
+request: { method: GET, path: /v1/pinterest/search, query: { query: "${input.query}" } }
+answer:
+  form: json
+  emptyStatus: [ 404 ]
+  rows: pins
+  job:
+    url: url
+    text: description
+    author: pinner.username
+    postedAt: { $from: created_at, $as: date }
+    media: "images.orig.url && [images.orig.url]"
+    kind: "'pin'"
+    id: id
+price:
+  per: call
+  amount: 1
+  unit: credit
+  usd: 0.00188
+  actual: credits_charged
+  plan: "Freelance, 25,000 prepaid credits for 47 USD that do not expire"
+  source: https://scrapecreators.com/pricing
+  checked: 2026-12-20
+  note: "One credit for each call that succeeds, also when it finds nothing. Failed calls cost nothing."
+next: { cursor: cursor, into: query.cursor }
+example: examples/scrapecreators/pinterest-search.json
+checked: 2026-12-20

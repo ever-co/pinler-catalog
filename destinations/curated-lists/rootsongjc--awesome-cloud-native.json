@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:rootsongjc/awesome-cloud-native",
+  "kind": "curated-list",
+  "name": "Awesome Cloud Native",
+  "url": "https://github.com/rootsongjc/awesome-cloud-native",
+  "topics": [
+    "cloud native",
+    "kubernetes",
+    "devops"
+  ],
+  "accepts": [
+    "developer-tool",
+    "cli",
+    "library"
+  ],
+  "method": "github-pull-request",
+  "automation": "automatic",
+  "target": {
+    "repository": "rootsongjc/awesome-cloud-native",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "alphabetical"
+  },
+  "entry": {
+    "template": "[{{name}}]({{url}}) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [
+    {
+      "fact": "profile.openSource",
+      "equals": true,
+      "reason": "The list accepts open source projects only."
+    },
+    {
+      "fact": "repository.license",
+      "present": true,
+      "reason": "The list accepts projects with a license."
+    },
+    {
+      "fact": "repository.stars",
+      "min": 50,
+      "reason": "The list accepts projects with at least 50 GitHub stars."
+    },
+    {
+      "fact": "repository.ageDays",
+      "min": 90,
+      "reason": "The list accepts repositories that are at least 90 days old."
+    },
+    {
+      "fact": "repository.releaseCount",
+      "min": 1,
+      "reason": "The list accepts projects with at least one release."
+    },
+    {
+      "fact": "repository.lastPushDays",
+      "max": 365,
+      "reason": "The list accepts projects with a commit in the last 12 months."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/rootsongjc/awesome-cloud-native/blob/main/CONTRIBUTING.md",
+    "checklist": [
+      "The license must be OSI-approved.",
+      "End the description with a period.",
+      "Pull requests are checked automatically before a maintainer merges them."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 73,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

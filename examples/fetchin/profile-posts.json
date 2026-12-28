@@ -1,0 +1,71 @@
+{
+  "input": {
+    "url": "https://www.linkedin.com/in/jane-roe-example",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.fetchin.io/api/v1/posts?profileUrlOrUrn=https%3A%2F%2Fwww.linkedin.com%2Fin%2Fjane-roe-example&count=2"
+  },
+  "answer": {
+    "posts": [
+      {
+        "id": "7300000000000000001",
+        "content": "We opened our second shop today.",
+        "date": "2026-12-18T09:00:00.000Z",
+        "reactionCount": 120,
+        "commentCount": 14,
+        "sharesCount": 3,
+        "imageUrl": "https://media.example.com/shop.jpg",
+        "postType": "image",
+        "shareUrl": "https://www.linkedin.com/posts/jane-roe-example_1",
+        "author": {
+          "type": "profile",
+          "name": "Jane Roe"
+        }
+      },
+      {
+        "id": "7300000000000000002",
+        "content": "What we learned from our first year.",
+        "date": "2026-12-10T09:00:00.000Z",
+        "reactionCount": 40,
+        "commentCount": 2,
+        "sharesCount": 0,
+        "postType": "text",
+        "shareUrl": "https://www.linkedin.com/posts/jane-roe-example_2",
+        "author": {
+          "type": "profile",
+          "name": "Jane Roe"
+        }
+      }
+    ]
+  },
+  "job": [
+    {
+      "id": "7300000000000000001",
+      "url": "https://www.linkedin.com/posts/jane-roe-example_1",
+      "text": "We opened our second shop today.",
+      "author": "Jane Roe",
+      "postedAt": "2026-12-18T09:00:00Z",
+      "likes": 120,
+      "comments": 14,
+      "shares": 3,
+      "media": [
+        "https://media.example.com/shop.jpg"
+      ],
+      "kind": "image"
+    },
+    {
+      "id": "7300000000000000002",
+      "url": "https://www.linkedin.com/posts/jane-roe-example_2",
+      "text": "What we learned from our first year.",
+      "author": "Jane Roe",
+      "postedAt": "2026-12-10T09:00:00Z",
+      "likes": 40,
+      "comments": 2,
+      "shares": 0,
+      "media": [],
+      "kind": "text"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.typeform.com/me"
+  },
+  "answer": {
+    "alias": "Example Corp",
+    "language": "en"
+  },
+  "job": {
+    "account": "Example Corp",
+    "language": "en"
+  }
+}

@@ -1,0 +1,46 @@
+kind: tool
+version: 1
+id: dataforseo.keyword-difficulty
+does: keyword.difficulty
+title: Estimate how hard it is to rank on Google
+about: Gives for up to a thousand queries a figure from 0 to 100 for how hard it is to reach the first ten unpaid Google results.
+docs: https://docs.dataforseo.com/v3/dataforseo_labs/google/bulk_keyword_difficulty/live/
+effect: read
+input:
+  type: object
+  required: [ queries ]
+  properties:
+    queries:
+      type: array
+      items: { type: string }
+      minItems: 1
+      maxItems: 1000
+      examples: [ [ standing desk, desk lamp ] ]
+    country: { type: string, description: Two-letter country code, default: US, examples: [ US ] }
+    language: { type: string, description: Two-letter language code, examples: [ en ] }
+request:
+  method: POST
+  path: /dataforseo_labs/google/bulk_keyword_difficulty/live
+  body:
+    - keywords: "${input.queries}"
+      location_code: { $from: input.country, $words: countries }
+      language_code: "${input.language}"
+answer: { form: json, rows: "tasks[0].result[0].items", job: { query: keyword, difficulty: keyword_difficulty } }
+price:
+  - per: call
+    amount: 0.012
+    unit: USD
+    usd: 0.012
+    plan: "Pay as you go from a balance, first payment at least 50 USD"
+    note: "Each task costs this much, and each row it gives costs a little more."
+    source: https://dataforseo.com/pricing/dataforseo-labs/dataforseo-google-api
+    checked: 2026-12-20
+  - per: row
+    amount: 0.00012
+    unit: USD
+    usd: 0.00012
+    source: https://dataforseo.com/pricing/dataforseo-labs/dataforseo-google-api
+    checked: 2026-12-20
+    most: length(input.queries)
+example: examples/dataforseo/keyword-difficulty.json
+checked: 2026-12-20

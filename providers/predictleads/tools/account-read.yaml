@@ -1,0 +1,26 @@
+kind: tool
+version: 1
+id: predictleads.account-read
+title: Read the credits left
+about: Shows the credit balance and how many credits were used this month. It costs nothing and proves that a key works.
+docs: https://docs.predictleads.com/v3/api_endpoints/api_access/get_api_access_information
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [credits]
+  properties:
+    credits: { type: number, description: Credits left }
+    used: { type: number, description: Credits used this month }
+    plan: { type: string }
+request: { method: GET, path: /api/v3/api_access }
+answer:
+  form: json
+  job:
+    credits: "data[0].attributes.subscription.credit_balance"
+    used: "data[0].attributes.subscription.monthly_credits_used"
+    plan: "data[0].attributes.subscription.plan"
+price: { per: free, source: https://docs.predictleads.com/v3/api_endpoints, checked: 2026-12-21 }
+example: examples/predictleads/account-read.json
+checked: 2026-12-21

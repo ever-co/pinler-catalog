@@ -1,0 +1,52 @@
+{
+  "input": {
+    "url": "https://www.facebook.com/reel/1200000000000001"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/facebook/post/comments?url=https%3A%2F%2Fwww.facebook.com%2Freel%2F1200000000000001"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24963,
+    "credits_charged": 1,
+    "comments": [
+      {
+        "id": "Y29tbWVudDpleGFtcGxlMQ==",
+        "text": "Does it come in white?",
+        "created_at": "2026-12-15T13:00:00.000Z",
+        "reply_count": 1,
+        "author": {
+          "id": "pfbid0example1",
+          "name": "Jane Roe"
+        }
+      },
+      {
+        "id": "Y29tbWVudDpleGFtcGxlMg==",
+        "text": "Mine arrived last week, very solid.",
+        "created_at": "2026-12-15T14:10:00.000Z",
+        "reply_count": 0,
+        "author": {
+          "id": "pfbid0example2",
+          "name": "John Doe"
+        }
+      }
+    ],
+    "cursor": "example-cursor-2",
+    "has_next_page": true
+  },
+  "job": [
+    {
+      "text": "Does it come in white?",
+      "postedAt": "2026-12-15T13:00:00Z",
+      "replies": 1,
+      "id": "Y29tbWVudDpleGFtcGxlMQ=="
+    },
+    {
+      "text": "Mine arrived last week, very solid.",
+      "postedAt": "2026-12-15T14:10:00Z",
+      "replies": 0,
+      "id": "Y29tbWVudDpleGFtcGxlMg=="
+    }
+  ]
+}

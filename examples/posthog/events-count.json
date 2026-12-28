@@ -1,0 +1,64 @@
+{
+  "input": {
+    "project": "12345",
+    "event": "$pageview",
+    "since": "2026-12-01",
+    "until": "2026-12-07",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://us.posthog.com/api/projects/12345/query/",
+    "body": {
+      "query": {
+        "kind": "HogQLQuery",
+        "query": "SELECT event, toDate(timestamp) AS day, count() AS total FROM events WHERE event = {event} AND toDate(timestamp) >= toDate({since}) AND toDate(timestamp) <= toDate({until}) GROUP BY event, day ORDER BY day, event",
+        "values": {
+          "event": "$pageview",
+          "since": "2026-12-01",
+          "until": "2026-12-07"
+        },
+        "limit": 2
+      },
+      "name": "Pinler event count"
+    }
+  },
+  "answer": {
+    "columns": [
+      "event",
+      "day",
+      "total"
+    ],
+    "types": [
+      "String",
+      "Date",
+      "UInt64"
+    ],
+    "results": [
+      [
+        "$pageview",
+        "2026-12-01",
+        1204
+      ],
+      [
+        "$pageview",
+        "2026-12-02",
+        1311
+      ]
+    ],
+    "hasMore": false,
+    "is_cached": false
+  },
+  "job": [
+    {
+      "name": "$pageview",
+      "date": "2026-12-01",
+      "count": 1204
+    },
+    {
+      "name": "$pageview",
+      "date": "2026-12-02",
+      "count": 1311
+    }
+  ]
+}

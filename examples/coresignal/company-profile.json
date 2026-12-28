@@ -1,0 +1,51 @@
+{
+  "input": {
+    "domain": "example.com"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.coresignal.com/cdapi/v2/company_multi_source/enrich?website=example.com&bundle=core_company_data"
+  },
+  "answer": {
+    "company_id": 123456,
+    "company_name": "Example Corp",
+    "website": "https://www.example.com",
+    "website_domain": "example.com",
+    "company_logo_url": "https://media.example.com/logo.png",
+    "professional_network_url": "https://www.linkedin.com/company/example",
+    "industry": "Software Development",
+    "description": "Accounting software for small shops.",
+    "type": "Privately Held",
+    "founded_year": "2014",
+    "size_range": "51-200 employees",
+    "employees_count": 120,
+    "hq_country": "Portugal",
+    "hq_city": "Lisbon",
+    "hq_state": "Lisbon",
+    "company_phone_numbers": [
+      "+1 202 555 0177"
+    ],
+    "company_emails": [
+      "hello@example.com"
+    ]
+  },
+  "job": {
+    "name": "Example Corp",
+    "domain": "example.com",
+    "website": "https://www.example.com",
+    "description": "Accounting software for small shops.",
+    "industry": "Software Development",
+    "employees": 120,
+    "employeesRange": "51-200 employees",
+    "founded": 2014,
+    "kind": "Privately Held",
+    "city": "Lisbon",
+    "region": "Lisbon",
+    "country": "Portugal",
+    "phone": "+1 202 555 0177",
+    "email": "hello@example.com",
+    "linkedin": "https://www.linkedin.com/company/example",
+    "logo": "https://media.example.com/logo.png",
+    "id": "123456"
+  }
+}

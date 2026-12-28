@@ -1,0 +1,51 @@
+kind: tool
+version: 1
+id: moz.top-pages
+does: link.pages
+title: List the most linked pages of a site
+about: >-
+  Lists the pages of a domain that the most other domains link to, with the linking pages and domains, the title, the
+  Page Authority and the last status code.
+docs: https://moz.com/api/docs/methods/DataSiteTopPageListAction
+effect: read
+input:
+  type: object
+  required: [ domain ]
+  properties:
+    domain: { type: string, format: hostname, examples: [ example.com ] }
+    limit: { type: integer, minimum: 1, maximum: 50, default: 50 }
+request:
+  method: POST
+  path: /jsonrpc
+  body:
+    jsonrpc: "2.0"
+    id: 00000000-0000-4000-8000-000000000000
+    method: data.site.top-page.list
+    params:
+      data:
+        site_query: { query: "${input.domain}", scope: domain }
+        options: { sort: root_domains_to_page }
+        offset: { limit: "${input.limit}" }
+answer:
+  form: json
+  rows: result.top_pages
+  job:
+    url: page
+    title: title
+    links: external_pages_to_page
+    linkingSites: root_domains_to_page
+    strength: page_authority
+    status: http_code
+next: { cursor: result.offset.token, into: body.params.data.offset.token }
+price:
+  per: row
+  amount: 1
+  unit: row
+  usd: 0.0067
+  most: input.limit
+  plan: "3,000 rows a month for 20 USD"
+  source: https://moz.com/products/api/pricing
+  checked: 2026-12-21
+  note: One row for each page given.
+example: examples/moz/top-pages.json
+checked: 2026-12-21

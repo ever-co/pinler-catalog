@@ -1,0 +1,43 @@
+{
+  "input": {
+    "url": "https://www.pinterest.com/pin/800000000000000101/"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/pinterest/pin?url=https%3A%2F%2Fwww.pinterest.com%2Fpin%2F800000000000000101%2F"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24936,
+    "credits_charged": 1,
+    "entityId": "800000000000000101",
+    "seoAltText": "a small oak desk in a bright room",
+    "pinner": {
+      "entityId": "800000000000000001",
+      "username": "examplecorp",
+      "fullName": "Example Corp",
+      "followerCount": 4100
+    },
+    "imageSpec_orig": {
+      "url": "https://i.pinimg.com/originals/00/00/01/example1.jpg"
+    },
+    "description": "A small oak desk that goes up in two seconds.",
+    "shareCount": 4,
+    "createdAt": "Mon, 15 Dec 2026 10:00:00 +0000",
+    "repinCount": 88,
+    "totalReactionCount": 31
+  },
+  "job": {
+    "url": "https://www.pinterest.com/pin/800000000000000101/",
+    "text": "A small oak desk that goes up in two seconds.",
+    "author": "examplecorp",
+    "postedAt": "2026-12-15T10:00:00Z",
+    "likes": 31,
+    "shares": 4,
+    "media": [
+      "https://i.pinimg.com/originals/00/00/01/example1.jpg"
+    ],
+    "kind": "pin",
+    "id": "800000000000000101"
+  }
+}

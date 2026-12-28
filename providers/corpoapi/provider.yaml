@@ -1,0 +1,29 @@
+kind: provider
+version: 1
+id: corpoapi
+title: Corpo API
+about: Reads official company registers in many countries through one interface. It finds companies by name or number for free and gives register entries, directors, owners, filed papers and EU VAT checks for a small price per call.
+home: https://corpoapi.com
+docs: https://docs.corpoapi.com
+openapi: https://docs.corpoapi.com/openapi.json
+areas: [companies]
+origin: https://api.corpoapi.com
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Starts with ck_live_, made in the dashboard. A ck_test_ key is never charged." }
+  send: { header: X-API-Key, as: "${key}" }
+# Failed answers are problem documents with code, title and detail.
+errors:
+  - { status: 401, is: keyRefused, say: "detail || title" }
+  - { status: 402, is: outOfCredit, say: "detail || title" }
+  - { status: [400, 413, 422], is: inputRefused, say: "detail || title" }
+  - { status: [503, 504], is: busy, say: "detail || title" }
+pace: { perSecond: 50, perMinute: 2000, atOnce: 3, note: "For paying accounts. During the free start it is 5 a second and 100 a minute." }
+terms:
+  resale: unclear
+  source: https://corpoapi.com/terms
+  checked: 2026-12-20
+  note: "Copying, reselling or sublicensing the service is not allowed unless expressly permitted, and its output may not be used to build a competing product. The terms do not say whether results may be shown to our own users, so ask before offering it. Data may be processed only lawfully, privacy law included."
+probe: { tool: corpoapi.usage-read }
+checked: 2026-12-20

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:heilcheng/awesome-agent-skills",
+  "kind": "curated-list",
+  "name": "Awesome Agent Skills (heilcheng)",
+  "url": "https://github.com/heilcheng/awesome-agent-skills",
+  "topics": [
+    "agent skills",
+    "ai agents",
+    "skills"
+  ],
+  "accepts": [
+    "plugin"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "heilcheng/awesome-agent-skills",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "append"
+  },
+  "entry": {
+    "template": "[{{fullName}}]({{repositoryUrl}}) - {{summary}}",
+    "summaryMaxLength": 99
+  },
+  "pullRequest": {
+    "title": "Add {{fullName}} to {{category}}"
+  },
+  "eligibility": [
+    {
+      "fact": "repository.stars",
+      "min": 20,
+      "reason": "The list accepts projects with at least 20 GitHub stars."
+    },
+    {
+      "fact": "repository.ageDays",
+      "min": 14,
+      "reason": "The list accepts repositories that are at least 14 days old."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "disclose",
+    "rulesUrl": "https://github.com/heilcheng/awesome-agent-skills/blob/main/AGENTS.md",
+    "checklist": [
+      "The repository needs a SKILL.md.",
+      "Keep the description under 100 characters, with no marketing words.",
+      "Fill in the pull request template honestly, including the box that names the AI agent and whether you wrote the skill.",
+      "Landing pages, marketplaces, npm packages, hosted endpoints and sign-up pages are not accepted.",
+      "Merges come in batches, so expect a wait."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 8,
+    "openPullRequests": 340,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

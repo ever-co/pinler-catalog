@@ -1,0 +1,44 @@
+kind: tool
+version: 1
+id: instagram.account-read
+title: Read the own Instagram account
+about: >-
+  Gives the number, user name and name of the signed-in professional account with its followers, the accounts it follows
+  and its number of posts. The number is what the posts tool asks for.
+docs: https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/get-started
+effect: read
+needs: [instagram_business_basic]
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [ id ]
+  properties:
+    id: { type: string, description: Number of the account }
+    handle: { type: string }
+    name: { type: string }
+    followers: { type: integer }
+    following: { type: integer }
+    posts: { type: integer }
+request:
+  method: GET
+  path: /me
+  query:
+    fields: user_id,username,name,followers_count,follows_count,media_count
+# The guide shows the fields inside a data list; both shapes are read.
+answer:
+  form: json
+  job:
+    id: "data[0].user_id || user_id"
+    handle: "data[0].username || username"
+    name: "data[0].name || name"
+    followers: "data[0].followers_count || followers_count"
+    following: "data[0].follows_count || follows_count"
+    posts: "data[0].media_count || media_count"
+price:
+  per: free
+  source: https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/get-started
+  checked: 2026-12-21
+  note: Meta charges nothing for the Instagram API. Too many calls in a short time are refused for a while.
+example: examples/instagram/account-read.json
+checked: 2026-12-21

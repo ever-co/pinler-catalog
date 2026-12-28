@@ -1,0 +1,31 @@
+kind: tool
+version: 1
+id: companies-house.filings-list
+does: company.filings
+title: List the papers a UK company filed
+about: Lists the accounts, returns and other papers one UK company handed to Companies House, newest first, with the kind and the day of each.
+docs: https://developer-specs.company-information.service.gov.uk/companies-house-public-data-api/reference/filing-history/list
+effect: read
+input:
+  type: object
+  required: [number]
+  properties:
+    number: { type: string, description: "The company number, eight characters", examples: ["01234567"] }
+    country: { type: string, enum: [GB], default: GB }
+    limit: { type: integer, minimum: 1, maximum: 100, default: 25 }
+request:
+  method: GET
+  path: /company/${input.number}/filing-history
+  query: { items_per_page: "${input.limit}" }
+answer:
+  form: json
+  rows: items
+  total: total_count
+  emptyStatus: [404]
+  job:
+    title: description
+    kind: category
+    filedAt: { $from: date, $as: day }
+price: { per: free, source: https://developer.company-information.service.gov.uk/developer-guidelines, checked: 2026-12-20 }
+example: examples/companies-house/filings-list.json
+checked: 2026-12-20

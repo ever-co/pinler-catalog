@@ -1,0 +1,99 @@
+{
+  "input": {
+    "search": "example.com",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.hubapi.com/crm/objects/2026-09/contacts/search",
+    "body": {
+      "query": "example.com",
+      "sorts": [
+        {
+          "propertyName": "createdate",
+          "direction": "DESCENDING"
+        }
+      ],
+      "properties": [
+        "email",
+        "firstname",
+        "lastname",
+        "company",
+        "jobtitle",
+        "phone",
+        "createdate",
+        "lifecyclestage"
+      ],
+      "limit": 2
+    }
+  },
+  "answer": {
+    "total": 14,
+    "results": [
+      {
+        "id": "100451",
+        "properties": {
+          "company": "Example Corp",
+          "createdate": "2026-12-18T10:15:04.281Z",
+          "email": "jane.roe@example.com",
+          "firstname": "Jane",
+          "hs_object_id": "100451",
+          "jobtitle": "Head of Marketing",
+          "lastmodifieddate": "2026-12-19T08:00:00.000Z",
+          "lastname": "Roe",
+          "lifecyclestage": "lead",
+          "phone": "+1 202 555 0147"
+        },
+        "createdAt": "2026-12-18T10:15:04.281Z",
+        "updatedAt": "2026-12-19T08:00:00.000Z",
+        "archived": false
+      },
+      {
+        "id": "100452",
+        "properties": {
+          "company": "Example Corp",
+          "createdate": "2026-12-15T16:21:08.270Z",
+          "email": "john.doe@example.com",
+          "firstname": "John",
+          "hs_object_id": "100452",
+          "lastmodifieddate": "2026-12-15T16:21:08.270Z",
+          "lastname": "Doe",
+          "lifecyclestage": "subscriber"
+        },
+        "createdAt": "2026-12-15T16:21:08.270Z",
+        "updatedAt": "2026-12-15T16:21:08.270Z",
+        "archived": false
+      }
+    ],
+    "paging": {
+      "next": {
+        "after": "2"
+      }
+    }
+  },
+  "job": [
+    {
+      "id": "100451",
+      "email": "jane.roe@example.com",
+      "fullName": "Jane Roe",
+      "firstName": "Jane",
+      "lastName": "Roe",
+      "company": "Example Corp",
+      "title": "Head of Marketing",
+      "phone": "+1 202 555 0147",
+      "createdAt": "2026-12-18T10:15:04Z",
+      "stage": "lead"
+    },
+    {
+      "id": "100452",
+      "email": "john.doe@example.com",
+      "fullName": "John Doe",
+      "firstName": "John",
+      "lastName": "Doe",
+      "company": "Example Corp",
+      "createdAt": "2026-12-15T16:21:08Z",
+      "stage": "subscriber"
+    }
+  ],
+  "total": 14
+}

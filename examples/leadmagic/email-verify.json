@@ -1,0 +1,29 @@
+{
+  "input": {
+    "email": "jane.roe@example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.leadmagic.io/v1/people/email-validation",
+    "body": {
+      "email": "jane.roe@example.com"
+    }
+  },
+  "answer": {
+    "email": "jane.roe@example.com",
+    "email_status": "valid",
+    "credits_consumed": 0.25,
+    "message": "Email is valid",
+    "mx_record": "mx1.example.net",
+    "mx_provider": "google",
+    "company_name": "Example Corp",
+    "is_role_based": false
+  },
+  "job": {
+    "status": "valid",
+    "email": "jane.roe@example.com",
+    "reason": "Email is valid",
+    "role": false,
+    "mailServer": "mx1.example.net"
+  }
+}

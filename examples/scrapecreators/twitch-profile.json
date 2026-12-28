@@ -1,0 +1,31 @@
+{
+  "input": {
+    "handle": "examplecorp"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/twitch/profile?handle=examplecorp"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24934,
+    "credits_charged": 1,
+    "id": "200000001",
+    "isLive": false,
+    "handle": "examplecorp",
+    "displayName": "Example Corp",
+    "profileImageURL": "https://static-cdn.jtvnw.net/jtv_user_pictures/example-profile_image-300x300.png",
+    "description": "We build desks live on Fridays.",
+    "followers": 3800,
+    "isPartner": false
+  },
+  "job": {
+    "handle": "examplecorp",
+    "name": "Example Corp",
+    "url": "https://www.twitch.tv/examplecorp",
+    "bio": "We build desks live on Fridays.",
+    "followers": 3800,
+    "image": "https://static-cdn.jtvnw.net/jtv_user_pictures/example-profile_image-300x300.png",
+    "id": "200000001"
+  }
+}

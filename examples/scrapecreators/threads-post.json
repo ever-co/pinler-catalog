@@ -1,0 +1,36 @@
+{
+  "input": {
+    "url": "https://www.threads.com/@examplecorp/post/EXAMPLEt101"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/threads/post?url=https%3A%2F%2Fwww.threads.com%2F%40examplecorp%2Fpost%2FEXAMPLEt101"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24943,
+    "credits_charged": 1,
+    "post": {
+      "id": "3700000000000000101_60000000001",
+      "pk": "3700000000000000101",
+      "code": "EXAMPLEt101",
+      "caption": {
+        "text": "Our new standing desk is out."
+      },
+      "like_count": 64,
+      "taken_at": 1765800000,
+      "user": {
+        "username": "examplecorp"
+      }
+    },
+    "threadItems": []
+  },
+  "job": {
+    "url": "https://www.threads.com/@examplecorp/post/EXAMPLEt101",
+    "text": "Our new standing desk is out.",
+    "author": "examplecorp",
+    "postedAt": "2025-12-15T12:00:00Z",
+    "likes": 64,
+    "id": "3700000000000000101_60000000001"
+  }
+}

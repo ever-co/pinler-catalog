@@ -1,0 +1,93 @@
+{
+  "input": {
+    "domain": "example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.descovo.com/v1/companies/match",
+    "body": {
+      "companyDomain": {
+        "value": "example.com"
+      },
+      "numCompanies": 1
+    }
+  },
+  "answer": {
+    "data": {
+      "data": [
+        {
+          "preferred_name": "Example Corp",
+          "domains": [
+            "example.com"
+          ],
+          "websites": [
+            "https://www.example.com"
+          ],
+          "short_description": "Accounting software for small shops.",
+          "li_industries": [
+            {
+              "id": "4",
+              "name": "Software Development",
+              "primary": true
+            }
+          ],
+          "employee_count_midpoint": 120,
+          "employee_count_consensus": {
+            "gte": 51,
+            "lte": 200
+          },
+          "revenue_estimate": {
+            "value_usd": {
+              "gte": 10000000,
+              "lte": 50000000
+            },
+            "fiscal_year": 2025
+          },
+          "founded_on_consensus": "2014",
+          "li_company_type": "Privately Held",
+          "headquarters": {
+            "city": "Lisbon",
+            "state_name": "Lisbon",
+            "country_code": "PT"
+          },
+          "linkedin_url": "https://www.linkedin.com/company/example",
+          "logo_url": "https://media.example.com/logo.png",
+          "technologies_used": [
+            {
+              "name": "Stripe"
+            },
+            {
+              "name": "HubSpot"
+            }
+          ],
+          "li_org_id": "1001"
+        }
+      ]
+    },
+    "credits": {
+      "charged": 2,
+      "available": 498
+    }
+  },
+  "job": {
+    "name": "Example Corp",
+    "domain": "example.com",
+    "website": "https://www.example.com",
+    "description": "Accounting software for small shops.",
+    "industry": "Software Development",
+    "employees": 120,
+    "employeesRange": "51-200",
+    "revenueRange": "10000000-50000000",
+    "kind": "Privately Held",
+    "city": "Lisbon",
+    "region": "Lisbon",
+    "country": "PT",
+    "linkedin": "https://www.linkedin.com/company/example",
+    "logo": "https://media.example.com/logo.png",
+    "technologies": [
+      "Stripe",
+      "HubSpot"
+    ],
+    "id": "1001"
+  }
+}

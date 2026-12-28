@@ -1,0 +1,59 @@
+{
+  "input": {
+    "handle": "examplecorp"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/linkedin/company?url=https%3A%2F%2Fwww.linkedin.com%2Fcompany%2Fexamplecorp%2F"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24972,
+    "credits_charged": 1,
+    "id": "90000001",
+    "name": "Example Corp",
+    "description": "Example Corp makes desks and chairs for small offices.",
+    "location": {
+      "city": "Springfield",
+      "state": "IL",
+      "country": "US"
+    },
+    "employeeCount": 48,
+    "website": "https://example.com",
+    "logo": "https://media.licdn.com/dms/image/v2/example-logo",
+    "slogan": "Better desks for small teams",
+    "industry": "Furniture and Home Furnishings Manufacturing",
+    "size": "11-50 employees",
+    "founded": 2015,
+    "headquarters": "Springfield, IL",
+    "type": "Privately Held",
+    "specialties": [
+      "standing desks",
+      "office chairs"
+    ],
+    "posts": [
+      {
+        "url": "https://www.linkedin.com/posts/examplecorp_example-activity-1",
+        "datePublished": "2026-12-15T10:00:00.000Z",
+        "text": "Our new standing desk is out."
+      }
+    ]
+  },
+  "job": {
+    "name": "Example Corp",
+    "about": "Example Corp makes desks and chairs for small offices.",
+    "industry": "Furniture and Home Furnishings Manufacturing",
+    "employeesRange": "11-50 employees",
+    "employees": 48,
+    "website": "https://example.com",
+    "city": "Springfield",
+    "country": "US",
+    "founded": 2015,
+    "specialities": [
+      "standing desks",
+      "office chairs"
+    ],
+    "logo": "https://media.licdn.com/dms/image/v2/example-logo",
+    "id": "90000001"
+  }
+}

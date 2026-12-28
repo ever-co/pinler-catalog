@@ -1,0 +1,37 @@
+{
+  "input": {
+    "firstName": "Jane",
+    "lastName": "Roe",
+    "domain": "example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.sixtyfour.ai/find-email",
+    "body": {
+      "lead": {
+        "name": "Jane Roe",
+        "company": "example.com"
+      },
+      "mode": "PROFESSIONAL",
+      "verify_emails": true
+    }
+  },
+  "answer": {
+    "name": "Jane Roe",
+    "company": "example.com",
+    "cost_cents": 5,
+    "cost_credits": 0.5,
+    "email": [
+      [
+        "jane.roe@example.com",
+        "OK",
+        "COMPANY"
+      ]
+    ],
+    "other_emails": []
+  },
+  "job": {
+    "email": "jane.roe@example.com",
+    "status": "valid"
+  }
+}

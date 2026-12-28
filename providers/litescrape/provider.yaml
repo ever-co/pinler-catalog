@@ -1,0 +1,28 @@
+kind: provider
+version: 1
+id: litescrape
+title: Litescrape
+about: >-
+  A paid service that reads public result pages of search engines, maps, review sites and shops and gives them back as
+  structured data, at one flat price for every call that works.
+home: https://litescrape.com/
+docs: https://litescrape.com/docs/reference
+openapi: https://api.litescrape.com/api/openapi.json
+areas: [search, reviews]
+origin: https://api.litescrape.com
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "The key shown in the Litescrape account" }
+  send: { header: Authorization, as: "Bearer ${key}" }
+# Wrong input is a 400, a failed fetch a 503, and neither is billed; the usual status meanings cover them.
+terms:
+  resale: allowed
+  source: https://litescrape.com/terms
+  checked: 2026-12-20
+  note: >-
+    The study found that the terms allow resale and white label use outright. The terms page only shows its text in a
+    browser, so it could not be read again on 2026-12-20; read it once more before Pinler's own account serves
+    customers with it.
+probe: { tool: litescrape.google-search, input: { query: example, limit: 1 } }
+checked: 2026-12-20

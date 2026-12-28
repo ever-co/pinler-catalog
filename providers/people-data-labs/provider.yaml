@@ -1,0 +1,28 @@
+kind: provider
+version: 1
+id: people-data-labs
+title: People Data Labs
+about: A very large data set of companies and of people's work histories, matched from a domain, a name and company or a profile address.
+home: https://www.peopledatalabs.com
+docs: https://docs.peopledatalabs.com/docs
+areas: [companies, people]
+origin: https://api.peopledatalabs.com
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Shown on the API Keys page of the People Data Labs dashboard" }
+  send: { header: X-Api-Key, as: "${key}" }
+# Failed calls answer { status, error: { type, message } }; 404 means nothing matched.
+errors:
+  - { status: 401, is: keyRefused, say: error.message }
+  - { status: 402, is: outOfCredit, say: error.message }
+  - { status: 429, is: tooManyRequests, say: error.message }
+  - { status: [400, 405], is: inputRefused, say: error.message }
+  - { status: [500, 502, 503], is: failed, say: error.message }
+pace: { perMinute: 1000, note: "Paying accounts get 1,000 calls a minute; free accounts get 100 a minute for people and 10 a minute for companies." }
+terms:
+  resale: unclear
+  source: https://privacy.peopledatalabs.com/policies?name=services-subscription-agreement
+  checked: 2026-12-21
+  note: "The data is licensed for the customer's internal business use and may be shown to the customer's own clients only within set limits; reselling or passing on access is not allowed, so it runs on the customer's own key and anything wider needs a contract."
+checked: 2026-12-21

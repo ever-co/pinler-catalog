@@ -1,0 +1,55 @@
+{
+  "input": {
+    "url": "https://example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.perplexity.ai/v1/context",
+    "body": {
+      "urls": [
+        "https://example.com"
+      ],
+      "formats": [
+        "markdown"
+      ]
+    }
+  },
+  "answer": {
+    "request_id": "a80366af-c5e2-4b63-9b67-000000000001",
+    "results": [
+      {
+        "markdown": "# Plans and prices\n\nStarter costs 9 USD a month for one person. Team costs 29 USD a month for up to ten people.",
+        "metadata": {
+          "content_type": "text/html; charset=utf-8",
+          "fetched_at": "2026-12-19T16:36:31Z",
+          "language": "en",
+          "origin": "cached",
+          "source_url": "https://example.com/",
+          "title": "Example Corp - Plans and prices",
+          "description": "Plans for small sales teams.",
+          "published_date": "2026-10-01"
+        },
+        "status": {
+          "status_code": 200,
+          "type": "ok"
+        },
+        "url": "https://example.com"
+      }
+    ],
+    "usage": {
+      "cost": {
+        "currency": "USD",
+        "total_cost": 0.001
+      },
+      "fetched_urls": 1
+    }
+  },
+  "job": {
+    "text": "# Plans and prices\n\nStarter costs 9 USD a month for one person. Team costs 29 USD a month for up to ten people.",
+    "url": "https://example.com/",
+    "title": "Example Corp - Plans and prices",
+    "description": "Plans for small sales teams.",
+    "language": "en",
+    "publishedAt": "2026-10-01T00:00:00Z"
+  }
+}

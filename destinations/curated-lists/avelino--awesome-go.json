@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:avelino/awesome-go",
+  "kind": "curated-list",
+  "name": "Awesome Go",
+  "url": "https://github.com/avelino/awesome-go",
+  "topics": [
+    "go",
+    "golang",
+    "libraries"
+  ],
+  "accepts": [
+    "library",
+    "cli",
+    "developer-tool"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "avelino/awesome-go",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "alphabetical"
+  },
+  "entry": {
+    "template": "[{{name}}]({{repositoryUrl}}) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}}",
+    "body": "Adds {{name}}: {{summary}}\n\nForge link: {{repositoryUrl}}"
+  },
+  "eligibility": [
+    {
+      "fact": "repository.ageDays",
+      "min": 153,
+      "reason": "The list accepts repositories that are at least 5 months old."
+    },
+    {
+      "fact": "repository.license",
+      "present": true,
+      "reason": "The list accepts projects with a license."
+    },
+    {
+      "fact": "repository.releaseCount",
+      "min": 1,
+      "reason": "The list accepts projects with at least one release."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/avelino/awesome-go/blob/main/CONTRIBUTING.md",
+    "checklist": [
+      "Add the pkg.go.dev link and a coverage service link to the pull request body.",
+      "Test coverage must be 80% or more, or 90% for data packages.",
+      "The package needs go.mod, a SemVer release and English documentation.",
+      "Change only one package per pull request, in alphabetical order.",
+      "The link text is the exact project name, and the description ends with a period without promotion."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 200,
+    "openPullRequests": 93,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

@@ -1,0 +1,19 @@
+kind: tool
+version: 1
+id: postiz.account-read
+title: Read the connected workspace
+about: Shows the Postiz workspace the key belongs to. It costs nothing and proves that a key works.
+docs: https://docs.postiz.com/public-api/introduction
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [workspace]
+  properties:
+    workspace: { type: string, description: Name of the Postiz workspace }
+request: { method: GET, path: /me }
+answer: { form: json, job: { workspace: organization.name } }
+price: { per: free, source: https://postiz.com/pricing, checked: 2026-12-21 }
+example: examples/postiz/account-read.json
+checked: 2026-12-21

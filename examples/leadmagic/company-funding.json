@@ -1,0 +1,72 @@
+{
+  "input": {
+    "domain": "example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.leadmagic.io/v1/companies/company-funding",
+    "body": {
+      "company_domain": "example.com"
+    }
+  },
+  "answer": {
+    "basicInfo": {
+      "companyName": "Example Corp",
+      "description": "Shift planning software for small shops.",
+      "founded": "2015",
+      "primaryDomain": "example.com"
+    },
+    "financialInfo": {
+      "totalFunding": 7000000,
+      "formattedFunding": "$7M",
+      "lastFundingRound": {
+        "round": "Series A",
+        "date": "2024-03-01",
+        "amount": "5000000",
+        "investors": [
+          "Example Ventures"
+        ]
+      },
+      "fundingHistory": [
+        {
+          "round": "Series A",
+          "date": "2024-03-01",
+          "amount": "5000000",
+          "investors": [
+            "Example Ventures",
+            "Example Capital"
+          ]
+        },
+        {
+          "round": "Seed",
+          "date": "2021-06-15",
+          "amount": "2000000",
+          "investors": [
+            "Example Angels"
+          ]
+        }
+      ]
+    },
+    "credits_consumed": 4,
+    "message": "Company funding found"
+  },
+  "job": [
+    {
+      "round": "Series A",
+      "amount": 5000000,
+      "announcedAt": "2024-03-01",
+      "investors": [
+        "Example Ventures",
+        "Example Capital"
+      ]
+    },
+    {
+      "round": "Seed",
+      "amount": 2000000,
+      "announcedAt": "2021-06-15",
+      "investors": [
+        "Example Angels"
+      ]
+    }
+  ]
+}

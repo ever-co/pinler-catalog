@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:agentsindex-ai",
+  "kind": "directory",
+  "name": "AgentsIndex",
+  "url": "https://agentsindex.ai/join",
+  "topics": [
+    "ai agents",
+    "ai directory"
+  ],
+  "accepts": [
+    "ai-agent",
+    "developer-tool",
+    "library",
+    "saas"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://agentsindex.ai/join",
+    "botCheck": true
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free, or $49 a year.",
+      "Use a work email on the domain of the agent. They send a 6-digit code to it.",
+      "State licence, price and API facts on your own site. They read them there.",
+      "A bot check protects the form, so a person sends it."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    },
+    {
+      "name": "$49 a year",
+      "price": 49,
+      "currency": "USD",
+      "period": "year"
+    }
+  ],
+  "backlink": {
+    "required": "no"
+  },
+  "review": {
+    "days": 30,
+    "source": "https://agentsindex.ai/join",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "platform:smol-launch",
+  "kind": "launch-platform",
+  "name": "Smol Launch",
+  "url": "https://smollaunch.com/submit",
+  "topics": [
+    "product launch",
+    "makers"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "mobile-app",
+    "desktop-app",
+    "ai-agent",
+    "developer-tool",
+    "api"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://smollaunch.com/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "The URL fills in the name, tagline, description and logo. Check them before you submit.",
+      "Every launch is checked before going live."
+    ]
+  },
+  "cost": "freemium",
+  "verifiedAt": "2026-12-07"
+}

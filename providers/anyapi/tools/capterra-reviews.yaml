@@ -1,0 +1,45 @@
+kind: tool
+version: 1
+id: anyapi.capterra-reviews
+does: review.list
+title: Collect the Capterra reviews of a software product
+about: Collects ten to a hundred Capterra reviews of one software product, newest, best or worst first, with stars, title, comments, pros and cons, date and the reply of the vendor.
+docs: https://getanyapi.com/api/capterra/reviews
+effect: read
+input:
+  type: object
+  required: [site, business]
+  properties:
+    site: { type: string, enum: [capterra], default: capterra }
+    business:
+      type: string
+      description: The whole address of the product page on Capterra, with its number
+      examples: [https://www.capterra.com/p/100001/Example-CRM/]
+    sort: { type: string, enum: [newest, best, worst], default: newest }
+    limit: { type: integer, minimum: 10, maximum: 100, default: 25, description: Capterra gives at least ten reviews a call }
+request:
+  method: POST
+  path: /v1/run/capterra.reviews
+  atMost: 1m
+  body:
+    product: "${input.business}"
+    sortBy: { $from: input.sort, $words: { newest: recent, best: highest, worst: lowest } }
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: output.data.items
+  empty: "output.found == `false`"
+  job:
+    rating: rating
+    title: title
+    text: "join('\n\n', [comments, pros, cons][?@])"
+    postedAt: { $from: createdUtc, $as: date }
+    url: "productUrl && id && join('#', [productUrl, id]) || null"
+    reply: ownerResponse
+    id: id
+    source: "'capterra'"
+price:
+  - { per: call, amount: 0.006, unit: USD, usd: 0.006, plan: "Prepaid wallet in US dollars, no subscription", actual: costUsd, source: https://getanyapi.com/api/capterra/reviews, checked: 2026-12-20, note: "6.00 USD for 1,000 calls, plus the price of each review." }
+  - { per: row, amount: 0.00084, unit: USD, usd: 0.00084, most: input.limit, source: https://getanyapi.com/api/capterra/reviews, checked: 2026-12-20, note: "0.84 USD for 1,000 reviews that come back." }
+example: examples/anyapi/capterra-reviews.json
+checked: 2026-12-20

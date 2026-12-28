@@ -1,0 +1,19 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.companyenrich.com/v2/me"
+  },
+  "answer": {
+    "userId": "user-1",
+    "credits": {
+      "used": 120.5,
+      "total": 5000
+    },
+    "capabilities": {}
+  },
+  "job": {
+    "total": 5000,
+    "used": 120.5
+  }
+}

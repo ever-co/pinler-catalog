@@ -1,0 +1,37 @@
+kind: tool
+version: 1
+id: stripe.payments-list
+does: own.outcomes
+title: List the payments of the account
+about: Lists the payments of the customer's own Stripe account, newest first, with amount, currency, state and description. In currencies without cents, such as yen, the amount is left out rather than shown wrong. Names and addresses of payers are not read.
+docs: https://docs.stripe.com/api/charges/list
+effect: read
+input:
+  type: object
+  properties:
+    since: { type: string, format: date, examples: ["2026-12-01"] }
+    until: { type: string, format: date, examples: ["2026-12-21"] }
+    limit: { type: integer, minimum: 1, maximum: 100, default: 100 }
+request:
+  method: GET
+  path: /v1/charges
+  query:
+    limit: "${input.limit}"
+    "created[gte]": { $from: input.since, $as: seconds }
+    "created[lte]": { $from: input.until, $as: seconds }
+answer:
+  form: json
+  rows: data
+  job:
+    id: id
+    kind: "'payment'"
+    title: description
+    amount: { $from: "!contains(`[\"bif\",\"clp\",\"djf\",\"gnf\",\"jpy\",\"kmf\",\"krw\",\"mga\",\"pyg\",\"rwf\",\"ugx\",\"vnd\",\"vuv\",\"xaf\",\"xof\",\"xpf\"]`, currency) && amount || `null`", $times: 0.01 }
+    currency: { $from: currency, $as: upper }
+    createdAt: { $from: created, $as: date }
+    status: "refunded && 'refunded' || status"
+    source: "'stripe'"
+next: { cursor: "has_more && data[-1].id", into: query.starting_after }
+price: { per: free, source: https://docs.stripe.com/api, checked: 2026-12-21, note: "Reading the own account costs nothing." }
+example: examples/stripe/payments-list.json
+checked: 2026-12-21

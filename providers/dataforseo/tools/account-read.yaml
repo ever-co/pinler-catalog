@@ -1,0 +1,18 @@
+kind: tool
+version: 1
+id: dataforseo.account-read
+title: Read the account
+about: Shows the login and the money left on the balance. It costs nothing and proves that the login works.
+docs: https://docs.dataforseo.com/v3/appendix/user_data/
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [ balance ]
+  properties: { balance: { type: number, description: Money left in US dollars }, login: { type: string } }
+request: { method: GET, path: /appendix/user_data }
+answer: { form: json, job: { balance: "tasks[0].result[0].money.balance", login: "tasks[0].result[0].login" } }
+price: { per: free, source: https://docs.dataforseo.com/v3/appendix/user_data/, checked: 2026-12-20 }
+example: examples/dataforseo/account-read.json
+checked: 2026-12-20

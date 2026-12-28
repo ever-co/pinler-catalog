@@ -1,0 +1,65 @@
+{
+  "input": {
+    "target": "example.com",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.moz.com/jsonrpc",
+    "body": {
+      "jsonrpc": "2.0",
+      "id": "00000000-0000-4000-8000-000000000000",
+      "method": "data.site.anchor-text.list",
+      "params": {
+        "data": {
+          "site_query": {
+            "query": "example.com",
+            "scope": "domain"
+          },
+          "offset": {
+            "limit": 2
+          }
+        }
+      }
+    }
+  },
+  "answer": {
+    "id": "00000000-0000-4000-8000-000000000000",
+    "jsonrpc": "2.0",
+    "result": {
+      "site_query": {
+        "query": "example.com",
+        "scope": "domain"
+      },
+      "offset": {
+        "provided_token": null,
+        "token": "AAAAAQAAAAIAAAADYW5jaG9yLXRleHRzLTI",
+        "limit": 2
+      },
+      "anchor_texts": [
+        {
+          "text": "example corp",
+          "external_root_domains": 610,
+          "external_pages": 4120
+        },
+        {
+          "text": "standing desk",
+          "external_root_domains": 72,
+          "external_pages": 380
+        }
+      ]
+    }
+  },
+  "job": [
+    {
+      "text": "example corp",
+      "links": 4120,
+      "linkingSites": 610
+    },
+    {
+      "text": "standing desk",
+      "links": 380,
+      "linkingSites": 72
+    }
+  ]
+}

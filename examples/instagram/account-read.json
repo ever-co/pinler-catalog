@@ -1,0 +1,27 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://graph.instagram.com/v27.0/me?fields=user_id%2Cusername%2Cname%2Cfollowers_count%2Cfollows_count%2Cmedia_count"
+  },
+  "answer": {
+    "data": [
+      {
+        "user_id": "17841400000000001",
+        "username": "examplecorp",
+        "name": "Example Corp",
+        "followers_count": 12840,
+        "follows_count": 310,
+        "media_count": 402
+      }
+    ]
+  },
+  "job": {
+    "id": "17841400000000001",
+    "handle": "examplecorp",
+    "name": "Example Corp",
+    "followers": 12840,
+    "following": 310,
+    "posts": 402
+  }
+}

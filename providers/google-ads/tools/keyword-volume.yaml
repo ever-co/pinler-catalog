@@ -1,0 +1,42 @@
+kind: tool
+version: 1
+id: google-ads.keyword-volume
+does: keyword.volume
+title: Give the monthly searches of keywords from Keyword Planner
+about: >-
+  Gives for each keyword its average monthly searches on Google Search over the last twelve months, the month by month
+  figures and how many advertisers bid on it. Close variants are counted together. The figures cover all places; a
+  language can be chosen.
+docs: https://developers.google.com/google-ads/api/docs/keyword-planning/generate-historical-metrics
+effect: read
+needs: [https://www.googleapis.com/auth/adwords]
+input:
+  type: object
+  required: [ queries ]
+  properties:
+    queries: { type: array, minItems: 1, maxItems: 10000, items: { type: string }, examples: [ [ standing desk, desk lamp ] ] }
+    language: { type: string, description: Two-letter language code, examples: [ en ] }
+request:
+  method: POST
+  path: /v26/customers/${access.customerId}:generateKeywordHistoricalMetrics
+  body:
+    keywords: "${input.queries}"
+    language: { $from: input.language, $words: languages }
+    keywordPlanNetwork: GOOGLE_SEARCH
+answer:
+  form: json
+  rows: results
+  job:
+    query: text
+    volume: { $from: keywordMetrics.avgMonthlySearches, $as: integer }
+    competition: { $from: keywordMetrics.competitionIndex, $times: 0.01 }
+    trend:
+      $from: >-
+        keywordMetrics.monthlySearchVolumes[].{month: join('-', [year, (month == 'JANUARY' && '01') || (month == 'FEBRUARY' && '02') || (month == 'MARCH' && '03') || (month == 'APRIL' && '04') || (month == 'MAY' && '05') || (month == 'JUNE' && '06') || (month == 'JULY' && '07') || (month == 'AUGUST' && '08') || (month == 'SEPTEMBER' && '09') || (month == 'OCTOBER' && '10') || (month == 'NOVEMBER' && '11') || '12']), volume: to_number(monthlySearches)}
+price:
+  per: free
+  source: https://developers.google.com/google-ads/api/docs/api-policy/access-levels
+  checked: 2026-12-21
+  note: No charge. One call a second for each account, and each call counts against the daily operations of the app's access level.
+example: examples/google-ads/keyword-volume.json
+checked: 2026-12-21

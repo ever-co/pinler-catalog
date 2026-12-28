@@ -1,0 +1,107 @@
+{
+  "input": {
+    "query": "standing desk",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.dataforseo.com/v3/serp/google/images/live/advanced",
+    "body": [
+      {
+        "keyword": "standing desk",
+        "location_code": 2840,
+        "language_code": "en",
+        "depth": 2
+      }
+    ]
+  },
+  "answer": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0.002,
+    "tasks": [
+      {
+        "id": "12201204-1535-0139-0000-3c4d5e6f7081",
+        "status_code": 20000,
+        "status_message": "Ok.",
+        "time": "3.0 sec.",
+        "cost": 0.002,
+        "result_count": 1,
+        "path": [
+          "v3",
+          "serp",
+          "google",
+          "images",
+          "live",
+          "advanced"
+        ],
+        "data": {
+          "api": "serp",
+          "function": "live",
+          "se": "google",
+          "se_type": "images",
+          "keyword": "standing desk",
+          "location_code": 2840,
+          "language_code": "en",
+          "depth": 2
+        },
+        "result": [
+          {
+            "keyword": "standing desk",
+            "type": "images",
+            "se_domain": "google.com",
+            "location_code": 2840,
+            "language_code": "en",
+            "datetime": "2026-12-20 09:18:00 +00:00",
+            "item_types": [
+              "images_search"
+            ],
+            "items_count": 2,
+            "items": [
+              {
+                "type": "images_search",
+                "rank_group": 1,
+                "rank_absolute": 1,
+                "title": "Oak standing desk",
+                "subtitle": "example.com",
+                "alt": "A standing desk in oak",
+                "url": "https://www.example.com/desks/oak",
+                "source_url": "https://www.example.com/img/oak-desk.jpg",
+                "encoded_url": "https://images.example.net/cache/1"
+              },
+              {
+                "type": "images_search",
+                "rank_group": 2,
+                "rank_absolute": 2,
+                "title": "Desk frame",
+                "subtitle": "example.org",
+                "alt": "Steel desk frame",
+                "url": "https://example.org/frames",
+                "source_url": "https://example.org/img/frame.png",
+                "encoded_url": "https://images.example.net/cache/2"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "job": [
+    {
+      "image": "https://www.example.com/img/oak-desk.jpg",
+      "title": "Oak standing desk",
+      "page": "https://www.example.com/desks/oak",
+      "source": "example.com"
+    },
+    {
+      "image": "https://example.org/img/frame.png",
+      "title": "Desk frame",
+      "page": "https://example.org/frames",
+      "source": "example.org"
+    }
+  ]
+}

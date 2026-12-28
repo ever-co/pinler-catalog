@@ -1,0 +1,101 @@
+{
+  "input": {
+    "query": "solar cells",
+    "yearFrom": 2020,
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.openalex.org/works?search=solar+cells&per_page=2&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cauthorships%2Cprimary_location%2Copen_access&filter=from_publication_date%3A2020-01-01"
+  },
+  "answer": {
+    "meta": {
+      "count": 1348243,
+      "page": 1,
+      "per_page": 2,
+      "cost_usd": 0.001
+    },
+    "results": [
+      {
+        "id": "https://openalex.org/W1000000001",
+        "doi": "https://doi.org/10.5555/example.1",
+        "title": "Stable perovskite solar cells",
+        "publication_year": 2021,
+        "cited_by_count": 412,
+        "authorships": [
+          {
+            "author_position": "first",
+            "author": {
+              "id": "https://openalex.org/A1",
+              "display_name": "Jane Roe"
+            }
+          },
+          {
+            "author_position": "last",
+            "author": {
+              "id": "https://openalex.org/A2",
+              "display_name": "John Doe"
+            }
+          }
+        ],
+        "primary_location": {
+          "source": {
+            "id": "https://openalex.org/S1",
+            "display_name": "Journal of Example Energy"
+          }
+        },
+        "open_access": {
+          "is_oa": true,
+          "oa_url": "https://repository.example.org/paper1.pdf"
+        }
+      },
+      {
+        "id": "https://openalex.org/W1000000002",
+        "doi": null,
+        "title": "Solar cells on roofs of small towns",
+        "publication_year": 2022,
+        "cited_by_count": 7,
+        "authorships": [
+          {
+            "author_position": "first",
+            "author": {
+              "id": "https://openalex.org/A3",
+              "display_name": "Ann Example"
+            }
+          }
+        ],
+        "primary_location": {
+          "source": null
+        },
+        "open_access": {
+          "is_oa": false,
+          "oa_url": null
+        }
+      }
+    ]
+  },
+  "job": [
+    {
+      "title": "Stable perovskite solar cells",
+      "url": "https://doi.org/10.5555/example.1",
+      "authors": [
+        "Jane Roe",
+        "John Doe"
+      ],
+      "year": 2021,
+      "source": "Journal of Example Energy",
+      "citations": 412,
+      "freeCopy": "https://repository.example.org/paper1.pdf"
+    },
+    {
+      "title": "Solar cells on roofs of small towns",
+      "url": "https://openalex.org/W1000000002",
+      "authors": [
+        "Ann Example"
+      ],
+      "year": 2022,
+      "citations": 7
+    }
+  ],
+  "total": 1348243
+}

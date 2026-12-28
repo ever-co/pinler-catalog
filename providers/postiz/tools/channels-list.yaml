@@ -1,0 +1,31 @@
+kind: tool
+version: 1
+id: postiz.channels-list
+title: List the connected channels
+about: Lists the social accounts and pages connected in Postiz, with the id a post needs, the network and whether the channel needs to be connected again.
+docs: https://docs.postiz.com/public-api/introduction
+effect: read
+input: { type: object, properties: {} }
+gives: list
+output:
+  type: object
+  required: [id, network]
+  properties:
+    id: { type: string, description: The channel id a post needs }
+    name: { type: string }
+    network: { type: string, description: "The network as Postiz names it, such as x, linkedin-page or bluesky" }
+    profile: { type: string, description: The name of the account at the network }
+    off: { type: boolean, description: True when the channel is switched off or should be connected again }
+request: { method: GET, path: /integrations }
+answer:
+  form: json
+  rows: "@"
+  job:
+    id: id
+    name: name
+    network: identifier
+    profile: profile
+    off: "disabled || reconnectSuggested"
+price: { per: free, source: https://postiz.com/pricing, checked: 2026-12-21 }
+example: examples/postiz/channels-list.json
+checked: 2026-12-21

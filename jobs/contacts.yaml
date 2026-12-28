@@ -1,0 +1,313 @@
+kind: jobs
+version: 1
+area: contacts
+title: Email and phone
+about: "Work addresses and numbers: finding them, and checking them before use."
+jobs:
+  - id: email.find
+    title: Find a work email
+    about: Finds the work email of one named person at a company.
+    words: [ email finder, contact address, work email ]
+    asks: [ "What is Jane Roe's work email at example.com?" ]
+    effect: read
+    personal: true
+    gives: one
+    input:
+      type: object
+      anyOf:
+        - { required: [ fullName, domain ] }
+        - { required: [ firstName, lastName, domain ] }
+        - { required: [ fullName, company ] }
+        - { required: [ firstName, lastName, company ] }
+        - { required: [ profileUrl ] }
+      properties:
+        domain: { type: string, format: hostname, examples: [ example.com ] }
+        company: { type: string, examples: [ Example Corp ] }
+        fullName: { type: string, examples: [ Jane Roe ] }
+        firstName: { type: string, examples: [ Jane ] }
+        lastName: { type: string, examples: [ Roe ] }
+        profileUrl:
+          type: string
+          format: uri
+          examples: [ https://www.linkedin.com/in/example-person ]
+    output:
+      type: object
+      required: [ email ]
+      properties:
+        email: { type: string }
+        status: { type: string, enum: [ valid, risky, invalid, unknown ] }
+        confidence:
+          type: number
+          description: "How sure the source is, from 0 to 1"
+          minimum: 0
+          maximum: 1
+        fullName: { type: string }
+        title: { type: string }
+        company: { type: string }
+        domain: { type: string }
+        linkedin: { type: string }
+        phone: { type: string }
+        source: { type: string }
+  - id: email.domain
+    title: List the addresses at a company
+    about: Lists work and role addresses known at a domain.
+    words: [ domain search, company emails, all emails at ]
+    asks: [ Which email addresses exist at example.com? ]
+    effect: read
+    personal: true
+    gives: list
+    input:
+      type: object
+      required: [ domain ]
+      properties:
+        domain: { type: string, format: hostname, examples: [ example.com ] }
+        role: { type: boolean, description: "Only addresses such as info@ when true" }
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 25 }
+    output:
+      type: object
+      required: [ email ]
+      properties:
+        email: { type: string }
+        kind: { type: string, enum: [ personal, role ] }
+        fullName: { type: string }
+        title: { type: string }
+        department: { type: string }
+        confidence: { type: number, minimum: 0, maximum: 1 }
+        status: { type: string }
+        phone: { type: string }
+        linkedin: { type: string }
+        source: { type: string }
+  - id: email.role
+    title: Find the address of a role
+    about: Finds the work address of whoever holds a role at a company.
+    words: [ decision maker email, ceo email ]
+    asks: [ Email of the head of marketing at example.com ]
+    effect: read
+    personal: true
+    gives: list
+    input:
+      type: object
+      required: [ roles ]
+      properties:
+        domain: { type: string, format: hostname, examples: [ example.com ] }
+        company: { type: string, examples: [ Example Corp ] }
+        roles:
+          type: array
+          items: { type: string }
+          minItems: 1
+          maxItems: 10
+          examples: [ [ marketing ] ]
+    output:
+      type: object
+      required: [ email ]
+      properties:
+        email: { type: string }
+        fullName: { type: string }
+        title: { type: string }
+        status: { type: string }
+        linkedin: { type: string }
+  - id: email.pattern
+    title: Tell how a company builds its addresses
+    about: "Says which pattern the addresses of a company follow, such as first.last."
+    words: [ email format ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ domain ]
+      properties: { domain: { type: string, format: hostname, examples: [ example.com ] } }
+    output:
+      type: object
+      required: [ pattern ]
+      properties:
+        pattern: { type: string }
+        domain: { type: string }
+        confidence: { type: number, minimum: 0, maximum: 1 }
+        examples: { type: array, items: { type: string } }
+  - id: email.verify
+    title: Check whether an address can receive mail
+    about: "Says whether one address can receive mail, with the reason."
+    words: [ email checker, email validation, bounce check ]
+    asks: [ "Is info@example.com a real address?" ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ email ]
+      properties: { email: { type: string, format: email, examples: [ "jane.roe@example.com" ] } }
+    output:
+      type: object
+      required: [ status ]
+      properties:
+        status: { type: string, enum: [ valid, risky, invalid, unknown ] }
+        email: { type: string }
+        reason: { type: string }
+        score: { type: number, minimum: 0, maximum: 1 }
+        acceptsAll: { type: boolean, description: The server says yes to every address }
+        disposable: { type: boolean }
+        role: { type: boolean }
+        free: { type: boolean }
+        mailServer: { type: string }
+        suggestion: { type: string }
+  - id: email.verify.list
+    title: Check a list of addresses
+    about: Checks many addresses in one go.
+    words: [ bulk email verification, list cleaning ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ emails ]
+      properties:
+        emails:
+          type: array
+          items: { type: string }
+          minItems: 1
+          maxItems: 10000
+          examples: [ [ "jane.roe@example.com", "john.doe@example.com" ] ]
+    output:
+      type: object
+      required: [ email, status ]
+      properties:
+        email: { type: string }
+        status: { type: string, enum: [ valid, risky, invalid, unknown ] }
+        reason: { type: string }
+        score: { type: number, minimum: 0, maximum: 1 }
+  - id: email.precheck
+    title: Drop addresses that cannot work
+    about: "Sorts out addresses with a wrong form, no mail server or a throwaway domain before anybody pays for a check."
+    words: [ syntax check, mx check, disposable ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ emails ]
+      properties:
+        emails:
+          type: array
+          items: { type: string }
+          minItems: 1
+          maxItems: 10000
+          examples: [ [ "jane.roe@example.com" ] ]
+    output:
+      type: object
+      required: [ email, keep ]
+      properties: { email: { type: string }, keep: { type: boolean }, reason: { type: string } }
+  - id: email.content.check
+    title: Check a message before sending
+    about: Warns about words and links in a message that hurt delivery.
+    words: [ spam test, spam words ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ body ]
+      properties:
+        subject: { type: string, examples: [ A question about your shop ] }
+        body: { type: string }
+    output:
+      type: object
+      required: [ spam ]
+      properties:
+        score: { type: number, minimum: 0, maximum: 1 }
+        spam: { type: boolean }
+        findings: { type: array, items: { type: string } }
+  - id: phone.check
+    title: Clean and check a phone number
+    about: "Gives the standard form of a number, its country and its kind. Says nothing about who owns it."
+    words: [ phone validation, number format, carrier lookup ]
+    asks: [ Is this a valid mobile number? ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ phone ]
+      properties:
+        phone:
+          type: string
+          description: With the country code in front
+          examples: [ "+12025550123" ]
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+    output:
+      type: object
+      required: [ valid ]
+      properties:
+        valid: { type: boolean }
+        phone: { type: string }
+        country: { type: string }
+        kind: { type: string }
+        carrier: { type: string }
+        risk: { type: string }
+        location: { type: string }
+  - id: phone.live
+    title: Say whether a number is in use
+    about: Asks the network whether a mobile number is live.
+    words: [ hlr lookup, active number ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ phone ]
+      properties: { phone: { type: string, examples: [ "+12025550123" ] } }
+    output:
+      type: object
+      required: [ live ]
+      properties:
+        live: { type: boolean }
+        phone: { type: string }
+        network: { type: string }
+        kind: { type: string }
+        ported: { type: boolean }
+        country: { type: string }
+  - id: phone.find.company
+    title: Find the main number of a company
+    about: Finds the public phone number of a company.
+    words: [ company phone, switchboard ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      anyOf: [ { required: [ domain ] }, { required: [ company ] } ]
+      properties:
+        domain: { type: string, format: hostname, examples: [ example.com ] }
+        company: { type: string, examples: [ Example Corp ] }
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+    output:
+      type: object
+      required: [ phone ]
+      properties: { phone: { type: string }, source: { type: string } }
+  - id: phone.find.mobile
+    title: Find a mobile number
+    about: Finds the mobile number of one named person. Only with an own contract and key; rules about calls differ by country.
+    words: [ direct dial, cell phone, mobile finder ]
+    effect: read
+    personal: true
+    gives: one
+    input:
+      type: object
+      anyOf:
+        - { required: [ profileUrl ] }
+        - { required: [ email ] }
+        - { required: [ fullName, domain ] }
+        - { required: [ firstName, lastName, domain ] }
+        - { required: [ fullName, company ] }
+      properties:
+        domain: { type: string, format: hostname, examples: [ example.com ] }
+        company: { type: string, examples: [ Example Corp ] }
+        fullName: { type: string, examples: [ Jane Roe ] }
+        firstName: { type: string, examples: [ Jane ] }
+        lastName: { type: string, examples: [ Roe ] }
+        profileUrl:
+          type: string
+          format: uri
+          examples: [ https://www.linkedin.com/in/example-person ]
+        email: { type: string, format: email, examples: [ "jane.roe@example.com" ] }
+    output:
+      type: object
+      required: [ phone ]
+      properties:
+        phone: { type: string }
+        kind: { type: string }
+        status: { type: string }
+        fullName: { type: string }
+        source: { type: string }

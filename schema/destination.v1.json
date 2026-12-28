@@ -1,0 +1,327 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "destination.v1.json",
+  "title": "Destination: one place a product can be listed",
+  "type": "object",
+  "required": ["schemaVersion", "id", "revision", "kind", "name", "url", "topics", "accepts", "method", "automation", "policy", "verifiedAt"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^(github|registry|directory|platform):[a-z0-9][a-z0-9._/-]{0,158}$" },
+    "revision": { "type": "integer", "minimum": 1 },
+    "kind": { "enum": ["curated-list", "registry", "directory", "launch-platform"] },
+    "name": { "$ref": "#/$defs/text160" },
+    "url": { "$ref": "#/$defs/page" },
+    "description": { "type": "string", "minLength": 1, "maxLength": 480, "pattern": "\\S" },
+    "topics": { "type": "array", "minItems": 1, "maxItems": 12, "items": { "type": "string", "minLength": 1, "maxLength": 60 } },
+    "accepts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "mcp-server", "ai-agent", "library", "cli", "developer-tool", "web-app", "saas", "api", "dataset", "plugin",
+          "mobile-app", "desktop-app", "template", "other"
+        ]
+      }
+    },
+    "operator": {
+      "title": "Who runs this site and others like it; the planner offers at most two sites of one operator for a product",
+      "type": "object",
+      "required": ["id", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 80 },
+        "name": { "$ref": "#/$defs/text160" }
+      }
+    },
+    "method": { "enum": ["github-pull-request", "github-issue", "registry-api", "web-form", "agent-api", "none"] },
+    "automation": { "enum": ["automatic", "prepared", "closed"] },
+    "target": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["layout", "repository", "file", "sections", "ordering"],
+          "additionalProperties": false,
+          "properties": {
+            "layout": { "const": "markdown-list" },
+            "repository": { "$ref": "#/$defs/repository" },
+            "file": { "$ref": "#/$defs/filePath" },
+            "sections": { "enum": ["by-heading", "single"] },
+            "section": { "$ref": "#/$defs/text160" },
+            "ordering": { "enum": ["alphabetical", "append"] }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["layout", "repository", "path", "content"],
+          "additionalProperties": false,
+          "properties": {
+            "layout": { "const": "file-per-entry" },
+            "repository": { "$ref": "#/$defs/repository" },
+            "path": { "type": "string", "minLength": 1, "maxLength": 200 },
+            "content": { "type": "string", "minLength": 1, "maxLength": 8000 }
+          }
+        }
+      ]
+    },
+    "entry": {
+      "type": "object",
+      "required": ["template", "summaryMaxLength"],
+      "additionalProperties": false,
+      "properties": {
+        "template": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "summaryMaxLength": { "type": "integer", "minimum": 20, "maximum": 500 }
+      }
+    },
+    "pullRequest": {
+      "type": "object",
+      "required": ["title"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "$ref": "#/$defs/text160" },
+        "body": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "openLimitPerAuthor": { "type": "integer", "minimum": 1, "maximum": 20 }
+      }
+    },
+    "issue": {
+      "type": "object",
+      "required": ["repository", "title", "body"],
+      "additionalProperties": false,
+      "properties": {
+        "repository": { "$ref": "#/$defs/repository" },
+        "title": { "$ref": "#/$defs/text160" },
+        "body": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "form": { "$ref": "#/$defs/filePath" }
+      }
+    },
+    "form": {
+      "type": "object",
+      "required": ["url"],
+      "additionalProperties": false,
+      "properties": {
+        "url": { "$ref": "#/$defs/page" },
+        "host": { "title": "Set when the form lies on another site than the destination", "type": "string", "pattern": "^[a-z0-9.-]+$", "maxLength": 253 },
+        "botCheck": { "title": "A bot check guards the form, so a person sends it", "type": "boolean" },
+        "fields": {
+          "title": "Length limits the site publishes, in characters",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["name"],
+            "anyOf": [{ "required": ["min"] }, { "required": ["max"] }],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "enum": ["name", "tagline", "short", "description", "feature", "story", "priceText", "message"] },
+              "min": { "type": "integer", "minimum": 0 },
+              "max": { "type": "integer", "minimum": 1 }
+            }
+          }
+        }
+      }
+    },
+    "agents": {
+      "title": "Ways for an agent to send the entry, as the site describes them",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["kind", "docs"],
+        "additionalProperties": false,
+        "properties": {
+          "kind": { "enum": ["rest", "mcp", "skill"] },
+          "docs": { "$ref": "#/$defs/page" },
+          "url": { "$ref": "#/$defs/page" },
+          "auth": { "enum": ["none", "token", "oauth", "device-code", "api-key"] },
+          "draftOnly": { "title": "The route makes a draft that the person confirms on the site", "type": "boolean" }
+        }
+      }
+    },
+    "signIn": {
+      "type": "object",
+      "required": ["required"],
+      "additionalProperties": false,
+      "properties": {
+        "required": { "type": "boolean" },
+        "providers": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["google", "github", "email", "x", "linkedin", "apple", "microsoft", "other"] } }
+      }
+    },
+    "steps": {
+      "title": "What the maker has to do on the site before the entry is taken",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["kind", "count"],
+        "additionalProperties": false,
+        "properties": { "kind": { "enum": ["vote", "karma"] }, "count": { "type": "integer", "minimum": 1 } }
+      }
+    },
+    "plans": {
+      "title": "The routes in and their prices, for the person to pick one",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "$ref": "#/$defs/text160" },
+          "price": { "type": "number", "minimum": 0 },
+          "currency": { "enum": ["USD", "EUR", "GBP"] },
+          "period": { "enum": ["once", "month", "quarter", "year"] },
+          "from": { "title": "The price is the lowest of several", "type": "boolean" },
+          "linkKind": { "$ref": "#/$defs/linkKind" }
+        }
+      }
+    },
+    "linkKind": { "$ref": "#/$defs/linkKind" },
+    "backlink": {
+      "title": "A badge or link back to the site that the entry asks for",
+      "type": "object",
+      "required": ["required"],
+      "additionalProperties": false,
+      "properties": {
+        "required": { "enum": ["always", "free-route", "optional", "asked", "no"] },
+        "kind": { "enum": ["badge", "link", "either"] },
+        "where": { "enum": ["homepage", "footer", "any-page"] },
+        "checkAfterDays": { "type": "integer", "minimum": 1, "maximum": 365 }
+      }
+    },
+    "launch": {
+      "title": "How a launch site gives its day: a chosen date or a place in a line",
+      "type": "object",
+      "required": ["kind"],
+      "additionalProperties": false,
+      "properties": { "kind": { "enum": ["date", "queue"] }, "cohort": { "enum": ["day", "week"] } }
+    },
+    "search": {
+      "type": "object",
+      "required": ["url"],
+      "additionalProperties": false,
+      "properties": {
+        "url": { "type": "string", "pattern": "^https://", "maxLength": 2048 },
+        "match": { "type": "string", "minLength": 1, "maxLength": 300 }
+      }
+    },
+    "registry": {
+      "type": "object",
+      "required": ["api"],
+      "additionalProperties": false,
+      "properties": { "api": { "const": "mcp-registry" } }
+    },
+    "eligibility": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": ["fact", "reason"],
+        "additionalProperties": false,
+        "anyOf": [{ "required": ["min"] }, { "required": ["max"] }, { "required": ["present"] }, { "required": ["equals"] }],
+        "properties": {
+          "fact": {
+            "enum": [
+              "repository.ageDays", "repository.stars", "repository.forks", "repository.license", "repository.archived",
+              "repository.releaseCount", "repository.firstReleaseAgeDays", "repository.lastPushDays", "profile.openSource",
+              "site.domainRating", "site.domainAgeDays", "profile.hasFreePlan", "profile.language", "profile.inBeta",
+              "contact.emailMatchesDomain"
+            ]
+          },
+          "route": { "title": "The rule holds only for this route in", "enum": ["free", "paid"] },
+          "min": { "type": "number" },
+          "max": { "type": "number" },
+          "present": { "type": "boolean" },
+          "equals": { "anyOf": [{ "type": "boolean" }, { "type": "string", "minLength": 1, "maxLength": 80 }] },
+          "reason": { "$ref": "#/$defs/text240" }
+        }
+      }
+    },
+    "requires": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["destination", "state"],
+        "additionalProperties": false,
+        "properties": {
+          "destination": { "type": "string", "minLength": 3, "maxLength": 170 },
+          "state": { "enum": ["sent", "accepted", "listed"] }
+        }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "required": ["generatedText"],
+      "additionalProperties": false,
+      "properties": {
+        "generatedText": { "enum": ["allowed", "disclose", "forbidden"] },
+        "rulesUrl": { "$ref": "#/$defs/page" },
+        "checklist": { "type": "array", "maxItems": 12, "items": { "$ref": "#/$defs/text240" } }
+      }
+    },
+    "throughput": {
+      "type": "object",
+      "required": ["mergedPullRequests90d", "measuredAt"],
+      "additionalProperties": false,
+      "properties": {
+        "mergedPullRequests90d": { "type": "integer", "minimum": 0 },
+        "openPullRequests": { "type": "integer", "minimum": 0 },
+        "measuredAt": { "$ref": "#/$defs/day" }
+      }
+    },
+    "cost": { "enum": ["free", "freemium", "paid", "unknown"] },
+    "review": {
+      "type": "object",
+      "required": ["days", "source", "readAt"],
+      "additionalProperties": false,
+      "properties": {
+        "days": { "type": "integer", "minimum": 0, "maximum": 365 },
+        "unit": { "title": "Left out, the days are calendar days", "enum": ["days", "business-days"] },
+        "source": { "$ref": "#/$defs/page" },
+        "readAt": { "$ref": "#/$defs/day" }
+      }
+    },
+    "verifiedAt": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/day" }] },
+    "staleAfterDays": { "type": "integer", "minimum": 7, "maximum": 365 }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "method": { "const": "github-pull-request" } } },
+      "then": { "required": ["target", "pullRequest"] }
+    },
+    {
+      "if": {
+        "required": ["target"],
+        "properties": { "method": { "const": "github-pull-request" }, "target": { "properties": { "layout": { "const": "markdown-list" } } } }
+      },
+      "then": { "required": ["entry"] }
+    },
+    {
+      "if": { "required": ["target"], "properties": { "target": { "required": ["sections"], "properties": { "sections": { "const": "single" } } } } },
+      "then": { "properties": { "target": { "required": ["section"] } } }
+    },
+    { "if": { "properties": { "method": { "const": "github-issue" } } }, "then": { "required": ["issue"] } },
+    { "if": { "properties": { "method": { "const": "web-form" } } }, "then": { "required": ["form"] } },
+    { "if": { "properties": { "method": { "const": "agent-api" } } }, "then": { "required": ["agents"] } },
+    { "if": { "properties": { "method": { "const": "registry-api" } } }, "then": { "required": ["registry"] } },
+    {
+      "if": { "properties": { "automation": { "const": "automatic" } } },
+      "then": {
+        "properties": {
+          "method": { "enum": ["github-pull-request", "registry-api"] },
+          "verifiedAt": { "type": "string" },
+          "policy": { "properties": { "generatedText": { "enum": ["allowed", "disclose"] } } }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "day": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "format": "date" },
+    "page": { "type": "string", "pattern": "^https://", "format": "uri", "maxLength": 2048 },
+    "text160": { "type": "string", "minLength": 1, "maxLength": 160, "pattern": "\\S" },
+    "text240": { "type": "string", "minLength": 1, "maxLength": 240, "pattern": "\\S" },
+    "linkKind": { "title": "What the link to the product is worth", "enum": ["followed", "not-followed", "sponsored", "followed-if"] },
+    "repository": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9._-]{1,100}$" },
+    "filePath": { "type": "string", "pattern": "^(?!/)(?!.*\\.\\.)[A-Za-z0-9._/{}-]{1,200}$" }
+  }
+}

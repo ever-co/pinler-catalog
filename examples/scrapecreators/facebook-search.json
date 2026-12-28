@@ -1,0 +1,71 @@
+{
+  "input": {
+    "query": "standing desk"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/facebook/search/videos?query=standing+desk"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24962,
+    "credits_charged": 1,
+    "query": "standing desk",
+    "videos": [
+      {
+        "id": "1200000000000011",
+        "url": "https://www.facebook.com/reel/1200000000000011/",
+        "title": "Standing desk review",
+        "description": "Six months with a standing desk.",
+        "author": {
+          "id": "100000000000101",
+          "name": "Jane Roe",
+          "url": "https://www.facebook.com/janeroe.example"
+        },
+        "relative_time_text": "Dec 10 · 8K views",
+        "duration_text": "1:04",
+        "thumbnail_url": "https://scontent.xx.fbcdn.net/v/example-thumb-11.jpg"
+      },
+      {
+        "id": "1200000000000001",
+        "url": "https://www.facebook.com/reel/1200000000000001/",
+        "title": "Our new standing desk",
+        "description": "It goes up in two seconds.",
+        "author": {
+          "id": "100000000000001",
+          "name": "Example Corp",
+          "url": "https://www.facebook.com/examplecorp"
+        },
+        "relative_time_text": "Dec 15 · 5.4K views",
+        "duration_text": "0:30",
+        "thumbnail_url": "https://scontent.xx.fbcdn.net/v/example-thumb-1.jpg"
+      }
+    ],
+    "cursor": "example-cursor-2",
+    "has_more": true
+  },
+  "job": [
+    {
+      "url": "https://www.facebook.com/reel/1200000000000011/",
+      "title": "Standing desk review",
+      "text": "Six months with a standing desk.",
+      "author": "Jane Roe",
+      "media": [
+        "https://scontent.xx.fbcdn.net/v/example-thumb-11.jpg"
+      ],
+      "kind": "video",
+      "id": "1200000000000011"
+    },
+    {
+      "url": "https://www.facebook.com/reel/1200000000000001/",
+      "title": "Our new standing desk",
+      "text": "It goes up in two seconds.",
+      "author": "Example Corp",
+      "media": [
+        "https://scontent.xx.fbcdn.net/v/example-thumb-1.jpg"
+      ],
+      "kind": "video",
+      "id": "1200000000000001"
+    }
+  ]
+}

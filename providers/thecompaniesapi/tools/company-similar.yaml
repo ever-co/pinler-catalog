@@ -1,0 +1,45 @@
+kind: tool
+version: 1
+id: thecompaniesapi.company-similar
+does: company.similar
+title: Find companies like the given ones
+about: Finds companies similar to one or more given domains, closest first, with their profile. One credit for each company given.
+docs: https://www.thecompaniesapi.com/api/search-similar-companies
+effect: read
+input:
+  type: object
+  required: [domains]
+  properties:
+    domains: { type: array, items: { type: string, format: hostname }, minItems: 1, maxItems: 10, examples: [[example.com]] }
+    limit: { type: integer, minimum: 1, maximum: 100, default: 25 }
+request:
+  method: GET
+  path: /v2/companies/similar
+  query:
+    domains: "${input.domains}"
+    size: "${input.limit}"
+answer:
+  form: json
+  rows: companies
+  total: meta.total
+  job:
+    name: about.name
+    domain: domain.domain
+    website: urls.website
+    description: "descriptions.primary || descriptions.tagline"
+    industry: about.industry
+    employees: about.totalEmployeesExact
+    employeesRange: about.totalEmployees
+    revenueRange: finances.revenue
+    founded: about.yearFounded
+    kind: about.businessType
+    city: locations.headquarters.city.name
+    region: locations.headquarters.state.name
+    country: { $from: locations.headquarters.country.code, $as: upper }
+    linkedin: socials.linkedin.url
+    logo: assets.logoSquare.src
+    technologies: technologies.active
+    id: id
+price: { per: row, amount: 1, unit: credit, usd: 0.0019, plan: "Startup, 50,000 credits a month for 95 USD", most: input.limit, actual: meta.cost, source: https://www.thecompaniesapi.com/api/search-similar-companies, checked: 2026-12-21, note: "Dollars from thecompaniesapi.com/pricing." }
+example: examples/thecompaniesapi/company-similar.json
+checked: 2026-12-21

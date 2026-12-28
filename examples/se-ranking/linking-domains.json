@@ -1,0 +1,42 @@
+{
+  "input": {
+    "target": "example.com",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.seranking.com/v1/backlinks/refdomains?target=example.com&mode=host&order_by=domain_inlink_rank&limit=2"
+  },
+  "answer": {
+    "refdomains": [
+      {
+        "refdomain": "example.org",
+        "backlinks": 14,
+        "dofollow_backlinks": 12,
+        "first_seen": "2025-03-02",
+        "domain_inlink_rank": 72
+      },
+      {
+        "refdomain": "example.net",
+        "backlinks": 3,
+        "dofollow_backlinks": 3,
+        "first_seen": "2026-06-18",
+        "domain_inlink_rank": 49
+      }
+    ]
+  },
+  "job": [
+    {
+      "domain": "example.org",
+      "links": 14,
+      "strength": 72,
+      "firstSeen": "2025-03-02"
+    },
+    {
+      "domain": "example.net",
+      "links": 3,
+      "strength": 49,
+      "firstSeen": "2026-06-18"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+kind: tool
+version: 1
+id: dataforseo.business-profile
+does: place.profile
+title: Show the Google listing of a business
+about: "Reads the Google business listing of one place, found by its place id or by name and town, with address, phone, rating, hours and photos."
+docs: https://docs.dataforseo.com/v3/business_data/google/my_business_info/live/
+effect: read
+input:
+  type: object
+  anyOf: [ { required: [ id ] }, { required: [ query ] } ]
+  properties:
+    id: { type: string, description: The place id on Google Maps, examples: [ ChIJexample0001 ] }
+    query: { type: string, description: Name and town, examples: [ Example Bakery Berlin ] }
+    country: { type: string, description: Two-letter country code, default: US, examples: [ US ] }
+    language:
+      type: string
+      description: Two-letter language code
+      default: en
+      examples: [ en ]
+request:
+  method: POST
+  path: /business_data/google/my_business_info/live
+  body:
+    - keyword: { $from: "input.id && join('', ['place_id:', input.id]) || input.query" }
+      location_code: { $from: input.country, $words: countries }
+      language_code: "${input.language}"
+answer:
+  form: json
+  job:
+    name: "tasks[0].result[0].items[0].title"
+    address: "tasks[0].result[0].items[0].address"
+    city: "tasks[0].result[0].items[0].address_info.city"
+    region: "tasks[0].result[0].items[0].address_info.region"
+    postcode: "tasks[0].result[0].items[0].address_info.zip"
+    country: "tasks[0].result[0].items[0].address_info.country_code"
+    phone: "tasks[0].result[0].items[0].phone"
+    website: "tasks[0].result[0].items[0].url"
+    category: "tasks[0].result[0].items[0].category"
+    rating: "tasks[0].result[0].items[0].rating.value"
+    reviews: "tasks[0].result[0].items[0].rating.votes_count"
+    latitude: "tasks[0].result[0].items[0].latitude"
+    longitude: "tasks[0].result[0].items[0].longitude"
+    id: "tasks[0].result[0].items[0].place_id"
+    description: "tasks[0].result[0].items[0].description"
+    photos: "tasks[0].result[0].items[0].total_photos"
+price:
+  per: call
+  amount: 0.0054
+  unit: USD
+  usd: 0.0054
+  plan: "Pay as you go from a balance, first payment at least 50 USD"
+  note: "Live mode, one business listing."
+  source: https://dataforseo.com/pricing/business-data/business-data-api
+  checked: 2026-12-20
+example: examples/dataforseo/business-profile.json
+checked: 2026-12-20

@@ -1,0 +1,52 @@
+kind: tool
+version: 1
+id: adyntel.linkedin-ad-search
+does: adlibrary.linkedin
+title: Search LinkedIn ads by words
+about: >-
+  Lists ads from LinkedIn's public ad library that hold some words, from any advertiser, with text, headline, picture
+  and a link to each ad. Can be narrowed to one country and to a time span.
+docs: https://docs.adyntel.com/ad-libraries/linkedin-keyword-search
+effect: read
+warning: LinkedIn does not allow its pages to be read by script. This runs at the provider with your own key, and you answer for how it is used.
+input:
+  type: object
+  required: [ search ]
+  properties:
+    search: { type: string, description: Words in the ads, examples: [ standing desk ] }
+    country: { type: string, description: Two-letter country code, examples: [ US ] }
+    period:
+      type: string
+      description: When the ads ran
+      enum: [ last-30-days, current-month, current-year, last-year ]
+request:
+  method: POST
+  path: /linkedin-keyword-search
+  body:
+    keyword: "${input.search}"
+    country: "${input.country}"
+    dateOption: "${input.period}"
+answer:
+  form: json
+  rows: ads
+  total: total_ads
+  job:
+    id: ad_id
+    url: view_details_link
+    advertiser: advertiser.name
+    title: headline.title
+    text: commentary.text
+    media: "[image.url][]"
+    format: type
+price:
+  per: hit
+  amount: 1
+  unit: credit
+  usd: 0.0088
+  plan: "5,000 credits a month for 44 USD"
+  source: https://www.adyntel.com/
+  checked: 2026-12-20
+  note: One credit for each call that finds ads. A call that finds nothing or fails costs nothing.
+next: { cursor: continuation_token, into: body.continuation_token, more: "!is_last_page" }
+example: examples/adyntel/linkedin-ad-search.json
+checked: 2026-12-20

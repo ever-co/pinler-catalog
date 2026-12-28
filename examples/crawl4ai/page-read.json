@@ -1,0 +1,35 @@
+{
+  "input": {
+    "url": "https://example.com/blog/launch"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.crawl4ai.com/tools/scrape",
+    "body": {
+      "url": "https://example.com/blog/launch",
+      "format": "md"
+    }
+  },
+  "answer": {
+    "data": {
+      "bytes": 2048,
+      "cache": "miss",
+      "engine": "http",
+      "fell_back": false,
+      "final_url": "https://example.com/blog/launch",
+      "markdown": "# We launched\n\nToday we open Example Corp to everyone.",
+      "ok": true,
+      "text_len": 52
+    },
+    "request_id": "req-1",
+    "took_ms": 840,
+    "tool": "scrape",
+    "usage": {
+      "credits": 0.1
+    }
+  },
+  "job": {
+    "text": "# We launched\n\nToday we open Example Corp to everyone.",
+    "url": "https://example.com/blog/launch"
+  }
+}

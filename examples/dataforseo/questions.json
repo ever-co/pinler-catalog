@@ -1,0 +1,129 @@
+{
+  "input": {
+    "query": "heat pump"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.dataforseo.com/v3/serp/google/organic/live/advanced",
+    "body": [
+      {
+        "keyword": "heat pump",
+        "location_code": 2840,
+        "language_code": "en"
+      }
+    ]
+  },
+  "answer": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0.002,
+    "tasks": [
+      {
+        "id": "12201210-1535-0139-0000-92a3b4c5d6e7",
+        "status_code": 20000,
+        "status_message": "Ok.",
+        "time": "2.6 sec.",
+        "cost": 0.002,
+        "result_count": 1,
+        "path": [
+          "v3",
+          "serp",
+          "google",
+          "organic",
+          "live",
+          "advanced"
+        ],
+        "data": {
+          "api": "serp",
+          "function": "live",
+          "se": "google",
+          "se_type": "organic",
+          "keyword": "heat pump",
+          "location_code": 2840,
+          "language_code": "en",
+          "device": "desktop",
+          "os": "windows"
+        },
+        "result": [
+          {
+            "keyword": "heat pump",
+            "type": "organic",
+            "se_domain": "google.com",
+            "location_code": 2840,
+            "language_code": "en",
+            "datetime": "2026-12-20 09:21:00 +00:00",
+            "item_types": [
+              "organic",
+              "people_also_ask"
+            ],
+            "items_count": 2,
+            "items": [
+              {
+                "type": "organic",
+                "rank_group": 1,
+                "rank_absolute": 1,
+                "domain": "www.example.com",
+                "title": "Heat Pumps Explained - Example Corp",
+                "url": "https://www.example.com/heat-pumps",
+                "description": "How they work and what they cost."
+              },
+              {
+                "type": "people_also_ask",
+                "rank_group": 1,
+                "rank_absolute": 2,
+                "items": [
+                  {
+                    "type": "people_also_ask_element",
+                    "title": "How long does a heat pump last?",
+                    "seed_question": null,
+                    "expanded_element": [
+                      {
+                        "type": "people_also_ask_expanded_element",
+                        "featured_title": null,
+                        "url": "https://www.example.com/heat-pump-life",
+                        "domain": "www.example.com",
+                        "title": "Heat pump lifespan",
+                        "description": "Most units run for 15 to 20 years."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "people_also_ask_element",
+                    "title": "Do heat pumps work in the cold?",
+                    "seed_question": null,
+                    "expanded_element": [
+                      {
+                        "type": "people_also_ask_expanded_element",
+                        "featured_title": null,
+                        "url": "https://example.org/cold",
+                        "domain": "example.org",
+                        "title": "Heat pumps in winter",
+                        "description": "Modern units heat down to minus 20 degrees."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "job": [
+    {
+      "question": "How long does a heat pump last?",
+      "answer": "Most units run for 15 to 20 years.",
+      "url": "https://www.example.com/heat-pump-life"
+    },
+    {
+      "question": "Do heat pumps work in the cold?",
+      "answer": "Modern units heat down to minus 20 degrees.",
+      "url": "https://example.org/cold"
+    }
+  ]
+}

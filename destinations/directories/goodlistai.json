@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:goodlistai",
+  "kind": "directory",
+  "name": "GoodListAI",
+  "url": "https://goodlistai.com/submit",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://goodlistai.com/submit",
+    "fields": [
+      {
+        "name": "name",
+        "max": 40
+      },
+      {
+        "name": "tagline",
+        "max": 80
+      },
+      {
+        "name": "description",
+        "min": 300,
+        "max": 3000
+      },
+      {
+        "name": "feature",
+        "max": 120
+      }
+    ]
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free with their badge, $9 or $14 once.",
+      "Decide first whether you want their badge or a link to them on your site. The free route needs it, and taking it down can end the entry.",
+      "Their link to your site is followed.",
+      "The directory is for AI tools. Say what the product does with AI.",
+      "The form takes a name up to 40 characters, a tagline up to 80, an overview of 300 to 3,000 and 3 to 8 features of up to 120 each.",
+      "A refused paid entry is refunded in full.",
+      "The site publishes its form fields and rules at https://goodlistai.com/submit.md"
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free with their badge",
+      "price": 0
+    },
+    {
+      "name": "$9 once",
+      "price": 9,
+      "currency": "USD",
+      "period": "once"
+    },
+    {
+      "name": "$14 once",
+      "price": 14,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "linkKind": "followed",
+  "backlink": {
+    "required": "free-route",
+    "kind": "either"
+  },
+  "review": {
+    "days": 14,
+    "source": "https://goodlistai.com/submit",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

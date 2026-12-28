@@ -1,0 +1,57 @@
+kind: tool
+version: 1
+id: dataforseo.google-search
+does: search.google
+title: Show the Google results for a query
+about: "Reads the Google result page for a query in one country and language at once, with ads and boxes marked by their kind."
+docs: https://docs.dataforseo.com/v3/serp/google/organic/live/advanced/
+effect: read
+input:
+  type: object
+  required: [ query ]
+  properties:
+    query: { type: string, maxLength: 700, examples: [ project management software ] }
+    country: { type: string, description: Two-letter country code, default: US, examples: [ US ] }
+    language:
+      type: string
+      description: Two-letter language code
+      default: en
+      examples: [ en ]
+    device: { type: string, enum: [ desktop, mobile ], default: desktop }
+    limit:
+      type: integer
+      description: "In steps of ten, because each ten results are billed as one page"
+      enum: [ 10, 20, 30, 40, 50, 60, 70, 80, 90, 100 ]
+      default: 10
+request:
+  method: POST
+  path: /serp/google/organic/live/advanced
+  body:
+    - keyword: "${input.query}"
+      location_code: { $from: input.country, $words: countries }
+      language_code: "${input.language}"
+      device: "${input.device}"
+      depth: "${input.limit}"
+answer:
+  form: json
+  rows: "tasks[0].result[0].items[?url]"
+  job:
+    url: url
+    position: rank_group
+    title: title
+    domain: domain
+    snippet: "description || extra.description"
+    publishedAt: { $from: timestamp, $as: date }
+    kind: "type == 'paid' && 'ad' || type"
+price:
+  per: unit
+  amount: 0.0002
+  unit: USD
+  usd: 0.0002
+  most: input.limit
+  plan: "Pay as you go from a balance, first payment at least 50 USD"
+  note: "Live mode bills 0.002 USD for each page of ten results asked for, so the limit goes in steps of ten."
+  source: https://dataforseo.com/pricing/google-serp/google-organic-serp-api
+  checked: 2026-12-20
+example: examples/dataforseo/google-search.json
+checked: 2026-12-20

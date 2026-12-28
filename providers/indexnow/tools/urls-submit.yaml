@@ -1,0 +1,36 @@
+kind: tool
+version: 1
+id: indexnow.urls-submit
+does: publish.indexing
+title: Tell search engines that pages changed
+about: Sends up to 10,000 addresses of one site to the engines that take part in IndexNow, so that they visit the new, changed or removed pages soon.
+docs: https://www.indexnow.org/documentation
+effect: write
+input:
+  type: object
+  required: [urls, domain]
+  properties:
+    urls:
+      type: array
+      items: { type: string, format: uri }
+      minItems: 1
+      maxItems: 10000
+      examples: [["https://example.com/new-page"]]
+    domain: { type: string, format: hostname, examples: [example.com] }
+request:
+  method: POST
+  path: /indexnow
+  headers: { Content-Type: application/json; charset=utf-8 }
+  body:
+    host: "${input.domain}"
+    urlList: "${input.urls}"
+answer:
+  form: text
+  job:
+    accepted: "`true`"
+errors:
+  - { status: 403, is: keyRefused, say: "'The key file is missing on the site or does not hold the key'" }
+  - { status: 422, is: inputRefused, say: "'The addresses do not belong to the site, or the key does not fit the rules'" }
+price: { per: free, source: https://www.indexnow.org/faq, checked: 2026-12-20 }
+example: examples/indexnow/urls-submit.json
+checked: 2026-12-20

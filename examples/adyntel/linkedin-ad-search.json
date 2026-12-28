@@ -1,0 +1,98 @@
+{
+  "input": {
+    "search": "standing desk",
+    "country": "US",
+    "period": "last-30-days"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.adyntel.com/linkedin-keyword-search",
+    "body": {
+      "keyword": "standing desk",
+      "country": "US",
+      "dateOption": "last-30-days"
+    }
+  },
+  "answer": {
+    "continuation_token": "1300000003-1765584000000",
+    "is_last_page": false,
+    "total_ads": 120,
+    "ads": [
+      {
+        "creative_type": "SPONSORED_STATUS_UPDATE",
+        "ad_id": "1300000003",
+        "type": "image",
+        "advertiser": {
+          "name": "Example Desks",
+          "logo_url": "https://cdn.example.org/logo.png",
+          "promoted": true
+        },
+        "commentary": {
+          "text": "A standing desk for small rooms.",
+          "link": null
+        },
+        "image": {
+          "alt_text": "A small desk by a window",
+          "url": "https://cdn.example.org/ads/small-desk.jpg"
+        },
+        "carousel": null,
+        "headline": {
+          "title": "Small desk, big change",
+          "description": "Promoted"
+        },
+        "view_details_link": "https://www.linkedin.com/ad-library/detail/1300000003",
+        "raw": null
+      },
+      {
+        "creative_type": "SPONSORED_STATUS_UPDATE",
+        "ad_id": "1300000004",
+        "type": "image",
+        "advertiser": {
+          "name": "Example Corp",
+          "logo_url": "https://cdn.example.com/logo.png",
+          "promoted": true
+        },
+        "commentary": {
+          "text": "Stand up for your back.",
+          "link": null
+        },
+        "image": {
+          "alt_text": "An oak desk",
+          "url": "https://cdn.example.com/ads/desk-2.jpg"
+        },
+        "carousel": null,
+        "headline": {
+          "title": "The new oak desk",
+          "description": "Promoted"
+        },
+        "view_details_link": "https://www.linkedin.com/ad-library/detail/1300000004",
+        "raw": null
+      }
+    ]
+  },
+  "job": [
+    {
+      "id": "1300000003",
+      "url": "https://www.linkedin.com/ad-library/detail/1300000003",
+      "advertiser": "Example Desks",
+      "title": "Small desk, big change",
+      "text": "A standing desk for small rooms.",
+      "media": [
+        "https://cdn.example.org/ads/small-desk.jpg"
+      ],
+      "format": "image"
+    },
+    {
+      "id": "1300000004",
+      "url": "https://www.linkedin.com/ad-library/detail/1300000004",
+      "advertiser": "Example Corp",
+      "title": "The new oak desk",
+      "text": "Stand up for your back.",
+      "media": [
+        "https://cdn.example.com/ads/desk-2.jpg"
+      ],
+      "format": "image"
+    }
+  ],
+  "total": 120
+}

@@ -1,0 +1,77 @@
+{
+  "input": {
+    "advertiser": "Example Corp",
+    "country": "US"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/linkedin/ads/search?company=Example+Corp&countries=US"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24967,
+    "credits_charged": 1,
+    "ads": [
+      {
+        "id": "1600000001",
+        "description": "Desks that go up in two seconds.",
+        "headline": "Meet the new oak desk",
+        "poster": "Example Corp",
+        "url": "https://www.linkedin.com/ad-library/detail/1600000001",
+        "adType": "Single Image Ad",
+        "creativeType": "SPONSORED_STATUS_UPDATE",
+        "advertiser": "Example Corp",
+        "advertiserLinkedinPage": "https://www.linkedin.com/company/90000001",
+        "cta": "Learn more",
+        "thumbnailSources": [
+          "https://media.licdn.com/dms/image/v2/example-ad-1"
+        ]
+      },
+      {
+        "id": "1600000002",
+        "description": "See how a small team set up its office.",
+        "headline": "Office tour",
+        "poster": "Example Corp",
+        "video": "https://dms.licdn.com/playlist/vid/v2/example-ad-2.mp4",
+        "url": "https://www.linkedin.com/ad-library/detail/1600000002",
+        "adType": "Video Ad",
+        "creativeType": "SPONSORED_VIDEO",
+        "advertiser": "Example Corp",
+        "advertiserLinkedinPage": "https://www.linkedin.com/company/90000001",
+        "cta": "Join",
+        "thumbnailSources": [
+          "https://media.licdn.com/dms/image/v2/example-ad-2-cover"
+        ]
+      }
+    ],
+    "paginationToken": "example-token-2",
+    "isLastPage": false,
+    "totalAds": 14
+  },
+  "job": [
+    {
+      "id": "1600000001",
+      "url": "https://www.linkedin.com/ad-library/detail/1600000001",
+      "advertiser": "Example Corp",
+      "title": "Meet the new oak desk",
+      "text": "Desks that go up in two seconds.",
+      "media": [
+        "https://media.licdn.com/dms/image/v2/example-ad-1"
+      ],
+      "format": "Single Image Ad"
+    },
+    {
+      "id": "1600000002",
+      "url": "https://www.linkedin.com/ad-library/detail/1600000002",
+      "advertiser": "Example Corp",
+      "title": "Office tour",
+      "text": "See how a small team set up its office.",
+      "media": [
+        "https://dms.licdn.com/playlist/vid/v2/example-ad-2.mp4",
+        "https://media.licdn.com/dms/image/v2/example-ad-2-cover"
+      ],
+      "format": "Video Ad"
+    }
+  ],
+  "total": 14
+}

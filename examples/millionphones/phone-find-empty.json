@@ -1,0 +1,17 @@
+{
+  "input": {
+    "firstName": "John",
+    "lastName": "Doe",
+    "domain": "example.org"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://millionphones.com/v1/phone?first_name=John&last_name=Doe&company_domain=example.org&verifiedOnly=true"
+  },
+  "answer": {
+    "phone_numbers": [],
+    "phones": [],
+    "reason": "person_not_found",
+    "credits_charged": 0
+  }
+}

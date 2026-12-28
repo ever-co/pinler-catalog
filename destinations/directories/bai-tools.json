@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:bai-tools",
+  "kind": "directory",
+  "name": "BAI.tools",
+  "url": "https://bai.tools/submit-ai-tools",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://bai.tools/submit-ai-tools"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free, or a paid featured place.",
+      "Their link to your site is followed on the paid route.",
+      "They give at least 1 month, up to 6 for the check.",
+      "The directory is for AI tools. Say what the product does with AI."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    },
+    {
+      "name": "A paid featured place",
+      "linkKind": "followed"
+    }
+  ],
+  "linkKind": "followed-if",
+  "backlink": {
+    "required": "no"
+  },
+  "verifiedAt": "2026-12-20"
+}

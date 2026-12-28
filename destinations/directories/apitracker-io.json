@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:apitracker-io",
+  "kind": "directory",
+  "name": "API Tracker",
+  "url": "https://apitracker.io/submit",
+  "topics": [
+    "apis",
+    "mcp servers"
+  ],
+  "accepts": [
+    "api",
+    "mcp-server",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://apitracker.io/submit",
+    "fields": [
+      {
+        "name": "description",
+        "max": 2000
+      }
+    ]
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free.",
+      "They ask for a link back. The entry does not depend on it.",
+      "Name up to 100 characters, description up to 2,000.",
+      "Every entry is checked for accuracy. No payment or link back is needed."
+    ]
+  },
+  "cost": "free",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    }
+  ],
+  "backlink": {
+    "required": "asked",
+    "kind": "link"
+  },
+  "verifiedAt": "2026-12-20"
+}

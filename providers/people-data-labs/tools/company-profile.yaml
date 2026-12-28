@@ -1,0 +1,42 @@
+kind: tool
+version: 1
+id: people-data-labs.company-profile
+does: company.profile
+title: Tell what a company is and does
+about: Gives what a company does, its industry, size, estimated revenue, founding year, head office and links, from its domain or name. One record is used only when a company matches.
+docs: https://docs.peopledatalabs.com/docs/reference-company-enrichment-api
+effect: read
+input:
+  type: object
+  anyOf: [{ required: [domain] }, { required: [company] }]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+    company: { type: string, description: Name of the company, examples: [Example Corp] }
+request:
+  method: GET
+  path: /v5/company/enrich
+  query:
+    website: "${input.domain}"
+    name: "${input.company}"
+answer:
+  form: json
+  emptyStatus: [404]
+  job:
+    name: display_name || name
+    domain: website
+    website: "website && join('', ['https://', website])"
+    description: summary
+    industry: industry
+    employees: employee_count
+    employeesRange: size
+    revenueRange: inferred_revenue
+    founded: founded
+    kind: type
+    city: location.locality
+    region: location.region
+    country: location.country
+    linkedin: linkedin_url
+    id: id
+price: { per: hit, amount: 1, unit: record, usd: 0.1, plan: "Pro for companies, 1,000 records a month for 100 USD", source: https://www.peopledatalabs.com/pricing/company, checked: 2026-12-21, note: "The free plan gives 100 company records a month." }
+example: examples/people-data-labs/company-profile.json
+checked: 2026-12-21

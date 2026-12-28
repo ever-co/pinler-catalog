@@ -1,0 +1,48 @@
+kind: tool
+version: 1
+id: youtube.video-search
+does: social.search
+title: Search YouTube videos
+about: "Finds public YouTube videos about some words, newest or most relevant first, with title, text, channel, time and picture."
+docs: https://developers.google.com/youtube/data/reference/rest/v3/search/list
+effect: read
+personal: true
+input:
+  type: object
+  required: [ query ]
+  properties:
+    network: { type: string, enum: [ youtube ], default: youtube }
+    query: { type: string, examples: [ standing desk review ] }
+    since: { type: string, format: date }
+    sort: { type: string, enum: [ newest, best ] }
+    limit: { type: integer, minimum: 1, maximum: 50, default: 25 }
+request:
+  method: GET
+  path: /search
+  query:
+    part: snippet
+    type: video
+    q: "${input.query}"
+    publishedAfter: { $from: input.since, $as: date }
+    order: { $from: input.sort, $words: { newest: date, best: relevance } }
+    maxResults: "${input.limit}"
+answer:
+  form: json
+  rows: items
+  job:
+    url: "id.videoId && join('', ['https://www.youtube.com/watch?v=', id.videoId])"
+    title: snippet.title
+    text: snippet.description
+    author: snippet.channelTitle
+    postedAt: { $from: snippet.publishedAt, $as: date }
+    media: "snippet.thumbnails.high.url && [snippet.thumbnails.high.url]"
+    kind: "'video'"
+    id: id.videoId
+price:
+  per: free
+  source: https://developers.google.com/youtube/data/determine_quota_cost
+  checked: 2026-12-20
+  note: "Free within the quota: search has its own bucket of 100 calls a day for each project, and every further page counts as a call."
+next: { cursor: nextPageToken, into: query.pageToken }
+example: examples/youtube/video-search.json
+checked: 2026-12-20

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "platform:hacker-news-show-hn",
+  "kind": "launch-platform",
+  "name": "Show HN (Hacker News)",
+  "url": "https://news.ycombinator.com/submit",
+  "topics": [
+    "product launch",
+    "developers"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "mobile-app",
+    "desktop-app",
+    "ai-agent",
+    "developer-tool",
+    "api",
+    "cli",
+    "library",
+    "plugin",
+    "mcp-server"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://news.ycombinator.com/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://news.ycombinator.com/showhn.html",
+    "checklist": [
+      "Start the title with \"Show HN\".",
+      "Post something people can try, that you made, and stay to answer comments.",
+      "Sign-up pages, landing pages, newsletters and fundraisers are off topic.",
+      "Do not ask friends to upvote or comment."
+    ]
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

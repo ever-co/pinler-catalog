@@ -1,0 +1,39 @@
+kind: tool
+version: 1
+id: parallel.shopping-search
+does: shop.search
+title: Search products in shops
+about: Searches live shop listings from many stores and gives up to 40 products with price, currency, store, rating and picture.
+docs: https://docs.parallel.ai/shopping-search/shopping-search-quickstart
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, examples: [cordless drill 18v] }
+    country: { type: string, pattern: "^[A-Za-z]{2}$", description: "Two-letter country of the market, which sets the stores and the currency", examples: [US] }
+    limit: { type: integer, minimum: 1, maximum: 40, default: 20 }
+request:
+  method: POST
+  path: /v1/shopping/search
+  atMost: 1m
+  body:
+    search_queries: [ "${input.query}" ]
+    advanced_settings:
+      max_results: "${input.limit}"
+      location: { $from: input.country, $as: lower }
+answer:
+  form: json
+  rows: results
+  job:
+    title: title
+    price: price
+    currency: currency
+    seller: merchant
+    url: url
+    rating: rating
+    reviews: review_count
+    image: image_url
+price: { per: call, amount: 1, unit: search, usd: 0.005, plan: "Pay as you go, with 5 USD free each month once a card is on file", source: https://docs.parallel.ai/getting-started/pricing, checked: 2026-12-21, note: "5 USD for 1,000 searches." }
+example: examples/parallel/shopping-search.json
+checked: 2026-12-21

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:neeed-directory",
+  "kind": "directory",
+  "name": "Neeed",
+  "url": "https://neeed.directory/submit",
+  "topics": [
+    "software directory",
+    "saas"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "mobile-app",
+    "desktop-app",
+    "ai-agent",
+    "developer-tool",
+    "api"
+  ],
+  "method": "agent-api",
+  "automation": "prepared",
+  "form": {
+    "url": "https://neeed.directory/submit"
+  },
+  "agents": [
+    {
+      "kind": "mcp",
+      "docs": "https://neeed.directory/llms.txt",
+      "draftOnly": true
+    }
+  ],
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free, or $29 once.",
+      "Their badge or a link to them is optional. Add it only if you want what it brings.",
+      "Their link to your site is followed once their badge is found, or on the paid route.",
+      "The check is automatic and the entry goes live right away.",
+      "An agent can prepare the entry over MCP. The person claims it.",
+      "The route for agents is described at https://neeed.directory/llms.txt"
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    },
+    {
+      "name": "$29 once",
+      "price": 29,
+      "currency": "USD",
+      "period": "once",
+      "linkKind": "followed"
+    }
+  ],
+  "linkKind": "followed-if",
+  "backlink": {
+    "required": "optional",
+    "kind": "either"
+  },
+  "verifiedAt": "2026-12-20"
+}

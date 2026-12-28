@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:akullpp/awesome-java",
+  "kind": "curated-list",
+  "name": "Awesome Java",
+  "url": "https://github.com/akullpp/awesome-java",
+  "topics": [
+    "java",
+    "jvm",
+    "libraries"
+  ],
+  "accepts": [
+    "library",
+    "developer-tool",
+    "cli"
+  ],
+  "method": "github-pull-request",
+  "automation": "automatic",
+  "target": {
+    "repository": "akullpp/awesome-java",
+    "layout": "markdown-list",
+    "file": "README_SOURCE.md",
+    "sections": "by-heading",
+    "ordering": "append"
+  },
+  "entry": {
+    "template": "[{{name}}]({{repositoryUrl}}) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [
+    {
+      "fact": "repository.license",
+      "present": true,
+      "reason": "The list accepts projects with a license."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/akullpp/awesome-java/blob/main/CONTRIBUTING.md",
+    "checklist": [
+      "Edit README_SOURCE.md only. The generated README handles ordering, stars and activity.",
+      "Write a concise, neutral description ending with a period.",
+      "The project needs English documentation and a clear license. A commercial one needs clear pricing and a free tier.",
+      "Do not add license or commercial badges by hand."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 20,
+    "openPullRequests": 68,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

@@ -1,0 +1,54 @@
+kind: tool
+version: 1
+id: se-ranking.keyword-gap
+does: keyword.gap
+title: Find queries a competitor ranks for and we do not
+about: >-
+  Lists the queries for which a competitor ranks in the unpaid Google results of a country and the own domain does
+  not, the most searched first, with the competitor's position and page, searches and difficulty.
+docs: https://seranking.com/api/data/domain-analysis/
+effect: read
+input:
+  type: object
+  required: [ domain, competitor ]
+  properties:
+    domain: { type: string, format: hostname, description: The own site, examples: [ example.com ] }
+    competitor: { type: string, format: hostname, examples: [ example.org ] }
+    country:
+      type: string
+      description: Two-letter country code
+      default: US
+      examples: [ US ]
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+request:
+  method: GET
+  path: /v1/domain/keywords/comparison
+  query:
+    source: { $from: "input.country == 'GB' && 'uk' || input.country", $as: lower }
+    domain: "${input.competitor}"
+    compare: "${input.domain}"
+    type: organic
+    diff: 1
+    order_field: volume
+    order_type: desc
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: "@"
+  job:
+    query: keyword
+    competitorPosition: position
+    url: url
+    volume: volume
+    difficulty: difficulty
+price:
+  per: call
+  amount: 100
+  unit: credit
+  usd: 0.0179
+  plan: "12 million credits a year for 2,148 USD"
+  source: https://seranking.com/api/data/getting-started/
+  checked: 2026-12-21
+  note: "100 credits a call. A 14-day trial gives 100,000 credits."
+example: examples/se-ranking/keyword-gap.json
+checked: 2026-12-21

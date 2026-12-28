@@ -1,0 +1,619 @@
+kind: jobs
+version: 1
+area: companies
+title: Companies
+about: "Finding companies and learning what they are, how they grow and who owns them."
+jobs:
+  - id: company.find
+    title: Find companies that match a description
+    about: "Lists companies by industry, place, size, age and the software they use."
+    words: [ company search, lead list, b2b database, prospecting ]
+    asks:
+      - Find software companies in Germany with 50 to 200 people
+      - Give me a list of Shopify shops in France
+    effect: read
+    gives: list
+    input:
+      type: object
+      properties:
+        search:
+          type: string
+          description: "What to look for, in normal words"
+          examples: [ software companies for dentists ]
+        industries:
+          type: array
+          description: Industries as the service names them
+          items: { type: string }
+          examples: [ &a1 [ Software ] ]
+        countries:
+          type: array
+          description: Two-letter country codes
+          items: { type: string }
+          examples: [ &a2 [ DE, FR ] ]
+        employeesMin: { type: integer, minimum: 0 }
+        employeesMax: { type: integer, minimum: 1 }
+        foundedFrom: { type: integer }
+        foundedTo: { type: integer }
+        technologies:
+          type: array
+          description: Software the company uses
+          items: { type: string }
+          examples: [ &a3 [ Shopify ] ]
+        keywords:
+          type: array
+          description: Words that describe the company
+          items: { type: string }
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 25 }
+    output:
+      type: object
+      required: [ name ]
+      properties:
+        name: { type: string }
+        domain: { type: string }
+        website: { type: string }
+        description: { type: string }
+        industry: { type: string }
+        employees: { type: integer }
+        employeesRange: { type: string, description: "Size as a range, such as 51-200" }
+        revenueRange: { type: string }
+        founded: { type: integer }
+        kind: { type: string }
+        city: { type: string }
+        region: { type: string }
+        country: { type: string }
+        phone: { type: string }
+        email: { type: string }
+        linkedin: { type: string }
+        logo: { type: string }
+        technologies: { type: array, items: { type: string } }
+        id:
+          type: string
+          description: "How the service names this company, for further calls"
+  - id: company.count
+    title: Count matching companies first
+    about: Says how many companies match before anybody pays for the list.
+    words: [ market size, tam ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      properties:
+        search:
+          type: string
+          description: "What to look for, in normal words"
+          examples: [ software companies for dentists ]
+        industries:
+          type: array
+          description: Industries as the service names them
+          items: { type: string }
+          examples: [ *a1 ]
+        countries:
+          type: array
+          description: Two-letter country codes
+          items: { type: string }
+          examples: [ *a2 ]
+        employeesMin: { type: integer, minimum: 0 }
+        employeesMax: { type: integer, minimum: 1 }
+        foundedFrom: { type: integer }
+        foundedTo: { type: integer }
+        technologies:
+          type: array
+          description: Software the company uses
+          items: { type: string }
+          examples: [ *a3 ]
+        keywords:
+          type: array
+          description: Words that describe the company
+          items: { type: string }
+    output: { type: object, required: [ count ], properties: { count: { type: integer } } }
+  - id: company.profile
+    title: Tell what a company is and does
+    about: "Gives the facts of one company: what it does, where, how big and since when."
+    words: [ company enrichment, firmographics, about a company ]
+    asks: [ What does example.com do and how big is it? ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      anyOf: [ { required: [ domain ] }, { required: [ company ] }, { required: [ linkedin ] } ]
+      properties:
+        domain: { type: string, format: hostname, examples: [ example.com ] }
+        company:
+          type: string
+          description: Name of the company
+          examples: [ Example Corp ]
+        linkedin:
+          type: string
+          description: Address of the company page
+          format: uri
+          examples: [ https://www.linkedin.com/company/example ]
+    output:
+      type: object
+      required: [ name ]
+      properties:
+        name: { type: string }
+        domain: { type: string }
+        website: { type: string }
+        description: { type: string }
+        industry: { type: string }
+        employees: { type: integer }
+        employeesRange: { type: string, description: "Size as a range, such as 51-200" }
+        revenueRange: { type: string }
+        founded: { type: integer }
+        kind: { type: string }
+        city: { type: string }
+        region: { type: string }
+        country: { type: string }
+        phone: { type: string }
+        email: { type: string }
+        linkedin: { type: string }
+        logo: { type: string }
+        technologies: { type: array, items: { type: string } }
+        id:
+          type: string
+          description: "How the service names this company, for further calls"
+  - id: company.match
+    title: Find the site of a company by its name
+    about: "Turns a company name into the right domain, with other candidates."
+    words: [ name to domain, company autocomplete ]
+    asks: [ What is the website of Example Corp? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ company ]
+      properties:
+        company: { type: string, examples: [ Example Corp ] }
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        limit: { type: integer, minimum: 1, maximum: 50, default: 5 }
+    output:
+      type: object
+      required: [ name ]
+      properties:
+        name: { type: string }
+        domain: { type: string }
+        country: { type: string }
+        industry: { type: string }
+        logo: { type: string }
+        certainty: { type: number, minimum: 0, maximum: 1 }
+        id: { type: string }
+  - id: company.similar
+    title: Find companies like the best customers
+    about: Finds companies that look like one or more given companies.
+    words: [ lookalike, similar companies ]
+    asks: [ Find companies like our three best customers ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ domains ]
+      properties:
+        domains:
+          type: array
+          items: { type: string }
+          minItems: 1
+          maxItems: 10
+          examples: [ [ example.com ] ]
+        countries:
+          type: array
+          description: Two-letter country codes
+          items: { type: string }
+          examples: [ *a2 ]
+        employeesMin: { type: integer, minimum: 0 }
+        employeesMax: { type: integer, minimum: 1 }
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 25 }
+    output:
+      type: object
+      required: [ name ]
+      properties:
+        name: { type: string }
+        domain: { type: string }
+        website: { type: string }
+        description: { type: string }
+        industry: { type: string }
+        employees: { type: integer }
+        employeesRange: { type: string, description: "Size as a range, such as 51-200" }
+        revenueRange: { type: string }
+        founded: { type: integer }
+        kind: { type: string }
+        city: { type: string }
+        region: { type: string }
+        country: { type: string }
+        phone: { type: string }
+        email: { type: string }
+        linkedin: { type: string }
+        logo: { type: string }
+        technologies: { type: array, items: { type: string } }
+        id:
+          type: string
+          description: "How the service names this company, for further calls"
+        score: { type: number }
+  - id: company.register
+    title: Read the official register entry of a company
+    about: "Gives the legal name, number, state and address of a company from a public register."
+    words: [ business registry, legal entity, company number, lei ]
+    asks: [ Is this company still active in the register? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      anyOf: [ { required: [ company ] }, { required: [ number ] } ]
+      properties:
+        company: { type: string, description: Name or a part of it, examples: [ Example ] }
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        number: { type: string, description: Number in the register }
+        limit: { type: integer, minimum: 1, maximum: 100, default: 10 }
+    output:
+      type: object
+      required: [ name ]
+      properties:
+        name: { type: string }
+        number: { type: string }
+        status: { type: string }
+        kind: { type: string }
+        address: { type: string }
+        city: { type: string }
+        postcode: { type: string }
+        country: { type: string }
+        registeredAt: { type: string, format: date }
+        closedAt: { type: string, format: date }
+        industry: { type: string }
+        lei: { type: string }
+        url: { type: string }
+  - id: company.officers
+    title: List the directors in a public register
+    about: Lists the directors and officers a public register shows for a company.
+    words: [ directors, board, officers ]
+    effect: read
+    personal: true
+    gives: list
+    input:
+      type: object
+      required: [ number ]
+      properties:
+        number: { type: string, description: Number in the register }
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        limit: { type: integer, minimum: 1, maximum: 100, default: 35 }
+    output:
+      type: object
+      required: [ name ]
+      properties:
+        name: { type: string }
+        role: { type: string }
+        since: { type: string, format: date }
+        until: { type: string, format: date }
+  - id: company.owners
+    title: List the owners in a public register
+    about: "Lists who controls a company, as a public register shows it."
+    words: [ beneficial owner, shareholders, psc ]
+    effect: read
+    personal: true
+    gives: list
+    input:
+      type: object
+      required: [ number ]
+      properties:
+        number: { type: string, description: Number in the register }
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        limit: { type: integer, minimum: 1, maximum: 100, default: 25 }
+    output:
+      type: object
+      required: [ name ]
+      properties:
+        name: { type: string }
+        kind: { type: string }
+        share: { type: string }
+        since: { type: string, format: date }
+        until: { type: string, format: date }
+  - id: company.filings
+    title: List the papers a company filed
+    about: "Lists accounts, reports and other papers a company handed to a register or a stock authority."
+    words: [ annual report, accounts, 10-K, filing history ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ number ]
+      properties:
+        number: { type: string, description: Number in the register }
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        limit: { type: integer, minimum: 1, maximum: 100, default: 25 }
+    output:
+      type: object
+      required: [ title ]
+      properties:
+        title: { type: string }
+        kind: { type: string }
+        filedAt: { type: string, format: date }
+        url: { type: string }
+  - id: company.vat
+    title: Check a European VAT number
+    about: "Says whether a VAT number is valid, with name and address when the state shows them."
+    words: [ vies, tax number ]
+    asks: [ Is this VAT number valid? ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ number ]
+      properties:
+        number:
+          type: string
+          description: With the country in front
+          examples: [ DE123456789 ]
+    output:
+      type: object
+      required: [ valid ]
+      properties:
+        valid: { type: boolean }
+        country: { type: string }
+        number: { type: string }
+        name: { type: string }
+        address: { type: string }
+        checkedAt: { type: string, format: date-time }
+  - id: company.funding
+    title: Show the money a company raised
+    about: "Lists the funding rounds of a company with dates, amounts and investors."
+    words: [ funding rounds, investors, raised ]
+    asks: [ How much money did Example Corp raise? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      anyOf: [ { required: [ domain ] }, { required: [ company ] } ]
+      properties:
+        domain: { type: string, format: hostname, examples: [ example.com ] }
+        company: { type: string, examples: [ Example Corp ] }
+        limit: { type: integer, minimum: 1, maximum: 100, default: 20 }
+    output:
+      type: object
+      required: [ round ]
+      properties:
+        round: { type: string }
+        amountUsd: { type: number }
+        amount: { type: number }
+        currency: { type: string }
+        announcedAt: { type: string, format: date }
+        investors: { type: array, items: { type: string } }
+        leadInvestors: { type: array, items: { type: string } }
+        valuationUsd: { type: number }
+        source: { type: string }
+  - id: company.funding.new
+    title: List companies that raised money recently
+    about: "Lists new funding rounds by day, stage, place and industry."
+    words: [ recently funded, startup funding news ]
+    asks: [ Which fintech companies raised a Series A this month? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      properties:
+        since: { type: string, format: date }
+        until: { type: string, format: date }
+        stages: { type: array, items: { type: string }, examples: [ [ Series A ] ] }
+        countries:
+          type: array
+          description: Two-letter country codes
+          items: { type: string }
+          examples: [ *a2 ]
+        industries: { type: array, items: { type: string }, examples: [ [ Fintech ] ] }
+        amountMin: { type: number, minimum: 0 }
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 25 }
+    output:
+      type: object
+      required: [ company ]
+      properties:
+        company: { type: string }
+        domain: { type: string }
+        description: { type: string }
+        round: { type: string }
+        amountUsd: { type: number }
+        announcedAt: { type: string, format: date }
+        investors: { type: array, items: { type: string } }
+        country: { type: string }
+        industry: { type: string }
+        source: { type: string }
+  - id: company.acquisitions
+    title: List who bought whom
+    about: Lists companies that were bought or that bought others.
+    words: [ mergers, "m&a", acquired ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      properties:
+        domain: { type: string, format: hostname, examples: [ example.com ] }
+        since: { type: string, format: date }
+        until: { type: string, format: date }
+        countries:
+          type: array
+          description: Two-letter country codes
+          items: { type: string }
+          examples: [ *a2 ]
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 25 }
+    output:
+      type: object
+      required: [ company ]
+      properties:
+        company: { type: string }
+        domain: { type: string }
+        buyer: { type: string }
+        buyerDomain: { type: string }
+        announcedAt: { type: string, format: date }
+        amountUsd: { type: number }
+        source: { type: string }
+  - id: company.investors
+    title: Find investors
+    about: "Finds investors by stage, industry and place."
+    words: [ venture capital, vc list, business angels ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      properties:
+        search: { type: string }
+        stages: { type: array, items: { type: string } }
+        industries: { type: array, items: { type: string } }
+        countries:
+          type: array
+          description: Two-letter country codes
+          items: { type: string }
+          examples: [ *a2 ]
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 25 }
+    output:
+      type: object
+      required: [ name ]
+      properties:
+        name: { type: string }
+        kind: { type: string }
+        website: { type: string }
+        linkedin: { type: string }
+        country: { type: string }
+        deals: { type: integer }
+        description: { type: string }
+  - id: company.headcount
+    title: Show how the team size moves
+    about: Shows the number of employees over time and by department.
+    words: [ employee growth, team size ]
+    asks: [ Is this company growing? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ domain ]
+      properties:
+        domain: { type: string, format: hostname, examples: [ example.com ] }
+        since: { type: string, format: date }
+    output:
+      type: object
+      required: [ date, employees ]
+      properties:
+        date: { type: string }
+        employees: { type: integer }
+        department: { type: string }
+  - id: company.launches
+    title: Show what was launched lately
+    about: "Lists products a company or a community launched, with dates and links."
+    words: [ product launch, product hunt, release ]
+    asks: [ What launched on Product Hunt today? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      properties:
+        domain: { type: string, format: hostname, examples: [ example.com ] }
+        search: { type: string }
+        since: { type: string, format: date }
+        until: { type: string, format: date }
+        limit: { type: integer, minimum: 1, maximum: 100, default: 20 }
+    output:
+      type: object
+      required: [ name ]
+      properties:
+        name: { type: string }
+        tagline: { type: string }
+        url: { type: string }
+        site: { type: string }
+        launchedAt: { type: string }
+        votes: { type: integer }
+        comments: { type: integer }
+        topics: { type: array, items: { type: string } }
+  - id: company.visitor
+    title: Name the company behind a visit
+    about: "Tells which company a network address belongs to. Companies only, never a person."
+    words: [ ip to company, website visitors ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ ip ]
+      properties:
+        ip:
+          type: string
+          description: Network address of the visit
+          examples: [ 192.0.2.10 ]
+    output:
+      type: object
+      required: [ domain ]
+      properties:
+        name: { type: string }
+        domain: { type: string }
+        industry: { type: string }
+        employeesRange: { type: string }
+        country: { type: string }
+        certainty: { type: number, minimum: 0, maximum: 1 }
+  - id: company.links
+    title: See how companies are connected
+    about: "Lists customers, partners, suppliers and investors a company names or is named by."
+    words: [ customers of, partners, logos, case studies ]
+    asks: [ Who are the customers of Example Corp? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ domain ]
+      properties:
+        domain: { type: string, format: hostname, examples: [ example.com ] }
+        relation: { type: string }
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 25 }
+    output:
+      type: object
+      required: [ domain ]
+      properties:
+        name: { type: string }
+        domain: { type: string }
+        relation: { type: string }
+        firstSeen: { type: string, format: date }
+        source: { type: string }
+  - id: company.intent
+    title: Rate how likely a company is to buy
+    about: "Gives a score for one company and the signs behind it, from its jobs, money, software, news and page changes."
+    words: [ buying intent, lead score, account score ]
+    asks: [ Is Example Corp likely to need our product now? ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ domain ]
+      properties:
+        domain: { type: string, format: hostname, examples: [ example.com ] }
+        offer:
+          type: string
+          description: "What we sell, in normal words"
+          examples: [ Software for planning shifts ]
+    output:
+      type: object
+      required: [ score ]
+      properties:
+        score: { type: number, minimum: 0, maximum: 100 }
+        signs:
+          type: array
+          items:
+            type: object
+            properties:
+              sign: { type: string }
+              detail: { type: string }
+              url: { type: string }
+              happenedAt: { type: string }
+  - id: company.products
+    title: List what a company sells
+    about: Lists products and plans of a company with prices where they are public.
+    words: [ product list, pricing ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ domain ]
+      properties:
+        domain: { type: string, format: hostname, examples: [ example.com ] }
+        limit: { type: integer, minimum: 1, maximum: 100, default: 20 }
+    output:
+      type: object
+      required: [ name ]
+      properties:
+        name: { type: string }
+        description: { type: string }
+        price: { type: number }
+        currency: { type: string }
+        url: { type: string }
+        category: { type: string }

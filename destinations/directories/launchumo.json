@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:launchumo",
+  "kind": "directory",
+  "name": "Launchumo",
+  "url": "https://launchumo.com/submit",
+  "topics": [
+    "ai tools",
+    "saas"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://launchumo.com/submit"
+  },
+  "signIn": {
+    "required": true
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Sign in first. The form opens after that.",
+      "The directory is for AI tools. Say what the product does with AI.",
+      "Submissions are reviewed by hand."
+    ]
+  },
+  "cost": "unknown",
+  "verifiedAt": "2026-12-20"
+}

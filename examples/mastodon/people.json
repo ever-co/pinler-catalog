@@ -1,0 +1,59 @@
+{
+  "input": {
+    "query": "example corp"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://own-server.example.com/api/v2/search?type=accounts&q=example+corp&limit=20"
+  },
+  "answer": {
+    "accounts": [
+      {
+        "id": "110000000000000001",
+        "username": "examplecorp",
+        "acct": "examplecorp",
+        "display_name": "Example Corp",
+        "locked": false,
+        "bot": false,
+        "url": "https://mastodon.example/@examplecorp",
+        "avatar": "https://files.mastodon.example/accounts/avatars/example1.png",
+        "note": "<p>Desks and chairs for small offices.</p>",
+        "followers_count": 640,
+        "following_count": 75,
+        "statuses_count": 210
+      },
+      {
+        "id": "110000000000000002",
+        "username": "examplecorp",
+        "acct": "examplecorp@social.example",
+        "display_name": "Example Corp Europe",
+        "locked": false,
+        "bot": false,
+        "url": "https://social.example/@examplecorp",
+        "avatar": "https://files.mastodon.example/cache/accounts/avatars/example2.png",
+        "note": "<p>Our team in Europe.</p>",
+        "followers_count": 120,
+        "following_count": 30,
+        "statuses_count": 48
+      }
+    ],
+    "statuses": [],
+    "hashtags": []
+  },
+  "job": [
+    {
+      "handle": "examplecorp",
+      "name": "Example Corp",
+      "url": "https://mastodon.example/@examplecorp",
+      "followers": 640,
+      "image": "https://files.mastodon.example/accounts/avatars/example1.png"
+    },
+    {
+      "handle": "examplecorp@social.example",
+      "name": "Example Corp Europe",
+      "url": "https://social.example/@examplecorp",
+      "followers": 120,
+      "image": "https://files.mastodon.example/cache/accounts/avatars/example2.png"
+    }
+  ]
+}

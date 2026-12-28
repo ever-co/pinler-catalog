@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "registry:github-mcp-registry",
+  "revision": 1,
+  "kind": "registry",
+  "name": "GitHub MCP Registry",
+  "url": "https://github.com/mcp",
+  "description": "GitHub's curated list of MCP servers, in public preview. Servers are onboarded by hand after they are published to the official MCP registry.",
+  "topics": [
+    "mcp",
+    "mcp-servers",
+    "github"
+  ],
+  "accepts": [
+    "mcp-server"
+  ],
+  "method": "none",
+  "automation": "prepared",
+  "eligibility": [],
+  "requires": [
+    {
+      "destination": "registry:modelcontextprotocol",
+      "state": "listed"
+    }
+  ],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.blog/ai-and-ml/generative-ai/how-to-find-install-and-manage-mcp-servers-with-the-github-mcp-registry/",
+    "checklist": [
+      "Publish the server to the official MCP registry first.",
+      "Then email partnerships@github.com to ask for the server to be included.",
+      "GitHub has not published how it chooses, and a record in the official registry does not guarantee a listing here."
+    ]
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07",
+  "staleAfterDays": 60
+}

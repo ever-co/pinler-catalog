@@ -1,0 +1,78 @@
+{
+  "input": {
+    "query": "how do buyers choose a crm",
+    "limit": 2,
+    "since": "2026-01-01",
+    "until": "2026-06-30",
+    "country": "US",
+    "language": "en"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.search.brave.com/res/v1/web/search?q=how+do+buyers+choose+a+crm&count=2&freshness=2026-01-01to2026-06-30&country=US&search_lang=en&text_decorations=false&result_filter=web",
+    "headers": {
+      "Accept": "application/json"
+    }
+  },
+  "answer": {
+    "type": "search",
+    "query": {
+      "original": "how do buyers choose a crm",
+      "more_results_available": true
+    },
+    "web": {
+      "type": "search",
+      "results": [
+        {
+          "title": "Choosing a CRM for a small sales team",
+          "url": "https://blog.example.com/choosing-a-crm",
+          "is_source_local": false,
+          "is_source_both": false,
+          "description": "Most small teams start from the pipeline view and the price per seat, then check the mail integration.",
+          "page_age": "2026-03-02T08:00:00",
+          "language": "en",
+          "family_friendly": true,
+          "type": "search_result",
+          "meta_url": {
+            "scheme": "https",
+            "netloc": "blog.example.com",
+            "hostname": "blog.example.com",
+            "favicon": "https://imgs.search.brave.com/favicon-example.png",
+            "path": "› choosing-a-crm"
+          },
+          "age": "March 2, 2026"
+        },
+        {
+          "title": "CRM buying guide",
+          "url": "https://www.example.org/guides/crm",
+          "is_source_local": false,
+          "is_source_both": false,
+          "description": "Buyers compare data import, reports and how long the setup takes.",
+          "language": "en",
+          "family_friendly": true,
+          "type": "search_result",
+          "meta_url": {
+            "scheme": "https",
+            "netloc": "example.org",
+            "hostname": "www.example.org",
+            "favicon": "https://imgs.search.brave.com/favicon-example-org.png",
+            "path": "› guides › crm"
+          }
+        }
+      ]
+    }
+  },
+  "job": [
+    {
+      "url": "https://blog.example.com/choosing-a-crm",
+      "title": "Choosing a CRM for a small sales team",
+      "text": "Most small teams start from the pipeline view and the price per seat, then check the mail integration.",
+      "publishedAt": "2026-03-02T08:00:00Z"
+    },
+    {
+      "url": "https://www.example.org/guides/crm",
+      "title": "CRM buying guide",
+      "text": "Buyers compare data import, reports and how long the setup takes."
+    }
+  ]
+}

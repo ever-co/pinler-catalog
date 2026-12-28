@@ -1,0 +1,56 @@
+kind: tool
+version: 1
+id: moz.keyword-difficulty
+does: keyword.difficulty
+title: Tell how hard it is to rank for a query
+about: >-
+  Gives for one query a score from 1 to 100 for how hard it is to rank in Google in a language and country, with its
+  approximate monthly searches.
+docs: https://moz.com/api/docs/methods/DataKeywordMetricsFetchAction
+effect: read
+input:
+  type: object
+  required: [ queries ]
+  properties:
+    queries:
+      type: array
+      description: One query per call
+      items: { type: string }
+      minItems: 1
+      maxItems: 1
+      examples: [ [ heat pump ] ]
+    country: { type: string, description: Two-letter country code, default: US, examples: [ US ] }
+    language: { type: string, description: Two-letter language code, default: en, examples: [ en ] }
+request:
+  method: POST
+  path: /jsonrpc
+  body:
+    jsonrpc: "2.0"
+    id: 00000000-0000-4000-8000-000000000000
+    method: data.keyword.metrics.fetch
+    params:
+      data:
+        serp_query:
+          keyword: { $from: "input.queries[0]" }
+          locale: { $from: "join('-', [input.language, input.country])" }
+          device: desktop
+          engine: google
+answer:
+  form: json
+  rows: "[merge(result.keyword_metrics, {keyword: result.serp_query.keyword})]"
+  empty: "result.keyword_metrics.difficulty == null"
+  job:
+    query: keyword
+    difficulty: difficulty
+    volume: volume
+price:
+  per: call
+  amount: 4
+  unit: row
+  usd: 0.0267
+  plan: "3,000 rows a month for 20 USD"
+  source: https://moz.com/products/api/pricing
+  checked: 2026-12-21
+  note: "One row for each figure found (searches, difficulty, click rate and priority); a figure that is missing costs nothing."
+example: examples/moz/keyword-difficulty.json
+checked: 2026-12-21

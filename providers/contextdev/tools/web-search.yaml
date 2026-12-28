@@ -1,0 +1,44 @@
+kind: tool
+version: 1
+id: contextdev.web-search
+does: search.web
+title: Search the web
+about: Searches the whole web in plain words and gives up to a hundred pages, best match first, each with a short summary and the passages that fit the question.
+docs: https://docs.context.dev/api-reference/web-scraping/search
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, maxLength: 500, examples: [how do buyers choose a crm] }
+    limit: { type: integer, minimum: 1, maximum: 100, default: 10 }
+    since: { type: string, format: date, description: Only pages from this day on }
+    until: { type: string, format: date, description: Only pages up to this day }
+    includeDomains: { type: array, items: { type: string }, description: Only results from these sites, examples: [[example.com]] }
+    excludeDomains: { type: array, items: { type: string }, description: No results from these sites }
+    language: { type: string, description: Two-letter language code, examples: [en] }
+request:
+  method: POST
+  path: /search
+  atMost: 1m
+  body:
+    query: "${input.query}"
+    limit: "${input.limit}"
+    index:
+      id: web
+      includeDomains: "${input.includeDomains}"
+      excludeDomains: "${input.excludeDomains}"
+      date: { from: "${input.since}", to: "${input.until}" }
+      languages: ["${input.language}"]
+      highlights: {}
+answer:
+  form: json
+  rows: results
+  job:
+    url: url
+    title: title
+    text: "highlights && join('\n\n', highlights) || description"
+    publishedAt: { $from: published_at, $as: date }
+price: { per: unit, amount: 2, unit: credit, usd: 0.004, plan: "Pay as you go, 2 USD for 1,000 credits", actualHeader: X-Credits-Used, source: https://docs.context.dev/account/credits, checked: 2026-12-20, note: "One credit for each ten results, rounded up, and one more for each ten with passages. Twenty results cost four credits. Dollars from context.dev/pricing." }
+example: examples/contextdev/web-search.json
+checked: 2026-12-20

@@ -1,0 +1,26 @@
+{
+  "input": {
+    "domain": "example.com",
+    "firstName": "Jane",
+    "lastName": "Roe"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.example.com/v1/companies/example.com/email?name=Jane+Roe",
+    "headers": {
+      "Accept": "application/json"
+    }
+  },
+  "answer": {
+    "email": "jane.roe@example.com",
+    "check": "accept_all",
+    "score": 97,
+    "checked_at": 1766217600
+  },
+  "job": {
+    "email": "jane.roe@example.com",
+    "status": "risky",
+    "confidence": 0.97,
+    "checkedAt": "2025-12-20T08:00:00Z"
+  }
+}

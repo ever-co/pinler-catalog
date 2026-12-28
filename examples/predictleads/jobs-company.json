@@ -1,0 +1,152 @@
+{
+  "input": {
+    "domain": "example.com",
+    "limit": 100
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://predictleads.com/api/v3/companies/example.com/job_openings?active_only=true&limit=100"
+  },
+  "answer": {
+    "data": [
+      {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "type": "job_opening",
+        "attributes": {
+          "title": "Sales Manager",
+          "translated_title": null,
+          "normalized_title": "Sales Manager",
+          "url": "https://example.com/careers/21",
+          "first_seen_at": "2026-11-02T09:00:00Z",
+          "last_seen_at": "2026-12-20T08:00:00Z",
+          "contract_types": [
+            "full time"
+          ],
+          "categories": [
+            "sales"
+          ],
+          "posted_at": null,
+          "recruiter_data": {
+            "name": null,
+            "title": null,
+            "contact": null
+          },
+          "salary": "EUR 60000",
+          "seniority": "mid_senior",
+          "status": "open",
+          "language": "en",
+          "location": "Berlin, Germany",
+          "location_data": [
+            {
+              "city": "Berlin",
+              "state": null,
+              "country": "Germany",
+              "fuzzy_match": false
+            }
+          ],
+          "tags": [
+            "CRM"
+          ]
+        },
+        "relationships": {
+          "company": {
+            "data": {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "type": "company"
+            }
+          }
+        }
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000022",
+        "type": "job_opening",
+        "attributes": {
+          "title": "Support Engineer",
+          "translated_title": null,
+          "normalized_title": "Support Engineer",
+          "url": "https://example.com/careers/22",
+          "first_seen_at": "2026-12-01T09:00:00Z",
+          "last_seen_at": "2026-12-20T08:00:00Z",
+          "contract_types": [
+            "full time"
+          ],
+          "categories": [
+            "sales"
+          ],
+          "posted_at": null,
+          "recruiter_data": {
+            "name": null,
+            "title": null,
+            "contact": null
+          },
+          "salary": null,
+          "seniority": "mid_senior",
+          "status": "open",
+          "language": "en",
+          "location": "Lisbon, Portugal",
+          "location_data": [
+            {
+              "city": "Lisbon",
+              "state": null,
+              "country": "Portugal",
+              "fuzzy_match": false
+            }
+          ],
+          "tags": [
+            "SQL"
+          ]
+        },
+        "relationships": {
+          "company": {
+            "data": {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "type": "company"
+            }
+          }
+        }
+      }
+    ],
+    "included": [
+      {
+        "id": "00000000-0000-4000-8000-000000000002",
+        "type": "company",
+        "attributes": {
+          "domain": "example.com",
+          "company_name": "Example Corp",
+          "ticker": null
+        }
+      }
+    ],
+    "meta": {
+      "schema_version": "3.3",
+      "record_state": "active"
+    }
+  },
+  "job": [
+    {
+      "title": "Sales Manager",
+      "location": "Berlin, Germany",
+      "country": "Germany",
+      "kind": "full time",
+      "salary": "EUR 60000",
+      "url": "https://example.com/careers/21",
+      "publishedAt": "2026-11-02T09:00:00Z",
+      "technologies": [
+        "CRM"
+      ],
+      "id": "00000000-0000-4000-8000-000000000021"
+    },
+    {
+      "title": "Support Engineer",
+      "location": "Lisbon, Portugal",
+      "country": "Portugal",
+      "kind": "full time",
+      "url": "https://example.com/careers/22",
+      "publishedAt": "2026-12-01T09:00:00Z",
+      "technologies": [
+        "SQL"
+      ],
+      "id": "00000000-0000-4000-8000-000000000022"
+    }
+  ]
+}

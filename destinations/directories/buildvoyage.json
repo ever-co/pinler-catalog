@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:buildvoyage",
+  "kind": "directory",
+  "name": "BuildVoyage",
+  "url": "https://buildvoyage.com/submit",
+  "topics": [
+    "saas",
+    "software directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "api",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://buildvoyage.com/submit",
+    "botCheck": true,
+    "fields": [
+      {
+        "name": "description",
+        "min": 50
+      }
+    ]
+  },
+  "eligibility": [
+    {
+      "fact": "contact.emailMatchesDomain",
+      "equals": true,
+      "reason": "They take entries from makers only, with an email at the product domain."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free.",
+      "The tagline takes 10 to 80 characters and the description at least 50.",
+      "List up to 8 parts of the stack the product runs on.",
+      "Use an email at the product's domain or your own. They take entries from makers only.",
+      "A bot check protects the form, so a person sends it."
+    ]
+  },
+  "cost": "free",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    }
+  ],
+  "backlink": {
+    "required": "no"
+  },
+  "verifiedAt": "2026-12-20"
+}

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:awesome-opencode/awesome-opencode",
+  "kind": "curated-list",
+  "name": "Awesome OpenCode",
+  "url": "https://github.com/awesome-opencode/awesome-opencode",
+  "topics": [
+    "opencode",
+    "ai coding",
+    "plugins"
+  ],
+  "accepts": [
+    "plugin",
+    "cli",
+    "developer-tool",
+    "mcp-server",
+    "template"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "awesome-opencode/awesome-opencode",
+    "layout": "file-per-entry",
+    "path": "data/{{category}}/{{slug}}.yaml",
+    "content": "name: {{name|json}}\nrepo: {{repositoryUrl|json}}\ntagline: {{summary|json}}\ndescription: {{description|json}}"
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [
+    {
+      "fact": "repository.stars",
+      "min": 25,
+      "reason": "The list accepts projects with at least 25 GitHub stars."
+    },
+    {
+      "fact": "repository.ageDays",
+      "min": 30,
+      "reason": "The list accepts repositories that are at least 30 days old."
+    },
+    {
+      "fact": "repository.lastPushDays",
+      "max": 90,
+      "reason": "The list accepts projects with a commit in the last 90 days."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/awesome-opencode/awesome-opencode/blob/main/contributing.md",
+    "checklist": [
+      "Keep the tagline to 120 characters.",
+      "OpenCode must be a real, documented target of the project.",
+      "Do not edit README.md. It is generated from the data files.",
+      "The validator script was not read. Compare the file with one already in the same folder before sending.",
+      "Check that the project is not already listed or in another open pull request. A pull request that fails any rule is closed."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 86,
+    "openPullRequests": 90,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

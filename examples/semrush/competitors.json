@@ -1,0 +1,91 @@
+{
+  "input": {
+    "domain": "example.com",
+    "country": "US",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.semrush.com/apis/v4/domain-analytics/v1/organic-search/competitors/monthly?domain=example.com&country=US&device_type=DESKTOP&limit=2"
+  },
+  "answer": {
+    "data": [
+      {
+        "domain": "example.org",
+        "common_keywords": 1840,
+        "competition_density": 61.5,
+        "organic_positions": 9200,
+        "organic_traffic": 48000,
+        "organic_traffic_cost": {
+          "value": 61200.5,
+          "currency": "USD"
+        },
+        "adwords_positions": 120,
+        "serp_features_positions": 210,
+        "serp_features_traffic": 5100,
+        "serp_features_traffic_cost": {
+          "value": 6400,
+          "currency": "USD"
+        },
+        "positions": 9410,
+        "traffic": 53100,
+        "traffic_cost": {
+          "value": 67600.5,
+          "currency": "USD"
+        }
+      },
+      {
+        "domain": "example.net",
+        "common_keywords": 960,
+        "competition_density": 55,
+        "organic_positions": 4100,
+        "organic_traffic": 17500,
+        "organic_traffic_cost": {
+          "value": 21900,
+          "currency": "USD"
+        },
+        "adwords_positions": 0,
+        "serp_features_positions": 88,
+        "serp_features_traffic": 1200,
+        "serp_features_traffic_cost": {
+          "value": 1500.25,
+          "currency": "USD"
+        },
+        "positions": 4188,
+        "traffic": 18700,
+        "traffic_cost": {
+          "value": 23400.25,
+          "currency": "USD"
+        }
+      }
+    ],
+    "meta": {
+      "request_id": "6a2b3c4d5e6f70818293a4b5c6d7e8f9",
+      "status_code": 200,
+      "success": true,
+      "country": "US",
+      "device_type": "DESKTOP",
+      "domain": "example.com",
+      "effective_url": "https://example.com",
+      "month": "2026-11",
+      "limit": 2,
+      "offset": 0,
+      "order_by": "common_keywords",
+      "direction": "DESC"
+    }
+  },
+  "job": [
+    {
+      "domain": "example.org",
+      "sharedKeywords": 1840,
+      "keywords": 9200,
+      "visits": 48000
+    },
+    {
+      "domain": "example.net",
+      "sharedKeywords": 960,
+      "keywords": 4100,
+      "visits": 17500
+    }
+  ]
+}

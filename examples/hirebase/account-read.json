@@ -1,0 +1,40 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.hirebase.org/v2/billing/balance"
+  },
+  "answer": {
+    "eligible": true,
+    "ineligible_reason": null,
+    "currency": "usd",
+    "balance_usd": 12.5,
+    "balance_display": "$12.50",
+    "free_allowance": {
+      "mode": "lifetime",
+      "resets_at": null,
+      "meters": [
+        {
+          "meter": "m_jobs_api_calls",
+          "resource": "jobs",
+          "label": "Jobs",
+          "unit": "job",
+          "included": 1000,
+          "used": 1000,
+          "remaining": 0
+        }
+      ]
+    },
+    "estimated_remaining": {
+      "jobs": 2500,
+      "companies": 1250,
+      "salary_benchmarks": 50,
+      "insights": 1250,
+      "resumes": 6250
+    }
+  },
+  "job": {
+    "usd": 12.5,
+    "jobs": 2500
+  }
+}

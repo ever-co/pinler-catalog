@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:wayfindio",
+  "kind": "directory",
+  "name": "Wayfindio",
+  "url": "https://wayfindio.com/submit",
+  "topics": [
+    "ai tools",
+    "saas"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://wayfindio.com/submit"
+  },
+  "signIn": {
+    "required": true
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Sign in first. The form opens after that.",
+      "Price: free with a followed link in your footer, or $9 once.",
+      "Decide first whether you want their badge or a link to them on your site. The free route needs it, and taking it down can end the entry.",
+      "The directory is for AI tools. Say what the product does with AI."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free with a followed link in your footer",
+      "price": 0
+    },
+    {
+      "name": "$9 once",
+      "price": 9,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "backlink": {
+    "required": "free-route",
+    "kind": "either",
+    "where": "footer"
+  },
+  "review": {
+    "days": 2,
+    "source": "https://wayfindio.com/pricing",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

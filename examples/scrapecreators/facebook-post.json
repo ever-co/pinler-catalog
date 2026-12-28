@@ -1,0 +1,49 @@
+{
+  "input": {
+    "url": "https://www.facebook.com/reel/1200000000000001"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/facebook/post?url=https%3A%2F%2Fwww.facebook.com%2Freel%2F1200000000000001"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24965,
+    "credits_charged": 1,
+    "post_id": "1200000000000001",
+    "like_count": 210,
+    "comment_count": 12,
+    "share_count": 9,
+    "view_count": 5400,
+    "description": "Our new standing desk is out.",
+    "creation_time": "2026-12-15T10:00:00.000Z",
+    "url": "https://www.facebook.com/reel/1200000000000001",
+    "image_url": null,
+    "video": {
+      "id": "1200000000000001",
+      "length_in_second": 30.5,
+      "thumbnail": "https://scontent.xx.fbcdn.net/v/example-thumb-1.jpg"
+    },
+    "author": {
+      "id": "100000000000001",
+      "name": "Example Corp",
+      "handle": "examplecorp",
+      "is_verified": false,
+      "url": "https://www.facebook.com/examplecorp"
+    }
+  },
+  "job": {
+    "url": "https://www.facebook.com/reel/1200000000000001",
+    "text": "Our new standing desk is out.",
+    "author": "examplecorp",
+    "postedAt": "2026-12-15T10:00:00Z",
+    "likes": 210,
+    "comments": 12,
+    "shares": 9,
+    "views": 5400,
+    "media": [
+      "https://scontent.xx.fbcdn.net/v/example-thumb-1.jpg"
+    ],
+    "id": "1200000000000001"
+  }
+}

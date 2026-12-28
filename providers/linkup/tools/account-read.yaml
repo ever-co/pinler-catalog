@@ -1,0 +1,19 @@
+kind: tool
+version: 1
+id: linkup.account-read
+title: Read the balance
+about: Shows how much money is left on the account. It proves that a key works.
+docs: https://docs.linkup.so/pages/documentation/endpoints/account/balance
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [balance]
+  properties:
+    balance: { type: number, description: What is left on the account }
+request: { method: GET, path: /credits/balance }
+answer: { form: json, job: { balance: balance } }
+price: { per: free, source: https://docs.linkup.so/pages/documentation/platform/pricing, checked: 2026-12-20, note: "The price page names a cost for search, page reading and research calls only." }
+example: examples/linkup/account-read.json
+checked: 2026-12-20

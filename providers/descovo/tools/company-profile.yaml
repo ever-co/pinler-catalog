@@ -1,0 +1,47 @@
+kind: tool
+version: 1
+id: descovo.company-profile
+does: company.profile
+title: Read a company's profile
+about: Finds one company by domain, name or LinkedIn page and gives its description, industry, size, headquarters, revenue range, funding and the software it uses. Two credits a look-up.
+docs: https://descovo.com/docs/rest
+effect: read
+input:
+  type: object
+  anyOf:
+    - required: [domain]
+    - required: [company]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+    company: { type: string, description: Name of the company, examples: [Example Corp] }
+request:
+  method: POST
+  path: /v1/companies/match
+  body:
+    companyDomain: { value: "${input.domain}" }
+    companyName: { value: "${input.company}" }
+    numCompanies: 1
+answer:
+  form: json
+  empty: "!(data.data[0].preferred_name)"
+  job:
+    name: "data.data[0].preferred_name"
+    domain: { $from: "data.data[0].domains[0] || data.data[0].websites[0]", $as: domain }
+    website: "data.data[0].websites[0]"
+    description: "data.data[0].short_description || data.data[0].li_description"
+    industry: "data.data[0].li_industries[0].name || data.data[0].standard_industries[0]"
+    employees: "data.data[0].employee_count_midpoint"
+    employeesRange: "data.data[0].employee_count_consensus.gte && join('-', [to_string(data.data[0].employee_count_consensus.gte), to_string(data.data[0].employee_count_consensus.lte)])"
+    revenueRange: "data.data[0].revenue_estimate.value_usd.gte && join('-', [to_string(data.data[0].revenue_estimate.value_usd.gte), to_string(data.data[0].revenue_estimate.value_usd.lte)])"
+    kind: "data.data[0].li_company_type"
+    city: "data.data[0].headquarters.city"
+    region: "data.data[0].headquarters.state_name"
+    country: "data.data[0].headquarters.country_code"
+    linkedin: "data.data[0].linkedin_url"
+    logo: "data.data[0].logo_url"
+    technologies: "data.data[0].technologies_used[].name"
+    id: "data.data[0].li_org_id"
+price: { per: call, amount: 2, unit: credit, usd: 0.0396, plan: "Starter, 5,000 credits a month for 99 USD", actual: credits.charged, source: https://descovo.com/pricing, checked: 2026-12-21, note: "Two credits a look-up, from the service's own reference." }
+example: examples/descovo/company-profile.json
+emptyExample: examples/descovo/company-profile-empty.json
+checked: 2026-12-21

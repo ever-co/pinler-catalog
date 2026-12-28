@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:findmyaitool",
+  "kind": "directory",
+  "name": "FindMyAITool",
+  "url": "https://findmyaitool.com/submit-tool",
+  "description": "AI tools and agents by category and industry.",
+  "topics": [
+    "ai tools",
+    "ai agents"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "developer-tool",
+    "mobile-app",
+    "desktop-app"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://findmyaitool.com/submit-tool"
+  },
+  "signIn": {
+    "required": true
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://findmyaitool.com/terms-condition",
+    "checklist": [
+      "Sign in first.",
+      "Price: $79.99 once for a permanent listing, $99.99 with a featured place, or $149.99 for the standard plan.",
+      "Agents have their own form at /submit-agent.",
+      "Sponsored plans are sold only after a tool is listed.",
+      "The directory is for AI tools. Say what the product does with AI."
+    ]
+  },
+  "cost": "paid",
+  "plans": [
+    {
+      "name": "Basic plan",
+      "price": 79.99,
+      "currency": "USD",
+      "period": "once"
+    },
+    {
+      "name": "Featured plan",
+      "price": 99.99,
+      "currency": "USD",
+      "period": "once"
+    },
+    {
+      "name": "Standard plan",
+      "price": 149.99,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "verifiedAt": "2026-12-22"
+}

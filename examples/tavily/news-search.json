@@ -1,0 +1,59 @@
+{
+  "input": {
+    "query": "electric delivery vans",
+    "since": "2026-11-01",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.tavily.com/search",
+    "body": {
+      "query": "electric delivery vans",
+      "topic": "news",
+      "search_depth": "basic",
+      "max_results": 2,
+      "start_date": "2026-11-01"
+    }
+  },
+  "answer": {
+    "query": "electric delivery vans",
+    "answer": null,
+    "images": [],
+    "results": [
+      {
+        "title": "Example Corp adds 400 electric vans to its city fleet",
+        "url": "https://news.example.com/2026/12/example-corp-electric-vans",
+        "content": "The vans will serve the inner city from January, the company said.",
+        "score": 0.77,
+        "raw_content": null,
+        "published_date": "Thu, 03 Dec 2026 09:30:00 GMT"
+      },
+      {
+        "title": "Charging depots become the bottleneck for delivery fleets",
+        "url": "https://www.example.net/logistics/charging-depots",
+        "content": "Operators say the grid connection now takes longer than buying the vans.",
+        "score": 0.69,
+        "raw_content": null,
+        "published_date": "Fri, 20 Nov 2026 07:00:00 GMT"
+      }
+    ],
+    "response_time": 0.94,
+    "request_id": "123e4567-e89b-12d3-a456-000000000002"
+  },
+  "job": [
+    {
+      "title": "Example Corp adds 400 electric vans to its city fleet",
+      "url": "https://news.example.com/2026/12/example-corp-electric-vans",
+      "source": "news.example.com",
+      "publishedAt": "2026-12-03T09:30:00Z",
+      "snippet": "The vans will serve the inner city from January, the company said."
+    },
+    {
+      "title": "Charging depots become the bottleneck for delivery fleets",
+      "url": "https://www.example.net/logistics/charging-depots",
+      "source": "example.net",
+      "publishedAt": "2026-11-20T07:00:00Z",
+      "snippet": "Operators say the grid connection now takes longer than buying the vans."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+kind: tool
+version: 1
+id: hunter.email-verify
+does: email.verify
+title: Check whether an address takes mail
+about: Checks one address against its mail server and says whether it takes mail, whether the server takes every address, and whether it is a throwaway or free mail address. Half a credit, and nothing when the check fails.
+docs: https://hunter.io/api-documentation/v2#email-verifier
+effect: read
+input:
+  type: object
+  required: [email]
+  properties:
+    email: { type: string, format: email, examples: [jane.roe@example.com] }
+request:
+  method: GET
+  path: /email-verifier
+  query: { email: "${input.email}" }
+  atMost: 30s
+answer:
+  form: json
+  job:
+    status: { $from: data.status, $words: { valid: valid, invalid: invalid, accept_all: risky, disposable: risky, "*": unknown } }
+    email: data.email
+    reason: data.status
+    score: { $from: data.score, $times: 0.01 }
+    acceptsAll: data.accept_all
+    disposable: data.disposable
+    free: data.webmail
+price: { per: hit, amount: 0.5, unit: credit, eur: 0.01225, plan: "Starter, 2,000 credits a month for 49 EUR", actualHeader: X-Credits-Used, source: https://hunter.io/pricing, checked: 2026-12-21, note: "No credit when the result is unknown or the address is a throwaway one. The page shows prices in euros only." }
+example: examples/hunter/email-verify.json
+checked: 2026-12-21

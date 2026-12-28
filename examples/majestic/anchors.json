@@ -1,0 +1,73 @@
+{
+  "input": {
+    "target": "example.com",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.majestic.com/api/json?cmd=GetAnchorText&datasource=fresh&item=example.com&Count=2"
+  },
+  "answer": {
+    "Code": "OK",
+    "ErrorMessage": "",
+    "FullError": "",
+    "IndexBuildDate": "2026-12-20 06:10:00",
+    "IndexType": 1,
+    "ServerBuild": "2026-12-18 09:00:00",
+    "ServerName": "EXAMPLE1",
+    "ServerVersion": "1.0.0.0",
+    "UniqueIndexID": "20261220061000-FRESH",
+    "DataTables": {
+      "AnchorText": {
+        "Headers": {
+          "CanReturnURLs": 0,
+          "Count": 2,
+          "FilterAnchorText": "",
+          "FilterAnchorTextMode": 0,
+          "FilterRefDomain": "",
+          "From": 0,
+          "Item": "example.com",
+          "Mode": 0,
+          "OrigItem": "example.com",
+          "TextMode": 0,
+          "TotalBackLinks": 18420,
+          "TotalRefDomains": 1210,
+          "TotalResults": 610
+        },
+        "Data": [
+          {
+            "AnchorText": "example corp",
+            "RefDomains": 310,
+            "TotalLinks": 2400,
+            "DeletedLinks": 120,
+            "NoFollowLinks": 300,
+            "EstimatedLinkCitationFlow": 33,
+            "EstimatedLinkTrustFlow": 25
+          },
+          {
+            "AnchorText": "oak standing desks",
+            "RefDomains": 42,
+            "TotalLinks": 380,
+            "DeletedLinks": 10,
+            "NoFollowLinks": 20,
+            "EstimatedLinkCitationFlow": 21,
+            "EstimatedLinkTrustFlow": 17
+          }
+        ]
+      }
+    }
+  },
+  "job": [
+    {
+      "text": "example corp",
+      "links": 2400,
+      "linkingSites": 310
+    },
+    {
+      "text": "oak standing desks",
+      "links": 380,
+      "linkingSites": 42
+    }
+  ],
+  "total": 610
+}

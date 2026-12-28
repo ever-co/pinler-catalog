@@ -1,0 +1,59 @@
+{
+  "input": {
+    "query": "how do buyers choose a crm",
+    "limit": 2,
+    "excludeDomains": [
+      "example.net"
+    ],
+    "country": "US",
+    "language": "en"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.perplexity.ai/search",
+    "body": {
+      "query": "how do buyers choose a crm",
+      "search_type": "web",
+      "max_results": 2,
+      "country": "US",
+      "search_language_filter": [
+        "en"
+      ],
+      "search_domain_filter": [
+        "-example.net"
+      ]
+    }
+  },
+  "answer": {
+    "results": [
+      {
+        "title": "Choosing a CRM for a small sales team",
+        "url": "https://blog.example.com/choosing-a-crm",
+        "snippet": "Most small teams start from the pipeline view and the price per seat, then check the mail integration.",
+        "date": "2026-03-02",
+        "last_updated": "2026-04-10"
+      },
+      {
+        "title": "CRM buying guide",
+        "url": "https://www.example.org/guides/crm",
+        "snippet": "Buyers compare data import, reports and how long the setup takes.",
+        "date": null,
+        "last_updated": "2026-02-11"
+      }
+    ],
+    "id": "e38104d5-6bd7-4d82-bc4e-0a21179d1f77"
+  },
+  "job": [
+    {
+      "url": "https://blog.example.com/choosing-a-crm",
+      "title": "Choosing a CRM for a small sales team",
+      "text": "Most small teams start from the pipeline view and the price per seat, then check the mail integration.",
+      "publishedAt": "2026-03-02"
+    },
+    {
+      "url": "https://www.example.org/guides/crm",
+      "title": "CRM buying guide",
+      "text": "Buyers compare data import, reports and how long the setup takes."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+kind: tool
+version: 1
+id: resend.domains-read
+title: List the sending domains
+about: Lists the domains set up for sending at Resend and whether each is checked, so the person picks a sender address that works. It costs nothing and proves that a key works.
+docs: https://resend.com/docs/api-reference/domains/list-domains
+effect: read
+input:
+  type: object
+  properties:
+    limit: { type: integer, minimum: 1, maximum: 100, default: 20 }
+gives: list
+output:
+  type: object
+  required: [domain, state]
+  properties:
+    domain: { type: string }
+    state: { type: string, description: "verified, pending, failed, not_started, partially_verified or partially_failed" }
+    sending: { type: boolean, description: True when the domain may send }
+request: { method: GET, path: /domains, query: { limit: "${input.limit}" } }
+answer:
+  form: json
+  rows: data
+  job:
+    domain: name
+    state: status
+    sending: "capabilities.sending == 'enabled'"
+price: { per: free, source: https://resend.com/pricing, checked: 2026-12-21 }
+example: examples/resend/domains-read.json
+checked: 2026-12-21

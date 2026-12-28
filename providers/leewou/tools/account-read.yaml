@@ -1,0 +1,20 @@
+kind: tool
+version: 1
+id: leewou.account-read
+title: Read the credits left
+about: Shows the plan and how many credits are left. It costs nothing and proves that a key works.
+docs: https://api.leewou.com/v1/openapi.json
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [credits]
+  properties:
+    plan: { type: string }
+    credits: { type: number, description: Credits left }
+request: { method: GET, path: /v1/account/credits }
+answer: { form: json, job: { plan: plan.plan, credits: balance } }
+price: { per: free, source: https://api.leewou.com/v1/openapi.json, checked: 2026-12-21 }
+example: examples/leewou/account-read.json
+checked: 2026-12-21

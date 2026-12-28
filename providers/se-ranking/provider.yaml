@@ -1,0 +1,34 @@
+kind: provider
+version: 1
+id: se-ranking
+title: SE Ranking
+about: >-
+  An SEO platform whose Data API gives keyword figures, the queries and competitors of a domain, and backlinks. Each
+  call spends credits from a prepaid balance, a fixed number per call or per row depending on the endpoint.
+home: https://seranking.com/
+docs: https://seranking.com/api/data/getting-started/
+areas: [keywords, pages]
+origin: https://api.seranking.com
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "In SE Ranking, on the API dashboard, with Create API key" }
+  send: { header: Authorization, as: "Token ${key}" }
+errors:
+  - { status: 403, is: keyRefused }
+  - { status: 429, is: tooManyRequests }
+  - { status: 400, is: inputRefused }
+  - { status: 500, is: failed }
+  - { status: 503, is: busy }
+pace:
+  perSecond: 10
+  note: Per key. During the trial the limit is one request a second.
+probe: { tool: se-ranking.account-read }
+terms:
+  resale: ownKeyOnly
+  source: https://seranking.com/legal/api-terms-of-service.html
+  checked: 2026-12-21
+  note: >-
+    The API terms allow commercial use such as client reports, but not reselling the data, data feeds or sharing the
+    key with others. Each customer uses their own key for their own work.
+checked: 2026-12-21

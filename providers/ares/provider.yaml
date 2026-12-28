@@ -1,0 +1,25 @@
+kind: provider
+version: 1
+id: ares
+title: Czech company register
+about: ARES, the free register of economic subjects of the Czech state. It finds companies, sole traders and other bodies in Czechia by name or identification number, without a key.
+home: https://ares.gov.cz/
+docs: https://ares.gov.cz/swagger-ui/
+openapi: https://ares.gov.cz/ekonomicke-subjekty-v-be/rest/v3/api-docs
+areas: [companies]
+origin: https://ares.gov.cz/ekonomicke-subjekty-v-be/rest
+access: { way: none }
+# Every refusal is an object with a code (kod) and a sentence in Czech (popis).
+errors:
+  - { status: [400, 404], is: inputRefused, say: popis }
+  - { status: [401, 403], is: keyRefused, say: popis }
+  - { status: 500, is: failed, say: popis }
+terms:
+  resale: unclear
+  source: https://ares.gov.cz/
+  checked: 2026-12-20
+  note: >-
+    A public service of the Czech Ministry of Finance. The interface docs give no licence for the data and the terms
+    page could not be read without a browser. Sole traders appear under their own names.
+probe: { tool: ares.company-search, input: { company: example } }
+checked: 2026-12-20

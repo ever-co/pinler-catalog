@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:claude-connectors",
+  "kind": "directory",
+  "name": "Claude Connectors Directory",
+  "url": "https://claude.ai/directory/manage",
+  "topics": [
+    "mcp",
+    "claude",
+    "connectors"
+  ],
+  "accepts": [
+    "mcp-server"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://claude.ai/directory/manage"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Listing is free, but the portal needs a paid Claude plan (Owner on Team or Enterprise).",
+      "The server must answer at a public HTTPS URL.",
+      "Prepare a name (100 characters), a one-liner (200), a description (2,000), 1 to 5 categories, docs, privacy and support links, an icon and a slug.",
+      "Give each tool a title and mark it read-only or destructive.",
+      "A new listing gets the Community label after an automatic scan. Human review time varies."
+    ]
+  },
+  "cost": "paid",
+  "verifiedAt": "2026-12-07"
+}

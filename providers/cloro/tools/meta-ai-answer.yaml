@@ -1,0 +1,32 @@
+kind: tool
+version: 1
+id: cloro.meta-ai-answer
+does: answer.capture
+title: Record what Meta AI answers
+about: Asks Meta AI a question from a browser in the chosen country and keeps the answer, the pages it cites and what it searched for. Meta AI turns down many prompts that ask for the best product of a kind.
+docs: https://cloro.com/docs/api-reference/endpoint/monitor-meta-ai
+effect: read
+input:
+  type: object
+  required: [question]
+  properties:
+    question: { type: string, maxLength: 10000, examples: [How do small teams pick a CRM?] }
+    engine: { type: string, enum: [meta-ai], default: meta-ai }
+    country: { type: string, pattern: "^[A-Za-z]{2}$", default: US, description: Two-letter country code, examples: [US] }
+request:
+  method: POST
+  path: /monitor/meta-ai
+  atMost: 2m
+  body:
+    prompt: "${input.question}"
+    country: { $from: input.country, $as: upper }
+answer:
+  form: json
+  empty: "result.text == null || result.text == ''"
+  job:
+    answer: result.text
+    sources: "result.sources[].{url: url, title: label}"
+    queries: result.searchQueries
+price: { per: hit, amount: 4, unit: credit, usd: 0.0032, plan: "Lite, 37,500 credits a month for 30 USD", actualHeader: X-Credits-Charged, source: https://cloro.com/docs/guides/providers, checked: 2026-12-20, note: Only answers that come back are charged. The free plan gives up to 3000 credits a month. }
+example: examples/cloro/meta-ai-answer.json
+checked: 2026-12-20

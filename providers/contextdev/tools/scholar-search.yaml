@@ -1,0 +1,32 @@
+kind: tool
+version: 1
+id: contextdev.scholar-search
+does: search.scholar
+title: Find research papers
+about: Searches the full text of open research papers in plain words and gives title, link, the passage that fits and a link to the full text.
+docs: https://docs.context.dev/api-reference/scholar/search
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, minLength: 2, maxLength: 1000, examples: [email open rate] }
+    limit: { type: integer, minimum: 1, maximum: 100, default: 10 }
+request:
+  method: POST
+  path: /scholar/search
+  atMost: 1m
+  body:
+    query: "${input.query}"
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: data
+  job:
+    title: title
+    url: url
+    freeCopy: full_text_url
+next: { cursor: next_cursor, into: body.cursor }
+price: { per: unit, amount: 1, unit: credit, usd: 0.002, plan: "Pay as you go, 2 USD for 1,000 credits", actualHeader: X-Credits-Used, source: https://docs.context.dev/account/credits, checked: 2026-12-20, note: "One credit for each ten papers, rounded up; a page without papers is free. Dollars from context.dev/pricing." }
+example: examples/contextdev/scholar-search.json
+checked: 2026-12-20

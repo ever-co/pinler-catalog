@@ -1,0 +1,40 @@
+kind: tool
+version: 1
+id: scrapecreators.x-posts
+does: social.posts
+title: List the posts of an X account
+about: "Lists recent posts of one X account with their text and counts of likes, replies, reposts and views. The time of each post is not given."
+docs: https://docs.scrapecreators.com/v1/twitter/user-tweets
+effect: read
+personal: true
+input:
+  type: object
+  required: [ handle ]
+  properties:
+    network: { type: string, enum: [ x ], default: x }
+    handle: { type: string, description: "The handle without @", examples: [ examplecorp ] }
+request: { method: GET, path: /v1/twitter/user-tweets, query: { handle: "${input.handle}" } }
+answer:
+  form: json
+  emptyStatus: [ 404 ]
+  rows: tweets
+  job:
+    url: url
+    text: legacy.full_text
+    likes: legacy.favorite_count
+    comments: legacy.reply_count
+    shares: legacy.retweet_count
+    views: { $from: views.count, $as: integer }
+    id: rest_id
+price:
+  per: call
+  amount: 1
+  unit: credit
+  usd: 0.00188
+  actual: credits_charged
+  plan: "Freelance, 25,000 prepaid credits for 47 USD that do not expire"
+  source: https://scrapecreators.com/pricing
+  checked: 2026-12-20
+  note: "One credit for each call that succeeds, also when it finds nothing. Failed calls cost nothing."
+example: examples/scrapecreators/x-posts.json
+checked: 2026-12-20

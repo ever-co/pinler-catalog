@@ -1,0 +1,38 @@
+kind: tool
+version: 1
+id: typeform.forms-list
+title: List the forms of the account
+about: Lists the forms of the customer's Typeform account with their id, title and public address, so a person can pick the form whose answers to read.
+docs: https://www.typeform.com/developers/create/reference/retrieve-forms/
+effect: read
+input:
+  type: object
+  properties:
+    search: { type: string, examples: [newsletter] }
+gives: list
+output:
+  type: object
+  required: [id, title]
+  properties:
+    id: { type: string }
+    title: { type: string }
+    url: { type: string }
+    changedAt: { type: string, format: date-time }
+request:
+  method: GET
+  path: /forms
+  query:
+    search: "${input.search}"
+    page_size: 200
+answer:
+  form: json
+  rows: items
+  total: total_items
+  job:
+    id: id
+    title: title
+    url: _links.display
+    changedAt: { $from: last_updated_at, $as: date }
+price: { per: free, source: https://www.typeform.com/developers/get-started/, checked: 2026-12-21 }
+example: examples/typeform/forms-list.json
+checked: 2026-12-21

@@ -1,0 +1,54 @@
+{
+  "input": {
+    "number": "01234567",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.company-information.service.gov.uk/company/01234567/filing-history?items_per_page=2"
+  },
+  "answer": {
+    "kind": "filing-history",
+    "filing_history_status": "filing-history-available",
+    "items_per_page": 2,
+    "start_index": 0,
+    "total_count": 41,
+    "items": [
+      {
+        "category": "accounts",
+        "date": "2026-09-30",
+        "description": "accounts-with-accounts-type-total-exemption-full",
+        "type": "AA",
+        "transaction_id": "MzAwMDAwMDAxYWRpcXprY3g",
+        "pages": 9,
+        "links": {
+          "self": "/company/01234567/filing-history/MzAwMDAwMDAxYWRpcXprY3g"
+        }
+      },
+      {
+        "category": "officers",
+        "date": "2026-03-10",
+        "description": "appoint-person-director-company-with-name-date",
+        "type": "AP01",
+        "transaction_id": "MzAwMDAwMDAyYWRpcXprY3g",
+        "pages": 3,
+        "links": {
+          "self": "/company/01234567/filing-history/MzAwMDAwMDAyYWRpcXprY3g"
+        }
+      }
+    ]
+  },
+  "job": [
+    {
+      "title": "accounts-with-accounts-type-total-exemption-full",
+      "kind": "accounts",
+      "filedAt": "2026-09-30"
+    },
+    {
+      "title": "appoint-person-director-company-with-name-date",
+      "kind": "officers",
+      "filedAt": "2026-03-10"
+    }
+  ],
+  "total": 41
+}

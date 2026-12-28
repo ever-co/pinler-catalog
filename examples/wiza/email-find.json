@@ -1,0 +1,64 @@
+{
+  "input": {
+    "fullName": "Jane Roe",
+    "domain": "example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://wiza.co/api/individual_reveals",
+    "body": {
+      "individual_reveal": {
+        "full_name": "Jane Roe",
+        "domain": "example.com"
+      },
+      "enrichment_level": "partial",
+      "email_options": {
+        "accept_work": true,
+        "accept_personal": false
+      }
+    }
+  },
+  "started": {
+    "status": {
+      "code": 200,
+      "message": "Working on it"
+    },
+    "type": "individual_reveal",
+    "data": {
+      "id": 32,
+      "status": "queued",
+      "is_complete": false
+    }
+  },
+  "answer": {
+    "status": {
+      "code": 200,
+      "message": ""
+    },
+    "type": "individual_reveal",
+    "data": {
+      "id": 32,
+      "status": "finished",
+      "is_complete": true,
+      "name": "Jane Roe",
+      "company": "Example Corp",
+      "enrichment_level": "partial",
+      "linkedin_profile_url": "https://www.linkedin.com/in/jane-roe-example",
+      "title": "Head of Sales",
+      "location": "Lisbon, Portugal",
+      "email": "jane.roe@example.com",
+      "email_type": "work",
+      "email_status": "valid",
+      "company_domain": "example.com"
+    }
+  },
+  "job": {
+    "email": "jane.roe@example.com",
+    "status": "valid",
+    "fullName": "Jane Roe",
+    "title": "Head of Sales",
+    "company": "Example Corp",
+    "domain": "example.com",
+    "linkedin": "https://www.linkedin.com/in/jane-roe-example"
+  }
+}

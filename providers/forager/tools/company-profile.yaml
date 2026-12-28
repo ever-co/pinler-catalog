@@ -1,0 +1,36 @@
+kind: tool
+version: 1
+id: forager.company-profile
+does: company.profile
+title: Read a company's profile
+about: Finds a company by its domain and gives its description, size, industry and LinkedIn page. One credit.
+docs: https://docs.forager.ai/
+effect: read
+input:
+  type: object
+  required: [domain]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+request:
+  method: POST
+  path: "/api/${access.account}/datastorage/organization_search/"
+  body:
+    domains: ["${input.domain}"]
+answer:
+  form: json
+  empty: "!(search_results[0].name)"
+  job:
+    name: "search_results[0].name"
+    domain: { $from: "search_results[0].domain || search_results[0].website", $as: domain }
+    website: "search_results[0].website"
+    description: "search_results[0].description"
+    industry: "search_results[0].linkedin_info.industry.name"
+    employees: "search_results[0].employees_amount"
+    employeesRange: "search_results[0].employees_range"
+    linkedin: "search_results[0].linkedin_info.public_profile_url"
+    logo: "search_results[0].logo"
+    id: "to_string(search_results[0].id)"
+price: { per: hit, amount: 1, unit: credit, usd: 0.0133, plan: "Starter, 3,750 credits a month for 50 USD", source: https://www.forager.ai/pricing, checked: 2026-12-21 }
+example: examples/forager/company-profile.json
+emptyExample: examples/forager/company-profile-empty.json
+checked: 2026-12-21

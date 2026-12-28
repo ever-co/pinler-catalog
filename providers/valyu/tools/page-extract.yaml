@@ -1,0 +1,31 @@
+kind: tool
+version: 1
+id: valyu.page-extract
+does: page.extract
+title: Pull facts out of a page
+about: Reads one public page and lets an AI model fill in the shape given as JSON Schema, or answer the plain request in a short text.
+docs: https://docs.valyu.ai/api-reference/endpoint/contents
+effect: read
+input:
+  type: object
+  required: [url, wanted]
+  properties:
+    url: { type: string, format: uri, examples: [https://example.com] }
+    wanted: { type: string, description: "What to look for, in normal words; used when no shape is given", examples: [Name and monthly price of each plan] }
+    shape: { type: object, description: The wanted shape as JSON Schema }
+request:
+  method: POST
+  path: /v1/contents
+  atMost: 2m
+  body:
+    urls: ["${input.url}"]
+    summary: { $from: "input.shape || input.wanted" }
+answer:
+  form: json
+  empty: "results[0].status != 'success' || !(results[0].summary)"
+  job:
+    facts: "type(results[0].summary) == 'object' && results[0].summary || {text: results[0].summary}"
+    url: "results[0].final_url || results[0].url"
+price: { per: hit, amount: 0.00375, unit: USD, usd: 0.00375, actual: total_cost_dollars, plan: "Pay as you go, 1,600 credits for 10 USD, with 1,000 to 2,000 free credits a month", source: https://docs.valyu.ai/pricing, checked: 2026-12-21, note: "0.6 credit for each page read and processed; failed pages are free." }
+example: examples/valyu/page-extract.json
+checked: 2026-12-21

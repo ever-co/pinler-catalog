@@ -1,0 +1,38 @@
+kind: tool
+version: 1
+id: scrapecreators.threads-people
+does: social.people
+title: Search for Threads accounts
+about: "Finds Threads accounts by a user name, with their name, picture and whether they are verified."
+docs: https://docs.scrapecreators.com/v1/threads/search/users
+effect: read
+personal: true
+input:
+  type: object
+  required: [ query ]
+  properties:
+    network: { type: string, enum: [ threads ], default: threads }
+    query: { type: string, examples: [ examplecorp ] }
+request: { method: GET, path: /v1/threads/search/users, query: { query: "${input.query}" } }
+answer:
+  form: json
+  emptyStatus: [ 404 ]
+  rows: users
+  job:
+    handle: username
+    name: full_name
+    url: "username && join('', ['https://www.threads.com/@', username])"
+    verified: is_verified
+    image: profile_pic_url
+price:
+  per: call
+  amount: 1
+  unit: credit
+  usd: 0.00188
+  actual: credits_charged
+  plan: "Freelance, 25,000 prepaid credits for 47 USD that do not expire"
+  source: https://scrapecreators.com/pricing
+  checked: 2026-12-20
+  note: "One credit for each call that succeeds, also when it finds nothing. Failed calls cost nothing."
+example: examples/scrapecreators/threads-people.json
+checked: 2026-12-20

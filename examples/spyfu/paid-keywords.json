@@ -1,0 +1,60 @@
+{
+  "input": {
+    "domain": "example.com",
+    "country": "US",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.spyfu.com/apis/serp_api/v2/ppc/getPaidSerps?query=example.com&countryCode=US&sortBy=SearchVolume&sortOrder=Descending&pageSize=2"
+  },
+  "answer": {
+    "resultCount": 2,
+    "totalMatchingResults": 412,
+    "results": [
+      {
+        "keyword": "standing desk sale",
+        "termId": "184467",
+        "adPosition": 1,
+        "adCount": 6,
+        "dateSearched": "2025-02-10T00:00:00",
+        "title": "Oak Standing Desks - Free Delivery",
+        "bodyHtml": "Desks that go up in two seconds. <b>Order today</b>.",
+        "domain": "example.com",
+        "searchVolume": 9900,
+        "keywordDifficulty": 48,
+        "isNsfw": false
+      },
+      {
+        "keyword": "desk lamp",
+        "termId": "90321",
+        "adPosition": 3,
+        "adCount": 8,
+        "dateSearched": "2024-11-02T00:00:00",
+        "title": "A Lamp For Long Days",
+        "bodyHtml": "Warm light that follows your work hours.",
+        "domain": "example.com",
+        "searchVolume": 33100,
+        "keywordDifficulty": 41,
+        "isNsfw": false
+      }
+    ]
+  },
+  "job": [
+    {
+      "query": "standing desk sale",
+      "position": 1,
+      "adTitle": "Oak Standing Desks - Free Delivery",
+      "adText": "Desks that go up in two seconds. <b>Order today</b>.",
+      "volume": 9900
+    },
+    {
+      "query": "desk lamp",
+      "position": 3,
+      "adTitle": "A Lamp For Long Days",
+      "adText": "Warm light that follows your work hours.",
+      "volume": 33100
+    }
+  ],
+  "total": 412
+}

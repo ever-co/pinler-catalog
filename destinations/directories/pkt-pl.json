@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:pkt-pl",
+  "kind": "directory",
+  "name": "pkt.pl",
+  "url": "https://www.pkt.pl",
+  "description": "A Polish directory of local businesses with offers and reviews.",
+  "topics": [
+    "local business",
+    "poland"
+  ],
+  "accepts": [
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://pkt.pl/dodaj-aktualizuj-dane-firmy"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://pkt.pl/regulamin",
+    "checklist": [
+      "Adding or updating the company is free. Advertising is paid, with no price on the page read.",
+      "The site and its terms are in Polish."
+    ]
+  },
+  "cost": "free",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    }
+  ],
+  "verifiedAt": "2026-12-22"
+}

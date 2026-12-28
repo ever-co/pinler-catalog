@@ -1,0 +1,107 @@
+{
+  "input": {
+    "domain": "example.com"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.leadocean.io/v1/companies/enrich?domain=example.com"
+  },
+  "answer": {
+    "success": true,
+    "data": {
+      "company_data": {
+        "company_id": "7001",
+        "company_name": "Example Corp",
+        "company_domain": "example.com",
+        "company_web_address": "https://www.example.com",
+        "company_description": "Example Corp makes accounting software for small shops.",
+        "company_type": "Privately Held",
+        "company_industries": [
+          {
+            "name2": "Software Development",
+            "priority": 1
+          }
+        ],
+        "company_employees": {
+          "number_of_employees": 120,
+          "number_of_employees_code": "51-200"
+        },
+        "company_revenue_in_usd": 15000000,
+        "company_revenue_in_usd_code": "10M-50M",
+        "company_profile": {
+          "date_founded": "2012",
+          "publicly_traded": false
+        },
+        "company_primary_address": {
+          "city": "Berlin",
+          "state": "Berlin",
+          "country": "Germany",
+          "country_code": "DE"
+        },
+        "company_social_links": {
+          "linkedin": {
+            "url": "https://www.linkedin.com/company/example"
+          }
+        },
+        "company_logo_url": "https://logos.example.net/example.webp",
+        "company_number_of_detected_technologies": 2
+      },
+      "company_detected_technologies": [
+        {
+          "technology_product": {
+            "name": "Example Mail"
+          },
+          "technology_category": {
+            "name2": "Email"
+          },
+          "technology_last_detected_date": "2026-12-01"
+        },
+        {
+          "technology_product": {
+            "name": "Sample Analytics"
+          },
+          "technology_category": {
+            "name2": "Analytics"
+          },
+          "technology_last_detected_date": "2026-12-01"
+        }
+      ],
+      "company_metrics": {
+        "completion_score": 90,
+        "marketability_score": 80
+      },
+      "meta": {
+        "sources": [
+          "own"
+        ],
+        "schema": "leadocean.company.v1"
+      }
+    },
+    "meta": {
+      "credits": 1,
+      "source": "leadocean"
+    }
+  },
+  "job": {
+    "name": "Example Corp",
+    "domain": "example.com",
+    "website": "https://www.example.com",
+    "description": "Example Corp makes accounting software for small shops.",
+    "industry": "Software Development",
+    "employees": 120,
+    "employeesRange": "51-200",
+    "revenueRange": "10M-50M",
+    "founded": 2012,
+    "kind": "Privately Held",
+    "city": "Berlin",
+    "region": "Berlin",
+    "country": "DE",
+    "linkedin": "https://www.linkedin.com/company/example",
+    "logo": "https://logos.example.net/example.webp",
+    "technologies": [
+      "Example Mail",
+      "Sample Analytics"
+    ],
+    "id": "7001"
+  }
+}

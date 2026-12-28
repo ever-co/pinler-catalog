@@ -1,0 +1,59 @@
+{
+  "input": {
+    "domain": "example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api-v2.forager.ai/api/example/datastorage/organization_search/",
+    "body": {
+      "domains": [
+        "example.com"
+      ]
+    }
+  },
+  "answer": {
+    "search_results": [
+      {
+        "id": 501,
+        "name": "Example Corp",
+        "legal_name": "Example Corp, Lda.",
+        "website": "https://www.example.com",
+        "domain": "example.com",
+        "logo": "https://media.example.com/logo.png",
+        "description": "Accounting software for small shops.",
+        "founded_date": "2014-03-01",
+        "operating_status": "active",
+        "employees_range": "51-200",
+        "employees_amount": 120,
+        "location": {
+          "id": 9,
+          "name": "Lisbon, Portugal"
+        },
+        "finance_info": {
+          "revenue": 12000000
+        },
+        "linkedin_info": {
+          "public_identifier": "example",
+          "industry": {
+            "id": 4,
+            "name": "Software Development"
+          },
+          "public_profile_url": "https://www.linkedin.com/company/example"
+        }
+      }
+    ],
+    "total_search_results": 1
+  },
+  "job": {
+    "name": "Example Corp",
+    "domain": "example.com",
+    "website": "https://www.example.com",
+    "description": "Accounting software for small shops.",
+    "industry": "Software Development",
+    "employees": 120,
+    "employeesRange": "51-200",
+    "linkedin": "https://www.linkedin.com/company/example",
+    "logo": "https://media.example.com/logo.png",
+    "id": "501"
+  }
+}

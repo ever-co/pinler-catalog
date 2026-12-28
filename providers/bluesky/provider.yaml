@@ -1,0 +1,18 @@
+kind: provider
+version: 1
+id: bluesky
+title: Bluesky
+about: An open social network. Its public app view reads profiles and posts without a key or an account.
+home: https://bsky.app
+docs: https://endpoints.bsky.app/
+openapi: https://endpoints.bsky.app/openapi.bluesky-app.json
+areas: [social]
+origin: https://public.api.bsky.app/xrpc
+access: { way: none }
+terms:
+  resale: unclear
+  source: https://bsky.social/about/support/tos
+  checked: 2026-12-20
+  note: Posts and profiles are public, but the terms give no licence for passing them on. Deleted posts must not be kept or shown.
+probe: { tool: bluesky.profile-read, input: { handle: bsky.app } }
+checked: 2026-12-20

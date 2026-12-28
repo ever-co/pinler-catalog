@@ -1,0 +1,48 @@
+kind: tool
+version: 1
+id: hubspot.contact-sync
+does: list.sync
+title: Add or update a contact in HubSpot
+about: >-
+  Puts one contact into the own HubSpot account, found by email: a new address makes a new contact, a known one is
+  updated with the values given. It runs only after the person says yes. Adding the contact to a list is not part of it.
+docs: https://developers.hubspot.com/docs/api-reference/crm-contacts-v3/guide
+effect: write
+personal: true
+needs: [crm.objects.contacts.write]
+input:
+  type: object
+  required: [email]
+  properties:
+    email: { type: string, format: email, examples: [jane.roe@example.com] }
+    firstName: { type: string, examples: [Jane] }
+    lastName: { type: string, examples: [Roe] }
+    company: { type: string, examples: [Example Corp] }
+    phone: { type: string, examples: [+1 202 555 0147] }
+request:
+  method: POST
+  path: /crm/objects/2026-09/contacts/batch/upsert
+  body:
+    inputs:
+      - idProperty: email
+        id: "${input.email}"
+        properties:
+          email: "${input.email}"
+          firstname: "${input.firstName}"
+          lastname: "${input.lastName}"
+          company: "${input.company}"
+          phone: "${input.phone}"
+errors:
+  - { when: "numErrors > `0`", is: inputRefused, say: "errors[0].message" }
+answer:
+  form: json
+  job:
+    id: "results[0].id"
+    state: "results[0].new && 'created' || 'updated'"
+price:
+  per: free
+  source: https://developers.hubspot.com/docs/developer-tooling/platform/usage-guidelines
+  checked: 2026-12-20
+  note: No price per call; calls count against the limits of the customer's account, free plan included.
+example: examples/hubspot/contact-sync.json
+checked: 2026-12-20

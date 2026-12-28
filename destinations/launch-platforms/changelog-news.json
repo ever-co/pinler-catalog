@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "platform:changelog-news",
+  "kind": "launch-platform",
+  "name": "Changelog News",
+  "url": "https://changelog.com/news/submit",
+  "topics": [
+    "developer news",
+    "open source"
+  ],
+  "accepts": [
+    "developer-tool",
+    "cli",
+    "library",
+    "api",
+    "mcp-server"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://changelog.com/news/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Sign in, then give a URL, a headline and a short pitch.",
+      "Submissions of your own work are welcome. Editors choose what runs."
+    ]
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

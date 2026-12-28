@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:ereleases",
+  "kind": "directory",
+  "name": "eReleases",
+  "url": "https://www.ereleases.com",
+  "description": "A press release service that sends releases over a national news wire in the United States.",
+  "topics": [
+    "press release",
+    "news wire",
+    "united states"
+  ],
+  "accepts": [
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.ereleases.com/pricing/"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://www.ereleases.com/pricing/",
+    "checklist": [
+      "Every release passes an editorial review. Releases written for search tricks are refused.",
+      "Three plans per release. No free release."
+    ]
+  },
+  "cost": "paid",
+  "plans": [
+    {
+      "name": "Buzz Builder",
+      "price": 399,
+      "currency": "USD",
+      "period": "once"
+    },
+    {
+      "name": "Newsmaker",
+      "price": 499,
+      "currency": "USD",
+      "period": "once"
+    },
+    {
+      "name": "PR Pro",
+      "price": 699,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "verifiedAt": "2026-12-22"
+}

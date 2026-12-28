@@ -1,0 +1,48 @@
+kind: tool
+version: 1
+id: semrush.ranked-keywords
+does: keyword.site
+title: List the queries a site ranks for on Google
+about: >-
+  Lists the queries for which a domain stands in Google's unpaid results in a country, with position, last month's
+  position, page, monthly searches, click price, difficulty and estimated visits, the most searched first.
+docs: https://developer.semrush.com/api/v4/seo/domain-analytics/
+effect: read
+input:
+  type: object
+  required: [ domain ]
+  properties:
+    domain: { type: string, format: hostname, examples: [ example.com ] }
+    country: { type: string, description: Two-letter country code, default: US, examples: [ US ] }
+    device: { type: string, enum: [ desktop, mobile ], default: desktop }
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+request:
+  method: GET
+  path: /domain-analytics/v1/organic-search/keywords/monthly
+  query:
+    url: "${input.domain}"
+    scope: ROOT_DOMAIN
+    country: "${input.country}"
+    device_type: { $from: input.device, $as: upper }
+    position_type: ORGANIC
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: data
+  job:
+    query: keyword
+    position: position
+    previousPosition: position_previous
+    url: url
+    volume: volume
+    clickPriceUsd: cpc.value
+    difficulty: keyword_difficulty
+    visits: traffic
+    share: traffic_percent
+price:
+  per: plan
+  source: https://www.semrush.com/pricing/semrush-api/
+  checked: 2026-12-20
+  note: "10 API units for each query given, from the 1,000,000 units a month of the SEO API plan, which costs 575 EUR a month."
+example: examples/semrush/ranked-keywords.json
+checked: 2026-12-20

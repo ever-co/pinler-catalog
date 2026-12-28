@@ -1,0 +1,49 @@
+kind: tool
+version: 1
+id: dataforseo.gemini-answer
+does: answer.capture
+title: Record what Gemini answers
+about: Asks a question in the Gemini app and records the answer and the sources it cites.
+docs: https://docs.dataforseo.com/v3/ai_optimization/gemini/llm_scraper/live/advanced/
+effect: read
+input:
+  type: object
+  required: [ question ]
+  properties:
+    question:
+      type: string
+      maxLength: 2000
+      examples: [ What is the best CRM for a small team? ]
+    engine: { type: string, enum: [ gemini ], default: gemini }
+    country: { type: string, description: Two-letter country code, default: US, examples: [ US ] }
+    language:
+      type: string
+      description: Two-letter language code
+      default: en
+      examples: [ en ]
+request:
+  method: POST
+  path: /ai_optimization/gemini/llm_scraper/live/advanced
+  atMost: 3m
+  body:
+    - keyword: "${input.question}"
+      location_code: { $from: input.country, $words: countries }
+      language_code: "${input.language}"
+answer:
+  form: json
+  job:
+    answer: "tasks[0].result[0].markdown"
+    sources: "tasks[0].result[0].sources[].{url: url, title: title}"
+    model: "tasks[0].result[0].model"
+    askedAt: { $from: "tasks[0].result[0].datetime", $as: date }
+price:
+  per: call
+  amount: 0.004
+  unit: USD
+  usd: 0.004
+  plan: "Pay as you go from a balance, first payment at least 50 USD"
+  note: "Live mode, one result page for each question."
+  source: https://dataforseo.com/pricing/ai-optimization/llm-scraper
+  checked: 2026-12-20
+example: examples/dataforseo/gemini-answer.json
+checked: 2026-12-20

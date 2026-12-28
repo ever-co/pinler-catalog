@@ -1,0 +1,47 @@
+{
+  "input": {
+    "query": "standing desk"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/tiktok/search/users?query=standing+desk"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24993,
+    "credits_charged": 1,
+    "users": [
+      {
+        "follower_count": 12500,
+        "following_count": 40,
+        "nickname": "Example Corp",
+        "sec_uid": "MS4wLjABAAAAexample0001",
+        "uid": "7000000000000000001",
+        "unique_id": "examplecorp"
+      },
+      {
+        "follower_count": 830,
+        "following_count": 210,
+        "nickname": "Desk Reviews Example",
+        "sec_uid": "MS4wLjABAAAAexample0003",
+        "uid": "7000000000000000003",
+        "unique_id": "deskreviews.example"
+      }
+    ],
+    "cursor": 10
+  },
+  "job": [
+    {
+      "handle": "examplecorp",
+      "name": "Example Corp",
+      "url": "https://www.tiktok.com/@examplecorp",
+      "followers": 12500
+    },
+    {
+      "handle": "deskreviews.example",
+      "name": "Desk Reviews Example",
+      "url": "https://www.tiktok.com/@deskreviews.example",
+      "followers": 830
+    }
+  ]
+}

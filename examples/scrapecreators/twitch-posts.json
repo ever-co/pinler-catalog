@@ -1,0 +1,60 @@
+{
+  "input": {
+    "handle": "examplecorp"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/twitch/user/videos?sort_by=TIME&handle=examplecorp"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24933,
+    "credits_charged": 1,
+    "id": "200000001",
+    "handle": "examplecorp",
+    "displayName": "Example Corp",
+    "followers": 3800,
+    "allVideos": [
+      {
+        "id": "2700000001",
+        "title": "Building an oak desk",
+        "part 3": null,
+        "publishedAt": "2026-12-12T18:00:00Z",
+        "lengthSeconds": 7200,
+        "viewCount": 410,
+        "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/example1/thumb0-320x180.jpg"
+      },
+      {
+        "id": "2700000002",
+        "title": "Building an oak desk",
+        "part 2": null,
+        "publishedAt": "2026-12-05T18:00:00Z",
+        "lengthSeconds": 6900,
+        "viewCount": 380,
+        "previewThumbnailURL": "https://static-cdn.jtvnw.net/cf_vods/example2/thumb0-320x180.jpg"
+      }
+    ]
+  },
+  "job": [
+    {
+      "title": "Building an oak desk",
+      "postedAt": "2026-12-12T18:00:00Z",
+      "views": 410,
+      "media": [
+        "https://static-cdn.jtvnw.net/cf_vods/example1/thumb0-320x180.jpg"
+      ],
+      "kind": "video",
+      "id": "2700000001"
+    },
+    {
+      "title": "Building an oak desk",
+      "postedAt": "2026-12-05T18:00:00Z",
+      "views": 380,
+      "media": [
+        "https://static-cdn.jtvnw.net/cf_vods/example2/thumb0-320x180.jpg"
+      ],
+      "kind": "video",
+      "id": "2700000002"
+    }
+  ]
+}

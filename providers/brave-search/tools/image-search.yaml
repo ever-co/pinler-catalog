@@ -1,0 +1,37 @@
+kind: tool
+version: 1
+id: brave-search.image-search
+does: search.images
+title: Search for pictures
+about: Searches the pictures in the Brave index and gives up to 200 of them with their size and the page that shows each.
+docs: https://api-dashboard.search.brave.com/api-reference/images/search
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, maxLength: 400, examples: [standing desk] }
+    country: { type: string, enum: [AR, AU, AT, BE, BR, CA, CL, DK, FI, FR, DE, GR, HK, IN, ID, IT, JP, KR, MY, MX, NL, NZ, NO, CN, PL, PT, PH, RU, SA, ZA, ES, SE, CH, TW, TR, GB, US], description: Two-letter country code the results come from, examples: [US] }
+    language: { type: string, enum: [ar, bg, bn, ca, cs, da, de, el, en, es, et, eu, fi, fr, gl, gu, he, hi, hr, hu, is, it, ja, kn, ko, lt, lv, ml, mr, ms, nb, nl, pa, pl, ro, ru, sk, sl, sr, sv, ta, te, th, tr, uk, vi], description: Two-letter language code, examples: [en] }
+    limit: { type: integer, minimum: 1, maximum: 200, default: 10 }
+request:
+  method: GET
+  path: /v1/images/search
+  query:
+    q: "${input.query}"
+    count: "${input.limit}"
+    country: "${input.country}"
+    search_lang: "${input.language}"
+answer:
+  form: json
+  rows: "results[?properties.url]"
+  job:
+    image: properties.url
+    title: title
+    page: url
+    source: source
+    width: properties.width
+    height: properties.height
+price: { per: call, amount: 0.005, unit: USD, usd: 0.005, plan: "Search plan, 5 USD for 1,000 requests from prepaid credit, with 5 USD free each month", source: https://api-dashboard.search.brave.com/documentation/pricing, checked: 2026-12-20 }
+example: examples/brave-search/image-search.json
+checked: 2026-12-20

@@ -1,0 +1,14 @@
+{
+  "input": {
+    "site": "sc-domain:example.com",
+    "url": "https://example.com/sitemap.xml"
+  },
+  "call": {
+    "method": "PUT",
+    "url": "https://searchconsole.googleapis.com/webmasters/v3/sites/sc-domain%3Aexample.com/sitemaps/https%3A%2F%2Fexample.com%2Fsitemap.xml"
+  },
+  "answer": "",
+  "job": {
+    "accepted": true
+  }
+}

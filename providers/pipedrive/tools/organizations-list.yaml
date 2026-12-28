@@ -1,0 +1,36 @@
+kind: tool
+version: 1
+id: pipedrive.organizations-list
+does: list.companies
+title: List the organizations in Pipedrive
+about: Lists the organizations of the own Pipedrive account, last changed first, with name, website, city and country.
+docs: https://developers.pipedrive.com/docs/api/v1/Organizations#getOrganizations
+effect: read
+input:
+  type: object
+  properties:
+    since: { type: string, format: date, description: Only organizations changed on or after this day }
+    limit: { type: integer, minimum: 1, maximum: 500, default: 100 }
+request:
+  method: GET
+  path: /api/v2/organizations
+  query:
+    updated_since: { $from: input.since, $as: date }
+    sort_by: update_time
+    sort_direction: desc
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: data
+  job:
+    id: { $from: id, $as: text }
+    name: name
+    domain: { $from: website, $as: domain }
+    city: address.locality
+    country: address.country
+    createdAt: { $from: add_time, $as: date }
+    owner: { $from: owner_id, $as: text }
+next: { cursor: additional_data.next_cursor, into: query.cursor }
+price: { per: free, source: https://developers.pipedrive.com/docs/api/v1, checked: 2026-12-21, note: "No price per call; calls count against the limits of the customer's plan." }
+example: examples/pipedrive/organizations-list.json
+checked: 2026-12-21

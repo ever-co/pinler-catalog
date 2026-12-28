@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:wired-business",
+  "kind": "directory",
+  "name": "Wired Business",
+  "url": "https://wired.business/submit",
+  "description": "Websites listed by category, among them AI, directories and productivity.",
+  "topics": [
+    "website directory",
+    "saas"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://wired.business/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: $29 once.",
+      "The listing goes live as soon as the payment clears, with no manual review.",
+      "The link to your site is followed and permanent, and no link to them is needed.",
+      "An edit link comes by email, to change the name, description, category and screenshot later."
+    ]
+  },
+  "cost": "paid",
+  "plans": [
+    {
+      "name": "Wired.Business submission",
+      "price": 29,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "linkKind": "followed",
+  "backlink": {
+    "required": "no"
+  },
+  "review": {
+    "days": 0,
+    "source": "https://wired.business/submit",
+    "readAt": "2026-12-22"
+  },
+  "verifiedAt": "2026-12-22"
+}

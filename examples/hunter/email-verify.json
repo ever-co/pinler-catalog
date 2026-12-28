@@ -1,0 +1,46 @@
+{
+  "input": {
+    "email": "jane.roe@example.com"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.hunter.io/v2/email-verifier?email=jane.roe%40example.com"
+  },
+  "answer": {
+    "data": {
+      "status": "valid",
+      "result": "deliverable",
+      "_deprecation_notice": "Use status instead of result.",
+      "score": 96,
+      "email": "jane.roe@example.com",
+      "regexp": true,
+      "gibberish": false,
+      "disposable": false,
+      "webmail": false,
+      "mx_records": true,
+      "smtp_server": true,
+      "smtp_check": true,
+      "accept_all": false,
+      "block": false,
+      "verification": {
+        "date": "2026-12-21",
+        "status": "valid"
+      },
+      "sources": []
+    },
+    "meta": {
+      "params": {
+        "email": "jane.roe@example.com"
+      }
+    }
+  },
+  "job": {
+    "status": "valid",
+    "email": "jane.roe@example.com",
+    "reason": "valid",
+    "score": 0.96,
+    "acceptsAll": false,
+    "disposable": false,
+    "free": false
+  }
+}

@@ -1,0 +1,52 @@
+kind: tool
+version: 1
+id: litescrape.yelp-reviews
+does: review.list
+title: Collect the Yelp reviews of a business
+about: "Collects the reviews of a business on Yelp, newest, best or worst first, with stars, text, language and the answers of the owner."
+docs: https://litescrape.com/docs/yelp-reviews
+effect: read
+input:
+  type: object
+  required: [ site, business ]
+  properties:
+    site: { type: string, enum: [ yelp ], default: yelp }
+    business:
+      type: string
+      description: "The Yelp business id, or the name part of its Yelp address"
+      examples: [ example-bakery-springfield ]
+    language: { type: string, description: Two-letter language code, examples: [ en ] }
+    sort: { type: string, enum: [ newest, best, worst ] }
+    limit: { type: integer, minimum: 1, maximum: 49, default: 49 }
+request:
+  method: GET
+  path: /api/yelp/reviews
+  query:
+    place_id: "${input.business}"
+    hl: "${input.language}"
+    sortby: { $from: input.sort, $words: { newest: date_desc, best: rating_desc, worst: rating_asc } }
+    num: "${input.limit}"
+answer:
+  form: json
+  rows: reviews
+  total: search_information.total_results
+  job:
+    rating: rating
+    text: comment.text
+    language: comment.language
+    url: link
+    reply: "owner_replies[0].comment"
+    helpful: feedback.useful
+    id: id
+    source: "'yelp'"
+price:
+  per: call
+  amount: 0.00015
+  unit: USD
+  usd: 0.00015
+  plan: Prepaid credits from 10 USD that last six months
+  note: "One flat price of 0.15 USD for 1,000 calls; calls that fail are not billed."
+  source: https://litescrape.com/pricing
+  checked: 2026-12-20
+example: examples/litescrape/yelp-reviews.json
+checked: 2026-12-20

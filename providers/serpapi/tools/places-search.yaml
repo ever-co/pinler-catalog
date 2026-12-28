@@ -1,0 +1,48 @@
+kind: tool
+version: 1
+id: serpapi.places-search
+does: place.find
+title: List businesses from Google Maps
+about: Reads the Google Maps listings for a kind of business around a town or a point, with address, phone, site, type, rating, opening hours and position on the map.
+docs: https://serpapi.com/google-maps-api
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, examples: [dentist] }
+    location: { type: string, description: "A town or region in words", examples: ["Austin, Texas, United States"] }
+    latitude: { type: number, minimum: -90, maximum: 90, description: "With longitude, a point to search around instead of a town" }
+    longitude: { type: number, minimum: -180, maximum: 180 }
+    language: { type: string, pattern: "^[a-z]{2,3}(-[a-zA-Z]{2,3})?$", description: Two-letter language code, examples: [en] }
+request:
+  method: GET
+  path: /search
+  query:
+    engine: google_maps
+    q: "${input.query}"
+    type: search
+    location: "${input.location}"
+    lat: "${input.latitude}"
+    lon: "${input.longitude}"
+    z: { $from: "(input.location || input.latitude) && `13`" }
+    hl: "${input.language}"
+answer:
+  form: json
+  rows: "local_results"
+  empty: "!(local_results)"
+  job:
+    name: title
+    address: address
+    phone: phone
+    website: website
+    category: type
+    rating: rating
+    reviews: reviews
+    latitude: gps_coordinates.latitude
+    longitude: gps_coordinates.longitude
+    status: open_state
+    id: place_id
+price: { per: call, amount: 1, unit: search, usd: 0.025, plan: "Starter, 1,000 searches a month for 25 USD", source: https://serpapi.com/pricing, checked: 2026-12-21, note: "One search for each answer, however many results it holds; cached, failed and errored searches are free. The free plan gives 250 searches a month." }
+example: examples/serpapi/places-search.json
+checked: 2026-12-21

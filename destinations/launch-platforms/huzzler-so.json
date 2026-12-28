@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "platform:huzzler-so",
+  "kind": "launch-platform",
+  "name": "Huzzler",
+  "url": "https://huzzler.so/submit-product",
+  "topics": [
+    "product launch",
+    "startups"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "mobile-app",
+    "desktop-app",
+    "ai-agent",
+    "developer-tool",
+    "api"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://huzzler.so/submit-product"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free, or $49 once.",
+      "Their link to your site is followed on the paid route."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    },
+    {
+      "name": "$49 once",
+      "price": 49,
+      "currency": "USD",
+      "period": "once",
+      "linkKind": "followed"
+    }
+  ],
+  "linkKind": "followed-if",
+  "backlink": {
+    "required": "no"
+  },
+  "review": {
+    "days": 72,
+    "source": "https://huzzler.so/submit-product",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

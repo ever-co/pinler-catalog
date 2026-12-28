@@ -1,0 +1,65 @@
+{
+  "input": {
+    "query": "how do buyers choose a crm",
+    "limit": 2,
+    "since": "2026-01-01",
+    "until": "2026-12-20",
+    "country": "US",
+    "language": "en"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://ydc-index.io/v1/search",
+    "body": {
+      "query": "how do buyers choose a crm",
+      "count": 2,
+      "freshness": "2026-01-01to2026-12-20",
+      "country": "US",
+      "language": "EN"
+    }
+  },
+  "answer": {
+    "results": {
+      "web": [
+        {
+          "url": "https://blog.example.com/choosing-a-crm",
+          "title": "Choosing a CRM for a small sales team",
+          "description": "Most small teams start from the pipeline view and the price per seat.",
+          "snippets": [
+            "Start from the pipeline view.",
+            "Compare the price per seat."
+          ],
+          "thumbnail_url": "https://blog.example.com/images/crm.jpg",
+          "page_age": "2026-11-14T08:00:00",
+          "favicon_url": "https://blog.example.com/favicon.ico"
+        },
+        {
+          "url": "https://www.example.org/guides/crm",
+          "title": "CRM buying guide",
+          "description": "Buyers compare data import, reports and how long the setup takes.",
+          "snippets": [
+            "Data import decides the first week."
+          ]
+        }
+      ]
+    },
+    "metadata": {
+      "search_uuid": "123e4567-e89b-12d3-a456-426614174000",
+      "query": "how do buyers choose a crm",
+      "latency": 0.52
+    }
+  },
+  "job": [
+    {
+      "url": "https://blog.example.com/choosing-a-crm",
+      "title": "Choosing a CRM for a small sales team",
+      "text": "Most small teams start from the pipeline view and the price per seat.",
+      "publishedAt": "2026-11-14T08:00:00Z"
+    },
+    {
+      "url": "https://www.example.org/guides/crm",
+      "title": "CRM buying guide",
+      "text": "Buyers compare data import, reports and how long the setup takes."
+    }
+  ]
+}

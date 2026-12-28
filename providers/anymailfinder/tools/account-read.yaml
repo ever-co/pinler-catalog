@@ -1,0 +1,19 @@
+kind: tool
+version: 1
+id: anymailfinder.account-read
+title: Read the credits left
+about: Shows how many credits are left. It costs nothing and proves that a key works.
+docs: https://anymailfinder.com/email-finder-api/docs/account
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [credits]
+  properties:
+    credits: { type: number, description: Credits left }
+request: { method: GET, path: /v5.1/account }
+answer: { form: json, job: { credits: credits_left } }
+price: { per: free, source: https://anymailfinder.com/email-finder-api/docs/account, checked: 2026-12-20 }
+example: examples/anymailfinder/account-read.json
+checked: 2026-12-20

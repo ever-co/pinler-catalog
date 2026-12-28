@@ -1,0 +1,48 @@
+kind: tool
+version: 1
+id: google-ads.campaigns
+does: adaccount.campaigns
+title: List the campaigns of a Google Ads account
+about: >-
+  Lists the campaigns of one account with state, kind of campaign, daily budget in the account's currency and the first
+  and last day and time it runs.
+docs: https://developers.google.com/google-ads/api/fields/v26/campaign
+effect: read
+needs: [https://www.googleapis.com/auth/adwords]
+input:
+  type: object
+  required: [ account ]
+  properties:
+    account:
+      type: string
+      pattern: "^[0-9]{10}$"
+      description: Ten digits of the ad account, without dashes
+      examples: [ "2345678901" ]
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 100 }
+request:
+  method: POST
+  path: /v26/customers/${input.account}/googleAds:search
+  body:
+    query: >-
+      SELECT campaign.id, campaign.name, campaign.status, campaign.advertising_channel_type, campaign.start_date_time,
+      campaign.end_date_time, campaign_budget.amount_micros, customer.currency_code FROM campaign ORDER BY campaign.name
+      LIMIT ${input.limit}
+answer:
+  form: json
+  rows: results
+  job:
+    id: campaign.id
+    name: campaign.name
+    status: campaign.status
+    objective: campaign.advertisingChannelType
+    dailyBudget: { $from: campaignBudget.amountMicros, $times: 0.000001 }
+    currency: customer.currencyCode
+    startsAt: campaign.startDateTime
+    endsAt: campaign.endDateTime
+price:
+  per: free
+  source: https://developers.google.com/google-ads/api/docs/api-policy/access-levels
+  checked: 2026-12-21
+  note: No charge. Each call counts against the daily operations of the app's access level.
+example: examples/google-ads/campaigns.json
+checked: 2026-12-21

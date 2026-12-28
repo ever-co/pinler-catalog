@@ -1,0 +1,55 @@
+kind: tool
+version: 1
+id: dataforseo.keyword-ideas
+does: keyword.ideas
+title: Suggest queries around a topic
+about: "Suggests Google queries from the same topic as a seed word, with monthly searches, click price, difficulty and intent."
+docs: https://docs.dataforseo.com/v3/dataforseo_labs/google/keyword_ideas/live/
+effect: read
+input:
+  type: object
+  required: [ query ]
+  properties:
+    query: { type: string, examples: [ standing desk ] }
+    country: { type: string, description: Two-letter country code, default: US, examples: [ US ] }
+    language: { type: string, description: Two-letter language code, examples: [ en ] }
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+request:
+  method: POST
+  path: /dataforseo_labs/google/keyword_ideas/live
+  body:
+    - keywords: [ "${input.query}" ]
+      location_code: { $from: input.country, $words: countries }
+      language_code: "${input.language}"
+      limit: "${input.limit}"
+answer:
+  form: json
+  rows: "tasks[0].result[0].items"
+  total: "tasks[0].result[0].total_count"
+  job:
+    query: keyword
+    volume: keyword_info.search_volume
+    clickPriceUsd: keyword_info.cpc
+    competition: keyword_info.competition
+    difficulty: keyword_properties.keyword_difficulty
+    intent: search_intent_info.main_intent
+    trend:
+      $from: "keyword_info.monthly_searches[].{month: join('-', [to_string(year), (month < `10` && join('', ['0', to_string(month)])) || to_string(month)]), volume: search_volume}"
+price:
+  - per: call
+    amount: 0.012
+    unit: USD
+    usd: 0.012
+    plan: "Pay as you go from a balance, first payment at least 50 USD"
+    note: "Each task costs this much, and each row it gives costs a little more."
+    source: https://dataforseo.com/pricing/dataforseo-labs/dataforseo-google-api
+    checked: 2026-12-20
+  - per: row
+    amount: 0.00012
+    unit: USD
+    usd: 0.00012
+    source: https://dataforseo.com/pricing/dataforseo-labs/dataforseo-google-api
+    checked: 2026-12-20
+    most: input.limit
+example: examples/dataforseo/keyword-ideas.json
+checked: 2026-12-20

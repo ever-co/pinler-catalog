@@ -1,0 +1,68 @@
+{
+  "input": {
+    "domains": [
+      "example.com",
+      "sample.example"
+    ],
+    "since": "2026-12-01"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.theirstack.com/v1/jobs/search",
+    "body": {
+      "company_domain_or": [
+        "example.com",
+        "sample.example"
+      ],
+      "posted_at_gte": "2026-12-01",
+      "limit": 25,
+      "page": 0
+    }
+  },
+  "answer": {
+    "metadata": {
+      "total_results": null
+    },
+    "data": [
+      {
+        "id": 1003,
+        "job_title": "Backend Engineer",
+        "url": "https://jobs.example.com/example-corp/1003",
+        "date_posted": "2026-12-02",
+        "company": "Example Corp",
+        "source_url": "https://jobs.example.com/example-corp",
+        "remote": true,
+        "country_code": "DE",
+        "discovered_at": "2026-12-03T06:00:00Z",
+        "company_domain": "example.com",
+        "employment_statuses": [
+          "full_time"
+        ],
+        "technology_slugs": [
+          "rust"
+        ],
+        "company_object": {
+          "id": "c-1",
+          "name": "Example Corp",
+          "domain": "example.com"
+        }
+      }
+    ]
+  },
+  "job": [
+    {
+      "title": "Backend Engineer",
+      "company": "Example Corp",
+      "domain": "example.com",
+      "country": "DE",
+      "remote": true,
+      "kind": "full_time",
+      "url": "https://jobs.example.com/example-corp/1003",
+      "publishedAt": "2026-12-02",
+      "technologies": [
+        "rust"
+      ],
+      "id": "1003"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "input": {
+    "search": "standing desk",
+    "country": "DE"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.adyntel.com/tiktok_search",
+    "body": {
+      "keyword": "standing desk",
+      "country_code": "DE"
+    }
+  },
+  "answer": {
+    "code": 0,
+    "data": [
+      {
+        "audit_status": "1",
+        "estimated_audience": "1K-10K",
+        "first_shown_date": 1764547200000,
+        "id": "1800000000000001",
+        "image_urls": [
+          "https://cdn.example.com/ads/tiktok-desk-1.jpg"
+        ],
+        "impression": 0,
+        "last_shown_date": 1765584000000,
+        "name": "Example Corp",
+        "rejection_info": null,
+        "show_mode": 1,
+        "sor_audit_status": "1",
+        "spent": "",
+        "type": "2",
+        "videos": []
+      },
+      {
+        "audit_status": "1",
+        "estimated_audience": "10K-100K",
+        "first_shown_date": 1763337600000,
+        "id": "1800000000000002",
+        "image_urls": [],
+        "impression": 0,
+        "last_shown_date": 1765843200000,
+        "name": "Example Desks",
+        "rejection_info": null,
+        "show_mode": 1,
+        "sor_audit_status": "1",
+        "spent": "",
+        "type": "1",
+        "videos": [
+          {
+            "cover_img": "https://cdn.example.org/ads/tiktok-desk-2.jpg",
+            "video_url": "https://cdn.example.org/ads/tiktok-desk-2.mp4"
+          }
+        ]
+      }
+    ],
+    "has_more": true,
+    "search_id": "20261218120000EXAMPLE0001",
+    "total": 1000
+  },
+  "job": [
+    {
+      "id": "1800000000000001",
+      "advertiser": "Example Corp",
+      "media": [
+        "https://cdn.example.com/ads/tiktok-desk-1.jpg"
+      ],
+      "startedAt": "2025-12-01T00:00:00Z",
+      "endedAt": "2025-12-13T00:00:00Z",
+      "reach": "1K-10K"
+    },
+    {
+      "id": "1800000000000002",
+      "advertiser": "Example Desks",
+      "media": [
+        "https://cdn.example.org/ads/tiktok-desk-2.mp4"
+      ],
+      "startedAt": "2025-11-17T00:00:00Z",
+      "endedAt": "2025-12-16T00:00:00Z",
+      "reach": "10K-100K"
+    }
+  ],
+  "total": 1000
+}

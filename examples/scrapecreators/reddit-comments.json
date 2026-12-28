@@ -1,0 +1,57 @@
+{
+  "input": {
+    "url": "https://www.reddit.com/r/example/comments/1abcde/our_new_desk/"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/reddit/post/comments?url=https%3A%2F%2Fwww.reddit.com%2Fr%2Fexample%2Fcomments%2F1abcde%2Four_new_desk%2F"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24948,
+    "credits_charged": 1,
+    "comments": [
+      {
+        "id": "c0001",
+        "author": "johndoe_example",
+        "body": "What wood did you use?",
+        "created_utc": 1765803600,
+        "created_at_iso": "2025-12-15T13:00:00.000Z",
+        "ups": 7,
+        "score": 7
+      },
+      {
+        "id": "c0002",
+        "author": "example_maker",
+        "body": "Looks very solid.",
+        "created_utc": 1765807200,
+        "created_at_iso": "2025-12-15T14:00:00.000Z",
+        "ups": 3,
+        "score": 3
+      }
+    ],
+    "post": {
+      "id": "1abcde",
+      "title": "Our new desk",
+      "num_comments": 12
+    },
+    "more": {
+      "has_more": true,
+      "cursor": "c0003,c0004"
+    }
+  },
+  "job": [
+    {
+      "text": "What wood did you use?",
+      "postedAt": "2025-12-15T13:00:00Z",
+      "likes": 7,
+      "id": "c0001"
+    },
+    {
+      "text": "Looks very solid.",
+      "postedAt": "2025-12-15T14:00:00Z",
+      "likes": 3,
+      "id": "c0002"
+    }
+  ]
+}

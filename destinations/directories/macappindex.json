@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:macappindex",
+  "kind": "directory",
+  "name": "Mac App Index",
+  "url": "https://macappindex.com/submit",
+  "topics": [
+    "mac apps",
+    "software directory"
+  ],
+  "accepts": [
+    "desktop-app"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://macappindex.com/submit"
+  },
+  "signIn": {
+    "required": true
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Sign in first. The form opens after that.",
+      "Price: free.",
+      "Their badge or a link to them is optional. Add it only if you want what it brings.",
+      "Mac apps only.",
+      "Their badge on the app's website proves ownership and moves a free entry into review."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    }
+  ],
+  "backlink": {
+    "required": "optional",
+    "kind": "either"
+  },
+  "verifiedAt": "2026-12-20"
+}

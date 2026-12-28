@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:vuejs/awesome-vue",
+  "kind": "curated-list",
+  "name": "Awesome Vue",
+  "url": "https://github.com/vuejs/awesome-vue",
+  "topics": [
+    "vue",
+    "javascript",
+    "frontend"
+  ],
+  "accepts": [
+    "library",
+    "template",
+    "developer-tool",
+    "plugin"
+  ],
+  "method": "github-pull-request",
+  "automation": "automatic",
+  "target": {
+    "repository": "vuejs/awesome-vue",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "append"
+  },
+  "entry": {
+    "template": "[{{name}}]({{url}}) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/vuejs/awesome-vue/blob/master/.github/contributing.md",
+    "checklist": [
+      "Add the entry at the end of the list. The order is first come, first served.",
+      "An open source project needs an English README with a demo or screenshots and a contributing section.",
+      "A commercial product is listed only when a free tier shows how it uses Vue.",
+      "A project built with AI needs at least 3 releases, with at least a month between the first and the last."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 43,
+    "openPullRequests": 88,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

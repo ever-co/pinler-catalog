@@ -1,0 +1,32 @@
+kind: tool
+version: 1
+id: tomba.email-verify
+does: email.verify
+title: Check whether an address can receive mail
+about: Says whether one address can receive mail, with a score, whether the server accepts every address, and whether the domain is disposable or webmail. One check credit unless the answer is unknown or the domain disposable.
+docs: https://docs.tomba.io/api/verifier#email-verifier
+effect: read
+input:
+  type: object
+  required: [email]
+  properties: { email: { type: string, format: email, examples: ["jane.roe@example.com"] } }
+request:
+  method: GET
+  path: /v1/email-verifier
+  query:
+    email: "${input.email}"
+    enrich_mobile: "false"
+answer:
+  form: json
+  job:
+    status: { $from: data.email.status, $words: { valid: valid, accept_all: risky, disposable: risky, invalid: invalid, "*": unknown } }
+    email: data.email.email
+    reason: data.email.result
+    score: { $from: data.email.score, $times: 0.01 }
+    acceptsAll: data.email.accept_all
+    disposable: data.email.disposable
+    free: data.email.webmail
+    mailServer: "data.email.mx.records[0]"
+price: { per: hit, amount: 1, unit: check credit, usd: 0.0196, plan: "Basic, 49 USD a month for 2,500 searches and 2,500 checks", source: https://tomba.io/pricing, checked: 2026-12-21 }
+example: examples/tomba/email-verify.json
+checked: 2026-12-21

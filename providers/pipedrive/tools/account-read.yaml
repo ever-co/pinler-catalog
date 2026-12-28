@@ -1,0 +1,24 @@
+kind: tool
+version: 1
+id: pipedrive.account-read
+title: Read the signed-in user
+about: Shows the user and company the token belongs to. It costs nothing and proves that a token works.
+docs: https://developers.pipedrive.com/docs/api/v1/Users#getCurrentUser
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [company]
+  properties:
+    company: { type: string, description: Name of the Pipedrive company }
+    currency: { type: string, description: Default currency of the user }
+request: { method: GET, path: /v1/users/me }
+answer:
+  form: json
+  job:
+    company: data.company_name
+    currency: data.default_currency
+price: { per: free, source: https://developers.pipedrive.com/docs/api/v1, checked: 2026-12-21 }
+example: examples/pipedrive/account-read.json
+checked: 2026-12-21

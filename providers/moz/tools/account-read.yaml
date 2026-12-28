@@ -1,0 +1,41 @@
+kind: tool
+version: 1
+id: moz.account-read
+title: Read the Moz API rows left
+about: >-
+  Gives the rows the plan allows this period, the rows used and when the count starts again. It costs nothing and shows
+  that the token works.
+docs: https://moz.com/api/docs/methods/QuotaLookupAction
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [ allotted ]
+  properties:
+    allotted: { type: integer, description: Rows allowed in the current period }
+    used: { type: integer }
+    overage: { type: boolean, description: Whether rows past the allowance are charged }
+    resetsAt: { type: string, format: date-time }
+request:
+  method: POST
+  path: /jsonrpc
+  body:
+    jsonrpc: "2.0"
+    id: 00000000-0000-4000-8000-000000000000
+    method: quota.lookup
+    params: { data: { path: api.limits.data.rows } }
+answer:
+  form: json
+  job:
+    allotted: result.quota.allotted
+    used: result.quota.used
+    overage: result.quota.overage
+    resetsAt: { $from: result.quota.period_reset, $as: date }
+price:
+  per: free
+  source: https://moz.com/api/docs/methods/QuotaLookupAction
+  checked: 2026-12-21
+  note: The reference says this call needs no quota.
+example: examples/moz/account-read.json
+checked: 2026-12-21

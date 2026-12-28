@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "platform:ufind-best",
+  "kind": "launch-platform",
+  "name": "ufind.best",
+  "url": "https://ufind.best/submit-a-product",
+  "topics": [
+    "product launch",
+    "ai tools"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://ufind.best/submit-a-product"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free with their badge, or $29 once.",
+      "Decide first whether you want their badge or a link to them on your site. The free route needs it, and taking it down can end the entry.",
+      "Their link to your site is followed on the free launch only for a weekly top 3.",
+      "Launch weeks start on Mondays. They do not accept every entry.",
+      "The site publishes its form fields and rules at https://ufind.best/submit.md"
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free with their badge",
+      "price": 0
+    },
+    {
+      "name": "$29 once",
+      "price": 29,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "linkKind": "followed-if",
+  "backlink": {
+    "required": "free-route",
+    "kind": "either"
+  },
+  "launch": {
+    "kind": "date",
+    "cohort": "week"
+  },
+  "verifiedAt": "2026-12-20"
+}

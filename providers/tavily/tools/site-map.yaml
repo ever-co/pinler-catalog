@@ -1,0 +1,33 @@
+kind: tool
+version: 1
+id: tavily.site-map
+does: site.map
+title: List the pages of a site
+about: Follows the links of a site from its home page, up to three links deep, and lists the addresses it finds on the same site.
+docs: https://docs.tavily.com/documentation/api-reference/endpoint/map
+effect: read
+input:
+  type: object
+  required: [domain]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 100 }
+request:
+  method: POST
+  path: /map
+  atMost: 3m
+  body:
+    url: "https://${input.domain}"
+    max_depth: 3
+    limit: "${input.limit}"
+    allow_external: false
+errors:
+  - { status: 403, is: inputRefused, say: "detail.error || detail" }
+answer:
+  form: json
+  rows: results
+  job:
+    url: "@"
+price: { per: row, amount: 0.1, unit: credit, usd: 0.0008, most: input.limit, plan: "Pay as you go at 0.008 USD a credit, after 1,000 free credits a month", source: https://docs.tavily.com/documentation/api-credits, checked: 2026-12-20, note: "One credit for each ten addresses found; a failed call costs nothing." }
+example: examples/tavily/site-map.json
+checked: 2026-12-20

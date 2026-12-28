@@ -1,0 +1,65 @@
+{
+  "input": {
+    "query": "heat pump",
+    "country": "US",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.seranking.com/v1/keywords/related?source=us&keyword=heat+pump&sort=volume&sort_order=desc&limit=2"
+  },
+  "answer": {
+    "total": 312,
+    "keywords": [
+      {
+        "keyword": "air source heat pump",
+        "cpc": 3.1,
+        "difficulty": 58,
+        "volume": 12100,
+        "competition": 0.42,
+        "serp_features": [
+          "images",
+          "people_also_ask"
+        ],
+        "relevance": 9,
+        "intents": [
+          "I"
+        ],
+        "history_trend": null
+      },
+      {
+        "keyword": "heat pump installation",
+        "cpc": 6.4,
+        "difficulty": 37,
+        "volume": 5400,
+        "competition": 0.81,
+        "serp_features": [
+          "local_pack"
+        ],
+        "relevance": 7,
+        "intents": [
+          "T",
+          "L"
+        ],
+        "history_trend": null
+      }
+    ]
+  },
+  "job": [
+    {
+      "query": "air source heat pump",
+      "volume": 12100,
+      "competition": 0.42,
+      "difficulty": 58,
+      "intent": "I"
+    },
+    {
+      "query": "heat pump installation",
+      "volume": 5400,
+      "competition": 0.81,
+      "difficulty": 37,
+      "intent": "T,L"
+    }
+  ],
+  "total": 312
+}

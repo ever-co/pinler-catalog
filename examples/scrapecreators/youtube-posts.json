@@ -1,0 +1,67 @@
+{
+  "input": {
+    "handle": "examplecorp"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/youtube/channel-videos?sort=latest&handle=examplecorp"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24979,
+    "credits_charged": 1,
+    "videos": [
+      {
+        "type": "video",
+        "id": "EXAMPLEv001",
+        "url": "https://www.youtube.com/watch?v=EXAMPLEv001",
+        "title": "Our new standing desk in two minutes",
+        "thumbnail": "https://i.ytimg.com/vi/EXAMPLEv001/hqdefault.jpg",
+        "viewCountText": "5,100 views",
+        "viewCountInt": 5100,
+        "publishedTimeText": "5 days ago",
+        "publishedTime": "2026-12-15T10:00:00.000Z",
+        "lengthText": "2:00",
+        "lengthSeconds": 120
+      },
+      {
+        "type": "video",
+        "id": "EXAMPLEv002",
+        "url": "https://www.youtube.com/watch?v=EXAMPLEv002",
+        "title": "A tour of the workshop",
+        "thumbnail": "https://i.ytimg.com/vi/EXAMPLEv002/hqdefault.jpg",
+        "viewCountText": "1,800 views",
+        "viewCountInt": 1800,
+        "publishedTimeText": "2 weeks ago",
+        "publishedTime": "2026-12-06T10:00:00.000Z",
+        "lengthText": "8:15",
+        "lengthSeconds": 495
+      }
+    ],
+    "continuationToken": "example-token-2"
+  },
+  "job": [
+    {
+      "url": "https://www.youtube.com/watch?v=EXAMPLEv001",
+      "title": "Our new standing desk in two minutes",
+      "postedAt": "2026-12-15T10:00:00Z",
+      "views": 5100,
+      "media": [
+        "https://i.ytimg.com/vi/EXAMPLEv001/hqdefault.jpg"
+      ],
+      "kind": "video",
+      "id": "EXAMPLEv001"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=EXAMPLEv002",
+      "title": "A tour of the workshop",
+      "postedAt": "2026-12-06T10:00:00Z",
+      "views": 1800,
+      "media": [
+        "https://i.ytimg.com/vi/EXAMPLEv002/hqdefault.jpg"
+      ],
+      "kind": "video",
+      "id": "EXAMPLEv002"
+    }
+  ]
+}

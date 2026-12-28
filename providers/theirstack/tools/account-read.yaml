@@ -1,0 +1,22 @@
+kind: tool
+version: 1
+id: theirstack.account-read
+title: Read the credits
+about: Shows the credits bought, used and left, and when the first of them expire. It costs nothing and proves that a key works.
+docs: https://theirstack.com/en/docs/api-reference/billing/get_billing_credit_balance_v1
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [credits]
+  properties:
+    credits: { type: integer, description: Credits left }
+    used: { type: integer }
+    total: { type: integer }
+    expiresAt: { type: string, description: When the earliest credits expire }
+request: { method: GET, path: /v1/billing/credit-balance }
+answer: { form: json, job: { credits: credits_left, used: used_credits, total: credits, expiresAt: earliest_expiration } }
+price: { per: free, source: https://theirstack.com/en/docs/api-reference/credits-and-metering, checked: 2026-12-20 }
+example: examples/theirstack/account-read.json
+checked: 2026-12-20

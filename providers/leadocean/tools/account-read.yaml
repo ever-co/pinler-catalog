@@ -1,0 +1,27 @@
+kind: tool
+version: 1
+id: leadocean.account-read
+title: Read the plan and records left
+about: Shows the plan, the records used in this period and, on a plan with a fixed allowance, the records left. It costs nothing and proves that a key works.
+docs: https://api.leadocean.io/llms-full.txt
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  properties:
+    plan: { type: string }
+    recordsUsed: { type: integer, description: Records counted in this period }
+    recordsLeft: { type: integer, description: Records left; empty on a plan paced by time windows }
+    resetsAt: { type: string }
+request: { method: GET, path: /v1/account }
+answer:
+  form: json
+  job:
+    plan: data.account.plan
+    recordsUsed: data.records.used
+    recordsLeft: data.records.remaining
+    resetsAt: data.records.resetsAt
+price: { per: free, source: https://api.leadocean.io/llms-full.txt, checked: 2026-12-21 }
+example: examples/leadocean/account-read.json
+checked: 2026-12-21

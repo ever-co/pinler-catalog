@@ -1,0 +1,26 @@
+kind: tool
+version: 1
+id: firecrawl.account-read
+title: Read the credits left
+about: Shows the credits left in this billing period and how many the plan gives. It proves that a key works.
+docs: https://docs.firecrawl.dev/api-reference/endpoint/credit-usage
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [credits]
+  properties:
+    credits: { type: number, description: Credits left }
+    planCredits: { type: number, description: Credits the plan gives each period }
+    periodEnds: { type: string, format: date-time }
+request: { method: GET, path: /team/credit-usage }
+answer:
+  form: json
+  job:
+    credits: data.remainingCredits
+    planCredits: data.planCredits
+    periodEnds: { $from: data.billingPeriodEnd, $as: date }
+price: { per: free, source: https://docs.firecrawl.dev/billing, checked: 2026-12-21, note: "The price list names costs for reading, crawling, mapping, searching and the agent only." }
+example: examples/firecrawl/account-read.json
+checked: 2026-12-21

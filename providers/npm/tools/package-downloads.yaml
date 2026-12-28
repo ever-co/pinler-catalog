@@ -1,0 +1,27 @@
+kind: tool
+version: 1
+id: npm.package-downloads
+does: code.package
+title: Count the downloads of an npm package
+about: Gives how often a package of the public npm registry was downloaded in the last 30 days for which counts exist.
+docs: https://github.com/npm/registry/blob/main/docs/download-counts.md
+effect: read
+input:
+  type: object
+  required: [registry, package]
+  properties:
+    registry: { type: string, enum: [npm], default: npm }
+    package: { type: string, examples: [example-package] }
+request:
+  method: GET
+  path: /downloads/point/last-month/${input.package}
+answer:
+  form: json
+  emptyStatus: [404]
+  job:
+    name: package
+    downloads: downloads
+    period: "join(' to ', [start, end])"
+price: { per: free, source: https://github.com/npm/registry/blob/main/docs/download-counts.md, checked: 2026-12-20 }
+example: examples/npm/package-downloads.json
+checked: 2026-12-20

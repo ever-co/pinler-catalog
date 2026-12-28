@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:chamberofcommerce",
+  "kind": "directory",
+  "name": "ChamberofCommerce.com",
+  "url": "https://www.chamberofcommerce.com",
+  "description": "A directory of businesses in the United States.",
+  "topics": [
+    "local business",
+    "united states"
+  ],
+  "accepts": [
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.chamberofcommerce.com/members/add-business"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Add the business through the members area.",
+      "A premium membership is offered, with no price on the page read."
+    ]
+  },
+  "cost": "unknown",
+  "verifiedAt": "2026-12-22"
+}

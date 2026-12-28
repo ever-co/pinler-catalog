@@ -1,0 +1,28 @@
+kind: tool
+version: 1
+id: anyapi.ai-overview
+does: answer.overview
+title: Show the Google AI overview for a question
+about: Asks Google a question and gives the AI overview it wrote above the results, as Markdown, with every source Google named. The wording can change from one search to the next.
+docs: https://getanyapi.com/api/google/ai-overview
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, examples: [how to choose a crm] }
+request:
+  method: POST
+  path: /v1/run/google.ai_overview
+  atMost: 1m
+  body:
+    prompt: "${input.query}"
+answer:
+  form: json
+  empty: "output.found == `false` || !(output.data.answer)"
+  job:
+    answer: "output.data.answerMarkdown || output.data.answer"
+    sources: "output.data.citations[].{url: url, title: title}"
+price: { per: call, amount: 0.00045, unit: USD, usd: 0.00045, plan: "Prepaid wallet in US dollars, no subscription", actual: costUsd, source: https://getanyapi.com/api/google/ai-overview, checked: 2026-12-20, note: "0.45 USD for 1,000 calls." }
+example: examples/anyapi/ai-overview.json
+checked: 2026-12-20

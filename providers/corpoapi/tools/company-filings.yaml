@@ -1,0 +1,38 @@
+kind: tool
+version: 1
+id: corpoapi.company-filings
+does: company.filings
+title: List the papers a company filed
+about: Lists the papers a company handed to its register, newest first, with kind, date and a link to the register where it gives one. The papers themselves are not downloaded.
+docs: https://docs.corpoapi.com/endpoints/listdocuments
+effect: read
+input:
+  type: object
+  required: [number, country]
+  properties:
+    number: { type: string, description: Number in the register, examples: [EX000001] }
+    country:
+      type: string
+      pattern: "^[A-Za-z]{2}(-[A-Za-z]{2})?$"
+      description: "Two-letter country code, or us- and the state for the United States, such as us-de"
+      examples: [gb]
+    limit: { type: integer, minimum: 1, maximum: 100, default: 25 }
+request:
+  method: GET
+  path: /v1/companies/${input.country}/${input.number}/documents
+  query:
+    limit: "${input.limit}"
+answer:
+  form: json
+  emptyStatus: [404, 409]
+  empty: "datapoint_status != 'ok'"
+  rows: data
+  job:
+    title: "name || category"
+    kind: category
+    filedAt: date
+    url: url
+next: { cursor: pagination.next_cursor, into: query.cursor }
+price: { per: hit, amount: 0.05, unit: USD, usd: 0.05, source: https://corpoapi.com/pricing, checked: 2026-12-20, note: "Prepaid. Charged once per company and UTC day when the register has data." }
+example: examples/corpoapi/company-filings.json
+checked: 2026-12-20

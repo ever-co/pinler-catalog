@@ -1,0 +1,28 @@
+kind: tool
+version: 1
+id: corpoapi.vat-check
+does: company.vat
+title: Check a European VAT number
+about: Asks the official EU VAT service whether a number is valid, with the name and address it shows. Only a valid number is charged.
+docs: https://docs.corpoapi.com/endpoints/checkvat
+effect: read
+input:
+  type: object
+  required: [number]
+  properties:
+    number: { type: string, description: With the country in front, examples: [DE123456789] }
+request:
+  method: GET
+  path: /v1/vat/${input.number}
+answer:
+  form: json
+  job:
+    valid: valid
+    country: country
+    number: vat_number
+    name: "name != '---' && name || `null`"
+    address: "address != '---' && address || `null`"
+    checkedAt: checked_at
+price: { per: hit, amount: 0.05, unit: USD, usd: 0.05, source: https://corpoapi.com/pricing, checked: 2026-12-20, note: Prepaid. Only a valid number is charged. }
+example: examples/corpoapi/vat-check.json
+checked: 2026-12-20

@@ -1,0 +1,169 @@
+{
+  "input": {
+    "app": "1000000001",
+    "sort": "newest",
+    "limit": 25
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.dataforseo.com/v3/app_data/apple/app_reviews/task_post",
+    "body": [
+      {
+        "app_id": "1000000001",
+        "location_code": 2840,
+        "language_code": "en",
+        "depth": 25,
+        "sort_by": "most_recent",
+        "priority": 2
+      }
+    ]
+  },
+  "started": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0,
+    "tasks": [
+      {
+        "id": "12201215-1535-0139-0000-5d2e8f0a1b2c",
+        "status_code": 20100,
+        "status_message": "Task Created.",
+        "time": "0.01 sec.",
+        "cost": 0,
+        "result_count": 0,
+        "path": [
+          "v3",
+          "task_post"
+        ],
+        "data": {},
+        "result": null
+      }
+    ]
+  },
+  "answer": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0,
+    "tasks": [
+      {
+        "id": "12201215-1535-0139-0000-5d2e8f0a1b2c",
+        "status_code": 20000,
+        "status_message": "Ok.",
+        "time": "0.1 sec.",
+        "cost": 0,
+        "result_count": 1,
+        "path": [
+          "v3",
+          "app_data",
+          "apple",
+          "app_reviews",
+          "task_get",
+          "advanced",
+          "12201215-1535-0139-0000-5d2e8f0a1b2c"
+        ],
+        "data": {
+          "api": "app_data",
+          "function": "app_reviews",
+          "se": "apple",
+          "app_id": "1000000001",
+          "location_code": 2840,
+          "language_code": "en",
+          "depth": 25,
+          "sort_by": "most_recent",
+          "priority": 2
+        },
+        "result": [
+          {
+            "app_id": "1000000001",
+            "type": "app_reviews",
+            "se_domain": "apps.apple.com",
+            "location_code": 2840,
+            "language_code": "en",
+            "datetime": "2026-12-20 09:36:00 +00:00",
+            "title": "Example Timer",
+            "rating": {
+              "rating_type": "Max5",
+              "value": 4.8,
+              "votes_count": 5300,
+              "rating_max": 5
+            },
+            "reviews_count": 5300,
+            "items_count": 2,
+            "items": [
+              {
+                "type": "app_store_reviews_search",
+                "rank_group": 1,
+                "rank_absolute": 1,
+                "position": "left",
+                "version": "3.2.0",
+                "rating": {
+                  "rating_type": "Max5",
+                  "value": 5,
+                  "votes_count": null,
+                  "rating_max": 5
+                },
+                "timestamp": "2026-12-19 21:00:00 +00:00",
+                "id": "9000000001",
+                "title": "Simple and quick",
+                "review_text": "Starts a timer in one tap.",
+                "user_profile": {
+                  "profile_name": "janeroe",
+                  "profile_image_url": null
+                }
+              },
+              {
+                "type": "app_store_reviews_search",
+                "rank_group": 2,
+                "rank_absolute": 2,
+                "position": "left",
+                "version": "3.2.0",
+                "rating": {
+                  "rating_type": "Max5",
+                  "value": 3,
+                  "votes_count": null,
+                  "rating_max": 5
+                },
+                "timestamp": "2026-12-17 13:25:00 +00:00",
+                "id": "9000000002",
+                "title": "Needs reports",
+                "review_text": "Good timer, weak monthly reports.",
+                "user_profile": {
+                  "profile_name": "johndoe",
+                  "profile_image_url": null
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "job": [
+    {
+      "rating": 5,
+      "title": "Simple and quick",
+      "text": "Starts a timer in one tap.",
+      "postedAt": "2026-12-19T21:00:00Z",
+      "id": "9000000001",
+      "version": "3.2.0",
+      "source": "apple"
+    },
+    {
+      "rating": 3,
+      "title": "Needs reports",
+      "text": "Good timer, weak monthly reports.",
+      "postedAt": "2026-12-17T13:25:00Z",
+      "id": "9000000002",
+      "version": "3.2.0",
+      "source": "apple"
+    }
+  ],
+  "total": 5300
+}

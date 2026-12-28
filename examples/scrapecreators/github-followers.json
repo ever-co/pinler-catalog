@@ -1,0 +1,41 @@
+{
+  "input": {
+    "handle": "examplecorp"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/github/user/followers?handle=examplecorp"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24924,
+    "credits_charged": 1,
+    "followers": [
+      {
+        "id": 9000101,
+        "login": "janeroe-example",
+        "avatar_url": "https://avatars.githubusercontent.com/u/9000101?v=4",
+        "url": "https://github.com/janeroe-example",
+        "type": "User"
+      },
+      {
+        "id": 9000102,
+        "login": "johndoe-example",
+        "avatar_url": "https://avatars.githubusercontent.com/u/9000102?v=4",
+        "url": "https://github.com/johndoe-example",
+        "type": "User"
+      }
+    ],
+    "cursor": 2
+  },
+  "job": [
+    {
+      "handle": "janeroe-example",
+      "url": "https://github.com/janeroe-example"
+    },
+    {
+      "handle": "johndoe-example",
+      "url": "https://github.com/johndoe-example"
+    }
+  ]
+}

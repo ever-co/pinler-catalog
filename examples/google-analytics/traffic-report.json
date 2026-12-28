@@ -1,0 +1,156 @@
+{
+  "input": {
+    "property": "123456789",
+    "since": "2026-11-01",
+    "until": "2026-11-30",
+    "by": "source",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://analyticsdata.googleapis.com/v1beta/properties/123456789:runReport",
+    "body": {
+      "dateRanges": [
+        {
+          "startDate": "2026-11-01",
+          "endDate": "2026-11-30"
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "sessionSource"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "sessions"
+        },
+        {
+          "name": "totalUsers"
+        },
+        {
+          "name": "keyEvents"
+        },
+        {
+          "name": "totalRevenue"
+        },
+        {
+          "name": "engagementRate"
+        }
+      ],
+      "orderBys": [
+        {
+          "metric": {
+            "metricName": "sessions"
+          },
+          "desc": true
+        }
+      ],
+      "limit": 2
+    }
+  },
+  "answer": {
+    "dimensionHeaders": [
+      {
+        "name": "sessionSource"
+      }
+    ],
+    "metricHeaders": [
+      {
+        "name": "sessions",
+        "type": "TYPE_INTEGER"
+      },
+      {
+        "name": "totalUsers",
+        "type": "TYPE_INTEGER"
+      },
+      {
+        "name": "keyEvents",
+        "type": "TYPE_FLOAT"
+      },
+      {
+        "name": "totalRevenue",
+        "type": "TYPE_CURRENCY"
+      },
+      {
+        "name": "engagementRate",
+        "type": "TYPE_FLOAT"
+      }
+    ],
+    "rows": [
+      {
+        "dimensionValues": [
+          {
+            "value": "google"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "1840"
+          },
+          {
+            "value": "1502"
+          },
+          {
+            "value": "64"
+          },
+          {
+            "value": "1290.5"
+          },
+          {
+            "value": "0.6123"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "(direct)"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "920"
+          },
+          {
+            "value": "811"
+          },
+          {
+            "value": "21"
+          },
+          {
+            "value": "410"
+          },
+          {
+            "value": "0.5478"
+          }
+        ]
+      }
+    ],
+    "rowCount": 14,
+    "metadata": {
+      "currencyCode": "USD",
+      "timeZone": "America/New_York"
+    },
+    "kind": "analyticsData#runReport"
+  },
+  "job": [
+    {
+      "name": "google",
+      "visits": 1840,
+      "visitors": 1502,
+      "conversions": 64,
+      "revenue": 1290.5,
+      "engagedShare": 0.6123
+    },
+    {
+      "name": "(direct)",
+      "visits": 920,
+      "visitors": 811,
+      "conversions": 21,
+      "revenue": 410,
+      "engagedShare": 0.5478
+    }
+  ],
+  "total": 14
+}

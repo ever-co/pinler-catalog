@@ -1,0 +1,79 @@
+{
+  "input": {
+    "domain": "example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.dataforseo.com/v3/domain_analytics/technologies/domain_technologies/live",
+    "body": [
+      {
+        "target": "example.com"
+      }
+    ]
+  },
+  "answer": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0.012,
+    "tasks": [
+      {
+        "id": "12201229-1535-0139-0000-c5d6e7f8091a",
+        "status_code": 20000,
+        "status_message": "Ok.",
+        "time": "0.3 sec.",
+        "cost": 0.012,
+        "result_count": 1,
+        "path": [
+          "v3",
+          "domain_analytics",
+          "technologies",
+          "domain_technologies",
+          "live"
+        ],
+        "data": {
+          "api": "domain_analytics",
+          "function": "domain_technologies",
+          "target": "example.com"
+        },
+        "result": [
+          {
+            "type": "domain_technology_item",
+            "domain": "example.com",
+            "title": "Example Corp - CRM for Small Teams",
+            "description": "Keep every customer in one place.",
+            "meta_keywords": null,
+            "domain_rank": 420,
+            "last_visited": "2026-12-01 10:00:00 +00:00",
+            "country_iso_code": "US",
+            "language_code": "en",
+            "content_language_code": "en",
+            "technologies": {
+              "content": {
+                "cms": [
+                  "WordPress"
+                ]
+              },
+              "servers": {
+                "cdn": [
+                  "Cloudflare"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "job": [
+    {
+      "name": "WordPress"
+    },
+    {
+      "name": "Cloudflare"
+    }
+  ]
+}

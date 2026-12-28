@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "platform:superlaun-ch",
+  "kind": "launch-platform",
+  "name": "Super Launch",
+  "url": "https://www.superlaun.ch/dashboard/submit",
+  "topics": [
+    "product launch",
+    "startups"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "api",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.superlaun.ch/dashboard/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "The submission page refuses automated readers, so a person has to open it."
+    ]
+  },
+  "cost": "unknown",
+  "verifiedAt": null
+}

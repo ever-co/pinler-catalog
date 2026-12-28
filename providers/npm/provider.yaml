@@ -1,0 +1,19 @@
+kind: provider
+version: 1
+id: npm
+title: npm download counts
+about: The free download counts of the public npm registry for JavaScript packages, by day, week, month or year, without a key.
+home: https://www.npmjs.com/
+docs: https://github.com/npm/registry/blob/main/docs/download-counts.md
+areas: [developers]
+origin: https://api.npmjs.org
+access: { way: none }
+terms:
+  resale: unclear
+  source: https://docs.npmjs.com/policies/open-source-terms
+  checked: 2026-12-20
+  note: >-
+    The open source terms of npm forbid copying the registry in bulk or using it in a way that burdens the service;
+    they say nothing about passing on download counts of single packages.
+probe: { tool: npm.package-downloads, input: { registry: npm, package: npm } }
+checked: 2026-12-20

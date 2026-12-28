@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:tulimoa",
+  "kind": "directory",
+  "name": "Tulimoa",
+  "url": "https://tulimoa.com/submit",
+  "topics": [
+    "ai tools",
+    "mcp servers"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool",
+    "mcp-server"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://tulimoa.com/submit",
+    "fields": [
+      {
+        "name": "name",
+        "max": 60
+      },
+      {
+        "name": "tagline",
+        "max": 90
+      },
+      {
+        "name": "description",
+        "max": 600
+      }
+    ]
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free, or $5.",
+      "Their link to your site is followed from a score of 8.0 or on the paid route.",
+      "The directory is for AI tools. Say what the product does with AI.",
+      "The form takes a name up to 60 characters, a tagline up to 90 and a description up to 600.",
+      "They test the product against its first promise, over MCP, an API or the browser."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    },
+    {
+      "name": "$5",
+      "price": 5,
+      "currency": "USD",
+      "linkKind": "followed"
+    }
+  ],
+  "linkKind": "followed-if",
+  "backlink": {
+    "required": "no"
+  },
+  "review": {
+    "days": 30,
+    "source": "https://tulimoa.com/pricing",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

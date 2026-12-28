@@ -1,0 +1,32 @@
+kind: tool
+version: 1
+id: search1api.page-extract
+does: page.extract
+title: Pull facts out of a page
+about: Reads one public page and lets an AI model fill in the shape given as JSON Schema, following the request in plain words.
+docs: https://s1.dev/docs
+effect: read
+input:
+  type: object
+  required: [url, wanted, shape]
+  properties:
+    url: { type: string, format: uri, examples: [https://example.com] }
+    wanted: { type: string, description: "What to look for, in normal words", examples: [Name and monthly price of each plan] }
+    shape: { type: object, description: The wanted shape as JSON Schema }
+request:
+  method: POST
+  path: /extract
+  atMost: 2m
+  body:
+    url: "${input.url}"
+    prompt: "${input.wanted}"
+    response_format: { type: json_schema, json_schema: "${input.shape}" }
+answer:
+  form: json
+  empty: "results == null"
+  job:
+    facts: results
+    url: extractParameters.url
+price: { per: call, amount: 10, unit: credit, usd: 0.0076, plan: "Basic, 25,000 credits a month for 19 USD", source: https://s1.dev/pricing, checked: 2026-12-21 }
+example: examples/search1api/page-extract.json
+checked: 2026-12-21

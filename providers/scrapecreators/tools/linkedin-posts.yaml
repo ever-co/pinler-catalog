@@ -1,0 +1,39 @@
+kind: tool
+version: 1
+id: scrapecreators.linkedin-posts
+does: social.posts
+title: List the posts of a LinkedIn company page
+about: "Lists the newest posts of one LinkedIn company or school page, with text and time."
+docs: https://docs.scrapecreators.com/v1/linkedin/company/posts
+effect: read
+personal: true
+warning: "LinkedIn does not allow its pages to be read by script. This runs at the provider with your own key, and you answer for how it is used."
+input:
+  type: object
+  required: [ url ]
+  properties:
+    network: { type: string, enum: [ linkedin ], default: linkedin }
+    url:
+      type: string
+      description: Address of the company or school page
+      format: uri
+      examples: [ https://www.linkedin.com/company/examplecorp/ ]
+request: { method: GET, path: /v1/linkedin/company/posts, query: { url: "${input.url}" } }
+answer:
+  form: json
+  emptyStatus: [ 404 ]
+  rows: posts
+  job: { url: url, text: text, postedAt: { $from: datePublished, $as: date }, id: id }
+price:
+  per: call
+  amount: 1
+  unit: credit
+  usd: 0.00188
+  actual: credits_charged
+  plan: "Freelance, 25,000 prepaid credits for 47 USD that do not expire"
+  source: https://scrapecreators.com/pricing
+  checked: 2026-12-20
+  note: "One credit for each call that succeeds, also when it finds nothing. Failed calls cost nothing."
+next: { page: query.page, first: 1 }
+example: examples/scrapecreators/linkedin-posts.json
+checked: 2026-12-20

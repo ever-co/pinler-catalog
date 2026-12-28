@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:appcypher/awesome-mcp-servers",
+  "kind": "curated-list",
+  "name": "Awesome MCP Servers (appcypher)",
+  "url": "https://github.com/appcypher/awesome-mcp-servers",
+  "description": "The repository is archived and takes no changes.",
+  "topics": [
+    "mcp",
+    "mcp servers"
+  ],
+  "accepts": [
+    "mcp-server"
+  ],
+  "method": "none",
+  "automation": "closed",
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "The repository is archived. It takes no new entries."
+    ]
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

@@ -1,0 +1,49 @@
+{
+  "input": {
+    "url": "https://example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.exa.ai/contents",
+    "body": {
+      "urls": [
+        "https://example.com"
+      ],
+      "text": true
+    }
+  },
+  "answer": {
+    "requestId": "7a6b5c4d3e2f10010203040506070809",
+    "results": [
+      {
+        "title": "Example Corp - Plans and prices",
+        "url": "https://example.com/",
+        "publishedDate": "2026-10-01T00:00:00.000Z",
+        "author": null,
+        "id": "https://example.com/",
+        "image": "https://example.com/og.png",
+        "text": "# Plans and prices\n\nStarter costs 9 USD a month for one person. Team costs 29 USD a month for up to ten people."
+      }
+    ],
+    "statuses": [
+      {
+        "id": "https://example.com",
+        "status": "success",
+        "source": "cached"
+      }
+    ],
+    "costDollars": {
+      "total": 0.001,
+      "contents": {
+        "text": 0.001
+      }
+    }
+  },
+  "job": {
+    "text": "# Plans and prices\n\nStarter costs 9 USD a month for one person. Team costs 29 USD a month for up to ten people.",
+    "url": "https://example.com/",
+    "title": "Example Corp - Plans and prices",
+    "publishedAt": "2026-10-01T00:00:00.000Z",
+    "image": "https://example.com/og.png"
+  }
+}

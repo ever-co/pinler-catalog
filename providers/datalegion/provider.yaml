@@ -1,0 +1,33 @@
+kind: provider
+version: 1
+id: datalegion
+title: Data Legion
+about: >-
+  A paid people and company data service with prepaid credits. This catalog uses its company records: name, domain,
+  industry, size, founding year, offices and social profiles. A lookup with no match costs nothing.
+home: https://www.datalegion.ai/
+docs: https://www.datalegion.ai/docs/introduction
+openapi: https://www.datalegion.ai/docs/api-reference/openapi.json
+areas: [companies]
+origin: https://api.datalegion.ai
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Made in the Data Legion dashboard after a free trial sign-up" }
+  send: { header: API-Key, as: "${key}" }
+errors:
+  - { status: [401, 403], is: keyRefused, say: message }
+  - { status: 402, is: outOfCredit, say: message }
+  - { status: [400, 413, 422], is: inputRefused, say: message }
+  - { status: 429, is: tooManyRequests, say: message }
+  - { status: [500, 503], is: busy, say: message }
+pace: { perMinute: 100, note: "For single lookups on the self-serve plan; search allows 10 a minute." }
+terms:
+  resale: allowed
+  source: https://www.datalegion.ai/legal/terms
+  checked: 2026-12-20
+  note: >-
+    The terms, last changed in December 2026, allow using the data inside our own products and services within the
+    acceptable use policy. Selling or passing it on as a dataset or database needs written permission.
+probe: { tool: datalegion.company-profile, input: { domain: example.com } }
+checked: 2026-12-20

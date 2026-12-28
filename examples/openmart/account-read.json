@@ -1,0 +1,16 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.openmart.ai/api/v2/credit-balance"
+  },
+  "answer": {
+    "period_start": "2026-12-01T00:00:00Z",
+    "period_end": "2027-01-01T00:00:00Z",
+    "balance": 200
+  },
+  "job": {
+    "credits": 200,
+    "periodEnd": "2027-01-01T00:00:00Z"
+  }
+}

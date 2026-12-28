@@ -1,0 +1,46 @@
+kind: tool
+version: 1
+id: prospeo.email-find
+does: email.find
+title: Find the work address of a person
+about: Finds the checked work address of a person from the name and the company domain or name, with the job title. The mobile number and the home region in the answer are not read. One credit when an address is found, nothing otherwise.
+docs: https://prospeo.io/api-docs/enrich-person
+effect: read
+personal: true
+input:
+  type: object
+  anyOf:
+    - required: [fullName, domain]
+    - required: [firstName, lastName, domain]
+    - required: [fullName, company]
+    - required: [firstName, lastName, company]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+    company: { type: string, description: Used beside or in place of the domain, examples: [Example Corp] }
+    fullName: { type: string, examples: [Jane Roe] }
+    firstName: { type: string, examples: [Jane] }
+    lastName: { type: string, examples: [Roe] }
+request:
+  method: POST
+  path: /enrich-person
+  body:
+    data:
+      full_name: "${input.fullName}"
+      first_name: "${input.firstName}"
+      last_name: "${input.lastName}"
+      company_website: "${input.domain}"
+      company_name: "${input.company}"
+answer:
+  form: json
+  empty: "person.email.revealed != `true`"
+  job:
+    email: person.email.email
+    status: { $from: person.email.status, $words: { VERIFIED: valid, "*": unknown } }
+    fullName: person.full_name
+    title: person.current_job_title
+    company: company.name
+    domain: company.domain
+    linkedin: person.linkedin_url
+price: { per: hit, amount: 1, unit: credit, usd: 0.0245, plan: "Starter, 2,000 credits a month for 49 USD", source: https://prospeo.io/api-docs/enrich-person, checked: 2026-12-20, note: "A person found without an address costs nothing. The same person again within 90 days is free. Dollars from prospeo.io/pricing." }
+example: examples/prospeo/email-find.json
+checked: 2026-12-20

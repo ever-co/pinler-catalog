@@ -1,0 +1,49 @@
+{
+  "input": {
+    "url": "https://www.youtube.com/watch?v=EXAMPLEv001"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/youtube/video?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DEXAMPLEv001"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24978,
+    "credits_charged": 1,
+    "id": "EXAMPLEv001",
+    "thumbnail": "https://img.youtube.com/vi/EXAMPLEv001/maxresdefault.jpg",
+    "url": "https://www.youtube.com/watch?v=EXAMPLEv001",
+    "publishDate": "2026-12-15T02:00:00-08:00",
+    "type": "video",
+    "title": "Our new standing desk in two minutes",
+    "description": "How the desk goes up and down, and what it is made of.",
+    "commentCountText": "14",
+    "commentCountInt": 14,
+    "likeCountText": "240",
+    "likeCountInt": 240,
+    "viewCountText": "5,100",
+    "viewCountInt": 5100,
+    "channel": {
+      "id": "UCexample000000000000001",
+      "url": "https://www.youtube.com/@examplecorp",
+      "handle": "examplecorp",
+      "title": "Example Corp"
+    },
+    "durationMs": 120000
+  },
+  "job": {
+    "url": "https://www.youtube.com/watch?v=EXAMPLEv001",
+    "title": "Our new standing desk in two minutes",
+    "text": "How the desk goes up and down, and what it is made of.",
+    "author": "examplecorp",
+    "postedAt": "2026-12-15T10:00:00Z",
+    "likes": 240,
+    "comments": 14,
+    "views": 5100,
+    "media": [
+      "https://img.youtube.com/vi/EXAMPLEv001/maxresdefault.jpg"
+    ],
+    "kind": "video",
+    "id": "EXAMPLEv001"
+  }
+}

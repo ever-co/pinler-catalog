@@ -1,0 +1,42 @@
+{
+  "input": {
+    "fullName": "Jane Roe",
+    "domain": "example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.fiber.ai/v1/contact-details/basic-work-email",
+    "body": {
+      "name": {
+        "mode": "fullName",
+        "fullName": "Jane Roe"
+      },
+      "company": {
+        "mode": "domain",
+        "domain": "example.com"
+      }
+    }
+  },
+  "answer": {
+    "output": {
+      "emails": [
+        {
+          "emailAddress": "jane.roe@example.com",
+          "type": "work",
+          "validationStatus": "valid",
+          "deliverabilityScore": 0.97,
+          "isCatchAll": false
+        }
+      ]
+    },
+    "chargeInfo": {
+      "method": "charged-now",
+      "creditsCharged": 1
+    },
+    "warnings": []
+  },
+  "job": {
+    "email": "jane.roe@example.com",
+    "status": "valid"
+  }
+}

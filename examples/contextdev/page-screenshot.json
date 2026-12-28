@@ -1,0 +1,49 @@
+{
+  "input": {
+    "url": "https://example.com",
+    "fullPage": true,
+    "width": 1280
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.context.dev/v1/web/scrape",
+    "body": {
+      "url": "https://example.com",
+      "formats": {
+        "screenshot": true
+      },
+      "screenshotParams": {
+        "area": "fullPage"
+      },
+      "sharedParams": {
+        "viewport": {
+          "width": 1280
+        }
+      }
+    }
+  },
+  "answer": {
+    "url": "https://example.com/",
+    "screenshot": {
+      "requested": true,
+      "success": true,
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="
+    },
+    "metadata": {
+      "title": "Example Corp"
+    },
+    "cache_metadata": {
+      "status": "miss",
+      "age_ms": 0
+    },
+    "key_metadata": {
+      "credits_consumed": 1,
+      "credits_remaining": 809,
+      "burst": false
+    },
+    "request_id": "req_example0004"
+  },
+  "job": {
+    "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="
+  }
+}

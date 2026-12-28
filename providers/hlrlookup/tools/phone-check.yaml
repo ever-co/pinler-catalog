@@ -1,0 +1,32 @@
+kind: tool
+version: 1
+id: hlrlookup.phone-check
+does: phone.check
+title: Check the form and type of a phone number
+about: Checks that a number has a possible form and tells its type (mobile, landline, VoIP and so on), the country and the network that was given its number range. It does not ask the network whether the number is in use.
+docs: https://www.hlrlookup.com/hlr-api-v2.openapi.json
+effect: read
+input:
+  type: object
+  required: [phone]
+  properties:
+    phone: { type: string, pattern: "^[0-9]{6,15}$", description: "Digits only, with the country code in front and no plus sign", examples: ["12025550123"] }
+request:
+  method: POST
+  path: /apiv2/validate
+  body:
+    telephone_number: "${input.phone}"
+    output_format: PLUS_E164
+answer:
+  form: json
+  empty: "results[0].error == 'NULL_RESULT'"
+  job:
+    valid: "results[0].telephone_number_type != 'BAD_FORMAT' && results[0].telephone_number_type != 'UNKNOWN'"
+    phone: results[0].formatted_telephone_number
+    country: results[0].original_network_details.country_iso3
+    kind: { $from: "results[0].telephone_number_type", $as: lower }
+    carrier: results[0].original_network_details.name
+    location: "results[0].original_network_details.area || results[0].original_network_details.country_name"
+price: { per: call, amount: 1, unit: credit, usd: 0.0064, plan: "2,500 lookups for 15.97 USD, prepaid", source: https://www.hlrlookup.com/pricing, checked: 2026-12-20, actual: "results[0].credits_spent", note: "At most one credit; the example answer in the docs shows none spent, and a number with no coverage or not a valid mobile number is not charged." }
+example: examples/hlrlookup/phone-check.json
+checked: 2026-12-20

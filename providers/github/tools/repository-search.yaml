@@ -1,0 +1,39 @@
+kind: tool
+version: 1
+id: github.repository-search
+does: code.find
+title: Find GitHub projects
+about: Finds public GitHub repositories by words and search terms such as language:python or stars:>100, by stars, by last update or best match.
+docs: https://docs.github.com/en/rest/search/search#search-repositories
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, examples: ["crm language:python"] }
+    sort: { type: string, enum: [stars, updated, best] }
+    limit: { type: integer, minimum: 1, maximum: 100, default: 20 }
+request:
+  method: GET
+  path: /search/repositories
+  query:
+    q: "${input.query}"
+    sort: { $from: input.sort, $words: { stars: stars, updated: updated } }
+    per_page: "${input.limit}"
+answer:
+  form: json
+  rows: items
+  total: total_count
+  job:
+    name: full_name
+    description: description
+    url: html_url
+    stars: stargazers_count
+    forks: forks_count
+    language: language
+    license: license.spdx_id
+    pushedAt: { $from: pushed_at, $as: date }
+next: { page: query.page, first: 1 }
+price: { per: free, source: https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api, checked: 2026-12-20 }
+example: examples/github/repository-search.json
+checked: 2026-12-20

@@ -1,0 +1,17 @@
+kind: provider
+version: 1
+id: ashby
+title: Ashby job boards
+about: Hiring software whose customers publish their open jobs on public boards. The posting API reads a board without a key.
+home: https://www.ashbyhq.com
+docs: https://developers.ashbyhq.com/docs/public-job-posting-api
+areas: [hiring]
+origin: https://api.ashbyhq.com
+access: { way: none }
+terms:
+  resale: unclear
+  source: https://www.ashbyhq.com/resources/terms
+  checked: 2026-12-20
+  note: The endpoint is public and made for job pages, but no text gives a licence for the data. Keep links and short facts only.
+probe: { tool: ashby.jobs-list, input: { board: Ashby } }
+checked: 2026-12-20

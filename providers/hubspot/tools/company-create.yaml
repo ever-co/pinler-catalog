@@ -1,0 +1,38 @@
+kind: tool
+version: 1
+id: hubspot.company-create
+does: list.sync.company
+title: Add a company to HubSpot
+about: >-
+  Makes one new company in the own HubSpot account with its name, domain and phone. It runs only after the person says
+  yes. HubSpot tells companies apart by domain, so giving the domain helps it avoid a second record.
+docs: https://developers.hubspot.com/docs/api-reference/crm-companies-v3/guide
+effect: write
+needs: [crm.objects.companies.write]
+input:
+  type: object
+  required: [name]
+  properties:
+    name: { type: string, minLength: 1, examples: [Example Corp] }
+    domain: { type: string, examples: [example.com] }
+    phone: { type: string, examples: [+1 202 555 0110] }
+request:
+  method: POST
+  path: /crm/objects/2026-09/companies
+  body:
+    properties:
+      name: "${input.name}"
+      domain: { $from: input.domain, $as: domain }
+      phone: "${input.phone}"
+answer:
+  form: json
+  job:
+    id: id
+    state: "id && 'created'"
+price:
+  per: free
+  source: https://developers.hubspot.com/docs/developer-tooling/platform/usage-guidelines
+  checked: 2026-12-20
+  note: No price per call; calls count against the limits of the customer's account, free plan included.
+example: examples/hubspot/company-create.json
+checked: 2026-12-20

@@ -1,0 +1,10 @@
+{
+  "input": {
+    "location": "4561"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://businessprofilereviews.googleapis.com/v1alpha/locations/4561/reviews?pageSize=50"
+  },
+  "answer": {}
+}

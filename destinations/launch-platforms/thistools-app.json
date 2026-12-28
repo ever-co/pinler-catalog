@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "platform:thistools-app",
+  "kind": "launch-platform",
+  "name": "thistools",
+  "url": "https://thistools.app/projects/submit",
+  "topics": [
+    "product launch",
+    "ai tools"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://thistools.app/projects/submit"
+  },
+  "signIn": {
+    "required": true
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Sign in first. The form opens after that.",
+      "Price: free with their badge.",
+      "Decide first whether you want their badge or a link to them on your site. The free route needs it, and taking it down can end the entry.",
+      "Put the badge up first. It has to pass before you can choose a date."
+    ]
+  },
+  "cost": "free",
+  "plans": [
+    {
+      "name": "Free with their badge",
+      "price": 0
+    }
+  ],
+  "backlink": {
+    "required": "free-route",
+    "kind": "either"
+  },
+  "launch": {
+    "kind": "date"
+  },
+  "verifiedAt": "2026-12-20"
+}

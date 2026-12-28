@@ -1,0 +1,25 @@
+kind: provider
+version: 1
+id: zerobounce
+title: ZeroBounce
+about: Checks whether email addresses can receive mail, with detailed reasons and risk notes, and finds the likely work address of a person at a company. Unknown check results cost nothing.
+home: https://www.zerobounce.net
+docs: https://www.zerobounce.net/docs/email-validation-api-quickstart
+areas: [contacts]
+origin: https://api.zerobounce.net
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Shown on the API page of the ZeroBounce account" }
+  send: { query: api_key, as: "${key}" }
+# A refused key or an empty balance comes back with status 200 and one error text for both cases.
+errors:
+  - { when: "error != null", is: failed, say: error }
+pace: { note: "Checks allow 80,000 calls in 10 seconds. Too many calls with a wrong key block the key for an hour." }
+terms:
+  resale: ownKeyOnly
+  source: https://www.zerobounce.net/terms-of-use
+  checked: 2026-12-21
+  note: "The hosted service may not be passed on to others. The API pages add that using the API inside another company's product needs the service's prior approval and a separate agreement, so even a customer's own key inside Pinler should be cleared with the service first."
+probe: { tool: zerobounce.account-read }
+checked: 2026-12-21

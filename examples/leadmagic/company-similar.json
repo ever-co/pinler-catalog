@@ -1,0 +1,63 @@
+{
+  "input": {
+    "domains": [
+      "example.com"
+    ]
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.leadmagic.io/v3/companies/lookalike",
+    "body": {
+      "company_domain": "example.com",
+      "limit": 25
+    }
+  },
+  "answer": {
+    "message": "Lookalike companies found",
+    "credits_consumed": 5,
+    "count": 2,
+    "returned_count": 2,
+    "limit_applied": 25,
+    "offset": 0,
+    "companies": [
+      {
+        "company_domain": "example.org",
+        "company_name": "Example Labs",
+        "company_website": "https://example.org",
+        "company_industry_linkedin": "Software Development",
+        "employee_range": "51 to 200",
+        "hq_country_code": "FR",
+        "hq_city": "Paris",
+        "similarity": "0.8800",
+        "source_seed_domain": "example.com"
+      },
+      {
+        "company_domain": "example.net",
+        "company_name": "Example Works",
+        "employee_range": "11 to 50",
+        "hq_country_code": "ES",
+        "similarity": "0.7100",
+        "source_seed_domain": "example.com"
+      }
+    ]
+  },
+  "job": [
+    {
+      "name": "Example Labs",
+      "domain": "example.org",
+      "website": "https://example.org",
+      "industry": "Software Development",
+      "employeesRange": "51 to 200",
+      "city": "Paris",
+      "country": "FR",
+      "score": 0.88
+    },
+    {
+      "name": "Example Works",
+      "domain": "example.net",
+      "employeesRange": "11 to 50",
+      "country": "ES",
+      "score": 0.71
+    }
+  ]
+}

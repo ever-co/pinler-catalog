@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:mydirs",
+  "kind": "directory",
+  "name": "Mydirs",
+  "url": "https://mydirs.com/submit",
+  "topics": [
+    "software directory",
+    "saas"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "mobile-app",
+    "desktop-app",
+    "ai-agent",
+    "developer-tool",
+    "api"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://mydirs.com/submit"
+  },
+  "signIn": {
+    "required": true
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Sign in first. The form opens after that.",
+      "Price: free with a link back on the homepage or footer, or a paid plan.",
+      "Decide first whether you want their badge or a link to them on your site. The free route needs it, and taking it down can end the entry.",
+      "Their link to your site is followed."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free with a link back on the homepage or footer",
+      "price": 0
+    },
+    {
+      "name": "A paid plan"
+    }
+  ],
+  "linkKind": "followed",
+  "backlink": {
+    "required": "free-route",
+    "kind": "either",
+    "where": "homepage"
+  },
+  "review": {
+    "days": 3,
+    "source": "https://mydirs.com/pricing",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

@@ -1,0 +1,59 @@
+{
+  "input": {
+    "target": "example.com",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.serpstat.com/v4/",
+    "body": {
+      "id": "1",
+      "method": "SerpstatBacklinksProcedure.getRefDomains",
+      "params": {
+        "query": "example.com",
+        "searchType": "domain_with_subdomains",
+        "sort": "domain_rank",
+        "order": "desc",
+        "size": 2
+      }
+    }
+  },
+  "answer": {
+    "id": "1",
+    "result": {
+      "data": [
+        {
+          "domain_from": "example.org",
+          "ref_pages": 14,
+          "domainRank": 72
+        },
+        {
+          "domain_from": "example.net",
+          "ref_pages": 3,
+          "domainRank": 49
+        }
+      ],
+      "summary_info": {
+        "left_lines": 398718,
+        "page": 1,
+        "count": 2,
+        "total": 1210,
+        "sort": "domain_rank",
+        "order": "DESC"
+      }
+    }
+  },
+  "job": [
+    {
+      "domain": "example.org",
+      "links": 14,
+      "strength": 72
+    },
+    {
+      "domain": "example.net",
+      "links": 3,
+      "strength": 49
+    }
+  ],
+  "total": 1210
+}

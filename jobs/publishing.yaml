@@ -1,0 +1,161 @@
+kind: jobs
+version: 1
+area: publishing
+title: Publishing
+about: Putting posts and pages into the own accounts. Nothing goes out without a yes.
+jobs:
+  - id: publish.social
+    title: Publish a post
+    about: Publishes one post on an account the person signed in to.
+    words: [ post to linkedin, tweet, schedule post ]
+    asks: [ Post this on our LinkedIn page ]
+    effect: write
+    gives: one
+    input:
+      type: object
+      required: [ network, text ]
+      properties:
+        network:
+          type: string
+          enum:
+            - youtube
+            - instagram
+            - facebook
+            - x
+            - tiktok
+            - linkedin
+            - threads
+            - pinterest
+            - bluesky
+            - mastodon
+            - telegram
+            - discord
+            - slack
+        account:
+          type: string
+          description: Number or name of the account at the service
+        text: { type: string, examples: [ We opened a new shop in Berlin. ] }
+        image: { type: string, format: uri }
+        video: { type: string, format: uri }
+        link: { type: string, format: uri }
+        at:
+          type: string
+          description: When to publish; now when left out
+          format: date-time
+    output:
+      type: object
+      required: [ id ]
+      properties: { id: { type: string }, url: { type: string }, state: { type: string } }
+  - id: publish.reply
+    title: Answer a comment
+    about: Writes an answer under a comment or a post on an own account.
+    words: [ reply to comment ]
+    effect: write
+    gives: one
+    input:
+      type: object
+      required: [ network, parent, text ]
+      properties:
+        network:
+          type: string
+          enum:
+            - youtube
+            - instagram
+            - facebook
+            - x
+            - linkedin
+            - reddit
+            - mastodon
+            - threads
+        parent: { type: string, description: Id of the comment or the post }
+        text:
+          type: string
+          examples: [ "Thank you, we answered your question by email." ]
+    output: { type: object, required: [ id ], properties: { id: { type: string }, url: { type: string } } }
+  - id: publish.page
+    title: Put an article on the own site
+    about: "Puts an article on a site the person signed in to, as a draft first."
+    words: [ wordpress post, blog article, cms ]
+    effect: write
+    gives: one
+    input:
+      type: object
+      required: [ site, title, body ]
+      properties:
+        site: { type: string, description: Address or id of the site at the service }
+        title: { type: string, examples: [ How to choose a standing desk ] }
+        body: { type: string, description: The article as Markdown or HTML }
+        state: { type: string, enum: [ draft, publish ], default: draft }
+        slug: { type: string }
+        tags: { type: array, items: { type: string } }
+    output:
+      type: object
+      required: [ id ]
+      properties: { id: { type: string }, url: { type: string }, state: { type: string } }
+  - id: publish.directories
+    title: Submit a product to directories
+    about: Hands the facts of a product to chosen directories and follows each one until it is live or refused.
+    words: [ directory submission, launch, listing sites ]
+    asks: [ Submit our product to the best directories for developer tools ]
+    effect: write
+    gives: list
+    input:
+      type: object
+      required: [ product, directories ]
+      properties:
+        product:
+          type: object
+          description: "Name, address, short and long text, category, logo"
+          examples: [ { name: Example App, url: https://example.com } ]
+        directories:
+          type: array
+          description: Ids of the directories in the catalog
+          items: { type: string }
+          minItems: 1
+          maxItems: 500
+          examples: [ [ example-directory ] ]
+    output:
+      type: object
+      required: [ directory, state ]
+      properties:
+        directory: { type: string }
+        state: { type: string, enum: [ planned, sent, waiting, live, refused ] }
+        url: { type: string }
+        note: { type: string }
+  - id: publish.indexing
+    title: Tell search engines about a page
+    about: "Tells search engines that a page is new, changed or gone."
+    words: [ indexnow, submit url, ping ]
+    effect: write
+    gives: one
+    input:
+      type: object
+      required: [ urls, domain ]
+      properties:
+        urls:
+          type: array
+          items: { type: string }
+          minItems: 1
+          maxItems: 10000
+          examples: [ [ https://example.com/new-page ] ]
+        domain: { type: string, format: hostname, examples: [ example.com ] }
+    output:
+      type: object
+      required: [ accepted ]
+      properties: { accepted: { type: boolean }, count: { type: integer } }
+  - id: publish.sitemap
+    title: Hand in a sitemap
+    about: Hands a sitemap to a search engine for an own site.
+    words: [ submit sitemap ]
+    effect: write
+    gives: one
+    input:
+      type: object
+      required: [ site, url ]
+      properties:
+        site:
+          type: string
+          description: The property as the service names it
+          examples: [ sc-domain:example.com ]
+        url: { type: string, format: uri, examples: [ https://example.com ] }
+    output: { type: object, required: [ accepted ], properties: { accepted: { type: boolean } } }

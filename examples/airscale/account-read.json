@@ -1,0 +1,16 @@
+{
+  "input": {},
+  "call": {
+    "method": "POST",
+    "url": "https://api.airscale.io/v1/credits"
+  },
+  "answer": {
+    "status": "success",
+    "response": {
+      "credits": 3998
+    }
+  },
+  "job": {
+    "credits": 3998
+  }
+}

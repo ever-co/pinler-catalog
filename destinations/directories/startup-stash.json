@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:startup-stash",
+  "kind": "directory",
+  "name": "Startup Stash",
+  "url": "https://startupstash.com/get-listed/",
+  "topics": [
+    "startup tools",
+    "saas"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "developer-tool",
+    "api"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://startupstash.com/get-listed/"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Enter the site URL. A page draft is generated, then you choose a plan.",
+      "The free application is for products that fit and can take a few weeks."
+    ]
+  },
+  "cost": "freemium",
+  "verifiedAt": "2026-12-07"
+}

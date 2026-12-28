@@ -1,0 +1,36 @@
+kind: provider
+version: 1
+id: meta-ads
+title: Meta Ads
+about: >-
+  Meta's ad platform for Facebook, Instagram and Messenger. Its Marketing API gives the campaigns of an ad account and
+  their spend, views, clicks and conversions. The person signs in with the Facebook account that can open the ad account.
+home: https://www.facebook.com/business/ads
+docs: https://developers.facebook.com/docs/marketing-api
+areas: [ads]
+origin: https://graph.facebook.com/v27.0
+access:
+  way: oauth
+  oauth:
+    grant: person
+    authorize: https://www.facebook.com/v27.0/dialog/oauth
+    token: https://graph.facebook.com/v27.0/oauth/access_token
+    scopes: [ads_read]
+    pkce: false
+    clientHelp: https://developers.facebook.com/docs/facebook-login/guides/advanced/manual-flow
+  send: { query: access_token, as: "${token}" }
+# The Graph API puts its own code and sentence under error: 190 is a refused token, 200 a missing permission,
+# 613 and 80004 too many calls.
+errors:
+  - { when: "contains([`190`, `200`], error.code)", is: keyRefused, say: error.message }
+  - { when: "contains([`613`, `80004`], error.code)", is: tooManyRequests, say: error.message }
+  - { when: "contains([`100`, `2500`, `3018`], error.code)", is: inputRefused, say: error.message }
+terms:
+  resale: ownKeyOnly
+  source: https://developers.facebook.com/terms/
+  checked: 2026-12-21
+  note: >-
+    Each customer signs in with its own Facebook account through our app and reads only ad accounts it may open. Meta's
+    platform terms forbid selling or licensing the data and let a provider work with it only for and on behalf of its
+    client.
+checked: 2026-12-21

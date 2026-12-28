@@ -1,0 +1,40 @@
+kind: tool
+version: 1
+id: companyenrich.company-count
+does: company.count
+title: Count matching companies for free
+about: Says how many companies match the filters of the company search, or a plain description, before anybody pays for the list. It costs nothing.
+docs: https://docs.companyenrich.com/api-reference/v2/post-companies-search-count
+effect: read
+input:
+  type: object
+  properties:
+    search: { type: string, description: "What to look for, in normal words", examples: [software companies for dentists] }
+    countries: { type: array, items: { type: string }, description: Two-letter country codes, examples: [[DE, FR]] }
+    sizes:
+      type: array
+      items: { type: string, enum: [1-10, 11-50, 51-200, 201-500, 501-1K, 1K-5K, 5K-10K, over-10K] }
+      description: Size ranges by number of employees
+      examples: [[51-200]]
+    foundedFrom: { type: integer }
+    foundedTo: { type: integer }
+    technologies: { type: array, items: { type: string }, description: "Software the company uses, all of them must match", examples: [[PostgreSQL]] }
+    keywords: { type: array, items: { type: string }, description: "Words that describe the company, all of them must match" }
+request:
+  method: POST
+  path: /v2/companies/search/count
+  body:
+    semantic: { query: "${input.search}" }
+    filter:
+      country: "${input.countries}"
+      employees: "${input.sizes}"
+      foundedYear: { min: "${input.foundedFrom}", max: "${input.foundedTo}" }
+      technologies: "${input.technologies}"
+      keywords: "${input.keywords}"
+answer:
+  form: json
+  job:
+    count: total
+price: { per: free, source: https://docs.companyenrich.com/docs/credits, checked: 2026-12-20 }
+example: examples/companyenrich/company-count.json
+checked: 2026-12-20

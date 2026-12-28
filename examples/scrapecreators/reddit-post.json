@@ -1,0 +1,36 @@
+{
+  "input": {
+    "url": "https://www.reddit.com/r/example/comments/1abcde/our_new_desk/"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/reddit/post?url=https%3A%2F%2Fwww.reddit.com%2Fr%2Fexample%2Fcomments%2F1abcde%2Four_new_desk%2F"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24949,
+    "credits_charged": 1,
+    "id": "1abcde",
+    "author": "janeroe_example",
+    "subreddit": "example",
+    "title": "Our new desk",
+    "selftext": "Built it over two weekends. Happy to answer questions.",
+    "ups": 33,
+    "score": 33,
+    "created_utc": 1765800000,
+    "created_at_iso": "2025-12-15T12:00:00.000Z",
+    "num_comments": 12,
+    "url": "https://www.reddit.com/r/example/comments/1abcde/our_new_desk/",
+    "permalink": "/r/example/comments/1abcde/our_new_desk/"
+  },
+  "job": {
+    "url": "https://www.reddit.com/r/example/comments/1abcde/our_new_desk/",
+    "title": "Our new desk",
+    "text": "Built it over two weekends. Happy to answer questions.",
+    "author": "janeroe_example",
+    "postedAt": "2025-12-15T12:00:00Z",
+    "likes": 33,
+    "comments": 12,
+    "id": "1abcde"
+  }
+}

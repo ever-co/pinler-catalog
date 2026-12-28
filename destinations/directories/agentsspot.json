@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:agentsspot",
+  "kind": "directory",
+  "name": "AgentsSpot",
+  "url": "https://www.agentsspot.com/submit",
+  "topics": [
+    "ai agents",
+    "ai directory"
+  ],
+  "accepts": [
+    "ai-agent",
+    "developer-tool",
+    "library",
+    "saas"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.agentsspot.com/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free with a link back, or $19 once.",
+      "Decide first whether you want their badge or a link to them on your site. The free route needs it, and taking it down can end the entry.",
+      "Their link to your site is followed.",
+      "They give 3 to 7 business days for the check.",
+      "A crawler checks the link back."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free with a link back",
+      "price": 0
+    },
+    {
+      "name": "$19 once",
+      "price": 19,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "linkKind": "followed",
+  "backlink": {
+    "required": "free-route",
+    "kind": "either"
+  },
+  "review": {
+    "days": 7,
+    "unit": "business-days",
+    "source": "https://www.agentsspot.com/submit",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

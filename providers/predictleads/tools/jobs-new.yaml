@@ -1,0 +1,45 @@
+kind: tool
+version: 1
+id: predictleads.jobs-new
+does: jobs.new
+title: See which jobs companies opened lately
+about: Lists the jobs that given companies posted since a day, optionally only titles with given words. The answer does not name the company of each job, so ask for one company when that matters. Recruiter names and contacts in the answer are not read. One credit per job found.
+docs: https://docs.predictleads.com/v3/api_endpoints/job_openings_dataset/discover_job_openings
+effect: read
+input:
+  type: object
+  required: [domains]
+  properties:
+    domains:
+      type: array
+      items: { type: string }
+      minItems: 1
+      maxItems: 100
+      examples: [[example.com]]
+    query: { type: string, description: Words that must all be in the job title, examples: [sales] }
+    since: { type: string, format: date }
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 25 }
+request:
+  method: GET
+  path: /api/v3/discover/job_openings
+  query:
+    company_domains: { $from: "join(',', input.domains)" }
+    title: "${input.query}"
+    found_at_from: "${input.since}"
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: data
+  job:
+    title: attributes.title
+    location: attributes.location
+    country: "attributes.location_data[0].country"
+    kind: "attributes.contract_types[0]"
+    salary: attributes.salary
+    url: attributes.url
+    publishedAt: { $from: "attributes.posted_at || attributes.first_seen_at", $as: date }
+    technologies: attributes.tags
+    id: id
+price: { per: row, amount: 1, unit: credit, usd: 0.04, most: input.limit, plan: "Top up from 10 USD, 0.04 USD a credit below 150 USD", source: https://predictleads.com/pricing, checked: 2026-12-21, note: Searches cost one credit for each result. }
+example: examples/predictleads/jobs-new.json
+checked: 2026-12-21

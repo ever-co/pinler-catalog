@@ -1,0 +1,51 @@
+kind: tool
+version: 1
+id: prospeo.company-similar
+does: company.similar
+title: Find companies like a given one
+about: Lists companies that look like the company behind one domain, 25 to a page, with an optional size range. One credit for each page that holds at least one company.
+docs: https://prospeo.io/api-docs/filters-documentation
+effect: read
+input:
+  type: object
+  required: [domains]
+  properties:
+    domains:
+      type: array
+      description: One domain; the service compares with one company at a time
+      items: { type: string }
+      minItems: 1
+      maxItems: 1
+      examples: [[example.com]]
+    employeesMin: { type: integer, minimum: 1 }
+    employeesMax: { type: integer, minimum: 1, maximum: 999999 }
+request:
+  method: POST
+  path: /search-company
+  body:
+    page: 1
+    filters:
+      company_lookalike: { domain: { $from: "input.domains[0]" } }
+      company_headcount_custom: { min: "${input.employeesMin}", max: "${input.employeesMax}" }
+answer:
+  form: json
+  rows: results
+  total: pagination.total_count
+  job:
+    name: company.name
+    domain: company.domain
+    website: company.website
+    description: company.description
+    industry: company.industry
+    employees: company.employee_count
+    employeesRange: company.employee_range
+    founded: company.founded
+    city: company.location.city
+    country: company.location.country_code
+    linkedin: company.linkedin_url
+    logo: company.logo_url
+    id: company.company_id
+next: { page: body.page, first: 1, more: "pagination.current_page < pagination.total_page" }
+price: { per: hit, amount: 1, unit: credit, usd: 0.0245, plan: "Starter, 2,000 credits a month for 49 USD", source: https://prospeo.io/api-docs/search-company, checked: 2026-12-20, note: "One credit for a page of up to 25 companies. The look-alike filter needs the Starter plan or higher. Dollars from prospeo.io/pricing." }
+example: examples/prospeo/company-similar.json
+checked: 2026-12-20

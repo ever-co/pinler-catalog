@@ -1,0 +1,64 @@
+kind: tool
+version: 1
+id: moz.keyword-ideas
+does: keyword.ideas
+title: Find queries related to a term
+about: >-
+  Lists queries related to a term in a language and country, the most relevant first. Moz works the list out in the
+  background, so the answer takes a few seconds.
+docs: https://moz.com/api/docs/methods/DataKeywordSuggestionListAction
+effect: read
+input:
+  type: object
+  required: [ query ]
+  properties:
+    query: { type: string, examples: [ standing desk ] }
+    country: { type: string, description: Two-letter country code, default: US, examples: [ US ] }
+    language: { type: string, description: Two-letter language code, default: en, examples: [ en ] }
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+request:
+  method: POST
+  path: /jsonrpc
+  body:
+    jsonrpc: "2.0"
+    id: 00000000-0000-4000-8000-000000000000
+    method: data.keyword.suggestion.list
+    params:
+      data:
+        serp_query:
+          keyword: "${input.query}"
+          locale: { $from: "join('-', [input.language, input.country])" }
+          device: desktop
+          engine: google
+        page: { n: 0, limit: "${input.limit}" }
+wait:
+  id: result.async_call.id
+  every: 5s
+  until: "result.async_call.status == 'complete'"
+  failed: "result.async_call.error != null"
+  atMost: 2m
+  poll:
+    method: POST
+    path: /jsonrpc
+    body:
+      jsonrpc: "2.0"
+      id: 00000000-0000-4000-8000-000000000000
+      method: async.call.lookup
+      params: { data: { id: "${id}" } }
+answer:
+  form: json
+  rows: result.async_call.result.suggestions
+  job:
+    query: keyword
+price:
+  per: row
+  amount: 1
+  unit: row
+  usd: 0.0067
+  most: input.limit
+  plan: "3,000 rows a month for 20 USD"
+  source: https://moz.com/products/api/pricing
+  checked: 2026-12-21
+  note: One row for each query given; looking up the result costs nothing.
+example: examples/moz/keyword-ideas.json
+checked: 2026-12-21

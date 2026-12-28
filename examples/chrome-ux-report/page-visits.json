@@ -1,0 +1,85 @@
+{
+  "input": {
+    "url": "https://example.com/"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://chromeuxreport.googleapis.com/v1/records:queryRecord",
+    "body": {
+      "url": "https://example.com/",
+      "formFactor": "PHONE"
+    }
+  },
+  "answer": {
+    "record": {
+      "key": {
+        "formFactor": "PHONE",
+        "url": "https://example.com/"
+      },
+      "metrics": {
+        "largest_contentful_paint": {
+          "histogram": [
+            {
+              "start": 0,
+              "end": 2500,
+              "density": 0.81
+            },
+            {
+              "start": 2500,
+              "end": 4000,
+              "density": 0.12
+            },
+            {
+              "start": 4000,
+              "density": 0.07
+            }
+          ],
+          "percentiles": {
+            "p75": 1947
+          }
+        },
+        "first_contentful_paint": {
+          "percentiles": {
+            "p75": 1210
+          }
+        },
+        "interaction_to_next_paint": {
+          "percentiles": {
+            "p75": 140
+          }
+        },
+        "cumulative_layout_shift": {
+          "percentiles": {
+            "p75": "0.05"
+          }
+        },
+        "experimental_time_to_first_byte": {
+          "percentiles": {
+            "p75": 610
+          }
+        }
+      },
+      "collectionPeriod": {
+        "firstDate": {
+          "year": 2026,
+          "month": 11,
+          "day": 21
+        },
+        "lastDate": {
+          "year": 2026,
+          "month": 12,
+          "day": 18
+        }
+      }
+    }
+  },
+  "job": {
+    "url": "https://example.com/",
+    "largestPaintMs": 1947,
+    "firstPaintMs": 1210,
+    "interactionMs": 140,
+    "layoutShift": 0.05,
+    "firstByteMs": 610,
+    "fromVisitors": true
+  }
+}

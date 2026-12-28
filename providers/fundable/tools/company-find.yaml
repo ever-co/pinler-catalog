@@ -1,0 +1,42 @@
+kind: tool
+version: 1
+id: fundable.company-find
+does: company.find
+title: Find startups that match a description
+about: Finds funded companies whose description matches words in normal language, best match first, with their latest round. One credit per company returned.
+docs: https://docs.tryfundable.ai/api-reference/companies/list
+effect: read
+input:
+  type: object
+  required: [search]
+  properties:
+    search: { type: string, description: "What to look for, in normal words", examples: [software companies for dentists] }
+    limit: { type: integer, minimum: 1, maximum: 500, default: 25 }
+request:
+  method: POST
+  path: /api/v1/companies
+  body:
+    company:
+      search_query: "${input.search}"
+    page: 0
+    page_size: "${input.limit}"
+answer:
+  form: json
+  rows: data.companies
+  total: meta.total_count
+  job:
+    name: name
+    domain: domain
+    website: "domain && join('', ['https://', domain])"
+    description: short_description
+    industry: "industries[0].name"
+    employeesRange: num_employees
+    city: location.city.name
+    region: location.state.name
+    country: location.country.name
+    linkedin: linkedin
+    id: id
+next: { page: body.page, first: 0, more: "length(data.companies) == meta.page_size" }
+price: { per: row, amount: 1, unit: credit, usd: 0.06, most: input.limit, plan: "Credits bought without a plan, 0.06 USD each", source: https://docs.tryfundable.ai/usage, checked: 2026-12-21 }
+example: examples/fundable/company-find.json
+checked: 2026-12-21

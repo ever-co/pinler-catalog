@@ -1,0 +1,57 @@
+{
+  "input": {
+    "email": "jane.roe@example.com"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.tomba.io/v1/email-verifier?email=jane.roe%40example.com&enrich_mobile=false"
+  },
+  "answer": {
+    "data": {
+      "email": {
+        "email": "jane.roe@example.com",
+        "result": "deliverable",
+        "status": "valid",
+        "score": 99,
+        "smtp_provider": "Example Mail",
+        "mx": {
+          "records": [
+            "mx1.example.com",
+            "mx2.example.com"
+          ]
+        },
+        "mx_check": true,
+        "smtp_server": true,
+        "smtp_check": true,
+        "accept_all": false,
+        "greylisted": false,
+        "block": false,
+        "gibberish": false,
+        "disposable": false,
+        "webmail": false,
+        "phone_number": false,
+        "regex": true
+      },
+      "sources": [
+        {
+          "uri": "https://www.example.com/team",
+          "website_url": "www.example.com",
+          "extracted_on": "2026-01-10T00:00:00Z",
+          "last_seen_on": "2026-12-01T00:00:00Z",
+          "still_on_page": true
+        }
+      ],
+      "phone_data": []
+    }
+  },
+  "job": {
+    "status": "valid",
+    "email": "jane.roe@example.com",
+    "reason": "deliverable",
+    "score": 0.99,
+    "acceptsAll": false,
+    "disposable": false,
+    "free": false,
+    "mailServer": "mx1.example.com"
+  }
+}

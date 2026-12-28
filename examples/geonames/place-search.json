@@ -1,0 +1,65 @@
+{
+  "input": {
+    "query": "Valencia",
+    "country": "es",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://secure.geonames.org/searchJSON?q=Valencia&country=ES&maxRows=2&style=MEDIUM"
+  },
+  "answer": {
+    "totalResultsCount": 2,
+    "geonames": [
+      {
+        "geonameId": 2509954,
+        "name": "Valencia",
+        "toponymName": "Valencia",
+        "countryCode": "ES",
+        "countryName": "Spain",
+        "adminName1": "Valencia",
+        "fcl": "P",
+        "fcode": "PPLA",
+        "fcodeName": "seat of a first-order administrative division",
+        "lat": "39.46975",
+        "lng": "-0.37739",
+        "population": 814208
+      },
+      {
+        "geonameId": 2593113,
+        "name": "Valencia",
+        "countryCode": "ES",
+        "adminName1": "Valencia",
+        "fcl": "A",
+        "fcode": "ADM2",
+        "fcodeName": "second-order administrative division",
+        "lat": "39.4",
+        "lng": "-0.75",
+        "population": 2589312
+      }
+    ]
+  },
+  "job": [
+    {
+      "name": "Valencia",
+      "kind": "seat of a first-order administrative division",
+      "latitude": 39.46975,
+      "longitude": -0.37739,
+      "country": "ES",
+      "region": "Valencia",
+      "population": 814208,
+      "id": "2509954"
+    },
+    {
+      "name": "Valencia",
+      "kind": "second-order administrative division",
+      "latitude": 39.4,
+      "longitude": -0.75,
+      "country": "ES",
+      "region": "Valencia",
+      "population": 2589312,
+      "id": "2593113"
+    }
+  ],
+  "total": 2
+}

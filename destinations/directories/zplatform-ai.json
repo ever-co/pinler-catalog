@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:zplatform-ai",
+  "kind": "directory",
+  "name": "zPlatform.ai",
+  "url": "https://zplatform.ai/submit-ai-tool/",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://zplatform.ai/submit-ai-tool/",
+    "fields": [
+      {
+        "name": "name",
+        "max": 80
+      },
+      {
+        "name": "description",
+        "max": 600
+      },
+      {
+        "name": "priceText",
+        "max": 160
+      }
+    ]
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "The directory is for AI tools. Say what the product does with AI.",
+      "The form takes a tool name up to 80 characters, a description up to 600 and a price text up to 160.",
+      "They check every fact against your own pages. The one day is the time of their answer, not of the entry."
+    ]
+  },
+  "cost": "unknown",
+  "review": {
+    "days": 1,
+    "source": "https://zplatform.ai/submit-ai-tool/",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

@@ -1,0 +1,13 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.linkup.so/v1/credits/balance"
+  },
+  "answer": {
+    "balance": 18.42
+  },
+  "job": {
+    "balance": 18.42
+  }
+}

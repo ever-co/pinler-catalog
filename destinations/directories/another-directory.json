@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:another-directory",
+  "kind": "directory",
+  "name": "Another Directory",
+  "url": "https://another.directory/submit",
+  "topics": [
+    "software directory",
+    "saas"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "mobile-app",
+    "desktop-app",
+    "ai-agent",
+    "developer-tool",
+    "api"
+  ],
+  "method": "agent-api",
+  "automation": "prepared",
+  "form": {
+    "url": "https://another.directory/submit"
+  },
+  "agents": [
+    {
+      "kind": "rest",
+      "docs": "https://another.directory/submit.md",
+      "auth": "none"
+    }
+  ],
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free after a short step on the site, or $12 once.",
+      "An agent may send an entry with one API call and no account. A second address checks it first without saving.",
+      "The route for agents is described at https://another.directory/submit.md"
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free after a short step on the site",
+      "price": 0
+    },
+    {
+      "name": "$12 once",
+      "price": 12,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "backlink": {
+    "required": "no"
+  },
+  "verifiedAt": "2026-12-20"
+}

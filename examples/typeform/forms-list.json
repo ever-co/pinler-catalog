@@ -1,0 +1,30 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.typeform.com/forms?page_size=200"
+  },
+  "answer": {
+    "total_items": 1,
+    "page_count": 1,
+    "items": [
+      {
+        "id": "u6nXL7",
+        "title": "Newsletter sign-up",
+        "last_updated_at": "2026-12-01T10:00:00.000Z",
+        "_links": {
+          "display": "https://example.typeform.com/to/u6nXL7"
+        }
+      }
+    ]
+  },
+  "job": [
+    {
+      "id": "u6nXL7",
+      "title": "Newsletter sign-up",
+      "url": "https://example.typeform.com/to/u6nXL7",
+      "changedAt": "2026-12-01T10:00:00Z"
+    }
+  ],
+  "total": 1
+}

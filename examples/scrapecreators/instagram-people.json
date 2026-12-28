@@ -1,0 +1,52 @@
+{
+  "input": {
+    "query": "example corp"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/instagram/search/profiles?query=example+corp"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24983,
+    "credits_charged": 1,
+    "query": "example corp",
+    "profiles": [
+      {
+        "id": "1000000001",
+        "username": "examplecorp",
+        "full_name": "Example Corp",
+        "is_verified": false,
+        "profile_pic_url": "https://scontent.cdninstagram.com/v/example-avatar.jpg",
+        "url": "https://www.instagram.com/examplecorp/",
+        "matched_from": "profile"
+      },
+      {
+        "id": "1000000002",
+        "username": "examplecorp.shop",
+        "full_name": "Example Corp Shop",
+        "is_verified": false,
+        "profile_pic_url": "https://scontent.cdninstagram.com/v/example-avatar-2.jpg",
+        "url": "https://www.instagram.com/examplecorp.shop/",
+        "matched_from": "profile"
+      }
+    ],
+    "cursor": null
+  },
+  "job": [
+    {
+      "handle": "examplecorp",
+      "name": "Example Corp",
+      "url": "https://www.instagram.com/examplecorp/",
+      "verified": false,
+      "image": "https://scontent.cdninstagram.com/v/example-avatar.jpg"
+    },
+    {
+      "handle": "examplecorp.shop",
+      "name": "Example Corp Shop",
+      "url": "https://www.instagram.com/examplecorp.shop/",
+      "verified": false,
+      "image": "https://scontent.cdninstagram.com/v/example-avatar-2.jpg"
+    }
+  ]
+}

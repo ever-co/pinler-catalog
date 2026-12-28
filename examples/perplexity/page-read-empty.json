@@ -1,0 +1,38 @@
+{
+  "input": {
+    "url": "https://example.com/gone"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.perplexity.ai/v1/context",
+    "body": {
+      "urls": [
+        "https://example.com/gone"
+      ],
+      "formats": [
+        "markdown"
+      ]
+    }
+  },
+  "status": 200,
+  "answer": {
+    "request_id": "a80366af-c5e2-4b63-9b67-000000000002",
+    "results": [
+      {
+        "status": {
+          "status_code": 404,
+          "type": "crawl_failed",
+          "message": "The page could not be fetched."
+        },
+        "url": "https://example.com/gone"
+      }
+    ],
+    "usage": {
+      "cost": {
+        "currency": "USD",
+        "total_cost": 0
+      },
+      "fetched_urls": 0
+    }
+  }
+}

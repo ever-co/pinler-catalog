@@ -1,0 +1,34 @@
+kind: tool
+version: 1
+id: serpapi.account-read
+title: Read the searches left
+about: Shows the plan, the searches left this month and the searches used this hour. It proves that a key works and costs nothing.
+docs: https://serpapi.com/account-api
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [searchesLeft]
+  properties:
+    plan: { type: string }
+    searchesLeft: { type: integer, description: Searches left in all }
+    perMonth: { type: integer, description: Searches the plan gives each month }
+    usedThisMonth: { type: integer }
+    usedThisHour: { type: integer }
+    perHour: { type: integer, description: Searches allowed each hour }
+    renews: { type: string, format: date }
+request: { method: GET, path: /account.json }
+answer:
+  form: json
+  job:
+    plan: plan_name
+    searchesLeft: total_searches_left
+    perMonth: searches_per_month
+    usedThisMonth: this_month_usage
+    usedThisHour: this_hour_searches
+    perHour: account_rate_limit_per_hour
+    renews: plan_renewal_date
+price: { per: free, source: https://serpapi.com/account-api, checked: 2026-12-21, note: "Calls to this page are not counted against the monthly searches." }
+example: examples/serpapi/account-read.json
+checked: 2026-12-21

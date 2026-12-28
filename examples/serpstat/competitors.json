@@ -1,0 +1,84 @@
+{
+  "input": {
+    "domain": "example.com",
+    "country": "US",
+    "limit": 10
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.serpstat.com/v4/",
+    "body": {
+      "id": "1",
+      "method": "SerpstatDomainProcedure.getOrganicCompetitorsPage",
+      "params": {
+        "domain": "example.com",
+        "se": "g_us",
+        "sort": {
+          "relevance": "desc"
+        },
+        "size": 10
+      }
+    }
+  },
+  "answer": {
+    "id": "1",
+    "result": {
+      "data": [
+        {
+          "domain": "example.com",
+          "favicon": "https://www.google.com/s2/favicons?domain=example.com",
+          "all": {
+            "currentValue": 3120,
+            "dynamicValue": 40
+          },
+          "common": {
+            "currentValue": 3120,
+            "dynamicValue": 100
+          },
+          "visibility": {
+            "currentValue": 1.82,
+            "dynamicValue": 0.05
+          },
+          "missing": 0,
+          "relevance": 100
+        },
+        {
+          "domain": "example.org",
+          "favicon": "https://www.google.com/s2/favicons?domain=example.org",
+          "all": {
+            "currentValue": 5210,
+            "dynamicValue": -60
+          },
+          "common": {
+            "currentValue": 1840,
+            "dynamicValue": 35.3
+          },
+          "visibility": {
+            "currentValue": 2.4,
+            "dynamicValue": -0.1
+          },
+          "missing": 3370,
+          "relevance": 35.3
+        }
+      ],
+      "summary_info": {
+        "page": 1,
+        "left_lines": 398731
+      }
+    }
+  },
+  "job": [
+    {
+      "domain": "example.com",
+      "sharedKeywords": 3120,
+      "keywords": 3120,
+      "overlap": 100
+    },
+    {
+      "domain": "example.org",
+      "sharedKeywords": 1840,
+      "keywords": 5210,
+      "overlap": 35.3
+    }
+  ]
+}

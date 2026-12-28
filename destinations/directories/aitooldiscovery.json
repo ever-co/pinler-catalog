@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:aitooldiscovery",
+  "kind": "directory",
+  "name": "AI Tool Discovery",
+  "url": "https://www.aitooldiscovery.com/submit",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.aitooldiscovery.com/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: $2.99 once, or $29 for a priority review.",
+      "They give 5 to 7 business days for the check.",
+      "The directory is for AI tools. Say what the product does with AI.",
+      "The full fee is refunded when the tool is declined."
+    ]
+  },
+  "cost": "paid",
+  "plans": [
+    {
+      "name": "$2.99 once",
+      "price": 2.99,
+      "currency": "USD",
+      "period": "once"
+    },
+    {
+      "name": "$29 for a priority review",
+      "price": 29,
+      "currency": "USD"
+    }
+  ],
+  "backlink": {
+    "required": "no"
+  },
+  "review": {
+    "days": 7,
+    "unit": "business-days",
+    "source": "https://www.aitooldiscovery.com/submit",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

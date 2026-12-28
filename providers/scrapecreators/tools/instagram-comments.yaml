@@ -1,0 +1,34 @@
+kind: tool
+version: 1
+id: scrapecreators.instagram-comments
+does: social.comments
+title: Read the comments under an Instagram post
+about: "Lists the public comments under one Instagram post or reel with their time, without the names of the writers."
+docs: https://docs.scrapecreators.com/v2/instagram/post/comments
+effect: read
+personal: true
+input:
+  type: object
+  required: [ url ]
+  properties:
+    network: { type: string, enum: [ instagram ], default: instagram }
+    url: { type: string, format: uri, examples: [ https://www.instagram.com/reel/EXAMPLE0001/ ] }
+request: { method: GET, path: /v2/instagram/post/comments, query: { url: "${input.url}" } }
+answer:
+  form: json
+  emptyStatus: [ 404 ]
+  rows: comments
+  job: { text: text, postedAt: { $from: created_at, $as: date }, id: id }
+price:
+  per: hit
+  amount: 1
+  unit: credit
+  usd: 0.00188
+  actual: credits_charged
+  plan: "Freelance, 25,000 prepaid credits for 47 USD that do not expire"
+  source: https://scrapecreators.com/pricing
+  checked: 2026-12-20
+  note: "One credit for each page that holds comments; an empty page or a failed call costs nothing. Replies are not asked for, as they would cost 15 credits a page."
+next: { cursor: cursor, into: query.cursor }
+example: examples/scrapecreators/instagram-comments.json
+checked: 2026-12-20

@@ -1,0 +1,87 @@
+{
+  "input": {
+    "business": "example-crm",
+    "sort": "newest",
+    "limit": 50
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.getanyapi.com/v1/run/g2.reviews",
+    "body": {
+      "product": "example-crm",
+      "sortBy": "recent",
+      "limit": 50
+    }
+  },
+  "answer": {
+    "costUsd": 0.00026,
+    "items": 2,
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "id": "g2-review-0001",
+            "productId": "100001",
+            "productName": "Example CRM",
+            "productSlug": "example-crm",
+            "author": "Jane R.",
+            "authorCountry": "Germany",
+            "marketSegment": "Small-Business",
+            "rating": 4.5,
+            "title": "Easy to start with",
+            "likes": "Setup took one afternoon.",
+            "dislikes": "Reports could be more flexible.",
+            "problemsSolved": "We stopped losing leads in spreadsheets.",
+            "nps": 9,
+            "helpfulVotes": 3,
+            "createdUtc": 1766044800,
+            "status": "approved",
+            "reviewSource": "organic",
+            "url": "https://www.g2.example/products/example-crm/reviews/0001"
+          },
+          {
+            "id": "g2-review-0002",
+            "productName": "Example CRM",
+            "author": "John D.",
+            "marketSegment": "Mid-Market",
+            "rating": 3,
+            "title": "Good, but pricey",
+            "likes": "Clean screens.",
+            "dislikes": "",
+            "helpfulVotes": 0,
+            "createdUtc": 1765958400,
+            "url": "https://www.g2.example/products/example-crm/reviews/0002"
+          }
+        ]
+      }
+    },
+    "provider": "g2",
+    "replayed": false,
+    "resultId": "res_example0014"
+  },
+  "job": [
+    {
+      "rating": 4.5,
+      "title": "Easy to start with",
+      "text": "Setup took one afternoon.\n\nReports could be more flexible.",
+      "postedAt": "2025-12-18T08:00:00Z",
+      "url": "https://www.g2.example/products/example-crm/reviews/0001",
+      "helpful": 3,
+      "id": "g2-review-0001",
+      "product": "Example CRM",
+      "source": "g2"
+    },
+    {
+      "rating": 3,
+      "title": "Good, but pricey",
+      "text": "Clean screens.",
+      "postedAt": "2025-12-17T08:00:00Z",
+      "url": "https://www.g2.example/products/example-crm/reviews/0002",
+      "helpful": 0,
+      "id": "g2-review-0002",
+      "product": "Example CRM",
+      "source": "g2"
+    }
+  ]
+}

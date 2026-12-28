@@ -1,0 +1,110 @@
+{
+  "input": {
+    "domain": "example.com",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.jobspipe.dev/v1/jobs/search",
+    "body": {
+      "company_domain_or": [
+        "example.com"
+      ],
+      "status": "active",
+      "limit": 2
+    }
+  },
+  "answer": {
+    "metadata": {
+      "total_results": 2,
+      "next_cursor": "cursor-page-2",
+      "credits_charged": 2,
+      "jobs_already_paid": 0
+    },
+    "data": [
+      {
+        "id": 4100000001,
+        "job_title": "Sales Manager DACH",
+        "company": "Example Corp",
+        "company_domain": "example.com",
+        "location": "Berlin, Germany",
+        "country_code": "DE",
+        "remote": false,
+        "employment_statuses": [
+          "full_time"
+        ],
+        "date_posted": "2026-12-15T00:00:00Z",
+        "status": "active",
+        "url": "https://jobs.example.com/postings/4100000001",
+        "salary_string": "60.000 - 75.000 EUR a year",
+        "technology_slugs": [
+          "example-crm"
+        ],
+        "job_function": "Sales",
+        "description": "You will win new customers in Germany, Austria and Switzerland."
+      },
+      {
+        "id": 4100000002,
+        "job_title": "Backend Engineer",
+        "company": "Example Corp",
+        "company_domain": "example.com",
+        "location": "Remote",
+        "country_code": "US",
+        "remote": true,
+        "employment_statuses": [
+          "full_time"
+        ],
+        "date_posted": "2026-12-10T00:00:00Z",
+        "status": "active",
+        "url": "https://jobs.example.com/postings/4100000002",
+        "salary_string": "$120K - $150K a year",
+        "technology_slugs": [
+          "python",
+          "example-db"
+        ],
+        "job_function": "Engineering",
+        "description": "Build the services behind our product."
+      }
+    ]
+  },
+  "job": [
+    {
+      "title": "Sales Manager DACH",
+      "company": "Example Corp",
+      "domain": "example.com",
+      "location": "Berlin, Germany",
+      "country": "DE",
+      "remote": false,
+      "kind": "full_time",
+      "department": "Sales",
+      "salary": "60.000 - 75.000 EUR a year",
+      "description": "You will win new customers in Germany, Austria and Switzerland.",
+      "url": "https://jobs.example.com/postings/4100000001",
+      "publishedAt": "2026-12-15T00:00:00Z",
+      "technologies": [
+        "example-crm"
+      ],
+      "id": "4100000001"
+    },
+    {
+      "title": "Backend Engineer",
+      "company": "Example Corp",
+      "domain": "example.com",
+      "location": "Remote",
+      "country": "US",
+      "remote": true,
+      "kind": "full_time",
+      "department": "Engineering",
+      "salary": "$120K - $150K a year",
+      "description": "Build the services behind our product.",
+      "url": "https://jobs.example.com/postings/4100000002",
+      "publishedAt": "2026-12-10T00:00:00Z",
+      "technologies": [
+        "python",
+        "example-db"
+      ],
+      "id": "4100000002"
+    }
+  ],
+  "total": 2
+}

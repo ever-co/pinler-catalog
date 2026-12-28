@@ -1,0 +1,43 @@
+{
+  "input": {
+    "url": "https://www.snapchat.com/spotlight/EXAMPLEsnap0001"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/snapchat/spotlight?url=https%3A%2F%2Fwww.snapchat.com%2Fspotlight%2FEXAMPLEsnap0001"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24930,
+    "credits_charged": 1,
+    "spotlight": {
+      "snapId": "EXAMPLEsnap0001",
+      "storyId": "EXAMPLEsnap0001",
+      "description": "The desk goes up in two seconds.",
+      "viewCount": 35000,
+      "shareCount": 300,
+      "commentCount": 64,
+      "creator": {
+        "personCreator": {
+          "username": "examplecorp"
+        }
+      },
+      "durationMs": 11200,
+      "uploadDateMs": 1765800000000,
+      "thumbnailUrl": "https://cf-st.sc-cdn.net/d/example-thumb"
+    }
+  },
+  "job": {
+    "text": "The desk goes up in two seconds.",
+    "author": "examplecorp",
+    "postedAt": "2025-12-15T12:00:00Z",
+    "views": 35000,
+    "shares": 300,
+    "comments": 64,
+    "media": [
+      "https://cf-st.sc-cdn.net/d/example-thumb"
+    ],
+    "kind": "video",
+    "id": "EXAMPLEsnap0001"
+  }
+}

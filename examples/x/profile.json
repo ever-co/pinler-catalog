@@ -1,0 +1,40 @@
+{
+  "input": {
+    "handle": "examplecorp"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.x.com/2/users/by/username/examplecorp?user.fields=id%2Cname%2Cusername%2Cdescription%2Curl%2Cprofile_image_url%2Cpublic_metrics%2Cverified"
+  },
+  "answer": {
+    "data": {
+      "id": "1500000000000000001",
+      "name": "Example Corp",
+      "username": "examplecorp",
+      "description": "Desks and lamps for small offices.",
+      "url": "https://example.com",
+      "profile_image_url": "https://images.example.com/examplecorp.jpg",
+      "verified": false,
+      "public_metrics": {
+        "followers_count": 8420,
+        "following_count": 312,
+        "post_count": 2210,
+        "listed_count": 41,
+        "like_count": 930,
+        "media_count": 380
+      }
+    }
+  },
+  "job": {
+    "handle": "examplecorp",
+    "name": "Example Corp",
+    "bio": "Desks and lamps for small offices.",
+    "followers": 8420,
+    "following": 312,
+    "posts": 2210,
+    "verified": false,
+    "image": "https://images.example.com/examplecorp.jpg",
+    "website": "https://example.com",
+    "id": "1500000000000000001"
+  }
+}

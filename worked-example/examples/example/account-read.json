@@ -1,0 +1,18 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.example.com/v1/account",
+    "headers": {
+      "Accept": "application/json"
+    }
+  },
+  "answer": {
+    "plan": "starter",
+    "credits_left": 4200
+  },
+  "job": {
+    "credits": 4200,
+    "plan": "starter"
+  }
+}

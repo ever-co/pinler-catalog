@@ -1,0 +1,48 @@
+{
+  "input": {
+    "phone": "12025550123"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.hlrlookup.com/apiv2/validate",
+    "body": {
+      "telephone_number": "12025550123",
+      "output_format": "PLUS_E164"
+    }
+  },
+  "answer": {
+    "results": [
+      {
+        "error": "NONE",
+        "uuid": "00000000-0000-4000-8000-000000000001",
+        "request_parameters": {
+          "telephone_number": "12025550123",
+          "input_format": "",
+          "output_format": "PLUS_E164"
+        },
+        "credits_spent": 0,
+        "detected_telephone_number": "12025550123",
+        "formatted_telephone_number": "+12025550123",
+        "telephone_number_type": "MOBILE_OR_LANDLINE",
+        "original_network": "AVAILABLE",
+        "original_network_details": {
+          "name": "Example Telecom",
+          "mccmnc": "310999",
+          "country_name": "United States",
+          "country_iso3": "USA",
+          "area": "District of Columbia",
+          "country_prefix": "1"
+        },
+        "timestamp": "2026-12-20T09:17:10Z"
+      }
+    ]
+  },
+  "job": {
+    "valid": true,
+    "phone": "+12025550123",
+    "country": "USA",
+    "kind": "mobile_or_landline",
+    "carrier": "Example Telecom",
+    "location": "District of Columbia"
+  }
+}

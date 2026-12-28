@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:toolsaiapp",
+  "kind": "directory",
+  "name": "ToolsAIApp",
+  "url": "https://toolsaiapp.com/submit-your-ai-tool/",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://toolsaiapp.com/submit-your-ai-tool/",
+    "botCheck": true
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free, or $29 once.",
+      "Their link to your site is not followed on the free route.",
+      "The directory is for AI tools. Say what the product does with AI.",
+      "A bot check protects the form, so a person sends it."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0,
+      "linkKind": "not-followed"
+    },
+    {
+      "name": "$29 once",
+      "price": 29,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "linkKind": "followed-if",
+  "backlink": {
+    "required": "no"
+  },
+  "review": {
+    "days": 2,
+    "source": "https://toolsaiapp.com/pricing/",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

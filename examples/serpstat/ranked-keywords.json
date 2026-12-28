@@ -1,0 +1,97 @@
+{
+  "input": {
+    "domain": "example.com",
+    "country": "US",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.serpstat.com/v4/",
+    "body": {
+      "id": "1",
+      "method": "SerpstatDomainProcedure.getDomainKeywords",
+      "params": {
+        "domain": "example.com",
+        "se": "g_us",
+        "sort": {
+          "traff": "desc"
+        },
+        "size": 2
+      }
+    }
+  },
+  "answer": {
+    "id": "1",
+    "result": {
+      "data": [
+        {
+          "domain": "example.com",
+          "subdomain": "www.example.com",
+          "keyword": "oak standing desk",
+          "keyword_length": 3,
+          "url": "https://www.example.com/desks/oak",
+          "position": 3,
+          "types": [
+            "shopping_top",
+            "pic"
+          ],
+          "found_results": 31200000,
+          "cost": 1.68,
+          "concurrency": 62,
+          "region_queries_count": 2400,
+          "region_queries_count_wide": 0,
+          "geo_names": [],
+          "traff": 310,
+          "difficulty": 44,
+          "dynamic": 1
+        },
+        {
+          "domain": "example.com",
+          "subdomain": "www.example.com",
+          "keyword": "desk for small room",
+          "keyword_length": 4,
+          "url": "https://www.example.com/desks/small",
+          "position": 7,
+          "types": [
+            "related_search"
+          ],
+          "found_results": 48100000,
+          "cost": 0.9,
+          "concurrency": 31,
+          "region_queries_count": 880,
+          "region_queries_count_wide": 0,
+          "geo_names": [],
+          "traff": 42,
+          "difficulty": 29,
+          "dynamic": 0
+        }
+      ],
+      "summary_info": {
+        "page": 1,
+        "total": 3120,
+        "left_lines": 398743
+      }
+    }
+  },
+  "job": [
+    {
+      "query": "oak standing desk",
+      "position": 3,
+      "url": "https://www.example.com/desks/oak",
+      "volume": 2400,
+      "clickPriceUsd": 1.68,
+      "difficulty": 44,
+      "visits": 310
+    },
+    {
+      "query": "desk for small room",
+      "position": 7,
+      "url": "https://www.example.com/desks/small",
+      "volume": 880,
+      "clickPriceUsd": 0.9,
+      "difficulty": 29,
+      "visits": 42
+    }
+  ],
+  "total": 3120
+}

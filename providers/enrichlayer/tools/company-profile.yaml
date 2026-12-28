@@ -1,0 +1,41 @@
+kind: tool
+version: 1
+id: enrichlayer.company-profile
+does: company.profile
+title: Tell what a company is and does
+about: Gives what a company does, its industry, size band, founding year, head office, website and logo from the address of its company page. It reads the stored copy when there is one, which costs one credit.
+docs: https://enrichlayer.com/docs
+effect: read
+warning: "LinkedIn does not allow its pages to be read by script. This runs at the provider with your own key, and you answer for how it is used."
+input:
+  type: object
+  required: [linkedin]
+  properties:
+    linkedin: { type: string, format: uri, description: Address of the company page, examples: ["https://www.linkedin.com/company/example"] }
+request:
+  method: GET
+  path: /api/v2/company
+  query:
+    url: "${input.linkedin}"
+    use_cache: if-present
+answer:
+  form: json
+  emptyStatus: [404]
+  empty: "!name"
+  job:
+    name: name
+    website: website
+    domain: { $from: website, $as: domain }
+    description: description
+    industry: industry
+    employeesRange: "company_size[1] && join('-', [to_string(company_size[0]), to_string(company_size[1])]) || company_size[0] && join('', [to_string(company_size[0]), '+']) || `null`"
+    founded: founded_year
+    kind: company_type
+    city: hq.city
+    region: hq.state
+    country: hq.country
+    logo: profile_pic_url
+    id: linkedin_internal_id
+price: { per: hit, amount: 1, unit: credit, usd: 0.1, plan: "Pay as you go, 100 credits for 10 USD", source: https://enrichlayer.com/pricing, checked: 2026-12-21, note: "A fresh copy instead of the stored one would cost more credits; this tool asks for the stored one." }
+example: examples/enrichlayer/company-profile.json
+checked: 2026-12-21

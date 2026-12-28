@@ -1,0 +1,52 @@
+kind: tool
+version: 1
+id: dataforseo.amazon-search
+does: shop.search
+title: Find products on Amazon
+about: "Reads the Amazon search results for some words in one country at once, with price, rating and the product number of each item."
+docs: https://docs.dataforseo.com/v3/merchant/amazon/products/live/advanced/
+effect: read
+input:
+  type: object
+  required: [ query ]
+  properties:
+    query: { type: string, maxLength: 700, examples: [ standing desk ] }
+    shop: { type: string, enum: [ amazon ], default: amazon }
+    country: { type: string, description: Two-letter country code, default: US, examples: [ US ] }
+    language:
+      type: string
+      description: Two-letter language code
+      default: en
+      examples: [ en ]
+    limit: { type: integer, minimum: 1, maximum: 100, default: 20 }
+request:
+  method: POST
+  path: /merchant/amazon/products/live/advanced
+  body:
+    - keyword: "${input.query}"
+      location_code: { $from: input.country, $words: countries }
+      language_code: "${input.language}"
+      depth: "${input.limit}"
+answer:
+  form: json
+  rows: "tasks[0].result[0].items[?type=='amazon_serp']"
+  job:
+    title: title
+    price: price_from
+    currency: currency
+    url: url
+    rating: rating.value
+    reviews: rating.votes_count
+    image: image_url
+    id: data_asin
+price:
+  per: call
+  amount: 0.0033
+  unit: USD
+  usd: 0.0033
+  plan: "Pay as you go from a balance, first payment at least 50 USD"
+  note: Live mode bills one page of up to 100 products.
+  source: https://dataforseo.com/pricing/merchant/amazon-api
+  checked: 2026-12-20
+example: examples/dataforseo/amazon-search.json
+checked: 2026-12-20

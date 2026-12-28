@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:macbase-app",
+  "kind": "directory",
+  "name": "MacBase",
+  "url": "https://macbase.app/submit",
+  "topics": [
+    "mac apps",
+    "software directory"
+  ],
+  "accepts": [
+    "desktop-app"
+  ],
+  "method": "agent-api",
+  "automation": "prepared",
+  "form": {
+    "url": "https://macbase.app/submit"
+  },
+  "agents": [
+    {
+      "kind": "mcp",
+      "docs": "https://macbase.app/llms.txt"
+    }
+  ],
+  "signIn": {
+    "required": true
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Sign in first. The form opens after that.",
+      "Price: free, with paid featured places.",
+      "Mac apps only.",
+      "Signed-in developers get a personal MCP link with which an agent can prepare the entry.",
+      "The route for agents is described at https://macbase.app/llms.txt"
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    },
+    {
+      "name": "With paid featured places"
+    }
+  ],
+  "backlink": {
+    "required": "no"
+  },
+  "verifiedAt": "2026-12-20"
+}

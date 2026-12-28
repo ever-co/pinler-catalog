@@ -1,0 +1,29 @@
+kind: tool
+version: 1
+id: crawl4ai.page-read
+does: page.read
+title: Read the text of a page
+about: Reads one page and gives it as clean Markdown, using a real browser only when the page needs one. A plain page costs a tenth of a credit; failed pages are free.
+docs: https://crawl4ai.com/docs
+effect: read
+input:
+  type: object
+  required: [url]
+  properties:
+    url: { type: string, format: uri, examples: ["https://example.com/blog/launch"] }
+request:
+  method: POST
+  path: /tools/scrape
+  body:
+    url: "${input.url}"
+    format: md
+  atMost: 2m
+answer:
+  form: json
+  empty: "!(data.markdown)"
+  job:
+    text: data.markdown
+    url: data.final_url
+price: { per: call, amount: 0.1, unit: credit, usd: 0.0001, plan: "Starter, 10,000 credits a month for 10 USD", actual: usage.credits, source: https://crawl4ai.com/docs/credits, checked: 2026-12-21, note: "0.05 credit from the archive, 0.8 with a browser, 3 for a site that fights back; failed pages are free. The live prices are at api.crawl4ai.com/v1/prices." }
+example: examples/crawl4ai/page-read.json
+checked: 2026-12-21

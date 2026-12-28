@@ -1,0 +1,23 @@
+{
+  "name": "pinler-catalog",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "What Pinler knows about the outside world: tool providers, tools, jobs, submission destinations, recipes and agent skills.",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "check": "node tools/check.mjs",
+    "bundle": "node tools/bundle.mjs",
+    "test": "node --test \"tools/test/*.test.mjs\""
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "jmespath": "0.16.0",
+    "yaml": "2.9.1"
+  },
+  "packageManager": "pnpm@12.29.0"
+}

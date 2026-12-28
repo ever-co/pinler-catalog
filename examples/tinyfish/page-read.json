@@ -1,0 +1,48 @@
+{
+  "input": {
+    "url": "https://example.com/pricing"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.fetch.tinyfish.ai/",
+    "body": {
+      "urls": [
+        "https://example.com/pricing"
+      ],
+      "format": "markdown",
+      "links": true
+    }
+  },
+  "answer": {
+    "results": [
+      {
+        "url": "https://example.com/pricing",
+        "final_url": "https://www.example.com/pricing",
+        "title": "Prices - Example Corp",
+        "description": "Plans for small sales teams.",
+        "language": "en",
+        "author": null,
+        "published_date": null,
+        "text": "# Prices\n\nStarter costs 9 USD a month for one person. Team costs 29 USD a month for up to ten people.",
+        "links": [
+          "https://www.example.com/signup",
+          "https://www.example.com/contact"
+        ],
+        "latency_ms": 840,
+        "format": "markdown"
+      }
+    ],
+    "errors": []
+  },
+  "job": {
+    "text": "# Prices\n\nStarter costs 9 USD a month for one person. Team costs 29 USD a month for up to ten people.",
+    "url": "https://www.example.com/pricing",
+    "title": "Prices - Example Corp",
+    "description": "Plans for small sales teams.",
+    "language": "en",
+    "links": [
+      "https://www.example.com/signup",
+      "https://www.example.com/contact"
+    ]
+  }
+}

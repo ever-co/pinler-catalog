@@ -1,0 +1,27 @@
+kind: provider
+version: 1
+id: companyenrich
+title: CompanyEnrich
+about: A company database with an API. It turns a domain or a name into a company profile, searches companies by filters or a plain description, finds lookalikes and counts matches for free.
+home: https://companyenrich.com
+docs: https://docs.companyenrich.com/docs/getting-started
+openapi: https://docs.companyenrich.com/openapi/v2.json
+areas: [companies]
+origin: https://api.companyenrich.com
+access:
+  way: key
+  fields:
+    - { id: key, label: API token, secret: true, help: "Made in the CompanyEnrich dashboard" }
+  send: { header: Authorization, as: "Bearer ${key}" }
+# Failed answers are problem documents with title and detail.
+errors:
+  - { status: [400, 422], is: inputRefused, say: "detail || title" }
+  - { status: 402, is: outOfCredit, say: "detail || title" }
+pace: { perMinute: 500, note: "Per IP address. Each plan adds its own limit per route." }
+terms:
+  resale: allowed
+  source: https://companyenrich.com/terms-and-conditions
+  checked: 2026-12-20
+  note: "The data may be built into our product, shown to our users and exported by them for their own use. Reselling the data or the API on its own, or offering it through our own data API or MCP server, needs a partner licence. When the plan ends, the data must be deleted within 30 days and users told to do the same. Opt-out notices about people must be passed on."
+probe: { tool: companyenrich.account-read }
+checked: 2026-12-20

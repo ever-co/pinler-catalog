@@ -1,0 +1,40 @@
+{
+  "input": {
+    "titles": [
+      "Head of Marketing"
+    ]
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.example.com/v1/lists",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "form": [
+      [
+        "title[]",
+        "Head of Marketing"
+      ],
+      [
+        "size",
+        "100"
+      ]
+    ]
+  },
+  "started": {
+    "list": {
+      "id": "list-1"
+    }
+  },
+  "polled": {
+    "state": "ready"
+  },
+  "answer": "Name;Title;Domain\n\"Roe; Jane\";Head of Marketing;example.com\n",
+  "job": [
+    {
+      "fullName": "Roe; Jane",
+      "title": "Head of Marketing",
+      "domain": "example.com"
+    }
+  ]
+}

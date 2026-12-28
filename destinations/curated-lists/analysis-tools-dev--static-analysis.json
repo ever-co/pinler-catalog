@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:analysis-tools-dev/static-analysis",
+  "kind": "curated-list",
+  "name": "Static Analysis Tools",
+  "url": "https://github.com/analysis-tools-dev/static-analysis",
+  "description": "Static analysis tools for all languages, also published at analysis-tools.dev. One YAML file per tool; the README is generated.",
+  "topics": [
+    "static analysis",
+    "linters",
+    "code quality"
+  ],
+  "accepts": [
+    "developer-tool",
+    "cli",
+    "saas"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "analysis-tools-dev/static-analysis",
+    "layout": "file-per-entry",
+    "path": "data/tools/{{slug}}.yml",
+    "content": "name: {{name|json}}\ncategories: []\ntags: []\nlicense: {{license|json}}\ntypes: []\nsource: {{repositoryUrl|json}}\nhomepage: {{url|json}}\ndescription: {{summary|json}}"
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [
+    {
+      "fact": "repository.ageDays",
+      "min": 183,
+      "reason": "The list accepts repositories that are at least 6 months old."
+    },
+    {
+      "fact": "repository.stars",
+      "min": 20,
+      "reason": "The list accepts projects with at least 20 GitHub stars."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/analysis-tools-dev/static-analysis/blob/master/CONTRIBUTING.md",
+    "checklist": [
+      "Fill in categories, tags and types with values the list already uses. The profile does not hold them.",
+      "The project needs more than one human contributor.",
+      "Do not edit the README. A bot closes pull requests that miss the criteria."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 47,
+    "openPullRequests": 0,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

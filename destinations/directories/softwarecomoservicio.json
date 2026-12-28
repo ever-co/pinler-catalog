@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:softwarecomoservicio",
+  "kind": "directory",
+  "name": "Software Como Servicio",
+  "url": "https://softwarecomoservicio.com/en/submit",
+  "topics": [
+    "saas",
+    "software directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "api",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://softwarecomoservicio.com/en/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free with their badge.",
+      "Decide first whether you want their badge or a link to them on your site. The free route needs it, and taking it down can end the entry.",
+      "The directory is in Spanish and serves founders in Latin America.",
+      "The badge link has to be followed and without tracking words in the address.",
+      "The one-line text can have up to 120 characters."
+    ]
+  },
+  "cost": "free",
+  "plans": [
+    {
+      "name": "Free with their badge",
+      "price": 0
+    }
+  ],
+  "backlink": {
+    "required": "free-route",
+    "kind": "either"
+  },
+  "verifiedAt": "2026-12-20"
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "registry:clawhub",
+  "kind": "registry",
+  "name": "ClawHub",
+  "url": "https://clawhub.ai",
+  "description": "The skills and plugins registry for OpenClaw, published from the command line.",
+  "topics": [
+    "openclaw",
+    "agent skills",
+    "plugins"
+  ],
+  "accepts": [
+    "plugin"
+  ],
+  "method": "none",
+  "automation": "prepared",
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Publish from the command line: clawhub login, then clawhub skill publish <path>, or clawhub package publish for a plugin.",
+      "The folder needs a SKILL.md, a semver version and tags.",
+      "Your GitHub account must be old enough to pass the upload gate."
+    ]
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:gemini-cli-extensions",
+  "kind": "directory",
+  "name": "Gemini CLI extensions gallery",
+  "url": "https://geminicli.com/docs/extensions/releasing/",
+  "topics": [
+    "gemini cli",
+    "extensions"
+  ],
+  "accepts": [
+    "plugin"
+  ],
+  "method": "none",
+  "automation": "prepared",
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://geminicli.com/docs/extensions/releasing/",
+    "checklist": [
+      "There is no form. The gallery crawls GitHub daily and lists a new extension within 24 to 48 hours.",
+      "Use a public GitHub repository with the topic gemini-cli-extension, a gemini-extension.json at the root and a release tag."
+    ]
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

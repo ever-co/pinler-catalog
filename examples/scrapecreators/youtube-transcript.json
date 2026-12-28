@@ -1,0 +1,38 @@
+{
+  "input": {
+    "url": "https://www.youtube.com/watch?v=EXAMPLEv001",
+    "language": "en"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/youtube/video/transcript?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DEXAMPLEv001&language=en"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24977,
+    "credits_charged": 1,
+    "videoId": "EXAMPLEv001",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=EXAMPLEv001",
+    "transcript": [
+      {
+        "text": "here is our new desk",
+        "startMs": "120",
+        "endMs": "1800",
+        "startTimeText": "0:00"
+      },
+      {
+        "text": "it goes up in two seconds",
+        "startMs": "1810",
+        "endMs": "3500",
+        "startTimeText": "0:01"
+      }
+    ],
+    "transcript_only_text": "here is our new desk it goes up in two seconds",
+    "language": "English"
+  },
+  "job": {
+    "text": "here is our new desk it goes up in two seconds",
+    "language": "English"
+  }
+}

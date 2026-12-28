@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:softorage",
+  "kind": "directory",
+  "name": "Softorage",
+  "url": "https://softorage.com/suggest-a-software/",
+  "description": "A curated software directory that links to official sources and puts user safety first.",
+  "topics": [
+    "software directory",
+    "saas"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool",
+    "ai-agent",
+    "api"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://softorage.com/suggest-a-software/"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Makers use the developer route. The free suggestion is only for people not affiliated with the software.",
+      "Price: free with their verified badge in your footer, or $9.99 once with no badge.",
+      "Both routes give an editorial followed link, a verified tag and a place on alternatives pages.",
+      "The badge route is listed in about 5 to 6 business days and waits 6 months before the next submission.",
+      "Keep the badge in your footer while you use the free route.",
+      "Every listing follows their software listing policy, with a check of the software for safety."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Badge partnership, free with their footer badge",
+      "price": 0
+    },
+    {
+      "name": "Standard submission",
+      "price": 9.99,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "linkKind": "followed",
+  "backlink": {
+    "required": "free-route",
+    "kind": "badge",
+    "where": "footer"
+  },
+  "review": {
+    "days": 6,
+    "unit": "business-days",
+    "source": "https://softorage.com/suggest-a-software/",
+    "readAt": "2026-12-22"
+  },
+  "verifiedAt": "2026-12-22"
+}

@@ -1,0 +1,134 @@
+{
+  "input": {
+    "domain": "example.com",
+    "competitor": "example.org",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.dataforseo.com/v3/dataforseo_labs/google/domain_intersection/live",
+    "body": [
+      {
+        "target1": "example.org",
+        "target2": "example.com",
+        "intersections": false,
+        "item_types": [
+          "organic"
+        ],
+        "location_code": 2840,
+        "limit": 2
+      }
+    ]
+  },
+  "answer": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0.01224,
+    "tasks": [
+      {
+        "id": "12201214-1535-0139-0000-d6e7f8091a2b",
+        "status_code": 20000,
+        "status_message": "Ok.",
+        "time": "2.2 sec.",
+        "cost": 0.01224,
+        "result_count": 1,
+        "path": [
+          "v3",
+          "dataforseo_labs",
+          "google",
+          "domain_intersection",
+          "live"
+        ],
+        "data": {
+          "api": "dataforseo_labs",
+          "function": "domain_intersection",
+          "se_type": "google",
+          "target1": "example.org",
+          "target2": "example.com",
+          "intersections": false,
+          "item_types": [
+            "organic"
+          ],
+          "location_code": 2840,
+          "limit": 2
+        },
+        "result": [
+          {
+            "se_type": "google",
+            "target1": "example.org",
+            "target2": "example.com",
+            "location_code": 2840,
+            "language_code": "en",
+            "total_count": 860,
+            "items_count": 2,
+            "items": [
+              {
+                "keyword_data": {
+                  "keyword": "crm pricing",
+                  "keyword_info": {
+                    "search_volume": 4400,
+                    "cpc": 14.9
+                  },
+                  "keyword_properties": {
+                    "keyword_difficulty": 41
+                  }
+                },
+                "first_domain_serp_element": {
+                  "type": "organic",
+                  "rank_group": 2,
+                  "rank_absolute": 3,
+                  "position": "left",
+                  "url": "https://example.org/pricing"
+                },
+                "second_domain_serp_element": null
+              },
+              {
+                "keyword_data": {
+                  "keyword": "crm templates",
+                  "keyword_info": {
+                    "search_volume": 1600,
+                    "cpc": 3.2
+                  },
+                  "keyword_properties": {
+                    "keyword_difficulty": 22
+                  }
+                },
+                "first_domain_serp_element": {
+                  "type": "organic",
+                  "rank_group": 5,
+                  "rank_absolute": 7,
+                  "position": "left",
+                  "url": "https://example.org/templates"
+                },
+                "second_domain_serp_element": null
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "job": [
+    {
+      "query": "crm pricing",
+      "competitorPosition": 2,
+      "url": "https://example.org/pricing",
+      "volume": 4400,
+      "clickPriceUsd": 14.9,
+      "difficulty": 41
+    },
+    {
+      "query": "crm templates",
+      "competitorPosition": 5,
+      "url": "https://example.org/templates",
+      "volume": 1600,
+      "clickPriceUsd": 3.2,
+      "difficulty": 22
+    }
+  ],
+  "total": 860
+}

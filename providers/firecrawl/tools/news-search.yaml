@@ -1,0 +1,39 @@
+kind: tool
+version: 1
+id: firecrawl.news-search
+does: search.news
+title: Search the news
+about: Searches news articles and gives up to 100 of them with their date, picture and a short passage.
+docs: https://docs.firecrawl.dev/api-reference/endpoint/search
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, maxLength: 500, examples: [electric delivery vans] }
+    limit: { type: integer, enum: [10, 20, 30, 40, 50, 60, 70, 80, 90, 100], default: 10, description: "In steps of ten, because each ten results are billed together" }
+    country: { type: string, pattern: "^[A-Z]{2}$", description: "Two-letter country code, in capitals", examples: [US] }
+    since: { type: string, format: date }
+    until: { type: string, format: date }
+request:
+  method: POST
+  path: /search
+  body:
+    query: "${input.query}"
+    sources: [{ type: news }]
+    limit: "${input.limit}"
+    country: "${input.country}"
+    date: { from: "${input.since}", to: "${input.until}" }
+answer:
+  form: json
+  rows: "data.news"
+  job:
+    title: title
+    url: url
+    source: { $from: url, $as: domain }
+    publishedAt: date
+    snippet: snippet
+    image: imageUrl
+price: { per: unit, amount: 0.2, unit: credit, usd: 0.00076, most: input.limit, plan: "Hobby, 5,000 credits a month for 19 USD", source: https://docs.firecrawl.dev/billing, checked: 2026-12-21, note: "Two credits for each ten results, counted in whole tens. Dollars from firecrawl.dev/pricing." }
+example: examples/firecrawl/news-search.json
+checked: 2026-12-21

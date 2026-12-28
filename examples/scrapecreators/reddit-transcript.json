@@ -1,0 +1,23 @@
+{
+  "input": {
+    "url": "https://www.reddit.com/r/example/comments/1abcde/our_new_desk/",
+    "language": "en"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/reddit/post/transcript?url=https%3A%2F%2Fwww.reddit.com%2Fr%2Fexample%2Fcomments%2F1abcde%2Four_new_desk%2F&language=en"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24947,
+    "credits_charged": 1,
+    "url": "https://www.reddit.com/r/example/comments/1abcde/our_new_desk/",
+    "post_id": "1abcde",
+    "language": "en",
+    "transcript": "Here is our new desk. It goes up in two seconds."
+  },
+  "job": {
+    "text": "Here is our new desk. It goes up in two seconds.",
+    "language": "en"
+  }
+}

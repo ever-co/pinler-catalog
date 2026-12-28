@@ -1,0 +1,22 @@
+{
+  "input": {
+    "email": "jane.roe@example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.sixtyfour.ai/verify-email",
+    "body": {
+      "email": "jane.roe@example.com"
+    }
+  },
+  "answer": {
+    "email": "jane.roe@example.com",
+    "status": "OK",
+    "score": 92
+  },
+  "job": {
+    "status": "valid",
+    "email": "jane.roe@example.com",
+    "score": 0.92
+  }
+}

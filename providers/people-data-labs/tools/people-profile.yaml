@@ -1,0 +1,56 @@
+kind: tool
+version: 1
+id: people-data-labs.people-profile
+does: people.profile
+title: Tell the work history of a person
+about: Gives the role, level, company, work address and past jobs of one person from a name and company or a profile address. The call asks only for work fields; private addresses, phone numbers, home place, birth date, sex, schooling and guessed pay are not asked for and not read. One record is used only when a person matches.
+docs: https://docs.peopledatalabs.com/docs/reference-person-enrichment-api
+effect: read
+personal: true
+warning: "LinkedIn does not allow its pages to be read by script. This runs at the provider with your own key, and you answer for how it is used."
+input:
+  type: object
+  anyOf:
+    - { required: [profileUrl] }
+    - { required: [fullName, domain] }
+    - { required: [fullName, company] }
+    - { required: [firstName, lastName, domain] }
+    - { required: [firstName, lastName, company] }
+  properties:
+    profileUrl: { type: string, format: uri, examples: ["https://www.linkedin.com/in/example-person"] }
+    fullName: { type: string, examples: [Jane Roe] }
+    firstName: { type: string, examples: [Jane] }
+    lastName: { type: string, examples: [Roe] }
+    domain: { type: string, format: hostname, examples: [example.com] }
+    company: { type: string, examples: [Example Corp] }
+request:
+  method: GET
+  path: /v5/person/enrich
+  query:
+    profile: "${input.profileUrl}"
+    name: "${input.fullName}"
+    first_name: "${input.firstName}"
+    last_name: "${input.lastName}"
+    company: { $from: "input.domain || input.company" }
+    data_include: "id,full_name,first_name,last_name,headline,job_title,job_title_levels,job_title_role,job_company_name,job_company_website,linkedin_url,work_email,skills,experience"
+answer:
+  form: json
+  emptyStatus: [404]
+  job:
+    fullName: data.full_name
+    firstName: data.first_name
+    lastName: data.last_name
+    title: data.job_title
+    level: "data.job_title_levels[0]"
+    department: data.job_title_role
+    company: data.job_company_name
+    domain: data.job_company_website
+    linkedin: data.linkedin_url
+    email: data.work_email
+    id: data.id
+    headline: data.headline
+    skills: data.skills
+    jobs: "data.experience[].{title: title.name || '', company: company.name || '', domain: company.website || '', since: start_date || '', until: end_date || ''}"
+price: { per: hit, amount: 1, unit: record, usd: 0.28, plan: "Pro for people, from 350 records a month for 98 USD", source: https://www.peopledatalabs.com/pricing/person, checked: 2026-12-21, note: "The free plan gives 100 records a month with contact fields hidden." }
+example: examples/people-data-labs/people-profile.json
+checked: 2026-12-21

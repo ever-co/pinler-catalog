@@ -1,0 +1,73 @@
+{
+  "input": {
+    "domain": "example.com",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.jobspipe.dev/v1/companies/example.com/technologies?limit=2"
+  },
+  "answer": {
+    "as_of": "2026-12-18T00:00:00Z",
+    "company": {
+      "id": "cmp_example0001",
+      "name": "Example Corp",
+      "domain": "example.com",
+      "url": "https://example.com"
+    },
+    "num_jobs": 14,
+    "num_technologies": 9,
+    "truncated_technologies": 7,
+    "note": "2 of 9 technologies returned; leave out limit for all of them.",
+    "data": [
+      {
+        "technology": {
+          "slug": "python",
+          "name": "Python",
+          "category": "Programming languages",
+          "category_slug": "programming-languages",
+          "kind": "product"
+        },
+        "confidence": "high",
+        "tier": "confirmed",
+        "jobs": 8,
+        "jobs_last_30_days": 3,
+        "first_date_found": "2026-03-02",
+        "last_date_found": "2026-12-15",
+        "recency": "active",
+        "share": 0.57
+      },
+      {
+        "technology": {
+          "slug": "example-db",
+          "name": "Example DB",
+          "category": "Databases",
+          "category_slug": "databases",
+          "kind": "product"
+        },
+        "confidence": "medium",
+        "tier": "likely",
+        "jobs": 2,
+        "jobs_last_30_days": 1,
+        "first_date_found": "2026-08-20",
+        "last_date_found": "2026-12-10",
+        "recency": "active",
+        "share": 0.14
+      }
+    ]
+  },
+  "job": [
+    {
+      "name": "Python",
+      "category": "Programming languages",
+      "proof": "confirmed in 8 job posts",
+      "seenAt": "2026-12-15T00:00:00Z"
+    },
+    {
+      "name": "Example DB",
+      "category": "Databases",
+      "proof": "likely in 2 job posts",
+      "seenAt": "2026-12-10T00:00:00Z"
+    }
+  ]
+}

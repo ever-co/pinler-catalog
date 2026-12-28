@@ -1,0 +1,72 @@
+{
+  "input": {
+    "query": "electric delivery vans",
+    "country": "US",
+    "language": "en"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://serpapi.com/search?engine=google_news&q=electric+delivery+vans&gl=us&hl=en"
+  },
+  "answer": {
+    "search_metadata": {
+      "id": "6765a1b2c3d4e5f601234567",
+      "status": "Success",
+      "created_at": "2026-12-21 09:30:00 UTC",
+      "processed_at": "2026-12-21 09:30:00 UTC",
+      "total_time_taken": 1.4
+    },
+    "search_parameters": {
+      "engine": "google_news",
+      "q": "electric delivery vans",
+      "gl": "us",
+      "hl": "en"
+    },
+    "news_results": [
+      {
+        "position": 1,
+        "title": "Example Corp adds 400 electric vans to its city fleet",
+        "source": {
+          "name": "Example News",
+          "icon": "https://news.example.com/favicon.png",
+          "authors": [
+            "Jane Roe"
+          ]
+        },
+        "link": "https://news.example.com/2026/12/example-corp-electric-vans",
+        "thumbnail": "https://news.example.com/images/vans.jpg",
+        "date": "12/18/2026, 09:03 AM, +0000 UTC",
+        "iso_date": "2026-12-18T09:03:00Z"
+      },
+      {
+        "position": 2,
+        "title": "Charging depots become the bottleneck for delivery fleets",
+        "source": {
+          "name": "Example Logistics Weekly",
+          "icon": "https://www.example.net/favicon.png",
+          "authors": [
+            "John Doe"
+          ]
+        },
+        "link": "https://www.example.net/logistics/charging-depots",
+        "date": "11/30/2026, 04:15 PM, +0000 UTC",
+        "iso_date": "2026-11-30T16:15:00Z"
+      }
+    ]
+  },
+  "job": [
+    {
+      "title": "Example Corp adds 400 electric vans to its city fleet",
+      "url": "https://news.example.com/2026/12/example-corp-electric-vans",
+      "source": "Example News",
+      "publishedAt": "2026-12-18T09:03:00Z",
+      "image": "https://news.example.com/images/vans.jpg"
+    },
+    {
+      "title": "Charging depots become the bottleneck for delivery fleets",
+      "url": "https://www.example.net/logistics/charging-depots",
+      "source": "Example Logistics Weekly",
+      "publishedAt": "2026-11-30T16:15:00Z"
+    }
+  ]
+}

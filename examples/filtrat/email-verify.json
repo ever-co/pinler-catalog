@@ -1,0 +1,55 @@
+{
+  "input": {
+    "email": "jane.roe@example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.filtrat.io/v1/verify/email",
+    "body": {
+      "email": "jane.roe@example.com"
+    }
+  },
+  "answer": {
+    "email": "jane.roe@example.com",
+    "status": "verified",
+    "confidence": 98,
+    "syntax_valid": true,
+    "disposable": false,
+    "role_account": false,
+    "domain_intelligence": {
+      "mx_provider": "Example Mail",
+      "gateway": null,
+      "real_provider": "Example Mail",
+      "catch_all": false,
+      "deliverability_index": "high",
+      "spf": "pass",
+      "dmarc": "p=reject",
+      "email_patterns": [
+        {
+          "pattern": "{first}.{last}",
+          "example": "jane.roe@example.com",
+          "percentage": 82.5
+        }
+      ],
+      "example_emails": [],
+      "email_patterns_source": "observed"
+    },
+    "diagnosis": "The mailbox exists.",
+    "catchall_resolved": false,
+    "last_checked_at": "2026-12-21T09:00:00Z",
+    "is_cached": false,
+    "cached_checked_at": null,
+    "credits_used": 1,
+    "credits_list": 0,
+    "credits_remaining": 24999
+  },
+  "job": {
+    "status": "valid",
+    "email": "jane.roe@example.com",
+    "reason": "The mailbox exists.",
+    "acceptsAll": false,
+    "disposable": false,
+    "role": false,
+    "mailServer": "Example Mail"
+  }
+}

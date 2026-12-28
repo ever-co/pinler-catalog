@@ -1,0 +1,148 @@
+{
+  "input": {
+    "domain": "example.com",
+    "country": "US",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.semrush.com/apis/v4/domain-analytics/v1/organic-search/keywords/monthly?url=example.com&scope=ROOT_DOMAIN&country=US&device_type=DESKTOP&position_type=ORGANIC&limit=2"
+  },
+  "answer": {
+    "meta": {
+      "request_id": "4a2b3c4d5e6f70818293a4b5c6d7e8f9",
+      "status_code": 200,
+      "success": true,
+      "country": "US",
+      "device_type": "DESKTOP",
+      "effective_url": "https://example.com",
+      "scope": "ROOT_DOMAIN",
+      "month": "2026-11",
+      "limit": 2,
+      "offset": 0,
+      "url": "example.com"
+    },
+    "data": [
+      {
+        "keyword": "oak standing desk",
+        "volume": 2400,
+        "position": 3,
+        "traffic": 310,
+        "traffic_percent": 6.4,
+        "traffic_cost": {
+          "value": 520.8,
+          "currency": "USD"
+        },
+        "traffic_cost_percent": 5.1,
+        "traffic_difference": 40,
+        "traffic_difference_abs": 40,
+        "cpc": {
+          "value": 1.68,
+          "currency": "USD"
+        },
+        "competition_density": 81,
+        "keyword_difficulty": 44,
+        "results": 12400000,
+        "url": "https://example.com/desks/oak",
+        "domain": "example.com",
+        "is_keyword_branded": false,
+        "is_serp_feature": false,
+        "type": "ORGANIC",
+        "position_previous": 4,
+        "position_difference": 1,
+        "keyword_serp_features": [
+          "SHOPPING_ADS"
+        ],
+        "position_serp_features": [],
+        "intents": [
+          "COMMERCIAL"
+        ],
+        "trends": [
+          60,
+          64,
+          70,
+          72,
+          75,
+          80,
+          84,
+          88,
+          90,
+          94,
+          97,
+          100
+        ]
+      },
+      {
+        "keyword": "desk for small room",
+        "volume": 880,
+        "position": 7,
+        "traffic": 42,
+        "traffic_percent": 0.9,
+        "traffic_difference": -5,
+        "traffic_difference_abs": 5,
+        "traffic_cost": {
+          "value": 37.8,
+          "currency": "USD"
+        },
+        "traffic_cost_percent": 0.4,
+        "cpc": {
+          "value": 0.9,
+          "currency": "USD"
+        },
+        "competition_density": 55,
+        "keyword_difficulty": 29,
+        "results": 8800000,
+        "url": "https://example.com/desks/small",
+        "domain": "example.com",
+        "is_keyword_branded": false,
+        "is_serp_feature": false,
+        "type": "ORGANIC",
+        "position_previous": 6,
+        "position_difference": -1,
+        "keyword_serp_features": [],
+        "position_serp_features": [],
+        "intents": [
+          "INFORMATIONAL"
+        ],
+        "trends": [
+          70,
+          72,
+          71,
+          75,
+          74,
+          78,
+          80,
+          82,
+          85,
+          88,
+          94,
+          100
+        ]
+      }
+    ]
+  },
+  "job": [
+    {
+      "query": "oak standing desk",
+      "position": 3,
+      "previousPosition": 4,
+      "url": "https://example.com/desks/oak",
+      "volume": 2400,
+      "clickPriceUsd": 1.68,
+      "difficulty": 44,
+      "visits": 310,
+      "share": 6.4
+    },
+    {
+      "query": "desk for small room",
+      "position": 7,
+      "previousPosition": 6,
+      "url": "https://example.com/desks/small",
+      "volume": 880,
+      "clickPriceUsd": 0.9,
+      "difficulty": 29,
+      "visits": 42,
+      "share": 0.9
+    }
+  ]
+}

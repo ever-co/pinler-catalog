@@ -1,0 +1,58 @@
+kind: tool
+version: 1
+id: moz.competitors
+does: competitor.search
+title: Find the sites that compete for the same queries
+about: >-
+  Lists the domains that rank for the same Google queries as a site, with the shared queries and Moz's overlap figure.
+  Moz covers the United States, Britain, Canada and Australia here and works the list out in the background.
+docs: https://moz.com/api/docs/methods/DataSiteCompetitorFetchAction
+effect: read
+input:
+  type: object
+  required: [ domain ]
+  properties:
+    domain: { type: string, format: hostname, examples: [ example.com ] }
+    country: { type: string, description: Two-letter country code, enum: [ US, GB, CA, AU ], default: US }
+request:
+  method: POST
+  path: /jsonrpc
+  body:
+    jsonrpc: "2.0"
+    id: 00000000-0000-4000-8000-000000000000
+    method: data.site.competitor.fetch
+    params:
+      data:
+        target_query: { query: "${input.domain}", scope: domain, locale: "en-${input.country}" }
+wait:
+  id: result.async_call.id
+  every: 5s
+  until: "result.async_call.status == 'complete'"
+  failed: "result.async_call.error != null"
+  atMost: 2m
+  poll:
+    method: POST
+    path: /jsonrpc
+    body:
+      jsonrpc: "2.0"
+      id: 00000000-0000-4000-8000-000000000000
+      method: async.call.lookup
+      params: { data: { id: "${id}" } }
+answer:
+  form: json
+  rows: result.async_call.result.competitors
+  job:
+    domain: domain
+    sharedKeywords: "keywords && length(keywords)"
+    overlap: overlap
+price:
+  per: row
+  amount: 2
+  unit: row
+  usd: 0.0133
+  plan: "3,000 rows a month for 20 USD"
+  source: https://moz.com/products/api/pricing
+  checked: 2026-12-21
+  note: "Two rows for each competitor given. Moz holds 50 rows when the call starts and settles the count when it ends."
+example: examples/moz/competitors.json
+checked: 2026-12-21

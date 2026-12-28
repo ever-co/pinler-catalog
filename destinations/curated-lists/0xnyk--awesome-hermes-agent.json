@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:0xnyk/awesome-hermes-agent",
+  "kind": "curated-list",
+  "name": "Awesome Hermes Agent",
+  "url": "https://github.com/0xNyk/awesome-hermes-agent",
+  "topics": [
+    "hermes agent",
+    "ai agents"
+  ],
+  "accepts": [
+    "plugin",
+    "developer-tool",
+    "cli"
+  ],
+  "method": "github-issue",
+  "automation": "prepared",
+  "issue": {
+    "repository": "0xNyk/awesome-hermes-agent",
+    "title": "[Submission]: {{name}}",
+    "form": ".github/ISSUE_TEMPLATE/resource-submission.yml",
+    "body": "Name: {{name}}\n\nLink: {{url}}\n\nDescription: {{summary}}"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/0xNyk/awesome-hermes-agent/blob/main/CONTRIBUTING.md",
+    "checklist": [
+      "The resource must relate to Hermes Agent, be documented and work.",
+      "Pull requests are only for fixes. Maintainers write the entry and choose its place."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 6,
+    "openPullRequests": 39,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

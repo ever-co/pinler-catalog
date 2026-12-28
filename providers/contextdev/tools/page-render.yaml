@@ -1,0 +1,36 @@
+kind: tool
+version: 1
+id: contextdev.page-render
+does: page.render
+title: Read a page after its scripts ran
+about: Opens one page in a browser, waits for a part of it to appear if asked, and gives the rendered HTML and the text as Markdown.
+docs: https://docs.context.dev/api-reference/web-scraping/scrape
+effect: read
+input:
+  type: object
+  required: [url]
+  properties:
+    url: { type: string, format: uri, examples: [https://example.com] }
+    waitFor: { type: string, description: A CSS selector to wait for, examples: ["#prices"] }
+    country: { type: string, description: Two-letter country code to read the page from, examples: [US] }
+request:
+  method: POST
+  path: /web/scrape
+  atMost: 1m
+  body:
+    url: "${input.url}"
+    formats: { markdown: true, html: true }
+    sharedParams:
+      waitFor: "${input.waitFor}"
+      country: "${input.country}"
+answer:
+  form: json
+  empty: "html.success != `true` && markdown.success != `true`"
+  job:
+    url: url
+    title: metadata.title
+    text: markdown.data
+    html: html.data
+price: { per: call, amount: 1, unit: credit, usd: 0.002, plan: "Pay as you go, 2 USD for 1,000 credits", actualHeader: X-Credits-Used, source: https://docs.context.dev/account/credits, checked: 2026-12-20, note: "One credit when the page is read; nothing when every output fails. Dollars from context.dev/pricing." }
+example: examples/contextdev/page-render.json
+checked: 2026-12-20

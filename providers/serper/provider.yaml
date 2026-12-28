@@ -1,0 +1,28 @@
+kind: provider
+version: 1
+id: serper
+title: Serper
+about: >-
+  A low-cost service that reads Google result pages live and gives them back as structured data: web results, news,
+  pictures, videos, places, shopping, papers and search box suggestions. Credits are bought in packs that last six
+  months.
+home: https://serper.dev/
+docs: https://serper.dev/playground
+areas: [search, local, shops, keywords]
+origin: https://google.serper.dev
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Shown on the API key page of the Serper dashboard after a free sign-up" }
+  send: { header: X-API-KEY, as: "${key}" }
+headers: { Content-Type: application/json }
+pace: { perSecond: 50, note: "On the Starter pack; 100, 200 and 300 a second on the larger packs." }
+terms:
+  resale: unclear
+  source: https://serper.dev/terms
+  checked: 2026-12-21
+  note: >-
+    The terms speak of the end users of a customer's product and set rules about naming the source, but they hold no
+    clear permission to pass results on. Use it on the customer's own key.
+probe: { tool: serper.autocomplete, input: { query: example } }
+checked: 2026-12-21

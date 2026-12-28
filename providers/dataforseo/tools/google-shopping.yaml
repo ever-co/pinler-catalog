@@ -1,0 +1,62 @@
+kind: tool
+version: 1
+id: dataforseo.google-shopping
+does: shop.search
+title: Find products in Google Shopping
+about: "Reads the Google Shopping results for some words in one country, with price, seller, rating and delivery of each product."
+docs: https://docs.dataforseo.com/v3/merchant/google/products/task_post/
+effect: read
+input:
+  type: object
+  required: [ query ]
+  properties:
+    query: { type: string, maxLength: 700, examples: [ standing desk ] }
+    shop: { type: string, enum: [ google ], default: google }
+    country: { type: string, description: Two-letter country code, default: US, examples: [ US ] }
+    language:
+      type: string
+      description: Two-letter language code
+      default: en
+      examples: [ en ]
+    limit: { type: integer, minimum: 1, maximum: 40, default: 20 }
+request:
+  method: POST
+  path: /merchant/google/products/task_post
+  body:
+    - keyword: "${input.query}"
+      location_code: { $from: input.country, $words: countries }
+      language_code: "${input.language}"
+      depth: "${input.limit}"
+      priority: 2
+wait:
+  id: "tasks[0].id"
+  every: 5s
+  until: "contains([`20000`, `40102`], tasks[0].status_code)"
+  failed: "!contains([`20000`, `40102`, `40601`, `40602`], tasks[0].status_code)"
+  atMost: 5m
+  poll: "/merchant/google/products/task_get/advanced/${id}"
+answer:
+  form: json
+  rows: "tasks[0].result[0].items[?type=='google_shopping_serp']"
+  job:
+    title: title
+    price: price
+    currency: currency
+    seller: seller
+    url: shopping_url
+    rating: { $from: product_rating.value, $as: number }
+    reviews: reviews_count
+    image: "product_images[0]"
+    delivery: delivery_info.delivery_message
+    id: product_id
+price:
+  per: call
+  amount: 0.002
+  unit: USD
+  usd: 0.002
+  plan: "Pay as you go from a balance, first payment at least 50 USD"
+  note: "High priority, so it is ready within about a minute. One page of up to 40 products."
+  source: https://dataforseo.com/pricing/merchant/google-shopping-api
+  checked: 2026-12-20
+example: examples/dataforseo/google-shopping.json
+checked: 2026-12-20

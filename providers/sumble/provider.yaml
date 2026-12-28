@@ -1,0 +1,27 @@
+kind: provider
+version: 1
+id: sumble
+title: Sumble
+about: Account research for technical sales, from job posts and staff profiles. Pinler uses its company match; an input that matches nothing costs nothing.
+home: https://sumble.com
+docs: https://docs.sumble.com/api/api
+openapi: https://api.sumble.com/openapi.json?version=v9
+areas: [companies, signals]
+origin: https://api.sumble.com
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "In Sumble under Account, API; the free plan has 75 credits a day" }
+  send: { header: Authorization, as: "Bearer ${key}" }
+errors:
+  - { status: 401, is: keyRefused, say: detail }
+  - { status: 402, is: outOfCredit, say: detail }
+  - { status: 429, is: tooManyRequests, say: detail }
+  - { status: [400, 422], is: inputRefused, say: "to_string(detail)" }
+pace: { perSecond: 10, note: "Ten calls a second for each user across all calls, with short bursts." }
+terms:
+  resale: ownKeyOnly
+  source: https://sumble.com/terms-of-service
+  checked: 2026-12-21
+  note: For the customer's own business use, so it runs on the customer's own key.
+checked: 2026-12-21

@@ -1,0 +1,74 @@
+{
+  "input": {
+    "query": "electric delivery vans",
+    "country": "US"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.valyu.ai/v1/search",
+    "body": {
+      "query": "electric delivery vans",
+      "search_type": "news",
+      "max_num_results": 10,
+      "country_code": "US"
+    }
+  },
+  "answer": {
+    "success": true,
+    "error": "",
+    "tx_id": "tx_22345678-abcd-4ef0-9876-123456789abc",
+    "query": "electric delivery vans",
+    "results": [
+      {
+        "id": "https://news.example.com/2026/12/example-corp-electric-vans",
+        "title": "Example Corp adds 400 electric vans to its city fleet",
+        "url": "https://news.example.com/2026/12/example-corp-electric-vans",
+        "content": "Example Corp will run 400 electric vans in the inner city from January.",
+        "description": "The vans will serve the inner city from January.",
+        "source": "web",
+        "price": 0.000625,
+        "length": 70,
+        "relevance_score": 0.88,
+        "data_type": "unstructured",
+        "source_type": "website",
+        "publication_date": "2026-12-18"
+      },
+      {
+        "id": "https://www.example.net/logistics/charging-depots",
+        "title": "Charging depots become the bottleneck for delivery fleets",
+        "url": "https://www.example.net/logistics/charging-depots",
+        "content": "The grid connection now takes longer than buying the vans.",
+        "description": "Grid connections are slow.",
+        "source": "web",
+        "price": 0.000625,
+        "length": 58,
+        "relevance_score": 0.8,
+        "data_type": "unstructured",
+        "source_type": "website",
+        "publication_date": "2026-12-03"
+      }
+    ],
+    "results_by_source": {
+      "web": 2,
+      "proprietary": 0
+    },
+    "total_deduction_dollars": 0.00125,
+    "total_characters": 128
+  },
+  "job": [
+    {
+      "title": "Example Corp adds 400 electric vans to its city fleet",
+      "url": "https://news.example.com/2026/12/example-corp-electric-vans",
+      "source": "news.example.com",
+      "publishedAt": "2026-12-18",
+      "snippet": "The vans will serve the inner city from January."
+    },
+    {
+      "title": "Charging depots become the bottleneck for delivery fleets",
+      "url": "https://www.example.net/logistics/charging-depots",
+      "source": "example.net",
+      "publishedAt": "2026-12-03",
+      "snippet": "Grid connections are slow."
+    }
+  ]
+}

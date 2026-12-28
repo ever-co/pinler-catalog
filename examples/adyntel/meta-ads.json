@@ -1,0 +1,154 @@
+{
+  "input": {
+    "domain": "example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.adyntel.com/facebook",
+    "body": {
+      "company_domain": "example.com"
+    }
+  },
+  "answer": {
+    "page_id": "100000000000001",
+    "country_code": "ALL",
+    "continuation_token": "AQHSexamplenextpage01",
+    "platform": [
+      "facebook",
+      "instagram"
+    ],
+    "media_types": "all",
+    "sort_data": "SORT_BY_TOTAL_IMPRESSIONS",
+    "active_status": "active",
+    "is_result_complete": false,
+    "number_of_ads": 32,
+    "count_landing_pages": 2,
+    "unique_landing_pages": [
+      "https://example.com/desks",
+      "https://example.com/lamps"
+    ],
+    "start_min_date": null,
+    "start_max_date": null,
+    "results": [
+      [
+        {
+          "ad_archive_id": "1300000000000001",
+          "page_id": "100000000000001",
+          "snapshot": {
+            "page_id": "100000000000001",
+            "page_profile_uri": "https://facebook.com/examplecorp",
+            "page_name": "Example Corp",
+            "body": {
+              "text": "Desks that go up in two seconds."
+            },
+            "caption": "example.com",
+            "cards": [
+              {
+                "body": "Desks that go up in two seconds.",
+                "caption": "example.com",
+                "cta_text": "Shop Now",
+                "cta_type": "SHOP_NOW",
+                "link_url": "https://example.com/desks",
+                "original_image_url": "https://cdn.example.com/ads/desk-1.jpg",
+                "title": "The new oak desk",
+                "video_hd_url": null
+              }
+            ],
+            "cta_text": "Shop now",
+            "cta_type": "SHOP_NOW",
+            "display_format": "CAROUSEL",
+            "images": [],
+            "link_url": "https://example.com/desks",
+            "title": "The new oak desk",
+            "videos": []
+          },
+          "is_active": true,
+          "page_name": "Example Corp",
+          "categories": [
+            "UNKNOWN"
+          ],
+          "collation_id": null,
+          "end_date": 1766016000,
+          "entity_type": "PERSON_PROFILE",
+          "publisher_platform": [
+            "FACEBOOK",
+            "INSTAGRAM"
+          ],
+          "start_date": 1765497600,
+          "total_active_time": null
+        }
+      ],
+      [
+        {
+          "ad_archive_id": "1300000000000002",
+          "page_id": "100000000000001",
+          "snapshot": {
+            "page_id": "100000000000001",
+            "page_name": "Example Corp",
+            "body": {
+              "text": "A lamp that knows when you work."
+            },
+            "caption": "example.com",
+            "cards": [],
+            "display_format": "VIDEO",
+            "images": [],
+            "link_url": "https://example.com/lamps",
+            "title": "Light for long days",
+            "videos": [
+              {
+                "video_hd_url": "https://cdn.example.com/ads/lamp-1.mp4",
+                "video_preview_image_url": "https://cdn.example.com/ads/lamp-1.jpg",
+                "video_sd_url": "https://cdn.example.com/ads/lamp-1-sd.mp4"
+              }
+            ]
+          },
+          "is_active": true,
+          "page_name": "Example Corp",
+          "end_date": 1766016000,
+          "publisher_platform": [
+            "INSTAGRAM"
+          ],
+          "start_date": 1765584000
+        }
+      ]
+    ]
+  },
+  "job": [
+    {
+      "id": "1300000000000001",
+      "advertiser": "Example Corp",
+      "title": "The new oak desk",
+      "text": "Desks that go up in two seconds.",
+      "media": [
+        "https://cdn.example.com/ads/desk-1.jpg"
+      ],
+      "format": "CAROUSEL",
+      "landingPage": "https://example.com/desks",
+      "startedAt": "2025-12-12T00:00:00Z",
+      "endedAt": "2025-12-18T00:00:00Z",
+      "active": true,
+      "platforms": [
+        "FACEBOOK",
+        "INSTAGRAM"
+      ]
+    },
+    {
+      "id": "1300000000000002",
+      "advertiser": "Example Corp",
+      "title": "Light for long days",
+      "text": "A lamp that knows when you work.",
+      "media": [
+        "https://cdn.example.com/ads/lamp-1.mp4"
+      ],
+      "format": "VIDEO",
+      "landingPage": "https://example.com/lamps",
+      "startedAt": "2025-12-13T00:00:00Z",
+      "endedAt": "2025-12-18T00:00:00Z",
+      "active": true,
+      "platforms": [
+        "INSTAGRAM"
+      ]
+    }
+  ],
+  "total": 32
+}

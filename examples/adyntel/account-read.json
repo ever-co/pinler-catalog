@@ -1,0 +1,14 @@
+{
+  "input": {},
+  "call": {
+    "method": "POST",
+    "url": "https://api.adyntel.com/credits_check",
+    "body": {}
+  },
+  "answer": {
+    "current_credits": 4820
+  },
+  "job": {
+    "credits": 4820
+  }
+}

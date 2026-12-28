@@ -1,0 +1,28 @@
+{
+  "input": {
+    "urls": [
+      "https://example.com/new-page",
+      "https://example.com/old-page"
+    ],
+    "domain": "example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.indexnow.org/indexnow",
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "host": "example.com",
+      "urlList": [
+        "https://example.com/new-page",
+        "https://example.com/old-page"
+      ]
+    }
+  },
+  "status": 202,
+  "answer": "",
+  "job": {
+    "accepted": true
+  }
+}

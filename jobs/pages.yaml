@@ -1,0 +1,545 @@
+kind: jobs
+version: 1
+area: pages
+title: Pages and sites
+about: "Reading, checking and comparing pages and whole sites."
+jobs:
+  - id: page.read
+    title: Read a page
+    about: Reads one public page and gives its text without menus and scripts.
+    words: [ scrape, fetch, web page to text, markdown, article text ]
+    asks: [ What does https://example.com say?, Give me the text of this page ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ url ]
+      properties:
+        url: { type: string, format: uri, examples: [ https://example.com ] }
+        language: { type: string, description: Two-letter language code, examples: [ en ] }
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+    output:
+      type: object
+      required: [ text ]
+      properties:
+        text:
+          type: string
+          description: "The text of the page, as Markdown when the tool can"
+        url:
+          type: string
+          description: The address the page really has after redirects
+        title: { type: string }
+        description: { type: string }
+        language: { type: string }
+        publishedAt: { type: string, format: date-time }
+        author: { type: string }
+        links: { type: array, items: { type: string } }
+        image: { type: string }
+  - id: page.render
+    title: Read a page after its scripts ran
+    about: Opens a page in a browser and reads what stands there when its scripts are done.
+    words: [ browser scrape, javascript page, dynamic page, rendered html ]
+    asks: [ "Read this page, it only shows its content in a browser" ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ url ]
+      properties:
+        url: { type: string, format: uri, examples: [ https://example.com ] }
+        waitFor:
+          type: string
+          description: A CSS selector to wait for
+          examples: [ "#prices" ]
+        waitSeconds: { type: number, minimum: 0, maximum: 60 }
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+    output:
+      type: object
+      required: [ url ]
+      properties:
+        text: { type: string }
+        url: { type: string }
+        title: { type: string }
+        html: { type: string }
+        links: { type: array, items: { type: string } }
+  - id: page.extract
+    title: Pull facts out of a page
+    about: Reads a page and gives the facts somebody asked for in a fixed shape.
+    words: [ structured extraction, scrape fields, page to json ]
+    asks: [ Get the plan names and prices from this page ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ url, wanted ]
+      properties:
+        url: { type: string, format: uri, examples: [ https://example.com ] }
+        wanted:
+          type: string
+          description: "What to look for, in normal words"
+          examples: [ Name and monthly price of each plan ]
+        shape: { type: object, description: The wanted shape as JSON Schema }
+    output:
+      type: object
+      required: [ facts ]
+      properties:
+        facts:
+          type: object
+          description: "The facts found, in the shape that was asked for"
+        url: { type: string }
+  - id: page.screenshot
+    title: Take a picture of a page
+    about: Opens a page in a browser and takes a picture of what is seen.
+    words: [ screenshot, page image, thumbnail ]
+    asks: [ Take a screenshot of example.com ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ url ]
+      properties:
+        url: { type: string, format: uri, examples: [ https://example.com ] }
+        fullPage: { type: boolean, default: false }
+        width: { type: integer, minimum: 200, maximum: 4000 }
+        height: { type: integer, minimum: 200, maximum: 4000 }
+        device: { type: string, enum: [ desktop, mobile ] }
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+    output:
+      type: object
+      required: [ image ]
+      properties:
+        image: { type: string, description: Address of the picture }
+        width: { type: integer }
+        height: { type: integer }
+  - id: page.meta
+    title: See how a link looks when shared
+    about: "Reads the title, description, preview picture and icon a page gives to networks and search engines."
+    words: [ open graph, social card, link preview, meta tags ]
+    asks: [ How will my page look when I share it on LinkedIn? ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ url ]
+      properties: { url: { type: string, format: uri, examples: [ https://example.com ] } }
+    output:
+      type: object
+      required: [ url ]
+      properties:
+        url: { type: string }
+        title: { type: string }
+        description: { type: string }
+        image: { type: string }
+        icon: { type: string }
+        siteName: { type: string }
+        canonical: { type: string }
+        problems: { type: array, items: { type: string } }
+  - id: page.markup
+    title: Check the structured data of a page
+    about: Finds structured data on a page and says which parts are missing or wrong.
+    words: [ schema.org, json-ld, rich results test, structured data ]
+    asks: [ Is the schema markup of this page valid? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ url ]
+      properties: { url: { type: string, format: uri, examples: [ https://example.com ] } }
+    output:
+      type: object
+      required: [ kind ]
+      properties:
+        kind: { type: string }
+        form: { type: string, enum: [ json-ld, microdata, rdfa ] }
+        data: { type: object }
+        problems: { type: array, items: { type: string } }
+  - id: page.audit
+    title: Check one page
+    about: Lists what is wrong with one page for readers and for search engines.
+    words: [ on-page seo, page check, seo audit ]
+    asks: [ What is wrong with this landing page for SEO? ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ url ]
+      properties:
+        url: { type: string, format: uri, examples: [ https://example.com ] }
+        keyword: { type: string, description: The query the page should answer }
+        device: { type: string, enum: [ desktop, mobile ] }
+    output:
+      type: object
+      required: [ url ]
+      properties:
+        url: { type: string }
+        status: { type: integer }
+        score: { type: number, minimum: 0, maximum: 100 }
+        title: { type: string }
+        description: { type: string }
+        words: { type: integer }
+        internalLinks: { type: integer }
+        externalLinks: { type: integer }
+        imagesWithoutText: { type: integer }
+        findings:
+          type: array
+          items:
+            type: object
+            properties:
+              name: { type: string }
+              passed: { type: boolean }
+              detail: { type: string }
+        checks: { type: object, description: Named checks with true or false }
+  - id: page.speed
+    title: Measure how fast a page is
+    about: "Gives loading, response and stability figures of a page, from real visits when there is data, else from a test."
+    words: [ core web vitals, page speed, lighthouse, performance ]
+    asks: [ How fast is example.com on phones? ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ url ]
+      properties:
+        url: { type: string, format: uri, examples: [ https://example.com ] }
+        device: { type: string, enum: [ mobile, desktop ], default: mobile }
+    output:
+      type: object
+      required: [ url ]
+      properties:
+        url: { type: string }
+        score:
+          type: number
+          description: Result of the test run
+          minimum: 0
+          maximum: 100
+        largestPaintMs: { type: number }
+        firstPaintMs: { type: number }
+        interactionMs: { type: number }
+        layoutShift: { type: number }
+        firstByteMs: { type: number }
+        blockingMs: { type: number }
+        fromVisitors:
+          type: boolean
+          description: True when the figures come from real visits
+        rating: { type: string, enum: [ good, medium, poor ] }
+        causes: { type: array, items: { type: string } }
+  - id: page.headers
+    title: Follow redirects and read headers
+    about: "Shows every hop from an address to the final page, with status, caching and safety headers."
+    words: [ redirect check, http headers, status code, security headers ]
+    asks: [ Where does this short link lead? ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ url ]
+      properties: { url: { type: string, format: uri, examples: [ https://example.com ] } }
+    output:
+      type: object
+      required: [ url, status ]
+      properties:
+        url: { type: string }
+        status: { type: integer }
+        hops:
+          type: array
+          items:
+            type: object
+            properties:
+              url: { type: string }
+              status: { type: integer }
+              location: { type: string }
+        headers: { type: object }
+        certificateEnds: { type: string, format: date }
+  - id: page.contacts
+    title: Find the contact points of a site
+    about: "Finds the addresses, numbers and profiles a company publishes on its own site."
+    words: [ contact page, info email, company phone, social links ]
+    asks: [ How can I reach example.com?, Find the Instagram and the phone number of this shop ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ domain ]
+      properties: { domain: { type: string, format: hostname, examples: [ example.com ] } }
+    output:
+      type: object
+      required: [ domain ]
+      properties:
+        domain: { type: string }
+        emails: { type: array, items: { type: string } }
+        phones: { type: array, items: { type: string } }
+        contactPage: { type: string }
+        profiles: { type: array, items: { type: string } }
+  - id: page.compare
+    title: Compare two readings of a page
+    about: Shows an earlier reading of a page and what changed since.
+    words: [ diff, page history, archive ]
+    asks: [ What did this pricing page say last year? ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ url ]
+      properties:
+        url: { type: string, format: uri, examples: [ https://example.com ] }
+        since:
+          type: string
+          description: The earlier day
+          format: date
+          examples: [ 2026-01-01 ]
+    output:
+      type: object
+      required: [ url ]
+      properties:
+        url: { type: string }
+        readAt: { type: string, format: date-time }
+        snapshot: { type: string, description: Address of the earlier reading }
+        added: { type: array, items: { type: string } }
+        removed: { type: array, items: { type: string } }
+  - id: site.map
+    title: List the pages of a site
+    about: "Lists the addresses of a site from its sitemap, its links or an index."
+    words: [ sitemap, all urls, site structure ]
+    asks: [ List all pages of example.com ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ domain ]
+      properties:
+        domain: { type: string, format: hostname, examples: [ example.com ] }
+        search: { type: string, description: Only pages with this word }
+        limit: { type: integer, minimum: 1, maximum: 100000, default: 100 }
+    output:
+      type: object
+      required: [ url ]
+      properties:
+        url: { type: string }
+        title: { type: string }
+        description: { type: string }
+        changedAt: { type: string, format: date-time }
+        source: { type: string }
+  - id: site.crawl
+    title: Walk through a site
+    about: "Starts at one address, follows the links of the site and gives every page it reads."
+    words: [ crawler, spider, whole site, site audit ]
+    asks: [ Read the whole documentation of example.com ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ url ]
+      properties:
+        url: { type: string, format: uri, examples: [ https://example.com ] }
+        limit: { type: integer, minimum: 1, maximum: 10000, default: 25 }
+        depth: { type: integer, minimum: 0, maximum: 20 }
+        include:
+          type: array
+          description: Only addresses with these parts
+          items: { type: string }
+        exclude:
+          type: array
+          description: No addresses with these parts
+          items: { type: string }
+    output:
+      type: object
+      required: [ url ]
+      properties:
+        url: { type: string }
+        title: { type: string }
+        description: { type: string }
+        text: { type: string }
+        status: { type: integer }
+        links: { type: array, items: { type: string } }
+  - id: site.links.broken
+    title: Find broken links
+    about: Finds links that lead nowhere and the pages that hold them.
+    words: [ dead links, 404 check, link checker ]
+    asks: [ Which links on my site are broken? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ url ]
+      properties:
+        url: { type: string, format: uri, examples: [ https://example.com ] }
+        limit: { type: integer, minimum: 1, maximum: 10000, default: 100 }
+    output:
+      type: object
+      required: [ link ]
+      properties:
+        link: { type: string }
+        page: { type: string }
+        status: { type: integer }
+        text: { type: string }
+  - id: site.crawlers
+    title: See which crawlers may read a site
+    about: Reads the rules of a site and says which search and AI crawlers are let in and which are kept out.
+    words: [ robots.txt, ai crawlers, gptbot, llms.txt ]
+    asks: [ Does example.com block AI crawlers? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ domain ]
+      properties:
+        domain: { type: string, format: hostname, examples: [ example.com ] }
+        path: { type: string, description: The page to ask for, examples: [ /pricing ] }
+    output:
+      type: object
+      required: [ crawler, allowed ]
+      properties: { crawler: { type: string }, allowed: { type: boolean }, rule: { type: string } }
+  - id: site.feed
+    title: Read the newest entries of a feed
+    about: "Gives the newest entries of a blog, a news site or any other feed."
+    words: [ rss, atom, blog posts, changelog ]
+    asks: [ What did this blog publish lately? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ url ]
+      properties:
+        url: { type: string, format: uri, examples: [ https://example.com ] }
+        since: { type: string, format: date }
+        limit: { type: integer, minimum: 1, maximum: 200, default: 20 }
+    output:
+      type: object
+      required: [ title ]
+      properties:
+        title: { type: string }
+        url: { type: string }
+        publishedAt: { type: string, format: date-time }
+        summary: { type: string }
+        author: { type: string }
+  - id: site.technology
+    title: Tell which software a site runs
+    about: "Names the shop system, analytics, advertising and other software a site uses."
+    words: [ tech stack, built with, cms check, technographics ]
+    asks: [ Is example.com on Shopify?, What analytics does this site use? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ domain ]
+      properties:
+        domain: { type: string, format: hostname, examples: [ example.com ] }
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 100 }
+    output:
+      type: object
+      required: [ name ]
+      properties:
+        name: { type: string }
+        category: { type: string }
+        version: { type: string }
+        certainty: { type: number, minimum: 0, maximum: 1 }
+        firstSeen: { type: string, format: date }
+        lastSeen: { type: string, format: date }
+        proof: { type: string }
+  - id: site.technology.users
+    title: Find companies that use a product
+    about: Lists companies whose site or job posts show that they use a given product.
+    words: [ who uses, customers of a technology, technographic list ]
+    asks: [ Which German companies use HubSpot? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ technology ]
+      properties:
+        technology: { type: string, examples: [ Shopify ] }
+        countries:
+          type: array
+          description: Two-letter country codes
+          items: { type: string }
+          examples: [ [ DE, FR ] ]
+        employeesMin: { type: integer, minimum: 0 }
+        employeesMax: { type: integer, minimum: 1 }
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 25 }
+    output:
+      type: object
+      required: [ name ]
+      properties:
+        name: { type: string }
+        domain: { type: string }
+        country: { type: string }
+        industry: { type: string }
+        employees: { type: integer }
+        firstSeen: { type: string, format: date }
+        lastSeen: { type: string, format: date }
+  - id: site.brand
+    title: Collect the look of a company
+    about: "Finds the logo, colours and fonts a company uses on its site."
+    words: [ brand kit, logo, brand colours, fonts ]
+    asks: [ Get me the logo and colours of example.com ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ domain ]
+      properties: { domain: { type: string, format: hostname, examples: [ example.com ] } }
+    output:
+      type: object
+      required: [ domain ]
+      properties:
+        domain: { type: string }
+        name: { type: string }
+        description: { type: string }
+        slogan: { type: string }
+        logo: { type: string }
+        icon: { type: string }
+        colors: { type: array, items: { type: string } }
+        fonts: { type: array, items: { type: string } }
+        profiles: { type: array, items: { type: string } }
+  - id: site.traffic
+    title: Estimate the visits of a site
+    about: "Estimates how many people visit somebody else's site and where they come from. Always an estimate."
+    words: [ website traffic, visitors, popularity rank ]
+    asks: [ How much traffic does example.com get? ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ domain ]
+      properties:
+        domain: { type: string, format: hostname, examples: [ example.com ] }
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+    output:
+      type: object
+      required: [ domain ]
+      properties:
+        domain: { type: string }
+        visits: { type: number, description: Visits per month }
+        organicVisits:
+          type: number
+          description: Visits per month from unpaid search results
+        paidVisits: { type: number, description: Visits per month from search ads }
+        rank: { type: integer }
+        keywords: { type: integer }
+        visitsUsd: { type: number, description: What the search visits would cost as ads }
+        month: { type: string }
+        history:
+          type: array
+          items:
+            type: object
+            properties:
+              month: { type: string }
+              visits: { type: number }
+  - id: site.ads.files
+    title: See through whom a site sells its ad space
+    about: Reads the public files in which a site names its ad systems.
+    words: [ ads.txt, sellers.json, publisher ]
+    asks: [ Which ad networks does this news site sell through? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ domain ]
+      properties: { domain: { type: string, format: hostname, examples: [ example.com ] } }
+    output:
+      type: object
+      required: [ system ]
+      properties:
+        system: { type: string }
+        account: { type: string }
+        relation: { type: string, enum: [ direct, reseller ] }

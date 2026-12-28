@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:steven2358/awesome-generative-ai",
+  "kind": "curated-list",
+  "name": "Awesome Generative AI",
+  "url": "https://github.com/steven2358/awesome-generative-ai",
+  "description": "A list of generative AI projects. Since 20 November 2026 the maintainer restricts automated pull requests to collaborators only.",
+  "topics": [
+    "generative ai",
+    "ai tools"
+  ],
+  "accepts": [
+    "web-app",
+    "saas",
+    "library",
+    "developer-tool",
+    "ai-agent"
+  ],
+  "method": "none",
+  "automation": "closed",
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "forbidden",
+    "rulesUrl": "https://github.com/steven2358/awesome-generative-ai/blob/main/CONTRIBUTING.md",
+    "checklist": [
+      "The maintainer wrote on 20 November 2026 that automated pull requests are out of hand and restricted them to collaborators only.",
+      "Do not email the maintainer about a listing.",
+      "Read CONTRIBUTING.md again before trying, since this rule is recent."
+    ]
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07",
+  "staleAfterDays": 30
+}

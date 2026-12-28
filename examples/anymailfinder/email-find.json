@@ -1,0 +1,33 @@
+{
+  "input": {
+    "fullName": "Jane Roe",
+    "domain": "example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.anymailfinder.com/v5.1/find-email/person",
+    "body": {
+      "domain": "example.com",
+      "full_name": "Jane Roe"
+    }
+  },
+  "answer": {
+    "input": {
+      "full_name": "Jane Roe",
+      "domain": "example.com"
+    },
+    "credits_charged": 1,
+    "email": "jane.roe@example.com",
+    "email_status": "valid",
+    "mx_domain": "example.net",
+    "mx_host": "mx1.example.net",
+    "person_company_name": null,
+    "person_full_name": null,
+    "person_job_title": null,
+    "valid_email": "jane.roe@example.com"
+  },
+  "job": {
+    "email": "jane.roe@example.com",
+    "status": "valid"
+  }
+}

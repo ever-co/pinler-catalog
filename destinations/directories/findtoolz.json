@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:findtoolz",
+  "kind": "directory",
+  "name": "FindToolz",
+  "url": "https://findtoolz.com/submit-tool/",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://findtoolz.com/submit-tool/"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free.",
+      "The directory is for AI tools. Say what the product does with AI.",
+      "Only the owner, a member of the team or an authorised agency may send the tool.",
+      "The short description takes 50 to 300 characters.",
+      "They review in batches and promise no date. Do not send it twice."
+    ]
+  },
+  "cost": "free",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    }
+  ],
+  "backlink": {
+    "required": "no"
+  },
+  "verifiedAt": "2026-12-20"
+}

@@ -1,0 +1,54 @@
+kind: tool
+version: 1
+id: se-ranking.ranked-keywords
+does: keyword.site
+title: List the queries a site ranks for
+about: >-
+  Lists the queries for which a domain stands in the unpaid Google results of a country, the ones bringing the most
+  visits first, with position, earlier position, ranking page, searches, click price in dollars and difficulty.
+docs: https://seranking.com/api/data/domain-analysis/
+effect: read
+input:
+  type: object
+  required: [ domain ]
+  properties:
+    domain: { type: string, format: hostname, examples: [ example.com ] }
+    country:
+      type: string
+      description: Two-letter country code
+      default: US
+      examples: [ US ]
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+request:
+  method: GET
+  path: /v1/domain/keywords
+  query:
+    source: { $from: "input.country == 'GB' && 'uk' || input.country", $as: lower }
+    domain: "${input.domain}"
+    type: organic
+    order_field: traffic
+    order_type: desc
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: "@"
+  job:
+    query: keyword
+    position: position
+    previousPosition: prev_pos
+    url: url
+    volume: volume
+    clickPriceUsd: cpc
+    difficulty: difficulty
+    visits: traffic
+price:
+  per: call
+  amount: 100
+  unit: credit
+  usd: 0.0179
+  plan: "12 million credits a year for 2,148 USD"
+  source: https://seranking.com/api/data/getting-started/
+  checked: 2026-12-21
+  note: "100 credits a call for the current month, whatever the number of queries. A 14-day trial gives 100,000 credits."
+example: examples/se-ranking/ranked-keywords.json
+checked: 2026-12-21

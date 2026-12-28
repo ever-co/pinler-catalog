@@ -1,0 +1,35 @@
+kind: tool
+version: 1
+id: anyapi.site-crawl
+does: site.crawl
+title: Read up to ten pages of a site
+about: Starts at one address and follows the links of the same site, giving up to ten pages with title, description, status and text as Markdown. Only pages that come back are paid.
+docs: https://getanyapi.com/api/web/crawl
+effect: read
+input:
+  type: object
+  required: [url]
+  properties:
+    url: { type: string, format: uri, examples: [https://example.com] }
+    limit: { type: integer, minimum: 1, maximum: 10, default: 10 }
+request:
+  method: POST
+  path: /v1/run/web.crawl
+  atMost: 3m
+  body:
+    url: "${input.url}"
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: output.data.items
+  total: output.data.summary.pagesReturned
+  empty: "output.found == `false`"
+  job:
+    url: url
+    title: title
+    description: description
+    text: text
+    status: statusCode
+price: { per: row, amount: 0.00125, unit: USD, usd: 0.00125, plan: "Prepaid wallet in US dollars, no subscription", most: input.limit, actual: costUsd, source: https://getanyapi.com/api/web/crawl, checked: 2026-12-20, note: "1.25 USD for 1,000 pages that come back. Pages that failed or were skipped cost nothing." }
+example: examples/anyapi/site-crawl.json
+checked: 2026-12-20

@@ -1,0 +1,32 @@
+kind: tool
+version: 1
+id: tavily.image-search
+does: search.images
+title: Find pictures for some words
+about: Searches the web for some words and gives the pictures found on the result pages, each with a short description of what it shows.
+docs: https://docs.tavily.com/documentation/api-reference/endpoint/search
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, examples: [standing desk] }
+    country: { type: string, pattern: "^[A-Z]{2}$", description: "Two-letter country code, in capitals; results from that country come first", examples: [US] }
+request:
+  method: POST
+  path: /search
+  body:
+    query: "${input.query}"
+    search_depth: basic
+    include_images: true
+    include_image_descriptions: true
+    country: { $from: input.country, $words: countries }
+answer:
+  form: json
+  rows: "images[?url]"
+  job:
+    image: url
+    title: description
+price: { per: call, amount: 1, unit: credit, usd: 0.008, plan: "Pay as you go at 0.008 USD a credit, after 1,000 free credits a month", source: https://docs.tavily.com/documentation/api-credits, checked: 2026-12-20, note: A basic search costs one credit. }
+example: examples/tavily/image-search.json
+checked: 2026-12-20

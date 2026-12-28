@@ -1,0 +1,37 @@
+kind: tool
+version: 1
+id: companies-house.company-search
+does: company.register
+title: Search the UK register by company name
+about: Finds UK companies by name in the Companies House register, with number, state, kind, address and the day each was formed or closed.
+docs: https://developer-specs.company-information.service.gov.uk/companies-house-public-data-api/reference/search/search-companies
+effect: read
+input:
+  type: object
+  required: [company]
+  properties:
+    company: { type: string, description: Name or a part of it, examples: [Example] }
+    country: { type: string, enum: [GB], default: GB }
+    limit: { type: integer, minimum: 1, maximum: 100, default: 10 }
+request:
+  method: GET
+  path: /search/companies
+  query: { q: "${input.company}", items_per_page: "${input.limit}" }
+answer:
+  form: json
+  rows: items
+  total: total_results
+  job:
+    name: title
+    number: company_number
+    status: company_status
+    kind: company_type
+    address: address_snippet
+    city: address.locality
+    postcode: address.postal_code
+    country: "'GB'"
+    registeredAt: { $from: date_of_creation, $as: day }
+    closedAt: { $from: date_of_cessation, $as: day }
+price: { per: free, source: https://developer.company-information.service.gov.uk/developer-guidelines, checked: 2026-12-20 }
+example: examples/companies-house/company-search.json
+checked: 2026-12-20

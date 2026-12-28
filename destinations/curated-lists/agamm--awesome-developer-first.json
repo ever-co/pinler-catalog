@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:agamm/awesome-developer-first",
+  "kind": "curated-list",
+  "name": "Awesome Developer First",
+  "url": "https://github.com/agamm/awesome-developer-first",
+  "topics": [
+    "developer tools",
+    "saas",
+    "apis"
+  ],
+  "accepts": [
+    "saas",
+    "api",
+    "developer-tool"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "agamm/awesome-developer-first",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "alphabetical"
+  },
+  "entry": {
+    "template": "[{{name}}]({{url}}) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/agamm/awesome-developer-first/blob/main/CONTRIBUTING.md",
+    "checklist": [
+      "The product needs a milestone such as 1,000 GitHub stars, 1,000 followers, a launch award or SOC 2.",
+      "Name the product's competitors in the pull request.",
+      "Use the pull request template and add one resource per pull request."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 12,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

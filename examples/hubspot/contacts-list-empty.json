@@ -1,0 +1,33 @@
+{
+  "input": {
+    "search": "nobody.example"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.hubapi.com/crm/objects/2026-09/contacts/search",
+    "body": {
+      "query": "nobody.example",
+      "sorts": [
+        {
+          "propertyName": "createdate",
+          "direction": "DESCENDING"
+        }
+      ],
+      "properties": [
+        "email",
+        "firstname",
+        "lastname",
+        "company",
+        "jobtitle",
+        "phone",
+        "createdate",
+        "lifecyclestage"
+      ],
+      "limit": 100
+    }
+  },
+  "answer": {
+    "total": 0,
+    "results": []
+  }
+}

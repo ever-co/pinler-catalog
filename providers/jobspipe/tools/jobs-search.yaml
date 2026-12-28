@@ -1,0 +1,55 @@
+kind: tool
+version: 1
+id: jobspipe.jobs-search
+does: jobs.search
+title: Search open job posts
+about: Searches open job posts from many job boards by words in the title, country, place, date, skill, language and remote work, newest first, with pay where the post gives it.
+docs: https://docs.jobspipe.dev
+effect: read
+warning: "LinkedIn does not allow its pages to be read by script. This runs at the provider with your own key, and you answer for how it is used."
+input:
+  type: object
+  properties:
+    query: { type: string, description: Words that the job title contains, examples: [sales manager] }
+    countries: { type: array, items: { type: string }, description: Two-letter country codes, examples: [[DE, FR]] }
+    location: { type: string, description: A city or region in words, examples: [Berlin] }
+    since: { type: string, format: date, description: Only posts from this day on }
+    technologies: { type: array, items: { type: string }, description: "Skill names in lower case, such as python", examples: [[python]] }
+    language: { type: string, description: Two-letter code of the language the post is written in, examples: [en] }
+    remote: { type: boolean, description: "true for remote work only, false for none of it" }
+    limit: { type: integer, minimum: 1, maximum: 500, default: 25, description: "At most 25 on the free plan and 100 below 300,000 credits a month" }
+request:
+  method: POST
+  path: /v1/jobs/search
+  body:
+    job_title_or: ["${input.query}"]
+    job_country_code_or: "${input.countries}"
+    job_location_or: ["${input.location}"]
+    posted_at_gte: "${input.since}"
+    skills_or: "${input.technologies}"
+    language_or: [{ $from: input.language, $as: lower }]
+    remote: "${input.remote}"
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: data
+  total: metadata.total_results
+  job:
+    title: job_title
+    company: company
+    domain: company_domain
+    location: location
+    country: country_code
+    remote: remote
+    kind: employment_statuses[0]
+    department: job_function
+    salary: salary_string
+    description: description
+    url: url
+    publishedAt: { $from: date_posted, $as: date }
+    technologies: technology_slugs
+    id: to_string(id)
+next: { cursor: metadata.next_cursor, into: body.cursor }
+price: { per: row, amount: 1, unit: credit, usd: 0.00196, plan: "Seeker, 10,000 credits a month for 19.60 USD", most: input.limit, source: https://jobspipe.dev/pricing, checked: 2026-12-20, note: "One credit for each post given; a post already paid this month is free again, and a search with no posts costs nothing." }
+example: examples/jobspipe/jobs-search.json
+checked: 2026-12-20

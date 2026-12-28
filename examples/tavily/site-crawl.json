@@ -1,0 +1,46 @@
+{
+  "input": {
+    "url": "https://example.com",
+    "limit": 2,
+    "depth": 1
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.tavily.com/crawl",
+    "body": {
+      "url": "https://example.com",
+      "limit": 2,
+      "max_depth": 1,
+      "allow_external": false,
+      "extract_depth": "basic",
+      "format": "markdown"
+    }
+  },
+  "answer": {
+    "base_url": "https://example.com",
+    "results": [
+      {
+        "url": "https://example.com",
+        "raw_content": "# Example Corp\n\nTools for small sales teams.",
+        "favicon": "https://example.com/favicon.ico"
+      },
+      {
+        "url": "https://example.com/about",
+        "raw_content": "# About us\n\nExample Corp was founded by Jane Roe.",
+        "favicon": "https://example.com/favicon.ico"
+      }
+    ],
+    "response_time": 6.8,
+    "request_id": "123e4567-e89b-12d3-a456-000000000008"
+  },
+  "job": [
+    {
+      "url": "https://example.com",
+      "text": "# Example Corp\n\nTools for small sales teams."
+    },
+    {
+      "url": "https://example.com/about",
+      "text": "# About us\n\nExample Corp was founded by Jane Roe."
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "input": {
+    "business": "EXAMPLEbusinessId00001",
+    "sort": "newest"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.getanyapi.com/v1/run/yelp.reviews",
+    "body": {
+      "businessId": "EXAMPLEbusinessId00001",
+      "sort": "newest"
+    }
+  },
+  "answer": {
+    "costUsd": 0.00045,
+    "items": 2,
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "reviewId": "yelp-review-0001",
+            "author": "Jane R.",
+            "authorId": "user-0001",
+            "authorLocation": "Springfield, IL",
+            "authorReviewCount": 12,
+            "authorFriendCount": 4,
+            "authorUrl": "https://www.yelp.example/user/0001",
+            "rating": 4,
+            "text": "Good coffee, small tables.",
+            "language": "en",
+            "createdUtc": 1766044800,
+            "url": "https://www.yelp.example/biz/review-0001"
+          },
+          {
+            "reviewId": "yelp-review-0002",
+            "author": "John D.",
+            "rating": 5,
+            "text": "Best cake in town.",
+            "language": "en",
+            "createdUtc": 1765958400,
+            "url": null
+          }
+        ],
+        "nextCursor": "cursor-page-2",
+        "totalResults": 87
+      }
+    },
+    "provider": "yelp",
+    "replayed": false,
+    "resultId": "res_example0013"
+  },
+  "job": [
+    {
+      "rating": 4,
+      "text": "Good coffee, small tables.",
+      "postedAt": "2025-12-18T08:00:00Z",
+      "url": "https://www.yelp.example/biz/review-0001",
+      "language": "en",
+      "id": "yelp-review-0001",
+      "source": "yelp"
+    },
+    {
+      "rating": 5,
+      "text": "Best cake in town.",
+      "postedAt": "2025-12-17T08:00:00Z",
+      "language": "en",
+      "id": "yelp-review-0002",
+      "source": "yelp"
+    }
+  ],
+  "total": 87
+}

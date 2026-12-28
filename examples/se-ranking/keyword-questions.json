@@ -1,0 +1,56 @@
+{
+  "input": {
+    "query": "heat pump",
+    "country": "US",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.seranking.com/v1/keywords/questions?source=us&keyword=heat+pump&sort=volume&sort_order=desc&limit=2"
+  },
+  "answer": {
+    "total": 2,
+    "keywords": [
+      {
+        "keyword": "how does a heat pump work",
+        "cpc": 1.1,
+        "difficulty": 52,
+        "volume": 22200,
+        "competition": 0.03,
+        "serp_features": [
+          "people_also_ask",
+          "video"
+        ],
+        "intents": [
+          "I"
+        ],
+        "history_trend": null
+      },
+      {
+        "keyword": "what is a heat pump",
+        "cpc": 1.05,
+        "difficulty": 47,
+        "volume": 12100,
+        "competition": 0.02,
+        "serp_features": [
+          "people_also_ask"
+        ],
+        "intents": [
+          "I"
+        ],
+        "history_trend": null
+      }
+    ]
+  },
+  "job": [
+    {
+      "question": "how does a heat pump work",
+      "volume": 22200
+    },
+    {
+      "question": "what is a heat pump",
+      "volume": 12100
+    }
+  ],
+  "total": 2
+}

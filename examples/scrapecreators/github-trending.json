@@ -1,0 +1,53 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/github/trending/repositories"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24922,
+    "credits_charged": 1,
+    "since": "daily",
+    "repositories": [
+      {
+        "rank": 1,
+        "owner": "examplecorp",
+        "repo": "desk-planner",
+        "full_name": "examplecorp/desk-planner",
+        "url": "https://github.com/examplecorp/desk-planner",
+        "description": "Plan the layout of a small office.",
+        "language": "TypeScript",
+        "stars_count": 530,
+        "forks_count": 41,
+        "stars_today": 120
+      },
+      {
+        "rank": 2,
+        "owner": "janeroe-example",
+        "repo": "shelf-calc",
+        "full_name": "janeroe-example/shelf-calc",
+        "url": "https://github.com/janeroe-example/shelf-calc",
+        "description": "Work out shelf loads.",
+        "language": "Python",
+        "stars_count": 210,
+        "forks_count": 9,
+        "stars_today": 64
+      }
+    ]
+  },
+  "job": [
+    {
+      "title": "examplecorp/desk-planner",
+      "url": "https://github.com/examplecorp/desk-planner",
+      "kind": "repository",
+      "author": "examplecorp"
+    },
+    {
+      "title": "janeroe-example/shelf-calc",
+      "url": "https://github.com/janeroe-example/shelf-calc",
+      "kind": "repository",
+      "author": "janeroe-example"
+    }
+  ]
+}

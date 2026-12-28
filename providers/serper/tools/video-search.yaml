@@ -1,0 +1,36 @@
+kind: tool
+version: 1
+id: serper.video-search
+does: search.videos
+title: Search Google Videos
+about: Reads the Google video results for some words, with the site, channel, length and age of each video.
+docs: https://serper.dev/playground
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, examples: [standing desk review] }
+    country: { type: string, pattern: "^[A-Za-z]{2}$", description: Two-letter country code, examples: [US] }
+    language: { type: string, pattern: "^[a-z]{2}$", description: Two-letter language code, examples: [en] }
+request:
+  method: POST
+  path: /videos
+  body:
+    q: "${input.query}"
+    gl: { $from: input.country, $as: lower }
+    hl: "${input.language}"
+answer:
+  form: json
+  rows: videos
+  job:
+    url: link
+    title: title
+    source: source
+    channel: channel
+    duration: duration
+    publishedAt: date
+    snippet: snippet
+price: { per: call, amount: 1, unit: credit, usd: 0.001, plan: "Starter, 50,000 credits for 50 USD that last six months", source: https://serper.dev/playground, checked: 2026-12-21, note: "One credit for each query that gets an answer, as the playground shows; 2,500 free queries after sign-up. Dollars from the price list on serper.dev." }
+example: examples/serper/video-search.json
+checked: 2026-12-21

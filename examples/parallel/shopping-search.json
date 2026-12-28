@@ -1,0 +1,81 @@
+{
+  "input": {
+    "query": "cordless drill 18v",
+    "country": "US",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.parallel.ai/v1/shopping/search",
+    "body": {
+      "search_queries": [
+        "cordless drill 18v"
+      ],
+      "advanced_settings": {
+        "max_results": 2,
+        "location": "us"
+      }
+    }
+  },
+  "answer": {
+    "search_id": "search_3d4e5f60718293a4b5c6d7e8f9012a3b",
+    "session_id": "session_0a1b2c3d4e5f",
+    "results": [
+      {
+        "url": "https://shop.example.com/p/drill-18v",
+        "title": "Example Corp 18V cordless drill with two batteries",
+        "description": "Two speeds, 13 mm chuck, charger included.",
+        "merchant": "Example Tools",
+        "brand": "Example Corp",
+        "price": 89.99,
+        "currency": "USD",
+        "original_price": 109.99,
+        "rating": 4.6,
+        "review_count": 1240,
+        "image_url": "https://shop.example.com/img/drill-18v.jpg",
+        "condition": "new",
+        "availability": "in_stock",
+        "offers": []
+      },
+      {
+        "url": "https://store.example.net/item/4471",
+        "title": "18V compact drill, tool only",
+        "merchant": "Example Hardware",
+        "price": 54.5,
+        "currency": "USD",
+        "rating": null,
+        "review_count": null,
+        "image_url": null,
+        "condition": "new",
+        "availability": "in_stock",
+        "offers": []
+      }
+    ],
+    "warnings": null,
+    "usage": [
+      {
+        "name": "sku_shopping_search",
+        "count": 1
+      }
+    ]
+  },
+  "job": [
+    {
+      "title": "Example Corp 18V cordless drill with two batteries",
+      "price": 89.99,
+      "currency": "USD",
+      "seller": "Example Tools",
+      "url": "https://shop.example.com/p/drill-18v",
+      "rating": 4.6,
+      "reviews": 1240,
+      "image": "https://shop.example.com/img/drill-18v.jpg"
+    },
+    {
+      "title": "18V compact drill, tool only",
+      "price": 54.5,
+      "currency": "USD",
+      "seller": "Example Hardware",
+      "url": "https://store.example.net/item/4471"
+    }
+  ]
+}

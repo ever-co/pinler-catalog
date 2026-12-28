@@ -1,0 +1,85 @@
+{
+  "input": {
+    "company": "Example Corp"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.context.dev/v1/brand",
+    "body": {
+      "type": "by_name",
+      "name": "Example Corp"
+    }
+  },
+  "answer": {
+    "partial": false,
+    "brand": {
+      "name": "Example Corp",
+      "domain": "example.com",
+      "description": "Example Corp makes planning tools for small teams.",
+      "slogan": "Plan less, do more",
+      "language": "en",
+      "logo": {
+        "light": {
+          "url": "https://media.example.net/example.com/logo-light.svg",
+          "width": 320,
+          "height": 80
+        },
+        "dark": null
+      },
+      "colors": {
+        "primary": "#1a4d8f",
+        "background": "#ffffff",
+        "text": "#111111",
+        "palette": []
+      },
+      "fonts": [],
+      "socials": {
+        "linkedin": "https://www.linkedin.com/company/example"
+      },
+      "industries": [
+        {
+          "industry": "Technology",
+          "subindustry": "Productivity Software"
+        }
+      ],
+      "employees": {
+        "count": 42,
+        "min": 11,
+        "max": 50
+      },
+      "address": {
+        "street_address": "100 Example Street",
+        "city": "Springfield",
+        "region": "Illinois",
+        "region_code": "IL",
+        "postal_code": "62701",
+        "country": "United States",
+        "country_code": "US"
+      },
+      "stock": null,
+      "email": "hello@example.com",
+      "phone": "+1 202 555 0123"
+    },
+    "key_metadata": {
+      "credits_consumed": 10,
+      "credits_remaining": 786,
+      "burst": false
+    },
+    "request_id": "req_example0008"
+  },
+  "job": {
+    "name": "Example Corp",
+    "domain": "example.com",
+    "website": "https://example.com",
+    "description": "Example Corp makes planning tools for small teams.",
+    "industry": "Technology",
+    "employees": 42,
+    "city": "Springfield",
+    "region": "Illinois",
+    "country": "US",
+    "phone": "+1 202 555 0123",
+    "email": "hello@example.com",
+    "linkedin": "https://www.linkedin.com/company/example",
+    "logo": "https://media.example.net/example.com/logo-light.svg"
+  }
+}

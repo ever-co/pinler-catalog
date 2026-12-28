@@ -1,0 +1,81 @@
+{
+  "input": {
+    "query": "sales manager",
+    "countries": [
+      "DE"
+    ]
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.leadmagic.io/v3/jobs/search",
+    "body": {
+      "titles": {
+        "include": [
+          "sales manager"
+        ]
+      },
+      "location": {
+        "countries": [
+          "DE"
+        ]
+      },
+      "limit": 25
+    }
+  },
+  "answer": {
+    "signals": [
+      {
+        "title": "Sales Manager",
+        "company": {
+          "id": 1001,
+          "name": "Example Corp",
+          "website_url": "https://example.com"
+        },
+        "occupation_taxonomy": {
+          "level1": {
+            "id": 1,
+            "name": "Sales"
+          }
+        }
+      },
+      {
+        "title": "Senior Sales Manager",
+        "company": {
+          "id": 1002,
+          "name": "Example Labs",
+          "website_url": "https://example.org"
+        },
+        "occupation_taxonomy": {
+          "level1": {
+            "id": 1,
+            "name": "Sales"
+          }
+        }
+      }
+    ],
+    "total": 2,
+    "totalMode": "capped",
+    "pagination": {
+      "limit": 25,
+      "returned": 2,
+      "has_more": true,
+      "next_cursor": "cursor-2"
+    },
+    "has_more": true,
+    "next_cursor": "cursor-2",
+    "credits_consumed": 2
+  },
+  "job": [
+    {
+      "title": "Sales Manager",
+      "company": "Example Corp",
+      "domain": "example.com"
+    },
+    {
+      "title": "Senior Sales Manager",
+      "company": "Example Labs",
+      "domain": "example.org"
+    }
+  ],
+  "total": 2
+}

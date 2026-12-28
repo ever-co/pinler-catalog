@@ -1,0 +1,58 @@
+{
+  "input": {
+    "queries": [
+      "desk lamp"
+    ],
+    "country": "GB"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.semrush.com/apis/v4/keywords/v1/metrics?keyword=desk+lamp&country=GB"
+  },
+  "answer": {
+    "meta": {
+      "country": "GB",
+      "keyword": "desk lamp",
+      "month": "2026-11",
+      "request_id": "1a2b3c4d5e6f70818293a4b5c6d7e8f9",
+      "status_code": 200,
+      "success": true
+    },
+    "data": {
+      "search_volume": 33100,
+      "cpc": 64,
+      "keyword_difficulty": 58,
+      "competitive_density": 100,
+      "number_of_results": 98000000,
+      "intents": [
+        "TRANSACTIONAL"
+      ],
+      "trends": [
+        90,
+        84,
+        80,
+        76,
+        72,
+        70,
+        74,
+        81,
+        88,
+        93,
+        97,
+        100
+      ],
+      "serp_features": [
+        "SHOPPING_ADS"
+      ]
+    }
+  },
+  "job": [
+    {
+      "query": "desk lamp",
+      "difficulty": 58,
+      "volume": 33100,
+      "clickPriceUsd": 0.64,
+      "competition": 1
+    }
+  ]
+}

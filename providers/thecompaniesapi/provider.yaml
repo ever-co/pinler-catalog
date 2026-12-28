@@ -1,0 +1,26 @@
+kind: provider
+version: 1
+id: thecompaniesapi
+title: The Companies API
+about: A database of companies built from their sites and public pages, with size, industry, place, technologies and social accounts. One credit for each company given, and nothing when none is found.
+home: https://www.thecompaniesapi.com
+docs: https://www.thecompaniesapi.com/api
+openapi: https://api.thecompaniesapi.com/v2/openapi
+areas: [companies]
+origin: https://api.thecompaniesapi.com
+access:
+  way: key
+  fields:
+    - { id: key, label: API token, secret: true, help: "On the API tokens page of the account; 500 free credits after sign-up" }
+  send: { header: Authorization, as: "Basic ${key}" }
+errors:
+  - { status: [401, 403], is: keyRefused, say: message }
+  - { status: 402, is: outOfCredit, say: message }
+  - { status: 429, is: tooManyRequests, say: message }
+  - { status: [400, 422], is: inputRefused, say: message }
+terms:
+  resale: ownKeyOnly
+  source: https://www.thecompaniesapi.com/product/terms
+  checked: 2026-12-21
+  note: Passing the data on commercially needs a separate data licence, so it runs on the customer's own token for its own use.
+checked: 2026-12-21

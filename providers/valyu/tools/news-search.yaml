@@ -1,0 +1,40 @@
+kind: tool
+version: 1
+id: valyu.news-search
+does: search.news
+title: Search the news
+about: Searches news articles only and gives each with its date, a short description and the article text.
+docs: https://docs.valyu.ai/api-reference/endpoint/search
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, examples: [electric delivery vans] }
+    limit: { type: integer, minimum: 1, maximum: 20, default: 10 }
+    since: { type: string, format: date }
+    until: { type: string, format: date }
+    country: { type: string, enum: [AR, AU, AT, BE, BR, CA, CL, DK, FI, FR, DE, HK, IN, ID, IT, JP, KR, MY, MX, NL, NZ, NO, CN, PL, PT, PH, RU, SA, ZA, ES, SE, CH, TW, TR, GB, US] }
+request:
+  method: POST
+  path: /v1/search
+  atMost: 1m
+  body:
+    query: "${input.query}"
+    search_type: news
+    max_num_results: "${input.limit}"
+    start_date: "${input.since}"
+    end_date: "${input.until}"
+    country_code: "${input.country}"
+answer:
+  form: json
+  rows: results
+  job:
+    title: title
+    url: url
+    source: { $from: url, $as: domain }
+    publishedAt: publication_date
+    snippet: description
+price: { per: row, amount: 0.000625, unit: USD, usd: 0.000625, most: input.limit, actual: total_deduction_dollars, plan: "Pay as you go, 1,600 credits for 10 USD, with 1,000 to 2,000 free credits a month", source: https://docs.valyu.ai/pricing, checked: 2026-12-21, note: "0.1 credit for each article given back." }
+example: examples/valyu/news-search.json
+checked: 2026-12-21

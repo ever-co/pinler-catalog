@@ -1,0 +1,45 @@
+kind: tool
+version: 1
+id: semrush.keyword-difficulty
+does: keyword.difficulty
+title: Estimate how hard a query is to rank for
+about: >-
+  Gives for one query a figure from 0 to 100 for how hard it is to reach Google's first ten unpaid results in a country,
+  with the monthly searches and the click price.
+docs: https://developer.semrush.com/api/v4/seo/keyword-reports/
+effect: read
+input:
+  type: object
+  required: [ queries ]
+  properties:
+    queries:
+      type: array
+      description: One query per call
+      items: { type: string }
+      minItems: 1
+      maxItems: 1
+      examples: [ [ standing desk ] ]
+    country: { type: string, description: Two-letter country code, default: US, examples: [ US ] }
+request:
+  method: GET
+  path: /keywords/v1/metrics
+  query:
+    keyword: { $from: "input.queries[0]" }
+    country: "${input.country}"
+answer:
+  form: json
+  rows: "[merge(data, {keyword: meta.keyword})]"
+  empty: "data.keyword_difficulty == null"
+  job:
+    query: keyword
+    difficulty: keyword_difficulty
+    volume: search_volume
+    clickPriceUsd: { $from: cpc, $times: 0.01 }
+    competition: { $from: competitive_density, $times: 0.01 }
+price:
+  per: plan
+  source: https://www.semrush.com/pricing/semrush-api/
+  checked: 2026-12-20
+  note: "20 API units per call, from the 1,000,000 units a month of the SEO API plan, which costs 575 EUR a month."
+example: examples/semrush/keyword-difficulty.json
+checked: 2026-12-20

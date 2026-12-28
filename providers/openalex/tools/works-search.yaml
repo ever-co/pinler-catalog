@@ -1,0 +1,39 @@
+kind: tool
+version: 1
+id: openalex.works-search
+does: search.scholar
+title: Find scientific works
+about: Finds scientific works by words in their title, abstract or full text, with the authors, the year, where they appeared, how often they are cited and a free copy when one is known.
+docs: https://help.openalex.org/how-to-use-the-api/api-overview
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, examples: [solar cells] }
+    yearFrom: { type: integer, minimum: 1500, examples: [2020] }
+    yearTo: { type: integer, minimum: 1500, examples: [2026] }
+    limit: { type: integer, minimum: 1, maximum: 100, default: 10 }
+request:
+  method: GET
+  path: /works
+  query:
+    search: "${input.query}"
+    per_page: "${input.limit}"
+    select: id,doi,title,publication_year,cited_by_count,authorships,primary_location,open_access
+    filter: { $from: "join(',', [input.yearFrom && join('', ['from_publication_date:', to_string(input.yearFrom), '-01-01']), input.yearTo && join('', ['to_publication_date:', to_string(input.yearTo), '-12-31'])][?@])" }
+answer:
+  form: json
+  rows: results
+  total: meta.count
+  job:
+    title: title
+    url: "doi || id"
+    authors: authorships[].author.display_name
+    year: publication_year
+    source: primary_location.source.display_name
+    citations: cited_by_count
+    freeCopy: open_access.oa_url
+price: { per: call, amount: 1, unit: search, usd: 0.001, plan: "Free key, 1 USD of calls a day; without a key 0.10 USD a day shared by the network", source: https://help.openalex.org/how-to-use-the-api/rate-limits-and-authentication, checked: 2026-12-21, note: "Each answer names its own cost. Paid only past the free daily amount, with prepaid credit or a yearly plan." }
+example: examples/openalex/works-search.json
+checked: 2026-12-21

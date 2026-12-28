@@ -1,0 +1,38 @@
+kind: tool
+version: 1
+id: majestic.account-read
+title: Read the Majestic API units
+about: >-
+  Gives whether the subscription is active and the analysis, retrieval and index item units left. It uses no units and
+  shows that the key works.
+docs: https://developer-support.majestic.com/api/commands/get-subscription-info.shtml
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [ active ]
+  properties:
+    active: { type: boolean }
+    analysisUnits: { type: integer, description: Analysis units left }
+    retrievalUnits: { type: integer, description: Retrieval units left }
+    indexItemUnits: { type: integer, description: Index item units left }
+request:
+  method: GET
+  path: /api/json
+  query:
+    cmd: GetSubscriptionInfo
+answer:
+  form: json
+  job:
+    active: "SubscriptionIsActive == `1`"
+    analysisUnits: TotalAnalysisResUnits
+    retrievalUnits: TotalRetrievalResUnits
+    indexItemUnits: TotalIndexItemInfoResUnits
+price:
+  per: free
+  source: https://developer-support.majestic.com/api/commands/get-subscription-info.shtml
+  checked: 2026-12-21
+  note: The reference says this command uses no resources.
+example: examples/majestic/account-read.json
+checked: 2026-12-21

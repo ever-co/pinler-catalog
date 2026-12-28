@@ -1,0 +1,37 @@
+kind: recipe
+version: 1
+id: competitor-growth
+title: How competitors grow in search
+about: Finds the sites that compete with a domain in search, then reads the visits and the links of each, so their growth can be compared month by month.
+words: [competitor analysis, market share, share of search]
+input:
+  type: object
+  required: [domain]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+    country: { type: string, examples: [US] }
+    limit: { type: integer, minimum: 1, maximum: 20, default: 10 }
+steps:
+  - id: competitors
+    title: Find the competing sites
+    job: competitor.search
+    with: { domain: "${input.domain}", country: "${input.country}", limit: "${input.limit}" }
+  - id: traffic
+    title: Read the visits of each
+    job: site.traffic
+    each: competitors.rows
+    most: 20
+    with: { domain: "${item.domain}", country: "${input.country}" }
+    optional: true
+  - id: links
+    title: Read the links of each
+    job: link.summary
+    each: competitors.rows
+    most: 20
+    with: { target: "${item.domain}" }
+    optional: true
+result:
+  rows: competitors.rows
+  key: [domain]
+  join: { traffic: traffic, links: links }
+schedule: { suggest: monthly }

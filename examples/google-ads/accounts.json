@@ -1,0 +1,57 @@
+{
+  "input": {
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://googleads.googleapis.com/v26/customers/example/googleAds:search",
+    "headers": {
+      "login-customer-id": "example"
+    },
+    "body": {
+      "query": "SELECT customer_client.id, customer_client.descriptive_name, customer_client.currency_code, customer_client.time_zone, customer_client.status FROM customer_client LIMIT 2"
+    }
+  },
+  "answer": {
+    "results": [
+      {
+        "customerClient": {
+          "resourceName": "customers/1234567890/customerClients/1234567890",
+          "id": "1234567890",
+          "descriptiveName": "Example Corp manager",
+          "currencyCode": "USD",
+          "timeZone": "America/New_York",
+          "status": "ENABLED"
+        }
+      },
+      {
+        "customerClient": {
+          "resourceName": "customers/1234567890/customerClients/2345678901",
+          "id": "2345678901",
+          "descriptiveName": "Example Corp shop",
+          "currencyCode": "EUR",
+          "timeZone": "Europe/Dublin",
+          "status": "ENABLED"
+        }
+      }
+    ],
+    "fieldMask": "customerClient.id,customerClient.descriptiveName,customerClient.currencyCode,customerClient.timeZone,customerClient.status",
+    "queryResourceConsumption": "50"
+  },
+  "job": [
+    {
+      "id": "1234567890",
+      "name": "Example Corp manager",
+      "currency": "USD",
+      "timezone": "America/New_York",
+      "status": "ENABLED"
+    },
+    {
+      "id": "2345678901",
+      "name": "Example Corp shop",
+      "currency": "EUR",
+      "timezone": "Europe/Dublin",
+      "status": "ENABLED"
+    }
+  ]
+}

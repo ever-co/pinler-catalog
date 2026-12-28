@@ -1,0 +1,26 @@
+kind: provider
+version: 1
+id: octen
+title: Octen
+about: A fast web and news search for agents, with passages ready for a model and the full page text when asked. Paid per call; an account needs a card and starts with 5 USD to use.
+home: https://octen.ai
+docs: https://docs.octen.ai/
+openapi: https://docs.octen.ai/api-reference/openapi.json
+areas: [search]
+origin: https://api.octen.ai
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "From the Octen dashboard; a card on file is needed" }
+  send: { header: x-api-key, as: "${key}" }
+errors:
+  - { status: [401, 403], is: keyRefused, say: "msg || message" }
+  - { status: 402, is: outOfCredit, say: "msg || message" }
+  - { status: 429, is: tooManyRequests, say: "msg || message" }
+  - { status: [400, 422], is: inputRefused, say: "msg || message" }
+terms:
+  resale: unclear
+  source: https://octen.ai/terms-of-service
+  checked: 2026-12-21
+  note: The terms page needs a browser to read and was not read in full, so it runs on the customer's own key.
+checked: 2026-12-21

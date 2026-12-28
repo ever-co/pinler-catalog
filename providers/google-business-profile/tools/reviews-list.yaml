@@ -1,0 +1,45 @@
+kind: tool
+version: 1
+id: google-business-profile.reviews-list
+does: own.reviews
+title: List the reviews of an own location
+about: >-
+  Lists the reviews of one location the signed-in person manages, newest change first, with stars, text, date and the
+  owner's reply. Reviewer names are left out. Uses the Reviews API, which Google still marks as an early version.
+docs: https://developers.google.com/my-business/reference/reviews/rest/v1alpha/locations.reviews/list
+effect: read
+needs: [https://www.googleapis.com/auth/business.manage]
+input:
+  type: object
+  required: [location]
+  properties:
+    location:
+      type: string
+      pattern: "^[^/]+$"
+      description: The location, the part after locations/ in the location list
+      examples: ["4561"]
+    limit: { type: integer, minimum: 1, maximum: 50, default: 50 }
+request:
+  method: GET
+  origin: https://businessprofilereviews.googleapis.com
+  path: /v1alpha/locations/${input.location}/reviews
+  query: { pageSize: "${input.limit}" }
+answer:
+  form: json
+  rows: reviews
+  total: totalSize
+  job:
+    id: name
+    rating: starRating
+    text: comment
+    postedAt: { $from: createTime, $as: date }
+    reply: reviewReply.comment
+next: { cursor: nextPageToken, into: query.pageToken }
+price:
+  per: free
+  source: https://developers.google.com/my-business/content/limits
+  checked: 2026-12-20
+  note: Google publishes no price for these APIs. 300 calls a minute once the project is approved.
+example: examples/google-business-profile/reviews-list.json
+emptyExample: examples/google-business-profile/reviews-list-empty.json
+checked: 2026-12-20

@@ -1,0 +1,15 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/account/credit-balance"
+  },
+  "answer": {
+    "success": true,
+    "creditCount": 24999,
+    "message": "You have 24999 credits remaining."
+  },
+  "job": {
+    "credits": 24999
+  }
+}

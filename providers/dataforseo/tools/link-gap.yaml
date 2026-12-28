@@ -1,0 +1,78 @@
+kind: tool
+version: 1
+id: dataforseo.link-gap
+does: link.gap
+title: Find sites that link to all competitors but not to us
+about: "Lists the sites that link to every one of up to twenty competitors and, when the own site is given, not to it."
+docs: https://docs.dataforseo.com/v3/backlinks/domain_intersection/live/
+effect: read
+input:
+  type: object
+  required: [ competitors ]
+  properties:
+    competitors:
+      type: array
+      items: { type: string }
+      minItems: 1
+      maxItems: 20
+      examples: [ [ example.net, example.org ] ]
+    domain:
+      type: string
+      format: hostname
+      description: The own site
+      examples: [ example.com ]
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+request:
+  method: POST
+  path: /backlinks/domain_intersection/live
+  body:
+    - targets:
+        "1": { $from: "input.competitors[0]" }
+        "2": { $from: "input.competitors[1]" }
+        "3": { $from: "input.competitors[2]" }
+        "4": { $from: "input.competitors[3]" }
+        "5": { $from: "input.competitors[4]" }
+        "6": { $from: "input.competitors[5]" }
+        "7": { $from: "input.competitors[6]" }
+        "8": { $from: "input.competitors[7]" }
+        "9": { $from: "input.competitors[8]" }
+        "10": { $from: "input.competitors[9]" }
+        "11": { $from: "input.competitors[10]" }
+        "12": { $from: "input.competitors[11]" }
+        "13": { $from: "input.competitors[12]" }
+        "14": { $from: "input.competitors[13]" }
+        "15": { $from: "input.competitors[14]" }
+        "16": { $from: "input.competitors[15]" }
+        "17": { $from: "input.competitors[16]" }
+        "18": { $from: "input.competitors[17]" }
+        "19": { $from: "input.competitors[18]" }
+        "20": { $from: "input.competitors[19]" }
+      exclude_targets: [ "${input.domain}" ]
+      limit: "${input.limit}"
+      rank_scale: one_hundred
+answer:
+  form: json
+  rows: "tasks[0].result[0].items"
+  total: "tasks[0].result[0].total_count"
+  job:
+    domain: domain_intersection."1".target
+    strength: domain_intersection."1".rank
+    matches: summary.intersections_count
+price:
+  - per: call
+    amount: 0.024
+    unit: USD
+    usd: 0.024
+    plan: "Pay as you go from a balance, first payment at least 50 USD"
+    note: "Each request costs this much, and each row it gives costs a little more."
+    source: https://dataforseo.com/pricing/backlinks/backlinks
+    checked: 2026-12-20
+  - per: row
+    amount: 0.000036
+    unit: USD
+    usd: 0.000036
+    most: input.limit
+    source: https://dataforseo.com/pricing/backlinks/backlinks
+    checked: 2026-12-20
+example: examples/dataforseo/link-gap.json
+checked: 2026-12-20

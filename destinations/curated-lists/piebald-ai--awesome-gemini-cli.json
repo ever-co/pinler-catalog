@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:piebald-ai/awesome-gemini-cli",
+  "kind": "curated-list",
+  "name": "Awesome Gemini CLI",
+  "url": "https://github.com/Piebald-AI/awesome-gemini-cli",
+  "topics": [
+    "gemini cli",
+    "ai coding",
+    "extensions"
+  ],
+  "accepts": [
+    "plugin",
+    "cli",
+    "developer-tool",
+    "mcp-server"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "Piebald-AI/awesome-gemini-cli",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "append"
+  },
+  "entry": {
+    "template": "[{{name}}]({{url}}) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/Piebald-AI/awesome-gemini-cli/blob/main/AGENTS.md",
+    "checklist": [
+      "Pull requests from accounts that have not starred the repository are not merged. Star it yourself first if you agree to.",
+      "The project must relate to Gemini CLI.",
+      "Add the entry at the bottom of the right section."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 325,
+    "openPullRequests": 25,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

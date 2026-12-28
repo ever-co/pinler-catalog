@@ -1,0 +1,49 @@
+kind: tool
+version: 1
+id: dataforseo.linking-domains
+does: link.sites
+title: List the sites that link to a site
+about: "Lists the sites that link to a domain or page, one row for each, with how many links each gives, its rank and its spam score."
+docs: https://docs.dataforseo.com/v3/backlinks/referring_domains/live/
+effect: read
+input:
+  type: object
+  required: [ target ]
+  properties:
+    target:
+      type: string
+      description: "A domain without https:// and www., or the full address of one page"
+      examples: [ example.com ]
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+request:
+  method: POST
+  path: /backlinks/referring_domains/live
+  body: [ { target: "${input.target}", limit: "${input.limit}", rank_scale: one_hundred } ]
+answer:
+  form: json
+  rows: "tasks[0].result[0].items"
+  total: "tasks[0].result[0].total_count"
+  job:
+    domain: domain
+    links: backlinks
+    strength: rank
+    spamScore: backlinks_spam_score
+    firstSeen: { $from: first_seen, $as: date }
+price:
+  - per: call
+    amount: 0.024
+    unit: USD
+    usd: 0.024
+    plan: "Pay as you go from a balance, first payment at least 50 USD"
+    note: "Each request costs this much, and each row it gives costs a little more."
+    source: https://dataforseo.com/pricing/backlinks/backlinks
+    checked: 2026-12-20
+  - per: row
+    amount: 0.000036
+    unit: USD
+    usd: 0.000036
+    most: input.limit
+    source: https://dataforseo.com/pricing/backlinks/backlinks
+    checked: 2026-12-20
+example: examples/dataforseo/linking-domains.json
+checked: 2026-12-20

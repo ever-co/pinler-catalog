@@ -1,0 +1,52 @@
+{
+  "input": {
+    "url": "https://example.com/pricing",
+    "country": "US"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.spider.cloud/scrape",
+    "body": {
+      "url": "https://example.com/pricing",
+      "return_format": "markdown",
+      "metadata": true,
+      "return_page_links": true,
+      "country_code": "us"
+    }
+  },
+  "answer": [
+    {
+      "url": "https://example.com/pricing",
+      "content": "# Prices\n\nStarter costs 9 USD a month for one person. Team costs 29 USD a month for up to ten people.",
+      "status": 200,
+      "error": null,
+      "duration_elasped_ms": 122,
+      "links": [
+        "https://example.com/signup",
+        "https://example.com/contact"
+      ],
+      "metadata": {
+        "title": "Prices - Example Corp",
+        "description": "Plans and prices of Example Corp."
+      },
+      "costs": {
+        "total_cost": 0.00004,
+        "ai_cost": 0,
+        "compute_cost": 0.00001,
+        "file_cost": 0.00002,
+        "bytes_transferred_cost": 0.00001,
+        "transform_cost": 0
+      }
+    }
+  ],
+  "job": {
+    "text": "# Prices\n\nStarter costs 9 USD a month for one person. Team costs 29 USD a month for up to ten people.",
+    "url": "https://example.com/pricing",
+    "title": "Prices - Example Corp",
+    "description": "Plans and prices of Example Corp.",
+    "links": [
+      "https://example.com/signup",
+      "https://example.com/contact"
+    ]
+  }
+}

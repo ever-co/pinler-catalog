@@ -1,0 +1,25 @@
+kind: provider
+version: 1
+id: millionverifier
+title: MillionVerifier
+about: Checks whether email addresses can receive mail, one at a time or as a file, at a low price per check. Credits are bought in packs and do not expire.
+home: https://www.millionverifier.com
+docs: https://developer.millionverifier.com/
+areas: [contacts]
+origin: https://api.millionverifier.com
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Shown on the API page of the MillionVerifier app" }
+  send: { query: api, as: "${key}" }
+# Failed checks still come back with status 200: result is "error" and error holds the reason, such as apikey_not_found.
+errors:
+  - { status: 200, when: "result == 'error' && error == 'apikey_not_found'", is: keyRefused, say: error }
+  - { status: 200, when: "result == 'error'", is: failed, say: error }
+terms:
+  resale: unclear
+  source: https://www.millionverifier.com/policies/terms-of-service/
+  checked: 2026-12-20
+  note: "The API documentation says the service may be resold, but the terms do not spell out the conditions for showing results to our customers, so it runs on the customer's own key until that is asked."
+probe: { tool: millionverifier.account-read }
+checked: 2026-12-20

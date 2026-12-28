@@ -1,0 +1,41 @@
+{
+  "input": {
+    "url": "https://example.com",
+    "fullPage": true,
+    "width": 1280,
+    "height": 800
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.firecrawl.dev/v2/scrape",
+    "body": {
+      "url": "https://example.com",
+      "formats": [
+        {
+          "type": "screenshot",
+          "fullPage": true,
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          }
+        }
+      ],
+      "mobile": false
+    }
+  },
+  "answer": {
+    "success": true,
+    "data": {
+      "screenshot": "https://storage.example.com/screenshots/example-com-1280.png",
+      "metadata": {
+        "title": "Example Corp",
+        "sourceURL": "https://example.com",
+        "url": "https://example.com/",
+        "statusCode": 200
+      }
+    }
+  },
+  "job": {
+    "image": "https://storage.example.com/screenshots/example-com-1280.png"
+  }
+}

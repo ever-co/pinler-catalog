@@ -1,0 +1,46 @@
+kind: tool
+version: 1
+id: spyfu.keyword-ideas
+does: keyword.ideas
+title: Find queries related to a term
+about: >-
+  Lists Google queries related to a term in a country, the most searched first, with the searches of the past month and
+  how hard each is to rank for.
+docs: https://developer.spyfu.com/reference/relatedkeywordsv2api_getrelatedkeywords_get
+effect: read
+input:
+  type: object
+  required: [ query ]
+  properties:
+    query: { type: string, examples: [ standing desk ] }
+    country: { type: string, description: Two-letter country code, default: US, examples: [ US ] }
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+request:
+  method: GET
+  path: /apis/keyword_api/v2/related/getRelatedKeywords
+  query:
+    query: "${input.query}"
+    countryCode: { $from: input.country, $words: countries }
+    sortBy: SearchVolume
+    sortOrder: Descending
+    pageSize: "${input.limit}"
+answer:
+  form: json
+  rows: results
+  total: totalMatchingResults
+  job:
+    query: keyword
+    volume: searchVolume
+    difficulty: rankingDifficulty
+price:
+  per: row
+  amount: 0.0025
+  unit: USD
+  usd: 0.0025
+  most: input.limit
+  plan: "Needs the Pro + AI plan or higher, which includes 40 USD of API use a month"
+  source: https://developer.spyfu.com/docs/api-pricing
+  checked: 2026-12-21
+  note: "2.50 USD for each 1,000 queries given."
+example: examples/spyfu/keyword-ideas.json
+checked: 2026-12-21

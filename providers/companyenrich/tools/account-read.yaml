@@ -1,0 +1,20 @@
+kind: tool
+version: 1
+id: companyenrich.account-read
+title: Read the credits
+about: Shows the credits of the plan and how many are used. It costs nothing and proves that a key works.
+docs: https://docs.companyenrich.com/api-reference/v2/get-me
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [total]
+  properties:
+    total: { type: number, description: Credits of the plan }
+    used: { type: number }
+request: { method: GET, path: /v2/me }
+answer: { form: json, job: { total: credits.total, used: credits.used } }
+price: { per: free, source: https://docs.companyenrich.com/docs/credits, checked: 2026-12-20 }
+example: examples/companyenrich/account-read.json
+checked: 2026-12-20

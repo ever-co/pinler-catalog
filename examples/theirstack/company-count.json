@@ -1,0 +1,32 @@
+{
+  "input": {
+    "industries": [
+      "Software Development"
+    ],
+    "countries": [
+      "DE"
+    ],
+    "employeesMin": 50,
+    "employeesMax": 200
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.theirstack.com/v1/companies/search/count",
+    "body": {
+      "industry_or": [
+        "Software Development"
+      ],
+      "company_country_code_or": [
+        "DE"
+      ],
+      "min_employee_count": 50,
+      "max_employee_count": 200
+    }
+  },
+  "answer": {
+    "count": 1840
+  },
+  "job": {
+    "count": 1840
+  }
+}

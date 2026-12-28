@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "revision": 2,
+  "id": "directory:glama",
+  "kind": "directory",
+  "name": "Glama MCP servers",
+  "url": "https://glama.ai/mcp/servers",
+  "description": "A large MCP server directory that builds and grades each server. The largest MCP list on GitHub asks for a Glama listing first.",
+  "topics": [
+    "mcp",
+    "mcp servers",
+    "registry"
+  ],
+  "accepts": [
+    "mcp-server"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://glama.ai/mcp/servers"
+  },
+  "search": {
+    "url": "https://glama.ai/mcp/servers?query={{name|url}}",
+    "match": "href=\"/mcp/servers/{{fullName}}\""
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://glama.ai/mcp/methodology",
+    "checklist": [
+      "Sign in with GitHub. You need write or admin access to the repository.",
+      "A server is listed only once a reproducible build succeeds. Add a Dockerfile on Glama if the build cannot be inferred.",
+      "Claim the server with a glama.json file at the repository root that names the maintainers.",
+      "Glama also copies entries from the official MCP Registry."
+    ]
+  },
+  "cost": "freemium",
+  "verifiedAt": "2026-12-07"
+}

@@ -1,0 +1,58 @@
+{
+  "input": {
+    "query": "how do buyers choose a crm",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.search.brave.com/res/v1/llm/context?q=how+do+buyers+choose+a+crm&count=2",
+    "headers": {
+      "Accept": "application/json"
+    }
+  },
+  "answer": {
+    "grounding": {
+      "generic": [
+        {
+          "url": "https://blog.example.com/choosing-a-crm",
+          "title": "Choosing a CRM for a small sales team",
+          "snippets": [
+            "Most small teams start from the pipeline view and the price per seat.",
+            "The mail integration decides whether people keep the CRM up to date."
+          ]
+        },
+        {
+          "url": "https://www.example.org/guides/crm",
+          "title": "CRM buying guide",
+          "snippets": [
+            "Buyers compare data import, reports and how long the setup takes."
+          ]
+        }
+      ]
+    },
+    "sources": {
+      "https://blog.example.com/choosing-a-crm": {
+        "title": "Choosing a CRM for a small sales team",
+        "hostname": "blog.example.com",
+        "age": [
+          "March 2, 2026",
+          "2026-03-02",
+          "9 months ago",
+          "2026-03-02T08:00:00"
+        ]
+      }
+    }
+  },
+  "job": [
+    {
+      "url": "https://blog.example.com/choosing-a-crm",
+      "title": "Choosing a CRM for a small sales team",
+      "text": "Most small teams start from the pipeline view and the price per seat. The mail integration decides whether people keep the CRM up to date."
+    },
+    {
+      "url": "https://www.example.org/guides/crm",
+      "title": "CRM buying guide",
+      "text": "Buyers compare data import, reports and how long the setup takes."
+    }
+  ]
+}

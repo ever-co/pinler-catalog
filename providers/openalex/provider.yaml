@@ -1,0 +1,26 @@
+kind: provider
+version: 1
+id: openalex
+title: OpenAlex
+about: An open index of scientific works, their authors, sources and citations. Searching works without a key on a small shared daily amount; a free key gives each customer an own daily amount.
+home: https://openalex.org
+docs: https://help.openalex.org/how-to-use-the-api/api-overview
+areas: [search]
+origin: https://api.openalex.org
+access:
+  way: key
+  optional: true
+  fields:
+    - { id: key, label: API key, secret: true, help: "Optional. A free key from the API page of the OpenAlex settings gives 1 USD of calls a day instead of 0.10 USD shared by a whole network" }
+  send: { query: api_key, as: "${key}" }
+errors:
+  - { status: 429, is: tooManyRequests, say: "message || error" }
+  - { status: 400, is: inputRefused, say: "message || error" }
+pace: { perSecond: 10, note: "Ten calls a second without a key, 30 with a free key; a search with more than five AND, OR or NOT words at most 2 a second." }
+terms:
+  resale: allowed
+  source: https://help.openalex.org/how-to-use-the-api/rate-limits-and-authentication
+  checked: 2026-12-21
+  note: The data is CC0, also for commercial use and for charging own users. What is paid for is the capacity of the API, not the data.
+probe: { tool: openalex.works-search, input: { query: solar cells, limit: 1 } }
+checked: 2026-12-21

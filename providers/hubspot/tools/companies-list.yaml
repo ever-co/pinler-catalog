@@ -1,0 +1,45 @@
+kind: tool
+version: 1
+id: hubspot.companies-list
+does: list.companies
+title: List the companies in HubSpot
+about: >-
+  Lists companies of the own HubSpot account, newest first, with name, domain, industry, phone and city. A search word
+  looks in the name, domain, website and phone. A search reaches at most 10,000 companies.
+docs: https://developers.hubspot.com/docs/api-reference/search/guide
+effect: read
+needs: [crm.objects.companies.read]
+input:
+  type: object
+  properties:
+    search: { type: string, examples: [Example] }
+    limit: { type: integer, minimum: 1, maximum: 200, default: 100 }
+request:
+  method: POST
+  path: /crm/objects/2026-09/companies/search
+  body:
+    query: "${input.search}"
+    sorts: [{ propertyName: createdate, direction: DESCENDING }]
+    properties: [name, domain, industry, phone, city, createdate]
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: results
+  total: total
+  job:
+    id: id
+    name: properties.name
+    domain: properties.domain
+    industry: properties.industry
+    phone: properties.phone
+    city: properties.city
+    createdAt: { $from: createdAt, $as: date }
+next: { cursor: paging.next.after, into: body.after }
+price:
+  per: free
+  source: https://developers.hubspot.com/docs/developer-tooling/platform/usage-guidelines
+  checked: 2026-12-20
+  note: No price per call; calls count against the limits of the customer's account, free plan included. Searches take five a second.
+example: examples/hubspot/companies-list.json
+emptyExample: examples/hubspot/companies-list-empty.json
+checked: 2026-12-20

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "registry:toolhive-catalog",
+  "revision": 1,
+  "kind": "registry",
+  "name": "ToolHive catalog",
+  "url": "https://github.com/stacklok/toolhive-catalog",
+  "description": "The ToolHive catalog of MCP servers. An approved issue comes first, then a signed-off pull request that closes it.",
+  "topics": [
+    "mcp",
+    "mcp-servers"
+  ],
+  "accepts": [
+    "mcp-server"
+  ],
+  "method": "github-issue",
+  "automation": "prepared",
+  "issue": {
+    "repository": "stacklok/toolhive-catalog",
+    "title": "Add {{name}}",
+    "body": "Repository: {{repositoryUrl}}\n\n{{description}}"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://raw.githubusercontent.com/stacklok/toolhive-catalog/main/CONTRIBUTING.md",
+    "checklist": [
+      "Open an \"Add an MCP server\" issue and wait for the approved-for-pr label.",
+      "Then open a pull request that says Closes #<issue>. An hourly job closes pull requests that add a server without an approved issue.",
+      "Sign off every commit with a Signed-off-by trailer.",
+      "Read docs/registry-criteria.md and docs/server-criteria.md for the entry format and the criteria."
+    ]
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07",
+  "staleAfterDays": 60
+}

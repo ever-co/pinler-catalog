@@ -1,0 +1,30 @@
+{
+  "input": {
+    "channel": "C0123456789",
+    "text": "Five new leads today."
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://slack.com/api/chat.postMessage",
+    "body": {
+      "channel": "C0123456789",
+      "text": "Five new leads today."
+    }
+  },
+  "answer": {
+    "ok": true,
+    "channel": "C0123456789",
+    "ts": "1766217600.000200",
+    "message": {
+      "type": "message",
+      "subtype": "bot_message",
+      "text": "Five new leads today.",
+      "bot_id": "B0123456789",
+      "ts": "1766217600.000200"
+    }
+  },
+  "job": {
+    "id": "1766217600.000200",
+    "state": "sent"
+  }
+}

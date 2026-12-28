@@ -1,0 +1,23 @@
+kind: provider
+version: 1
+id: pagespeed-insights
+title: Google PageSpeed Insights
+about: "Google's page speed test. It loads a page in a test browser and gives its loading, stability and blocking figures with a performance score. Calls need a free key: without one they share a quota that is often used up."
+home: https://pagespeed.web.dev
+docs: https://developers.google.com/speed/docs/insights/v5/get-started
+areas: [pages]
+origin: https://www.googleapis.com/pagespeedonline/v5
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Free: in a Google Cloud project, turn on the PageSpeed Insights API and make an API key" }
+  send: { query: key, as: "${key}" }
+errors:
+  - { status: 429, is: tooManyRequests, say: error.message }
+terms:
+  resale: unclear
+  source: https://developers.google.com/terms
+  checked: 2026-12-20
+  note: The general Google API terms apply. The results describe public pages, but no text says whether they may be passed on.
+probe: { tool: pagespeed-insights.page-test, input: { url: "https://example.com" } }
+checked: 2026-12-20

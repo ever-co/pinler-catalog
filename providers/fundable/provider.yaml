@@ -1,0 +1,30 @@
+kind: provider
+version: 1
+id: fundable
+title: Fundable
+about: Funding rounds of startups with amounts, dates and source articles, and the companies and investors behind them.
+home: https://www.tryfundable.ai
+docs: https://docs.tryfundable.ai/
+openapi: https://docs.tryfundable.ai/openapi.json
+areas: [companies, signals]
+origin: https://www.tryfundable.ai
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Made on the API Access page of Fundable" }
+  send: { header: Authorization, as: "Bearer ${key}" }
+errors:
+  - { status: 401, is: keyRefused, say: error.message }
+  - { status: 402, is: outOfCredit, say: error.message }
+  - { status: 429, is: tooManyRequests, say: error.message }
+  - { status: 400, is: inputRefused, say: error.message }
+  - { status: 503, is: busy, say: error.message }
+  - { status: 500, is: failed, say: error.message }
+pace: { perMinute: 200 }
+terms:
+  resale: ownKeyOnly
+  source: https://www.tryfundable.ai/terms/service
+  checked: 2026-12-21
+  note: "Passing the data on to others needs the service's written consent, so it runs only on the customer's own key."
+probe: { tool: fundable.account-read }
+checked: 2026-12-21

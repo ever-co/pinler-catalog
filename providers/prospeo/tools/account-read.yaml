@@ -1,0 +1,24 @@
+kind: tool
+version: 1
+id: prospeo.account-read
+title: Read the credits left
+about: Shows the plan and how many credits are left. It costs nothing and proves that a key works.
+docs: https://prospeo.io/api-docs/account-information
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [credits]
+  properties:
+    credits: { type: number, description: Credits left }
+    plan: { type: string, description: Name of the current plan }
+request: { method: GET, path: /account-information }
+answer:
+  form: json
+  job:
+    credits: response.remaining_credits
+    plan: response.current_plan
+price: { per: free, source: https://prospeo.io/api-docs/account-information, checked: 2026-12-20 }
+example: examples/prospeo/account-read.json
+checked: 2026-12-20

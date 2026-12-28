@@ -1,0 +1,30 @@
+kind: tool
+version: 1
+id: scrapecreators.github-followers
+does: social.followers
+title: Read who follows a GitHub account
+about: "Lists the accounts that follow one GitHub account, with their user name and address."
+docs: https://docs.scrapecreators.com/v1/github/user/followers
+effect: read
+personal: true
+input:
+  type: object
+  required: [ handle ]
+  properties:
+    network: { type: string, enum: [ github ], default: github }
+    handle: { type: string, examples: [ examplecorp ] }
+request: { method: GET, path: /v1/github/user/followers, query: { handle: "${input.handle}" } }
+answer: { form: json, emptyStatus: [ 404 ], rows: followers, job: { handle: login, url: url } }
+price:
+  per: call
+  amount: 1
+  unit: credit
+  usd: 0.00188
+  actual: credits_charged
+  plan: "Freelance, 25,000 prepaid credits for 47 USD that do not expire"
+  source: https://scrapecreators.com/pricing
+  checked: 2026-12-20
+  note: "One credit for each call that succeeds, also when it finds nothing. Failed calls cost nothing."
+next: { cursor: cursor, into: query.cursor }
+example: examples/scrapecreators/github-followers.json
+checked: 2026-12-20

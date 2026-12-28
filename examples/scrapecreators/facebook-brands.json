@@ -1,0 +1,50 @@
+{
+  "input": {
+    "query": "Example Corp"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/facebook/adLibrary/search/companies?query=Example+Corp"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24959,
+    "credits_charged": 1,
+    "searchResults": [
+      {
+        "page_id": "100000000000001",
+        "category": "Furniture store",
+        "image_uri": "https://scontent.xx.fbcdn.net/v/example-page-1.jpg",
+        "likes": 3100,
+        "verification": "NOT_VERIFIED",
+        "name": "Example Corp",
+        "entity_type": "PERSON_PROFILE",
+        "ig_username": "examplecorp",
+        "ig_followers": 8400,
+        "page_alias": "examplecorp"
+      },
+      {
+        "page_id": "100000000000002",
+        "category": "Product/service",
+        "image_uri": "https://scontent.xx.fbcdn.net/v/example-page-2.jpg",
+        "likes": 450,
+        "verification": "NOT_VERIFIED",
+        "name": "Example Corp Shop",
+        "entity_type": "PERSON_PROFILE",
+        "page_alias": "examplecorpshop"
+      }
+    ]
+  },
+  "job": [
+    {
+      "id": "100000000000001",
+      "name": "Example Corp",
+      "followers": 3100
+    },
+    {
+      "id": "100000000000002",
+      "name": "Example Corp Shop",
+      "followers": 450
+    }
+  ]
+}

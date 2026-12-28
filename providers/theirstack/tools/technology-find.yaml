@@ -1,0 +1,44 @@
+kind: tool
+version: 1
+id: theirstack.technology-find
+title: Look up a technology in the catalog
+about: Finds software and topics in the catalog of the service by name and gives the slug that its other searches need, with how many companies name it. It costs nothing.
+docs: https://theirstack.com/en/docs/api-reference/catalog/get_catalog_keywords_v0
+effect: read
+words: [technology slug, technology catalog]
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, description: A name or part of it, examples: [postgres] }
+    limit: { type: integer, minimum: 1, maximum: 100, default: 10 }
+gives: list
+output:
+  type: object
+  required: [slug]
+  properties:
+    slug: { type: string }
+    name: { type: string }
+    kind: { type: string, description: "technology, software_product or a kind of topic" }
+    category: { type: string }
+    companies: { type: integer, description: Companies that name it in job posts }
+    jobs: { type: integer, description: Job posts that name it }
+request:
+  method: GET
+  path: /v0/catalog/keywords
+  query:
+    q: "${input.query}"
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: data
+  job:
+    slug: slug
+    name: name
+    kind: type
+    category: category
+    companies: companies
+    jobs: jobs
+price: { per: free, source: https://theirstack.com/en/docs/api-reference/credits-and-metering, checked: 2026-12-20 }
+example: examples/theirstack/technology-find.json
+checked: 2026-12-20

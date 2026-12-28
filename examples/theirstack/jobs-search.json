@@ -1,0 +1,121 @@
+{
+  "input": {
+    "query": "sales manager",
+    "countries": [
+      "DE"
+    ],
+    "remote": false,
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.theirstack.com/v1/jobs/search",
+    "body": {
+      "job_title_or": [
+        "sales manager"
+      ],
+      "job_country_code_or": [
+        "DE"
+      ],
+      "posted_at_max_age_days": 30,
+      "workplace_types_or": [
+        "on_site",
+        "hybrid"
+      ],
+      "limit": 2,
+      "page": 0
+    }
+  },
+  "answer": {
+    "metadata": {
+      "total_results": null,
+      "truncated_results": 0,
+      "truncated_companies": 0,
+      "total_companies": null
+    },
+    "data": [
+      {
+        "id": 1001,
+        "job_title": "Sales Manager DACH",
+        "url": "https://jobs.example.com/example-corp/1001",
+        "final_url": "https://www.example.com/careers/sales-manager-dach",
+        "date_posted": "2026-12-14",
+        "has_blurred_data": false,
+        "company": "Example Corp",
+        "source_url": "https://jobs.example.com/example-corp",
+        "location": "Berlin",
+        "long_location": "Berlin, Germany",
+        "remote": false,
+        "hybrid": true,
+        "salary_string": "60,000 to 75,000 EUR a year",
+        "country": "Germany",
+        "country_code": "DE",
+        "discovered_at": "2026-12-15T06:00:00Z",
+        "company_domain": "example.com",
+        "employment_statuses": [
+          "full_time"
+        ],
+        "technology_slugs": [
+          "example-crm"
+        ],
+        "description": "You grow our customer base in Germany, Austria and Switzerland.",
+        "company_object": {
+          "id": "c-1",
+          "name": "Example Corp",
+          "domain": "example.com",
+          "employee_count": 120
+        }
+      },
+      {
+        "id": 1002,
+        "job_title": "Inside Sales Manager",
+        "url": "https://jobs.example.com/sample-gmbh/1002",
+        "date_posted": "2026-12-12",
+        "company": "Sample GmbH",
+        "source_url": "https://jobs.example.com/sample-gmbh",
+        "location": "Hamburg",
+        "remote": false,
+        "country_code": "DE",
+        "discovered_at": "2026-12-12T09:30:00Z",
+        "employment_statuses": [],
+        "technology_slugs": [],
+        "company_object": {
+          "id": "c-2",
+          "name": "Sample GmbH",
+          "domain": "sample.example"
+        }
+      }
+    ]
+  },
+  "job": [
+    {
+      "title": "Sales Manager DACH",
+      "company": "Example Corp",
+      "domain": "example.com",
+      "location": "Berlin, Germany",
+      "country": "DE",
+      "remote": false,
+      "kind": "full_time",
+      "salary": "60,000 to 75,000 EUR a year",
+      "description": "You grow our customer base in Germany, Austria and Switzerland.",
+      "url": "https://www.example.com/careers/sales-manager-dach",
+      "publishedAt": "2026-12-14",
+      "technologies": [
+        "example-crm"
+      ],
+      "id": "1001"
+    },
+    {
+      "title": "Inside Sales Manager",
+      "company": "Sample GmbH",
+      "domain": "sample.example",
+      "location": "Hamburg",
+      "country": "DE",
+      "remote": false,
+      "url": "https://jobs.example.com/sample-gmbh/1002",
+      "publishedAt": "2026-12-12",
+      "technologies": [],
+      "id": "1002"
+    }
+  ]
+}

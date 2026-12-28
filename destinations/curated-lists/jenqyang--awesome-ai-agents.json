@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:jenqyang/awesome-ai-agents",
+  "kind": "curated-list",
+  "name": "Awesome AI Agents (Jenqyang)",
+  "url": "https://github.com/Jenqyang/Awesome-AI-Agents",
+  "topics": [
+    "ai agents",
+    "agent frameworks",
+    "open source ai"
+  ],
+  "accepts": [
+    "ai-agent",
+    "library",
+    "developer-tool"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "Jenqyang/Awesome-AI-Agents",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "append"
+  },
+  "entry": {
+    "template": "[{{name}}]({{repositoryUrl}}) - {{summary}} ![GitHub Repo stars](https://img.shields.io/github/stars/{{fullName}}?style=social)",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [
+    {
+      "fact": "profile.openSource",
+      "equals": true,
+      "reason": "The list accepts open source projects only."
+    },
+    {
+      "fact": "repository.license",
+      "present": true,
+      "reason": "The list accepts projects with a license."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/Jenqyang/Awesome-AI-Agents/blob/main/CONTRIBUTING.md",
+    "checklist": [
+      "Use a clearly open source license. Source-available, commercial or mixed licensing is usually refused.",
+      "The open source part must be the product itself, not a wrapper around a paid service.",
+      "Keep the line neutral: no free tier, pricing or credits in the entry.",
+      "The ordering rule is not written. Check where neighbouring entries go before sending."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 221,
+    "openPullRequests": 157,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

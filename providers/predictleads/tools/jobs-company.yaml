@@ -1,0 +1,37 @@
+kind: tool
+version: 1
+id: predictleads.jobs-company
+does: jobs.company
+title: List the open jobs of a company
+about: Lists the jobs a company has open now, with place, kind of contract, pay when given and the skills named. Recruiter names and contacts in the answer are not read. One credit per call for up to 1000 jobs.
+docs: https://docs.predictleads.com/v3/api_endpoints/job_openings_dataset/get_job_openings
+effect: read
+input:
+  type: object
+  required: [domain]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 100 }
+request:
+  method: GET
+  path: "/api/v3/companies/${input.domain}/job_openings"
+  query:
+    active_only: "true"
+    limit: "${input.limit}"
+answer:
+  form: json
+  emptyStatus: [404]
+  rows: data
+  job:
+    title: attributes.title
+    location: attributes.location
+    country: "attributes.location_data[0].country"
+    kind: "attributes.contract_types[0]"
+    salary: attributes.salary
+    url: attributes.url
+    publishedAt: { $from: "attributes.posted_at || attributes.first_seen_at", $as: date }
+    technologies: attributes.tags
+    id: id
+price: { per: call, amount: 1, unit: credit, usd: 0.04, plan: "Top up from 10 USD, 0.04 USD a credit below 150 USD", source: https://predictleads.com/pricing, checked: 2026-12-21, note: One credit gives up to 1000 jobs. }
+example: examples/predictleads/jobs-company.json
+checked: 2026-12-21

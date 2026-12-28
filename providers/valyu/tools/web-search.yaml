@@ -1,0 +1,44 @@
+kind: tool
+version: 1
+id: valyu.web-search
+does: search.web
+title: Search the web
+about: Searches the web only, ranks the results again by meaning and gives each with its page text as Markdown, date and relevance score.
+docs: https://docs.valyu.ai/api-reference/endpoint/search
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, examples: [how do buyers choose a crm] }
+    limit: { type: integer, minimum: 1, maximum: 20, default: 10 }
+    since: { type: string, format: date }
+    until: { type: string, format: date }
+    includeDomains: { type: array, items: { type: string }, description: Only results from these sites, examples: [[example.com]] }
+    excludeDomains: { type: array, items: { type: string }, description: No results from these sites }
+    country: { type: string, enum: [AR, AU, AT, BE, BR, CA, CL, DK, FI, FR, DE, HK, IN, ID, IT, JP, KR, MY, MX, NL, NZ, NO, CN, PL, PT, PH, RU, SA, ZA, ES, SE, CH, TW, TR, GB, US] }
+request:
+  method: POST
+  path: /v1/search
+  atMost: 1m
+  body:
+    query: "${input.query}"
+    search_type: web
+    max_num_results: "${input.limit}"
+    start_date: "${input.since}"
+    end_date: "${input.until}"
+    included_sources: "${input.includeDomains}"
+    excluded_sources: "${input.excludeDomains}"
+    country_code: "${input.country}"
+answer:
+  form: json
+  rows: results
+  job:
+    url: url
+    title: title
+    text: content
+    publishedAt: { $from: publication_date, $as: date }
+    score: relevance_score
+price: { per: row, amount: 0.000625, unit: USD, usd: 0.000625, most: input.limit, actual: total_deduction_dollars, plan: "Pay as you go, 1,600 credits for 10 USD, with 1,000 to 2,000 free credits a month", source: https://docs.valyu.ai/pricing, checked: 2026-12-21, note: "0.1 credit for each result given back." }
+example: examples/valyu/web-search.json
+checked: 2026-12-21

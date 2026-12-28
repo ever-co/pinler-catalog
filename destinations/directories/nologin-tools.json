@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:nologin-tools",
+  "kind": "directory",
+  "name": "nologin.tools",
+  "url": "https://nologin.tools/submit",
+  "topics": [
+    "web tools",
+    "software directory"
+  ],
+  "accepts": [
+    "web-app"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://nologin.tools/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free.",
+      "Their badge or a link to them is optional. Add it only if you want what it brings.",
+      "Only web tools that work without an account are accepted.",
+      "Their badge moves the entry to a faster line."
+    ]
+  },
+  "cost": "free",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    }
+  ],
+  "backlink": {
+    "required": "optional",
+    "kind": "either"
+  },
+  "review": {
+    "days": 2,
+    "source": "https://nologin.tools/submit",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

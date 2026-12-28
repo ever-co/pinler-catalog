@@ -1,0 +1,37 @@
+kind: tool
+version: 1
+id: millionphones.phone-find
+does: phone.find.mobile
+title: Find a person's business phone
+about: Finds the phone number of a person at work from the first and last name and the company domain, and says when the number is on a do-not-call list. Ten credits for a number found; a miss costs at most a tenth of a credit.
+docs: https://millionphones.com/docs
+effect: read
+personal: true
+warning: "A mobile number is personal data and needs your own contract with the provider. This runs at the provider with your own key, and you answer for how it is used."
+input:
+  type: object
+  required: [firstName, lastName, domain]
+  properties:
+    firstName: { type: string, examples: [Jane] }
+    lastName: { type: string, examples: [Roe] }
+    domain: { type: string, format: hostname, examples: [example.com] }
+request:
+  method: GET
+  path: /phone
+  query:
+    first_name: "${input.firstName}"
+    last_name: "${input.lastName}"
+    company_domain: "${input.domain}"
+    verifiedOnly: "true"
+answer:
+  form: json
+  empty: "!(phone_numbers[0])"
+  job:
+    phone: "phone_numbers[0]"
+    status: "phones[0].dnc.listed == 'true' && 'do not call' || tier"
+    fullName: "person.first_name && join(' ', [person.first_name, person.last_name])"
+    source: "'millionphones'"
+price: { per: hit, amount: 10, unit: credit, usd: 0.2, plan: "Pro, from 60 USD a month billed yearly, from 3,000 credits a month", actual: credits_charged, source: https://millionphones.com/pricing, checked: 2026-12-21, note: "The page gives 60 USD as the lowest price and 3,000 credits as the smallest amount; the dollar price is worked out from those two. A person found without a number costs 0.1 credits; nobody found costs nothing." }
+example: examples/millionphones/phone-find.json
+emptyExample: examples/millionphones/phone-find-empty.json
+checked: 2026-12-21

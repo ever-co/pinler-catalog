@@ -1,0 +1,42 @@
+kind: tool
+version: 1
+id: anyapi.yelp-reviews
+does: review.list
+title: Collect the Yelp reviews of a business
+about: Collects one page of Yelp reviews of a business, ten to fifty of them, newest or best first, with stars, text, date and language. Further pages come with the cursor of the last one.
+docs: https://getanyapi.com/api/yelp/reviews
+effect: read
+input:
+  type: object
+  required: [site, business]
+  properties:
+    site: { type: string, enum: [yelp], default: yelp }
+    business:
+      type: string
+      description: The Yelp business id of 22 characters, not the name in the address
+      examples: [EXAMPLEbusinessId00001]
+    sort: { type: string, enum: [newest, best, worst] }
+request:
+  method: POST
+  path: /v1/run/yelp.reviews
+  atMost: 1m
+  body:
+    businessId: "${input.business}"
+    sort: { $from: input.sort, $words: { newest: newest, best: highest, worst: lowest } }
+answer:
+  form: json
+  rows: output.data.items
+  total: output.data.totalResults
+  empty: "output.found == `false`"
+  job:
+    rating: rating
+    text: text
+    postedAt: { $from: createdUtc, $as: date }
+    url: url
+    language: language
+    id: reviewId
+    source: "'yelp'"
+next: { cursor: output.data.nextCursor, into: body.cursor }
+price: { per: call, amount: 0.00045, unit: USD, usd: 0.00045, plan: "Prepaid wallet in US dollars, no subscription", actual: costUsd, source: https://getanyapi.com/api/yelp/reviews, checked: 2026-12-20, note: "0.45 USD for 1,000 pages of reviews." }
+example: examples/anyapi/yelp-reviews.json
+checked: 2026-12-20

@@ -1,0 +1,27 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://v2-api.scrapegraphai.com/api/credits"
+  },
+  "answer": {
+    "remaining": 9712,
+    "used": 288,
+    "plan": "Starter Plan",
+    "jobs": {
+      "crawl": {
+        "used": 0,
+        "limit": 3
+      },
+      "monitor": {
+        "used": 1,
+        "limit": 5
+      }
+    }
+  },
+  "job": {
+    "credits": 9712,
+    "used": 288,
+    "plan": "Starter Plan"
+  }
+}

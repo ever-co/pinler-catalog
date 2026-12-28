@@ -1,0 +1,31 @@
+kind: provider
+version: 1
+id: scrapecreators
+title: ScrapeCreators
+about: >-
+  A paid service that reads public profiles, posts, comments, captions and ad libraries of many social networks, and
+  Google results. Most calls take one credit from a balance bought in advance.
+home: https://scrapecreators.com/
+docs: https://docs.scrapecreators.com/introduction
+openapi: https://docs.scrapecreators.com/openapi.json
+areas: [social, ads, search, developers]
+origin: https://api.scrapecreators.com
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Made under API Keys in the dashboard at app.scrapecreators.com. A new account starts with 100 free credits." }
+  send: { header: x-api-key, as: "${key}" }
+# A 403 means that the network itself blocks the public view, such as an age gate, not that the key was refused.
+errors:
+  - { status: 403, is: inputRefused, say: "message || error" }
+pace: { atOnce: 500, note: "The service sets no rate limit. It advises staying under 500 calls at a time and waiting up to 30 seconds for each." }
+terms:
+  resale: allowed
+  source: https://scrapecreators.com/terms
+  checked: 2026-12-20
+  note: >-
+    The terms let customers use, resell and pass on what the service returns, and ask for no credit. The customer alone
+    answers for following the law and the rules of each network, which still apply: several networks forbid reading
+    them by script or using their data commercially without an agreement.
+probe: { tool: scrapecreators.account-read }
+checked: 2026-12-20

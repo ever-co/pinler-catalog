@@ -1,0 +1,43 @@
+kind: tool
+version: 1
+id: apollo.company-profile
+does: company.profile
+title: Tell what a company is and does
+about: Gives what a company does, its industry, size, revenue, founding year, head office, links and the software it uses, from its domain. One credit per company.
+docs: https://docs.apollo.io/reference/organization-enrichment
+effect: read
+input:
+  type: object
+  required: [domain]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+    company: { type: string, description: "Name of the company, to improve the match", examples: [Example Corp] }
+request:
+  method: GET
+  path: /api/v1/organizations/enrich
+  query:
+    domain: "${input.domain}"
+    name: "${input.company}"
+answer:
+  form: json
+  empty: "!organization"
+  job:
+    name: organization.name
+    domain: organization.primary_domain
+    website: organization.website_url
+    description: organization.short_description
+    industry: organization.industry
+    employees: organization.estimated_num_employees
+    revenueRange: organization.annual_revenue_printed
+    founded: organization.founded_year
+    city: organization.city
+    region: organization.state
+    country: organization.country
+    phone: organization.sanitized_phone
+    linkedin: organization.linkedin_url
+    logo: organization.logo_url
+    technologies: organization.technology_names
+    id: organization.id
+price: { per: hit, amount: 1, unit: credit, usd: 0.026, plan: "Basic, 2,500 credits a month for 65 USD a seat", source: https://www.apollo.io/pricing, checked: 2026-12-21, note: "Credit use per call is listed at https://docs.apollo.io/docs/api-pricing. The free plan has a small number of credits." }
+example: examples/apollo/company-profile.json
+checked: 2026-12-21

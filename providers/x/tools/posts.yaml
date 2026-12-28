@@ -1,0 +1,53 @@
+kind: tool
+version: 1
+id: x.posts
+does: social.posts
+title: List the recent posts of an X account
+about: >-
+  Lists the posts an X account wrote in the last seven days, newest first, with text, time and counts of likes, replies,
+  reposts and views. Older posts are not reached by this search.
+docs: https://docs.x.com/x-api/posts/search-recent-posts
+effect: read
+personal: true
+input:
+  type: object
+  required: [ handle ]
+  properties:
+    network: { type: string, enum: [ x ], default: x }
+    handle:
+      type: string
+      pattern: "^[A-Za-z0-9_]{1,20}$"
+      description: "Name of the account, without @"
+      examples: [ example ]
+    limit: { type: integer, minimum: 1, maximum: 100, default: 20 }
+request:
+  method: GET
+  path: /2/tweets/search/recent
+  query:
+    query: "from:${input.handle}"
+    sort_order: recency
+    max_results: { $from: "input.limit < `10` && `10` || input.limit" }
+    post.fields: id,text,created_at,public_metrics
+answer:
+  form: json
+  rows: data
+  job:
+    id: id
+    text: text
+    postedAt: created_at
+    likes: public_metrics.like_count
+    comments: public_metrics.reply_count
+    shares: "public_metrics.repost_count || public_metrics.retweet_count"
+    views: public_metrics.impression_count
+price:
+  per: row
+  amount: 0.005
+  unit: USD
+  usd: 0.005
+  plan: Pay per use from prepaid credits, no subscription
+  source: https://docs.x.com/x-api/getting-started/pricing
+  checked: 2026-12-21
+  note: "Each post read is paid; asking for fewer than 10 still reads 10. X may change the rates, which its console always shows."
+next: { cursor: meta.next_token, into: query.next_token }
+example: examples/x/posts.json
+checked: 2026-12-21

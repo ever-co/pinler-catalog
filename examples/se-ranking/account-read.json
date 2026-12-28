@@ -1,0 +1,22 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.seranking.com/v1/account/subscription"
+  },
+  "answer": {
+    "subscription_info": {
+      "status": "active",
+      "start_date": "2026-12-01 09:00:00",
+      "expiration_date": "2027-12-01 09:00:00",
+      "units_limit": 12000000,
+      "units_left": 11873400
+    }
+  },
+  "job": {
+    "status": "active",
+    "creditsLimit": 12000000,
+    "creditsLeft": 11873400,
+    "endsAt": "2027-12-01 09:00:00"
+  }
+}

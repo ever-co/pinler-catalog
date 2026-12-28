@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:magicbox-tools",
+  "kind": "directory",
+  "name": "MagicBox.tools",
+  "url": "https://magicbox.tools/submit",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "agent-api",
+  "automation": "prepared",
+  "form": {
+    "url": "https://magicbox.tools/submit"
+  },
+  "agents": [
+    {
+      "kind": "rest",
+      "docs": "https://magicbox.tools/llms.txt",
+      "auth": "api-key"
+    },
+    {
+      "kind": "mcp",
+      "docs": "https://magicbox.tools/llms.txt",
+      "auth": "api-key"
+    }
+  ],
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: $15.90 once.",
+      "Their link to your site is followed.",
+      "The directory is for AI tools. Say what the product does with AI.",
+      "The fee is refunded if they refuse the tool.",
+      "The site also takes entries over its API or MCP server with a key from the account.",
+      "The site also takes entries from agents. The route is described at https://magicbox.tools/llms.txt"
+    ]
+  },
+  "cost": "paid",
+  "plans": [
+    {
+      "name": "$15.90 once",
+      "price": 15.9,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "linkKind": "followed",
+  "backlink": {
+    "required": "no"
+  },
+  "verifiedAt": "2026-12-20"
+}

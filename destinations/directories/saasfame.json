@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:saasfame",
+  "kind": "directory",
+  "name": "SaaSFame",
+  "url": "https://saasfame.com/submit",
+  "topics": [
+    "saas",
+    "software directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "api",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://saasfame.com/submit",
+    "botCheck": true
+  },
+  "signIn": {
+    "required": true
+  },
+  "eligibility": [
+    {
+      "fact": "site.domainRating",
+      "min": 10,
+      "route": "free",
+      "reason": "The free route needs a Domain Rating of 10 or more."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Sign in first. The form opens after that.",
+      "Price: free with their badge, or a paid plan.",
+      "Decide first whether you want their badge or a link to them on your site. The free route needs it, and taking it down can end the entry.",
+      "Their link to your site is followed.",
+      "The free route needs a Domain Rating of 10 or more and may still be refused.",
+      "The site publishes its form fields and rules at https://saasfame.com/submit.md",
+      "A bot check protects the form, so a person sends it."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free with their badge",
+      "price": 0
+    },
+    {
+      "name": "A paid plan"
+    }
+  ],
+  "linkKind": "followed",
+  "backlink": {
+    "required": "free-route",
+    "kind": "either"
+  },
+  "review": {
+    "days": 180,
+    "source": "https://saasfame.com/pricing",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

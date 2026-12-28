@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:vince-lam/awesome-local-llms",
+  "kind": "curated-list",
+  "name": "Awesome Local LLMs",
+  "url": "https://github.com/vince-lam/awesome-local-llms",
+  "topics": [
+    "local llm",
+    "open source ai",
+    "llm"
+  ],
+  "accepts": [
+    "library",
+    "cli",
+    "desktop-app",
+    "web-app"
+  ],
+  "method": "github-issue",
+  "automation": "prepared",
+  "issue": {
+    "repository": "vince-lam/awesome-local-llms",
+    "title": "Suggest {{fullName}}",
+    "form": ".github/ISSUE_TEMPLATE/01-suggest-repo.yml",
+    "body": "Repository: {{repositoryUrl}}\n\nWhat it does: {{summary}}\n\nSuggested category: {{category}}"
+  },
+  "eligibility": [
+    {
+      "fact": "profile.openSource",
+      "equals": true,
+      "reason": "The list accepts open source projects only."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/vince-lam/awesome-local-llms/blob/main/.github/ISSUE_TEMPLATE/01-suggest-repo.yml",
+    "checklist": [
+      "The list is a generated ranking. A row appears only when the repository ranks."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 8,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

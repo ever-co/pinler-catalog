@@ -1,0 +1,33 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://searchconsole.googleapis.com/webmasters/v3/sites"
+  },
+  "answer": {
+    "siteEntry": [
+      {
+        "siteUrl": "sc-domain:example.com",
+        "permissionLevel": "siteOwner"
+      },
+      {
+        "siteUrl": "https://shop.example.com/",
+        "permissionLevel": "siteFullUser"
+      }
+    ]
+  },
+  "job": [
+    {
+      "id": "sc-domain:example.com",
+      "name": "sc-domain:example.com",
+      "url": "sc-domain:example.com",
+      "access": "siteOwner"
+    },
+    {
+      "id": "https://shop.example.com/",
+      "name": "https://shop.example.com/",
+      "url": "https://shop.example.com/",
+      "access": "siteFullUser"
+    }
+  ]
+}

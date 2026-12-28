@@ -1,0 +1,46 @@
+kind: tool
+version: 1
+id: spyfu.competitors
+does: competitor.search
+title: Find the sites that compete for the same queries
+about: >-
+  Lists the domains that rank in Google's unpaid results for the same queries as a domain in a country, with the number
+  of shared queries and SpyFu's overlap figure, the closest first.
+docs: https://developer.spyfu.com/reference/competitorsapi_gettopseocompetitors_get
+effect: read
+input:
+  type: object
+  required: [ domain ]
+  properties:
+    domain: { type: string, format: hostname, examples: [ example.com ] }
+    country: { type: string, description: Two-letter country code, default: US, examples: [ US ] }
+    limit: { type: integer, minimum: 1, maximum: 550, default: 20 }
+request:
+  method: GET
+  path: /apis/competitors_api/v2/seo/getTopCompetitors
+  query:
+    domain: "${input.domain}"
+    countryCode: { $from: input.country, $words: countries }
+    sortBy: Rank
+    sortOrder: Descending
+    pageSize: "${input.limit}"
+answer:
+  form: json
+  rows: results
+  total: totalMatchingResults
+  job:
+    domain: domain
+    sharedKeywords: commonTerms
+    overlap: rank
+price:
+  per: row
+  amount: 0.0002
+  unit: USD
+  usd: 0.0002
+  most: input.limit
+  plan: "Needs the Pro + AI plan or higher, which includes 40 USD of API use a month"
+  source: https://developer.spyfu.com/docs/api-pricing
+  checked: 2026-12-21
+  note: "0.20 USD for each 1,000 competitors given."
+example: examples/spyfu/competitors.json
+checked: 2026-12-21

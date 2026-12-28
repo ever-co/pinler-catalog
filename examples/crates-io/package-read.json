@@ -1,0 +1,52 @@
+{
+  "input": {
+    "registry": "crates",
+    "package": "example-crate"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://crates.io/api/v1/crates/example-crate?include=default_version%2Cdownloads"
+  },
+  "answer": {
+    "crate": {
+      "id": "example-crate",
+      "name": "example-crate",
+      "description": "Reads example files fast",
+      "downloads": 1250000,
+      "recent_downloads": 84000,
+      "default_version": "1.4.2",
+      "max_version": "1.5.0-beta.1",
+      "max_stable_version": "1.4.2",
+      "newest_version": "1.5.0-beta.1",
+      "num_versions": 31,
+      "homepage": "https://example.com",
+      "documentation": "https://docs.example.com/example-crate",
+      "repository": "https://git.example.com/example-crate",
+      "created_at": "2019-04-02T08:00:00.000000Z",
+      "updated_at": "2026-12-10T12:30:00.000000Z",
+      "yanked": false
+    },
+    "versions": [
+      {
+        "id": 1000001,
+        "crate": "example-crate",
+        "num": "1.4.2",
+        "license": "MIT OR Apache-2.0",
+        "updated_at": "2026-12-10T12:30:00.000000Z"
+      }
+    ],
+    "keywords": null,
+    "categories": null
+  },
+  "job": {
+    "name": "example-crate",
+    "downloads": 84000,
+    "period": "last 90 days",
+    "version": "1.4.2",
+    "description": "Reads example files fast",
+    "url": "https://example.com",
+    "repository": "https://git.example.com/example-crate",
+    "license": "MIT OR Apache-2.0",
+    "updatedAt": "2026-12-10T12:30:00.000000Z"
+  }
+}

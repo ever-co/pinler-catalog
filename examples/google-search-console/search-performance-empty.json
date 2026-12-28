@@ -1,0 +1,22 @@
+{
+  "input": {
+    "site": "sc-domain:example.com",
+    "since": "2026-11-01",
+    "until": "2026-11-30"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://searchconsole.googleapis.com/webmasters/v3/sites/sc-domain%3Aexample.com/searchAnalytics/query",
+    "body": {
+      "startDate": "2026-11-01",
+      "endDate": "2026-11-30",
+      "dimensions": [
+        "query"
+      ],
+      "rowLimit": 100
+    }
+  },
+  "answer": {
+    "responseAggregationType": "byProperty"
+  }
+}

@@ -1,0 +1,36 @@
+kind: tool
+version: 1
+id: spider.page-read
+does: page.read
+title: Read a page as Markdown
+about: Reads one public page, in a browser only when the page needs one, and gives the main text as Markdown with title, description and links.
+docs: https://spider.cloud/api/scrape.md
+effect: read
+input:
+  type: object
+  required: [url]
+  properties:
+    url: { type: string, format: uri, examples: [https://example.com] }
+    country: { type: string, pattern: "^[A-Za-z]{2}$", description: Two-letter country the page is opened from, examples: [US] }
+request:
+  method: POST
+  path: /scrape
+  atMost: 2m
+  body:
+    url: "${input.url}"
+    return_format: markdown
+    metadata: true
+    return_page_links: true
+    country_code: { $from: input.country, $as: lower }
+answer:
+  form: json
+  empty: "!([0].content)"
+  job:
+    text: "[0].content"
+    url: "[0].url"
+    title: "[0].metadata.title"
+    description: "[0].metadata.description"
+    links: "[0].links"
+price: { per: call, amount: 0.0001, unit: USD, usd: 0.0001, actual: "[0].costs.total_cost", plan: "Pay as you go from prepaid credit, top-ups from 5 USD", source: https://spider.cloud/pricing, checked: 2026-12-21, note: "Billed for the data moved, from 1 USD a GB, and the computer time used; the price page names about 0.0001 USD as a usual page, and each answer carries its real cost." }
+example: examples/spider/page-read.json
+checked: 2026-12-21

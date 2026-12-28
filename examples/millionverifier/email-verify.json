@@ -1,0 +1,32 @@
+{
+  "input": {
+    "email": "jane.roe@example.com"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.millionverifier.com/api/v3/?email=jane.roe%40example.com&timeout=20"
+  },
+  "answer": {
+    "email": "jane.roe@example.com",
+    "quality": "good",
+    "result": "ok",
+    "resultcode": 1,
+    "subresult": "ok",
+    "free": false,
+    "role": false,
+    "didyoumean": "",
+    "credits": 9998,
+    "executiontime": 2,
+    "error": "",
+    "livemode": true
+  },
+  "job": {
+    "status": "valid",
+    "email": "jane.roe@example.com",
+    "reason": "ok",
+    "acceptsAll": false,
+    "disposable": false,
+    "role": false,
+    "free": false
+  }
+}

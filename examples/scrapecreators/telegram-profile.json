@@ -1,0 +1,31 @@
+{
+  "input": {
+    "handle": "examplecorp"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/telegram/channel?handle=examplecorp"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24928,
+    "credits_charged": 1,
+    "handle": "examplecorp",
+    "name": "Example Corp News",
+    "description": "News about our desks and chairs.",
+    "url": "https://t.me/examplecorp",
+    "avatar_url": "https://cdn1.telesco.pe/file/example-avatar.jpg",
+    "is_verified": false,
+    "subscriber_count": 2600,
+    "subscriber_count_text": "2.6K"
+  },
+  "job": {
+    "handle": "examplecorp",
+    "name": "Example Corp News",
+    "url": "https://t.me/examplecorp",
+    "bio": "News about our desks and chairs.",
+    "followers": 2600,
+    "verified": false,
+    "image": "https://cdn1.telesco.pe/file/example-avatar.jpg"
+  }
+}

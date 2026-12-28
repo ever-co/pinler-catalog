@@ -1,0 +1,36 @@
+kind: tool
+version: 1
+id: corpoapi.company-owners
+does: company.owners
+title: List the owners in the register
+about: Lists the people and companies that hold or control a company, with the share band the register states, where the register publishes them.
+docs: https://docs.corpoapi.com/endpoints/listshareholders
+effect: read
+personal: true
+input:
+  type: object
+  required: [number, country]
+  properties:
+    number: { type: string, description: Number in the register, examples: [EX000001] }
+    country:
+      type: string
+      pattern: "^[A-Za-z]{2}(-[A-Za-z]{2})?$"
+      description: "Two-letter country code, or us- and the state for the United States, such as us-de"
+      examples: [gb]
+request:
+  method: GET
+  path: /v1/companies/${input.country}/${input.number}/shareholders
+answer:
+  form: json
+  emptyStatus: [404, 409]
+  empty: "datapoint_status != 'ok'"
+  rows: data
+  job:
+    name: name
+    kind: type
+    share: ownership.band
+    since: start_date
+    until: end_date
+price: { per: hit, amount: 0.05, unit: USD, usd: 0.05, source: https://corpoapi.com/pricing, checked: 2026-12-20, note: "Prepaid. Charged once per company and UTC day when the register has data." }
+example: examples/corpoapi/company-owners.json
+checked: 2026-12-20

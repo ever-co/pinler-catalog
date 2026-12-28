@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:r-ai-dev",
+  "kind": "directory",
+  "name": "R-AI",
+  "url": "https://r-ai.dev/get-started",
+  "topics": [
+    "ai tools",
+    "developer tools"
+  ],
+  "accepts": [
+    "ai-agent",
+    "developer-tool",
+    "api",
+    "library",
+    "cli",
+    "saas",
+    "web-app"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://r-ai.dev/get-started"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free with a link back.",
+      "Decide first whether you want their badge or a link to them on your site. The free route needs it, and taking it down can end the entry.",
+      "Their link to your site is followed."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free with a link back",
+      "price": 0
+    }
+  ],
+  "linkKind": "followed",
+  "backlink": {
+    "required": "free-route",
+    "kind": "either"
+  },
+  "review": {
+    "days": 2,
+    "source": "https://r-ai.dev/get-started",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

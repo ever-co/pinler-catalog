@@ -1,0 +1,21 @@
+kind: tool
+version: 1
+id: fetchin.account-read
+title: Read the credits left
+about: Shows the plan and how many credits are left. It costs nothing and proves that a key works.
+docs: https://docs.fetchin.io/
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [credits]
+  properties:
+    plan: { type: string }
+    credits: { type: number, description: Credits left }
+    resetsOn: { type: string, format: date-time }
+request: { method: GET, path: /api/v1/subscription }
+answer: { form: json, job: { plan: plan, credits: creditsRemaining, resetsOn: { $from: renewalDate, $as: date } } }
+price: { per: free, source: https://fetchin.io/pricing, checked: 2026-12-21 }
+example: examples/fetchin/account-read.json
+checked: 2026-12-21

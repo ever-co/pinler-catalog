@@ -1,0 +1,41 @@
+kind: tool
+version: 1
+id: semrush.top-pages
+does: link.pages
+title: List the most linked pages of a site
+about: >-
+  Lists the pages of a domain that get the most links from other sites, with the number of links and linking sites, the
+  page title and its last status code.
+docs: https://developer.semrush.com/api/v4/seo/backlinks/
+effect: read
+input:
+  type: object
+  required: [ domain ]
+  properties:
+    domain: { type: string, format: hostname, examples: [ example.com ] }
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+request:
+  method: GET
+  path: /backlinks/v1/pages
+  query:
+    url: "${input.domain}"
+    scope: ROOT_DOMAIN
+    order_by: backlinks_count
+    direction: DESC
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: data
+  job:
+    url: source_url
+    title: source_title
+    links: backlinks_count
+    linkingSites: domains_count
+    status: response_code
+price:
+  per: plan
+  source: https://www.semrush.com/pricing/semrush-api/
+  checked: 2026-12-20
+  note: "40 API units for each page given, from the 1,000,000 units a month of the SEO API plan, which costs 575 EUR a month."
+example: examples/semrush/top-pages.json
+checked: 2026-12-20

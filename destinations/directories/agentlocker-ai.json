@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:agentlocker-ai",
+  "kind": "directory",
+  "name": "AgentLocker",
+  "url": "https://agentlocker.ai/submit-your-tool",
+  "topics": [
+    "ai agents",
+    "ai directory"
+  ],
+  "accepts": [
+    "ai-agent",
+    "developer-tool",
+    "library",
+    "saas"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://agentlocker.ai/submit-your-tool"
+  },
+  "signIn": {
+    "required": true
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free.",
+      "Their link to your site is followed.",
+      "Sign in first."
+    ]
+  },
+  "cost": "free",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    }
+  ],
+  "linkKind": "followed",
+  "backlink": {
+    "required": "no"
+  },
+  "verifiedAt": "2026-12-20"
+}

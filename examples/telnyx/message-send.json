@@ -1,0 +1,44 @@
+{
+  "input": {
+    "to": "+12025550123",
+    "text": "Your order is ready.",
+    "from": "+12025550188"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.telnyx.com/v2/messages",
+    "body": {
+      "from": "+12025550188",
+      "to": "+12025550123",
+      "text": "Your order is ready."
+    }
+  },
+  "answer": {
+    "data": {
+      "record_type": "message",
+      "direction": "outbound",
+      "id": "40385f64-5717-4562-b3fc-2c963f66afa6",
+      "type": "SMS",
+      "from": {
+        "phone_number": "+12025550188"
+      },
+      "to": [
+        {
+          "phone_number": "+12025550123",
+          "status": "queued"
+        }
+      ],
+      "text": "Your order is ready.",
+      "parts": 1,
+      "cost": {
+        "amount": "0.0040",
+        "currency": "USD"
+      }
+    }
+  },
+  "job": {
+    "id": "40385f64-5717-4562-b3fc-2c963f66afa6",
+    "state": "queued",
+    "price": 0.004
+  }
+}

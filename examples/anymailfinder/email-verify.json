@@ -1,0 +1,25 @@
+{
+  "input": {
+    "email": "jane.roe@example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.anymailfinder.com/v5.1/verify-email",
+    "body": {
+      "email": "jane.roe@example.com"
+    }
+  },
+  "answer": {
+    "input": {
+      "email": "jane.roe@example.com"
+    },
+    "credits_charged": 0.2,
+    "email_status": "valid",
+    "mx_domain": "example.net",
+    "mx_host": "mx1.example.net"
+  },
+  "job": {
+    "status": "valid",
+    "mailServer": "mx1.example.net"
+  }
+}

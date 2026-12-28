@@ -1,0 +1,42 @@
+{
+  "input": {
+    "url": "https://app.example.com/prices",
+    "waitSeconds": 3
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.getanyapi.com/v1/run/web.scrape",
+    "body": {
+      "url": "https://app.example.com/prices",
+      "formats": [
+        "markdown",
+        "html"
+      ],
+      "waitFor": 3000
+    }
+  },
+  "answer": {
+    "costUsd": 0.00063,
+    "items": 1,
+    "output": {
+      "found": true,
+      "data": {
+        "url": "https://app.example.com/prices",
+        "title": "Prices - Example Corp",
+        "language": "en",
+        "statusCode": 200,
+        "markdown": "# Prices\n\nStarter: 10 USD a month",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>Prices - Example Corp</title></head><body><h1>Prices</h1><p>Starter: 10 USD a month</p></body></html>"
+      }
+    },
+    "provider": "web",
+    "replayed": false,
+    "resultId": "res_example0002"
+  },
+  "job": {
+    "url": "https://app.example.com/prices",
+    "title": "Prices - Example Corp",
+    "text": "# Prices\n\nStarter: 10 USD a month",
+    "html": "<!DOCTYPE html><html lang=\"en\"><head><title>Prices - Example Corp</title></head><body><h1>Prices</h1><p>Starter: 10 USD a month</p></body></html>"
+  }
+}

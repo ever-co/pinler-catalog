@@ -1,0 +1,42 @@
+kind: tool
+version: 1
+id: you-com.web-search
+does: search.web
+title: Search the web
+about: Searches the live web and news in one country and language and gives up to 100 ranked results with a description, passages and the publishing time.
+docs: https://you.com/docs/api-reference/search/v1-search
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, examples: [how do buyers choose a crm] }
+    limit: { type: integer, minimum: 1, maximum: 100, default: 10 }
+    since: { type: string, format: date, description: Used together with until }
+    until: { type: string, format: date, description: Used together with since }
+    includeDomains: { type: array, maxItems: 500, items: { type: string }, description: "Only results from these sites; not together with excludeDomains", examples: [[example.com]] }
+    excludeDomains: { type: array, maxItems: 5000, items: { type: string }, description: No results from these sites }
+    country: { type: string, enum: [AR, AU, AT, BE, BR, CA, CL, DK, FI, FR, DE, HK, IN, ID, IT, JP, KR, MY, MX, NL, NZ, NO, CN, PL, PT, PH, RU, SA, ZA, ES, SE, CH, TW, TR, GB, US] }
+    language: { type: string, pattern: "^[a-z]{2}(-[a-z]{2,4})?$", description: "Language code such as en, en-gb or pt-br", examples: [en] }
+request:
+  method: POST
+  path: /v1/search
+  body:
+    query: "${input.query}"
+    count: "${input.limit}"
+    freshness: { $from: "input.since && input.until && join('to', [input.since, input.until])" }
+    include_domains: "${input.includeDomains}"
+    exclude_domains: "${input.excludeDomains}"
+    country: "${input.country}"
+    language: { $from: input.language, $as: upper }
+answer:
+  form: json
+  rows: results.web
+  job:
+    url: url
+    title: title
+    text: "description || join(' ', snippets || `[]`)"
+    publishedAt: { $from: page_age, $as: date }
+price: { per: call, amount: 0.005, unit: USD, usd: 0.005, plan: "Pay as you go from prepaid credit, with 10 USD free at sign-up and 90 USD more after verifying the account", source: https://you.com/docs/administration/billing, checked: 2026-12-21, note: "5 USD for 1,000 calls of up to 100 results." }
+example: examples/you-com/web-search.json
+checked: 2026-12-21

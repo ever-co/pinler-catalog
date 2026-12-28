@@ -1,0 +1,38 @@
+kind: tool
+version: 1
+id: discord.message-send
+does: send.alert
+title: Post a message into a Discord channel
+about: >-
+  Posts one plain message as the customer's own bot into a channel of its server. It runs only after the person says
+  yes. Mentions such as @everyone are not turned into pings.
+docs: https://docs.discord.com/developers/resources/message
+effect: write
+input:
+  type: object
+  required: [channel, text]
+  properties:
+    channel:
+      type: string
+      pattern: "^[0-9]+$"
+      description: Id of the channel; in Discord turn on Developer Mode, then right-click the channel and copy its id
+      examples: ["1234567890123456789"]
+    text: { type: string, minLength: 1, maxLength: 2000, examples: [Five new leads today.] }
+request:
+  method: POST
+  path: /channels/${input.channel}/messages
+  body:
+    content: "${input.text}"
+    allowed_mentions: { parse: [] }
+answer:
+  form: json
+  job:
+    id: id
+    state: "id && 'sent'"
+price:
+  per: free
+  source: https://docs.discord.com/developers/topics/rate-limits
+  checked: 2026-12-20
+  note: No charge. Within the rate limits of the bot.
+example: examples/discord/message-send.json
+checked: 2026-12-20

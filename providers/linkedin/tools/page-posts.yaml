@@ -1,0 +1,45 @@
+kind: tool
+version: 1
+id: linkedin.page-posts
+does: own.social
+title: List the posts of an own LinkedIn page
+about: >-
+  Lists the posts of a company page on which the signed-in person is an administrator, content administrator or sponsored
+  content poster, newest first, with text and time.
+docs: https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/posts-api
+warning: LinkedIn does not allow its pages to be read by script. This runs at the provider with your own key, and you answer for how it is used.
+effect: read
+needs: [r_organization_social]
+input:
+  type: object
+  required: [ account ]
+  properties:
+    account:
+      type: string
+      pattern: "^[0-9]+$"
+      description: Number of the company page, the digits of urn:li:organization
+      examples: [ "2414183" ]
+    limit: { type: integer, minimum: 1, maximum: 100, default: 25 }
+request:
+  method: GET
+  path: /rest/posts
+  headers: { X-RestLi-Method: FINDER }
+  query:
+    author: "urn:li:organization:${input.account}"
+    q: author
+    count: "${input.limit}"
+    sortBy: CREATED
+answer:
+  form: json
+  rows: elements
+  job:
+    id: id
+    text: commentary
+    postedAt: { $from: createdAt, $as: date }
+price:
+  per: free
+  source: https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/posts-api
+  checked: 2026-12-21
+  note: LinkedIn charges nothing for the Marketing API; calls count against the app's daily limits.
+example: examples/linkedin/page-posts.json
+checked: 2026-12-21

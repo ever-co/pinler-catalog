@@ -1,0 +1,60 @@
+{
+  "input": {
+    "query": "email open rate"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.getanyapi.com/v1/run/google.scholar",
+    "body": {
+      "query": "email open rate"
+    }
+  },
+  "answer": {
+    "costUsd": 0.00085,
+    "items": 2,
+    "output": {
+      "found": true,
+      "data": {
+        "query": "email open rate",
+        "results": [
+          {
+            "id": "scholar-example-1",
+            "title": "What makes people open an email",
+            "link": "https://journal.example.org/articles/open-rate",
+            "pdfUrl": "https://journal.example.org/articles/open-rate.pdf",
+            "publicationInfo": "J Roe, J Doe - Example Journal of Marketing, 2024",
+            "snippet": "A study of subject lines and send times.",
+            "citedBy": 42,
+            "year": 2024
+          },
+          {
+            "id": "scholar-example-2",
+            "title": "Subject lines in practice",
+            "link": "https://papers.example.net/subject-lines",
+            "publicationInfo": "J Roe - Example Press, 2021",
+            "citedBy": 7,
+            "year": 2021
+          }
+        ]
+      }
+    },
+    "provider": "google",
+    "replayed": false,
+    "resultId": "res_example0008"
+  },
+  "job": [
+    {
+      "title": "What makes people open an email",
+      "url": "https://journal.example.org/articles/open-rate",
+      "year": 2024,
+      "citations": 42,
+      "freeCopy": "https://journal.example.org/articles/open-rate.pdf"
+    },
+    {
+      "title": "Subject lines in practice",
+      "url": "https://papers.example.net/subject-lines",
+      "year": 2021,
+      "citations": 7
+    }
+  ]
+}

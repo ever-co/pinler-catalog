@@ -1,0 +1,42 @@
+kind: tool
+version: 1
+id: scrapecreators.instagram-post
+does: social.post
+title: Show one Instagram post
+about: "Gives the caption, time, picture and counts of likes, comments and plays of one public Instagram post or reel."
+docs: https://docs.scrapecreators.com/v1/instagram/post
+effect: read
+personal: true
+input:
+  type: object
+  required: [ url ]
+  properties:
+    network: { type: string, enum: [ instagram ], default: instagram }
+    url: { type: string, format: uri, examples: [ https://www.instagram.com/p/EXAMPLE0001/ ] }
+request: { method: GET, path: /v1/instagram/post, query: { url: "${input.url}" } }
+answer:
+  form: json
+  emptyStatus: [ 404 ]
+  job:
+    url: "data.xdt_shortcode_media.shortcode && join('', ['https://www.instagram.com/p/', data.xdt_shortcode_media.shortcode, '/'])"
+    text: "data.xdt_shortcode_media.edge_media_to_caption.edges[0].node.text"
+    author: data.xdt_shortcode_media.owner.username
+    postedAt: { $from: data.xdt_shortcode_media.taken_at_timestamp, $as: date }
+    likes: data.xdt_shortcode_media.edge_media_preview_like.count
+    comments: data.xdt_shortcode_media.edge_media_to_parent_comment.count
+    views: data.xdt_shortcode_media.video_play_count
+    media: "[data.xdt_shortcode_media.display_url]"
+    kind: "data.xdt_shortcode_media.is_video && 'video' || 'photo'"
+    id: data.xdt_shortcode_media.id
+price:
+  per: call
+  amount: 1
+  unit: credit
+  usd: 0.00188
+  actual: credits_charged
+  plan: "Freelance, 25,000 prepaid credits for 47 USD that do not expire"
+  source: https://scrapecreators.com/pricing
+  checked: 2026-12-20
+  note: "One credit for each call that succeeds, also when it finds nothing. Failed calls cost nothing."
+example: examples/scrapecreators/instagram-post.json
+checked: 2026-12-20

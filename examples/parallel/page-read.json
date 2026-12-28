@@ -1,0 +1,55 @@
+{
+  "input": {
+    "url": "https://example.com/pricing"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.parallel.ai/v1/extract",
+    "body": {
+      "urls": [
+        "https://example.com/pricing"
+      ],
+      "mode": "fast",
+      "advanced_settings": {
+        "full_content": true,
+        "links": true
+      }
+    }
+  },
+  "answer": {
+    "extract_id": "extract_0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+    "results": [
+      {
+        "url": "https://example.com/pricing",
+        "title": "Prices - Example Corp",
+        "publish_date": "2026-10-01",
+        "excerpts": [],
+        "full_content": "# Prices\n\nStarter costs 9 USD a month for one person. Team costs 29 USD a month for up to ten people.",
+        "acquired_at": "2026-12-21T00:00:00Z",
+        "links": [
+          "https://example.com/signup",
+          "https://example.com/contact"
+        ]
+      }
+    ],
+    "errors": [],
+    "warnings": null,
+    "usage": [
+      {
+        "name": "sku_extract_full_content",
+        "count": 1
+      }
+    ],
+    "session_id": "session_0a1b2c3d4e5f"
+  },
+  "job": {
+    "text": "# Prices\n\nStarter costs 9 USD a month for one person. Team costs 29 USD a month for up to ten people.",
+    "url": "https://example.com/pricing",
+    "title": "Prices - Example Corp",
+    "publishedAt": "2026-10-01T00:00:00Z",
+    "links": [
+      "https://example.com/signup",
+      "https://example.com/contact"
+    ]
+  }
+}

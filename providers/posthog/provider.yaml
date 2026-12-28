@@ -1,0 +1,37 @@
+kind: provider
+version: 1
+id: posthog
+title: PostHog
+about: >-
+  Product and web analytics. Its query API answers SQL over the events of an own project. It
+  runs in a US and an EU cloud, so the region is part of the connection.
+home: https://posthog.com
+docs: https://posthog.com/docs/api
+openapi: https://us.posthog.com/api/schema/
+areas: [own]
+origin: https://${access.region}.posthog.com
+access:
+  way: key
+  fields:
+    - id: region
+      label: Cloud region
+      secret: false
+      options: [us, eu]
+      default: us
+      help: "us when the app runs at us.posthog.com, eu when it runs at eu.posthog.com"
+    - id: key
+      label: Personal API key
+      secret: true
+      help: "Made under Settings, Personal API keys, with the Query Read scope. A key works only in the region where it was made"
+  send: { header: Authorization, as: "Bearer ${key}" }
+pace:
+  perMinute: 40
+  note: The query endpoint takes 2,400 calls an hour; the other analytics endpoints 240 a minute and 1,200 an hour.
+terms:
+  resale: ownKeyOnly
+  source: https://posthog.com/terms
+  checked: 2026-12-20
+  note: >-
+    The customer answers for the data in its own project and reads it with its own key. The customer may not make
+    PostHog available to others than its own users, nor resell it, so Pinler only reads figures for that customer.
+checked: 2026-12-20

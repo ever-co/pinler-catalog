@@ -1,0 +1,19 @@
+kind: provider
+version: 1
+id: recherche-entreprises
+title: French company search
+about: A free service of the French state that finds companies, associations and public bodies in France by name, number or address, without a key.
+home: https://recherche-entreprises.api.gouv.fr
+docs: https://recherche-entreprises.api.gouv.fr/docs/
+openapi: https://recherche-entreprises.api.gouv.fr/openapi.json
+areas: [companies]
+origin: https://recherche-entreprises.api.gouv.fr
+access: { way: none }
+pace: { perSecond: 7, note: Seven calls a second for each address and 30 for each network; above that the service answers 429. }
+terms:
+  resale: unclear
+  source: https://recherche-entreprises.api.gouv.fr/docs/
+  checked: 2026-12-20
+  note: An open service of the state. The docs give a licence for the code but no licence text for the data itself, and companies that refuse publication are left out.
+probe: { tool: recherche-entreprises.company-search, input: { company: annuaire } }
+checked: 2026-12-20

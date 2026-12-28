@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:openi-cn",
+  "kind": "directory",
+  "name": "OpenI",
+  "url": "https://openi.cn/addnewsite",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://openi.cn/addnewsite",
+    "fields": [
+      {
+        "name": "name",
+        "max": 30
+      },
+      {
+        "name": "short",
+        "max": 80
+      }
+    ]
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free.",
+      "The directory is for AI tools. Say what the product does with AI.",
+      "The directory is in Chinese. The form takes a title up to 30 characters and a summary up to 80."
+    ]
+  },
+  "cost": "free",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    }
+  ],
+  "backlink": {
+    "required": "no"
+  },
+  "verifiedAt": "2026-12-20"
+}

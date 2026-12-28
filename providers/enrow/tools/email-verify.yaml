@@ -1,0 +1,31 @@
+kind: tool
+version: 1
+id: enrow.email-verify
+does: email.verify
+title: Check whether an address takes mail
+about: Checks one address and answers only valid or invalid, also at servers that take every address. A quarter of a credit a check, taken when the check starts.
+docs: https://docs.enrow.io/api-overview
+effect: read
+input:
+  type: object
+  required: [email]
+  properties:
+    email: { type: string, format: email, examples: [jane.roe@example.com] }
+request:
+  method: POST
+  path: /email/verify/single
+  body: { email: "${input.email}" }
+wait:
+  id: id
+  poll: { method: GET, path: /email/verify/single, query: { id: "${id}" } }
+  every: 3s
+  until: "qualification != 'ongoing'"
+  atMost: 3m
+answer:
+  form: json
+  job:
+    status: { $from: qualification, $words: { valid: valid, invalid: invalid, "*": unknown } }
+    email: email
+price: { per: call, amount: 0.25, unit: credit, eur: 0.001875, plan: "Pro, 10,000 credits a month for 75 EUR", source: https://docs.enrow.io/credits-billing, checked: 2026-12-21 }
+example: examples/enrow/email-verify.json
+checked: 2026-12-21

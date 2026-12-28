@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:hesreallyhim/awesome-claude-code",
+  "kind": "curated-list",
+  "name": "Awesome Claude Code",
+  "url": "https://github.com/hesreallyhim/awesome-claude-code",
+  "description": "A list of Claude Code resources. A person recommends a resource through an issue form on GitHub; after approval a bot opens the pull request.",
+  "topics": [
+    "claude code",
+    "ai coding",
+    "agent skills",
+    "plugins"
+  ],
+  "accepts": [
+    "plugin",
+    "developer-tool",
+    "cli",
+    "mcp-server",
+    "template"
+  ],
+  "method": "github-issue",
+  "automation": "prepared",
+  "issue": {
+    "repository": "hesreallyhim/awesome-claude-code",
+    "title": "[Resource]: {{name}}",
+    "form": ".github/ISSUE_TEMPLATE/recommend-resource.yml",
+    "body": "### Display Name\n\n{{name}}\n\n### Category\n\n{{category}}\n\n### Link\n\n{{repositoryUrl}}\n\n### Description\n\n{{summary}}"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "forbidden",
+    "rulesUrl": "https://github.com/hesreallyhim/awesome-claude-code/blob/main/CONTRIBUTING.md",
+    "checklist": [
+      "Fill in the form yourself on the GitHub web page. The list takes no pull requests and no submissions from the gh command line.",
+      "Your project needs to be at least 14 days old with commits after the first day, or have at least 100 stars.",
+      "Recommend one resource at a time.",
+      "Write a description of 10 to 500 characters that states what it does. No sales pitch, no emojis, and do not address the reader.",
+      "A project that needs a sign-up or a payment is blocked from review.",
+      "Add the author name and the author link in the form.",
+      "The form ends with a box that must stay unchecked. Leave it empty."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 67,
+    "openPullRequests": 0,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

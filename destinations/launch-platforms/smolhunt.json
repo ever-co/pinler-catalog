@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "platform:smolhunt",
+  "kind": "launch-platform",
+  "name": "Smol Hunt",
+  "url": "https://smolhunt.com/projects/submit",
+  "topics": [
+    "product launch",
+    "startups"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "mobile-app",
+    "desktop-app",
+    "ai-agent",
+    "developer-tool",
+    "api"
+  ],
+  "operator": {
+    "id": "projects-submit-network",
+    "name": "One operator of more than 40 launch sites on one template"
+  },
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://smolhunt.com/projects/submit",
+    "botCheck": true
+  },
+  "signIn": {
+    "required": true
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Sign in first. The form opens after that.",
+      "Price: free, $9.90 or $12.90 once.",
+      "Their link to your site is not followed on the free launch, followed on the paid ones.",
+      "There are 5 free places a day.",
+      "One operator runs more than 40 launch sites with this same form. Pick one or two, because the same entry on all of them can look like link spam.",
+      "A bot check protects the form, so a person sends it."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0,
+      "linkKind": "not-followed"
+    },
+    {
+      "name": "$9.90 once",
+      "price": 9.9,
+      "currency": "USD",
+      "period": "once",
+      "linkKind": "followed"
+    },
+    {
+      "name": "$12.90 once",
+      "price": 12.9,
+      "currency": "USD",
+      "period": "once",
+      "linkKind": "followed"
+    }
+  ],
+  "linkKind": "followed-if",
+  "backlink": {
+    "required": "no"
+  },
+  "launch": {
+    "kind": "queue",
+    "cohort": "day"
+  },
+  "verifiedAt": "2026-12-20"
+}

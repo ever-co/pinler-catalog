@@ -1,0 +1,31 @@
+{
+  "input": {
+    "url": "https://t.me/examplecorp/120"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/telegram/post?url=https%3A%2F%2Ft.me%2Fexamplecorp%2F120"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24926,
+    "credits_charged": 1,
+    "id": "120",
+    "channel_handle": "examplecorp",
+    "url": "https://t.me/examplecorp/120",
+    "author_name": "Example Corp News",
+    "text": "Our new standing desk is out.",
+    "published_at": "2026-12-15T10:00:00+00:00",
+    "view_count": 1900,
+    "reaction_count": 40,
+    "media": []
+  },
+  "job": {
+    "url": "https://t.me/examplecorp/120",
+    "text": "Our new standing desk is out.",
+    "author": "examplecorp",
+    "postedAt": "2026-12-15T10:00:00Z",
+    "views": 1900,
+    "id": "120"
+  }
+}

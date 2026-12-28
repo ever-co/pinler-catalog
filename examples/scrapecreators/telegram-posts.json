@@ -1,0 +1,64 @@
+{
+  "input": {
+    "handle": "examplecorp"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/telegram/channel/posts?handle=examplecorp"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24927,
+    "credits_charged": 1,
+    "channel": {
+      "handle": "examplecorp",
+      "name": "Example Corp News",
+      "url": "https://t.me/examplecorp",
+      "subscriber_count": 2600
+    },
+    "posts": [
+      {
+        "id": "120",
+        "channel_handle": "examplecorp",
+        "url": "https://t.me/examplecorp/120",
+        "author_name": "Example Corp News",
+        "text": "Our new standing desk is out.",
+        "published_at": "2026-12-15T10:00:00+00:00",
+        "view_count": 1900,
+        "reaction_count": 40,
+        "media": []
+      },
+      {
+        "id": "119",
+        "channel_handle": "examplecorp",
+        "url": "https://t.me/examplecorp/119",
+        "author_name": "Example Corp News",
+        "text": "We are open on Saturday.",
+        "published_at": "2026-12-08T09:30:00+00:00",
+        "view_count": 1500,
+        "reaction_count": 12,
+        "media": []
+      }
+    ],
+    "cursor": "100",
+    "has_more": true
+  },
+  "job": [
+    {
+      "url": "https://t.me/examplecorp/120",
+      "text": "Our new standing desk is out.",
+      "author": "examplecorp",
+      "postedAt": "2026-12-15T10:00:00Z",
+      "views": 1900,
+      "id": "120"
+    },
+    {
+      "url": "https://t.me/examplecorp/119",
+      "text": "We are open on Saturday.",
+      "author": "examplecorp",
+      "postedAt": "2026-12-08T09:30:00Z",
+      "views": 1500,
+      "id": "119"
+    }
+  ]
+}

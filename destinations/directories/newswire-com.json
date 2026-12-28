@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:newswire-com",
+  "kind": "directory",
+  "name": "Newswire",
+  "url": "https://www.newswire.com",
+  "description": "A press release service with state and national distribution in the United States.",
+  "topics": [
+    "press release",
+    "news wire",
+    "united states"
+  ],
+  "accepts": [
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.newswire.com/pricing"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Pick a plan per release. Words and images are not limited.",
+      "No free release."
+    ]
+  },
+  "cost": "paid",
+  "plans": [
+    {
+      "name": "Starter",
+      "price": 399,
+      "currency": "USD",
+      "period": "once"
+    },
+    {
+      "name": "State Distribution",
+      "price": 599,
+      "currency": "USD",
+      "period": "once"
+    },
+    {
+      "name": "Basic",
+      "price": 659,
+      "currency": "USD",
+      "period": "once"
+    },
+    {
+      "name": "Feature",
+      "price": 965,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "verifiedAt": "2026-12-22"
+}

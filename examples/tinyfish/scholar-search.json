@@ -1,0 +1,71 @@
+{
+  "input": {
+    "query": "email open rate",
+    "yearFrom": 2020
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.search.tinyfish.ai/?query=email+open+rate&domain_type=research_paper&pub_year_min=2020"
+  },
+  "answer": {
+    "query": "email open rate",
+    "results": [
+      {
+        "position": 1,
+        "site_name": "journal.example.org",
+        "title": "What makes people open a marketing email",
+        "snippet": "We tested subject lines on 40,000 readers and measured how many opened each mail.",
+        "url": "https://journal.example.org/articles/email-open-rate",
+        "authors": [
+          "Jane Roe",
+          "John Doe"
+        ],
+        "venue": "Journal of Example Marketing",
+        "year": 2024,
+        "cited_by_count": 57,
+        "pdf_url": "https://journal.example.org/articles/email-open-rate.pdf"
+      },
+      {
+        "position": 2,
+        "site_name": "papers.example.edu",
+        "title": "Send time and open rates in business mail",
+        "snippet": "Mails sent early in the week were opened more often.",
+        "url": "https://papers.example.edu/send-time",
+        "authors": [
+          "Jane Roe"
+        ],
+        "venue": "Example Conference on Commerce",
+        "year": 2022,
+        "cited_by_count": 12
+      }
+    ],
+    "total_results": 2,
+    "page": 0
+  },
+  "job": [
+    {
+      "title": "What makes people open a marketing email",
+      "url": "https://journal.example.org/articles/email-open-rate",
+      "authors": [
+        "Jane Roe",
+        "John Doe"
+      ],
+      "year": 2024,
+      "source": "Journal of Example Marketing",
+      "citations": 57,
+      "freeCopy": "https://journal.example.org/articles/email-open-rate.pdf",
+      "abstract": "We tested subject lines on 40,000 readers and measured how many opened each mail."
+    },
+    {
+      "title": "Send time and open rates in business mail",
+      "url": "https://papers.example.edu/send-time",
+      "authors": [
+        "Jane Roe"
+      ],
+      "year": 2022,
+      "source": "Example Conference on Commerce",
+      "citations": 12,
+      "abstract": "Mails sent early in the week were opened more often."
+    }
+  ]
+}

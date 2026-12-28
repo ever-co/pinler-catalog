@@ -1,0 +1,38 @@
+kind: tool
+version: 1
+id: getxapi.x-posts
+does: social.posts
+title: Read the posts of an X profile
+about: Reads the latest public posts of an X profile, about 20 a call, with likes, replies, reposts and views.
+docs: https://docs.getxapi.com
+effect: read
+personal: true
+input:
+  type: object
+  required: [handle]
+  properties:
+    network: { type: string, enum: [x], default: x }
+    handle: { type: string, description: "Name of the account, without @", examples: [example] }
+    limit: { type: integer, minimum: 1, maximum: 200, default: 20 }
+request:
+  method: GET
+  path: /twitter/user/tweets
+  query:
+    userName: "${input.handle}"
+answer:
+  form: json
+  rows: tweets
+  job:
+    id: id
+    url: url
+    text: text
+    author: author.userName
+    likes: likeCount
+    comments: replyCount
+    shares: retweetCount
+    views: viewCount
+    media: "media[].url"
+next: { cursor: "has_more && next_cursor", into: query.cursor }
+price: { per: call, amount: 1, unit: call, usd: 0.001, plan: "Pay as you go, 1 USD for 1,000 calls", source: https://www.getxapi.com/pricing, checked: 2026-12-21, note: "About 20 posts a call." }
+example: examples/getxapi/x-posts.json
+checked: 2026-12-21

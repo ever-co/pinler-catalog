@@ -1,0 +1,82 @@
+{
+  "input": {
+    "target": "example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.dataforseo.com/v3/backlinks/summary/live",
+    "body": [
+      {
+        "target": "example.com",
+        "rank_scale": "one_hundred"
+      }
+    ]
+  },
+  "answer": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0.024036,
+    "tasks": [
+      {
+        "id": "12201217-1535-0139-0000-091a2b3c4d5e",
+        "status_code": 20000,
+        "status_message": "Ok.",
+        "time": "0.4 sec.",
+        "cost": 0.024036,
+        "result_count": 1,
+        "path": [
+          "v3",
+          "backlinks",
+          "summary",
+          "live"
+        ],
+        "data": {
+          "api": "backlinks",
+          "function": "summary",
+          "target": "example.com",
+          "rank_scale": "one_hundred"
+        },
+        "result": [
+          {
+            "target": "example.com",
+            "first_seen": "2019-03-11 10:20:31 +00:00",
+            "lost_date": null,
+            "rank": 42,
+            "backlinks": 18240,
+            "backlinks_spam_score": 6,
+            "crawled_pages": 930,
+            "info": {
+              "server": "nginx",
+              "cms": null,
+              "platform_type": [
+                "unknown"
+              ],
+              "ip_address": "192.0.2.10",
+              "country": "US",
+              "is_ip": false,
+              "target_spam_score": 3
+            },
+            "broken_backlinks": 120,
+            "broken_pages": 14,
+            "referring_domains": 1310,
+            "referring_domains_nofollow": 210,
+            "referring_main_domains": 1180,
+            "referring_pages": 16900
+          }
+        ]
+      }
+    ]
+  },
+  "job": {
+    "target": "example.com",
+    "links": 18240,
+    "linkingSites": 1310,
+    "strength": 42,
+    "strengthName": "rank",
+    "spamScore": 3
+  }
+}

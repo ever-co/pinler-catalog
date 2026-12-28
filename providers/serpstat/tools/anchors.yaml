@@ -1,0 +1,53 @@
+kind: tool
+version: 1
+id: serpstat.anchors
+does: link.texts
+title: List the link texts pointing to a site or page
+about: >-
+  Lists the texts of the links to a site or page, the most used first, with how many links and linking sites use each
+  text.
+docs: https://api-docs.serpstat.com/api/backlinks/getAnchors
+effect: read
+input:
+  type: object
+  required: [ target ]
+  properties:
+    target: { type: string, description: "A domain or a page address", examples: [ example.com ] }
+    scope:
+      type: string
+      enum: [ domain, domain_with_subdomains, url, part_url ]
+      default: domain_with_subdomains
+      description: "this domain only, with its subdomains, this one page, or every page whose address starts so"
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+request:
+  method: POST
+  path: /v4/
+  body:
+    id: "1"
+    method: SerpstatBacklinksProcedure.getAnchors
+    params:
+      query: "${input.target}"
+      searchType: "${input.scope}"
+      sort: total
+      order: desc
+      size: "${input.limit}"
+answer:
+  form: json
+  rows: result.data
+  total: result.summary_info.total
+  job:
+    text: anchor
+    links: total
+    linkingSites: refDomains
+price:
+  per: row
+  amount: 1
+  unit: credit
+  usd: 0.0004
+  most: input.limit
+  plan: "API and MCP pack, 50,000 credits for 20 USD, valid 12 months"
+  source: https://serpstat.com/page/pricing-plans/
+  checked: 2026-12-21
+  note: "1 credit for each text given, and 1 credit when nothing is found."
+example: examples/serpstat/anchors.json
+checked: 2026-12-21

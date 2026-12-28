@@ -1,0 +1,27 @@
+kind: provider
+version: 1
+id: theirstack
+title: TheirStack
+about: Collects job posts from many job boards and company sites, and reads from them which software companies use and what they plan. It sells the jobs, the companies behind them and their technology.
+home: https://theirstack.com
+docs: https://theirstack.com/en/docs/api-reference
+openapi: https://api.theirstack.com/openapi.json
+areas: [hiring, companies, pages]
+origin: https://api.theirstack.com
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "App settings, page API, at app.theirstack.com/settings/api" }
+  send: { header: Authorization, as: "Bearer ${key}" }
+# Failed answers carry error.code (such as E-007) and error.description. A 402 means the credits do not cover the limit asked for.
+errors:
+  - { status: 402, is: outOfCredit, say: error.description }
+  - { status: [400, 422], is: inputRefused, say: error.description }
+pace: { perSecond: 4, note: "Shared by job search, company search and technology lookups. The free plan also allows only 10 a minute, 50 an hour and 400 a day, and at most 25 rows a page." }
+terms:
+  resale: allowed
+  source: https://theirstack.com/en/docs/legal/terms-and-conditions
+  checked: 2026-12-20
+  note: Results may be supplied to our own customers inside our product. Each customer needs a request of its own, made for that customer, and results may not be reused for another customer. Customers must accept terms at least as strict, and no customer may get a whole dataset. A competing data product is not allowed.
+probe: { tool: theirstack.account-read }
+checked: 2026-12-20

@@ -1,0 +1,28 @@
+{
+  "input": {},
+  "call": {
+    "method": "POST",
+    "url": "https://api.hubapi.com/crm/objects/2026-09/deals/search",
+    "body": {
+      "sorts": [
+        {
+          "propertyName": "createdate",
+          "direction": "DESCENDING"
+        }
+      ],
+      "properties": [
+        "dealname",
+        "amount",
+        "dealstage",
+        "pipeline",
+        "closedate",
+        "createdate"
+      ],
+      "limit": 100
+    }
+  },
+  "answer": {
+    "total": 0,
+    "results": []
+  }
+}

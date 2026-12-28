@@ -1,0 +1,36 @@
+kind: provider
+version: 1
+id: firecrawl
+title: Firecrawl
+about: >-
+  A paid service that turns public pages into clean Markdown in a real browser, pulls facts out of them with an AI
+  model, takes pictures of pages, searches the web and lists or crawls whole sites. Calls cost credits from a monthly
+  plan.
+home: https://www.firecrawl.dev/
+docs: https://docs.firecrawl.dev/introduction
+openapi: https://docs.firecrawl.dev/api-reference/v2-openapi.json
+areas: [pages, search]
+origin: https://api.firecrawl.dev/v2
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Shown in the Firecrawl dashboard at firecrawl.dev/app/api-keys after a free sign-up, starts with fc-" }
+  send: { header: Authorization, as: "Bearer ${key}" }
+# Every refusal has success false and the sentence under error; some add a code.
+errors:
+  - { status: 401, is: keyRefused, say: error }
+  - { status: 402, is: outOfCredit, say: error }
+  - { status: 403, when: "code == 'UNSUPPORTED_SITE'", is: inputRefused, say: error }
+  - { status: [400, 422], is: inputRefused, say: error }
+  - { status: 429, is: tooManyRequests, say: error }
+  - { status: [502, 503], is: busy, say: error }
+pace: { atOnce: 2, note: "Pages read at once on the free plan; 5 on Hobby, 25 on Standard. Further jobs wait in a queue." }
+terms:
+  resale: unclear
+  source: https://www.firecrawl.dev/terms-of-service
+  checked: 2026-12-21
+  note: >-
+    Commercial use is allowed only as Firecrawl authorises it, and the terms say nothing clear about passing results on
+    to the customers of another product. Use it on the customer's own key until Firecrawl agrees to more.
+probe: { tool: firecrawl.account-read }
+checked: 2026-12-21

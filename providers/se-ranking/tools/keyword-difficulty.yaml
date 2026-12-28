@@ -1,0 +1,54 @@
+kind: tool
+version: 1
+id: se-ranking.keyword-difficulty
+does: keyword.difficulty
+title: Tell how hard it is to rank for queries
+about: >-
+  Gives for each query a score from 0 to 100 for how hard it is to rank without ads in a country, with its monthly
+  searches. Queries without data are left out.
+docs: https://seranking.com/api/data/keyword-research/
+effect: read
+input:
+  type: object
+  required: [ queries ]
+  properties:
+    queries:
+      type: array
+      items: { type: string }
+      minItems: 1
+      maxItems: 1000
+      examples: [ [ heat pump ] ]
+    country:
+      type: string
+      description: Two-letter country code
+      default: US
+      examples: [ GB ]
+request:
+  method: POST
+  path: /v1/keywords/export
+  query:
+    source: { $from: "input.country == 'GB' && 'uk' || input.country", $as: lower }
+  body:
+    keywords: { $from: input.queries }
+    sort: difficulty
+    sort_order: desc
+answer:
+  form: json
+  rows: "[?is_data_found]"
+  job:
+    query: keyword
+    difficulty: difficulty
+    volume: volume
+    competition: competition
+price:
+  per: row
+  amount: 10
+  unit: credit
+  usd: 0.00179
+  most: "length(input.queries)"
+  plan: "12 million credits a year for 2,148 USD"
+  source: https://seranking.com/api/data/getting-started/
+  checked: 2026-12-21
+  note: "The credit table says 10 credits for each query given; the page of the call says 100 credits a call. A 14-day trial gives 100,000 credits."
+example: examples/se-ranking/keyword-difficulty.json
+checked: 2026-12-21

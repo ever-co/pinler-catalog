@@ -1,0 +1,45 @@
+{
+  "input": {
+    "target": "example.com"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.semrush.com/apis/v4/backlinks/v1/overview?url=example.com&scope=ROOT_DOMAIN"
+  },
+  "answer": {
+    "meta": {
+      "effective_url": "https://example.com",
+      "request_id": "9a2b3c4d5e6f70818293a4b5c6d7e8f9",
+      "scope": "ROOT_DOMAIN",
+      "status_code": 200,
+      "success": true,
+      "url": "example.com"
+    },
+    "data": {
+      "backlinks_count": 18240,
+      "domains_count": 1310,
+      "follows_count": 15100,
+      "forms_count": 3,
+      "frames_count": 11,
+      "images_count": 640,
+      "ip_class_c_count": 880,
+      "ips_count": 1120,
+      "lost_count": 96,
+      "new_count": 140,
+      "nofollows_count": 3140,
+      "score": 42,
+      "sponsored_count": 25,
+      "texts_count": 17600,
+      "ugc_count": 310,
+      "urls_count": 9800
+    }
+  },
+  "job": {
+    "target": "example.com",
+    "links": 18240,
+    "linkingSites": 1310,
+    "followedLinks": 15100,
+    "strength": 42,
+    "strengthName": "score"
+  }
+}

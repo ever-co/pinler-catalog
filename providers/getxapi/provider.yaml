@@ -1,0 +1,27 @@
+kind: provider
+version: 1
+id: getxapi
+title: GetXAPI
+about: A paid reader of public X posts and profiles that does not use X's own developer access. Each call costs 0.001 USD and gives about 20 posts. Pinler only reads with it.
+home: https://www.getxapi.com
+docs: https://docs.getxapi.com
+openapi: https://docs.getxapi.com/openapi.json
+areas: [social]
+origin: https://api.getxapi.com
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "From the GetXAPI dashboard; new accounts get 0.10 USD to try" }
+  send: { header: Authorization, as: "Bearer ${key}" }
+errors:
+  - { status: 401, is: keyRefused, say: "msg || message || error" }
+  - { status: 402, is: outOfCredit, say: "msg || message || error" }
+  - { status: 429, is: tooManyRequests, say: "msg || message || error" }
+  - { status: 400, is: inputRefused, say: "msg || message || error" }
+  - { status: 500, is: busy, say: "msg || message || error" }
+terms:
+  resale: ownKeyOnly
+  source: https://www.getxapi.com/terms-of-service
+  checked: 2026-12-21
+  note: Access may not be resold, and the service tells its users to keep to X's own rules. So it runs on the customer's own key.
+checked: 2026-12-21

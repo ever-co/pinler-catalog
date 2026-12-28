@@ -1,0 +1,24 @@
+kind: provider
+version: 1
+id: resend
+title: Resend
+about: A service that sends email from the customer's own domain. Pinler uses it to send messages the person has written or approved, from the customer's own account.
+home: https://resend.com
+docs: https://resend.com/docs/api-reference/introduction
+openapi: https://raw.githubusercontent.com/resend/resend-openapi/main/resend.yaml
+areas: [outreach]
+origin: https://api.resend.com
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Made on the API keys page of the Resend account. Full access also lets Pinler list the sending domains and check the key" }
+  send: { header: Authorization, as: "Bearer ${key}" }
+terms:
+  resale: ownKeyOnly
+  source: https://resend.com/legal/terms-of-service
+  checked: 2026-12-21
+  note: >-
+    Runs only on the customer's own account and domain, so nothing is passed on. The customer answers for having the right
+    to write to each address and for the anti-spam rules of the service.
+probe: { tool: resend.domains-read }
+checked: 2026-12-21

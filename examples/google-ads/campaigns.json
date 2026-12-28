@@ -1,0 +1,82 @@
+{
+  "input": {
+    "account": "2345678901",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://googleads.googleapis.com/v26/customers/2345678901/googleAds:search",
+    "headers": {
+      "login-customer-id": "example"
+    },
+    "body": {
+      "query": "SELECT campaign.id, campaign.name, campaign.status, campaign.advertising_channel_type, campaign.start_date_time, campaign.end_date_time, campaign_budget.amount_micros, customer.currency_code FROM campaign ORDER BY campaign.name LIMIT 2"
+    }
+  },
+  "answer": {
+    "results": [
+      {
+        "customer": {
+          "resourceName": "customers/2345678901",
+          "currencyCode": "EUR"
+        },
+        "campaign": {
+          "resourceName": "customers/2345678901/campaigns/111111111",
+          "status": "ENABLED",
+          "advertisingChannelType": "SEARCH",
+          "name": "Desks search",
+          "id": "111111111",
+          "startDateTime": "2026-10-01 00:00:00",
+          "endDateTime": "2037-12-30 23:59:59"
+        },
+        "campaignBudget": {
+          "resourceName": "customers/2345678901/campaignBudgets/222222222",
+          "amountMicros": "40000000"
+        }
+      },
+      {
+        "customer": {
+          "resourceName": "customers/2345678901",
+          "currencyCode": "EUR"
+        },
+        "campaign": {
+          "resourceName": "customers/2345678901/campaigns/333333333",
+          "status": "PAUSED",
+          "advertisingChannelType": "PERFORMANCE_MAX",
+          "name": "Lamps all channels",
+          "id": "333333333",
+          "startDateTime": "2026-11-15 00:00:00",
+          "endDateTime": "2026-12-31 23:59:59"
+        },
+        "campaignBudget": {
+          "resourceName": "customers/2345678901/campaignBudgets/444444444",
+          "amountMicros": "25500000"
+        }
+      }
+    ],
+    "fieldMask": "campaign.id,campaign.name,campaign.status,campaign.advertisingChannelType,campaign.startDateTime,campaign.endDateTime,campaignBudget.amountMicros,customer.currencyCode",
+    "queryResourceConsumption": "120"
+  },
+  "job": [
+    {
+      "id": "111111111",
+      "name": "Desks search",
+      "status": "ENABLED",
+      "objective": "SEARCH",
+      "dailyBudget": 40,
+      "currency": "EUR",
+      "startsAt": "2026-10-01 00:00:00",
+      "endsAt": "2037-12-30 23:59:59"
+    },
+    {
+      "id": "333333333",
+      "name": "Lamps all channels",
+      "status": "PAUSED",
+      "objective": "PERFORMANCE_MAX",
+      "dailyBudget": 25.5,
+      "currency": "EUR",
+      "startsAt": "2026-11-15 00:00:00",
+      "endsAt": "2026-12-31 23:59:59"
+    }
+  ]
+}

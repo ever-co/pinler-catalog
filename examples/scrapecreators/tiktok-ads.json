@@ -1,0 +1,91 @@
+{
+  "input": {
+    "advertiser": "Example Corp",
+    "country": "FR",
+    "active": true
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/tiktok/ad-library/search?advertiser_name=Example+Corp&region=FR&ad_status=active"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24989,
+    "credits_charged": 1,
+    "source": "tiktok_public_ads_library",
+    "advertiser_name": "Example Corp",
+    "resolved_advertiser_name": "EXAMPLE CORP LTD",
+    "advertiser_matches": [
+      {
+        "name": "EXAMPLE CORP LTD",
+        "ids": "7000000000000009001"
+      }
+    ],
+    "ads": [
+      {
+        "id": "1800000000000001",
+        "url": "https://library.tiktok.com/ads/detail/?ad_id=1800000000000001",
+        "name": "EXAMPLE CORP LTD",
+        "adv_biz_ids": "7000000000000009001",
+        "first_shown_date": 1765497600000,
+        "last_shown_date": 1766016000000,
+        "videos": [
+          {
+            "video_url": "https://library.tiktok.com/api/v1/cdn/example-1",
+            "cover_img": "https://p16-common-sign.tiktokcdn.com/example-cover-1"
+          }
+        ],
+        "image_urls": [],
+        "estimated_audience": "10K-100K",
+        "spent": "",
+        "impression": 0
+      },
+      {
+        "id": "1800000000000002",
+        "url": "https://library.tiktok.com/ads/detail/?ad_id=1800000000000002",
+        "name": "EXAMPLE CORP LTD",
+        "adv_biz_ids": "7000000000000009001",
+        "first_shown_date": 1764892800000,
+        "last_shown_date": 1765929600000,
+        "videos": [
+          {
+            "video_url": "https://library.tiktok.com/api/v1/cdn/example-2",
+            "cover_img": "https://p16-common-sign.tiktokcdn.com/example-cover-2"
+          }
+        ],
+        "image_urls": [],
+        "estimated_audience": "1K-10K",
+        "spent": "",
+        "impression": 0
+      }
+    ],
+    "total": 2,
+    "has_more": true,
+    "cursor": "example-cursor-2"
+  },
+  "job": [
+    {
+      "id": "1800000000000001",
+      "url": "https://library.tiktok.com/ads/detail/?ad_id=1800000000000001",
+      "advertiser": "EXAMPLE CORP LTD",
+      "media": [
+        "https://library.tiktok.com/api/v1/cdn/example-1"
+      ],
+      "startedAt": "2025-12-12T00:00:00Z",
+      "endedAt": "2025-12-18T00:00:00Z",
+      "reach": "10K-100K"
+    },
+    {
+      "id": "1800000000000002",
+      "url": "https://library.tiktok.com/ads/detail/?ad_id=1800000000000002",
+      "advertiser": "EXAMPLE CORP LTD",
+      "media": [
+        "https://library.tiktok.com/api/v1/cdn/example-2"
+      ],
+      "startedAt": "2025-12-05T00:00:00Z",
+      "endedAt": "2025-12-17T00:00:00Z",
+      "reach": "1K-10K"
+    }
+  ],
+  "total": 2
+}

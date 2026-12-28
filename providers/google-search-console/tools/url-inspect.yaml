@@ -1,0 +1,46 @@
+kind: tool
+version: 1
+id: google-search-console.url-inspect
+does: own.index
+title: Check whether Google has a page in its index
+about: >-
+  Asks Search Console what Google knows about one page of an own site: whether it is in the index, the reason when it is
+  not, the last crawl and the address Google chose as canonical. Reads the stored state, it does not test the live page.
+docs: https://developers.google.com/webmaster-tools/v1/urlInspection.index/inspect
+effect: read
+needs: [https://www.googleapis.com/auth/webmasters.readonly]
+input:
+  type: object
+  required: [site, url]
+  properties:
+    site:
+      type: string
+      description: The site as Search Console names it, sc-domain:example.com or the full address with a slash at the end
+      examples: [sc-domain:example.com]
+    url:
+      type: string
+      format: uri
+      description: The page, which must belong to the site
+      examples: [https://example.com/pricing]
+request:
+  method: POST
+  path: /v1/urlInspection/index:inspect
+  body:
+    inspectionUrl: "${input.url}"
+    siteUrl: "${input.site}"
+answer:
+  form: json
+  job:
+    indexed: "inspectionResult.indexStatusResult.verdict == 'PASS'"
+    state: inspectionResult.indexStatusResult.verdict
+    reason: inspectionResult.indexStatusResult.coverageState
+    crawledAt: { $from: inspectionResult.indexStatusResult.lastCrawlTime, $as: date }
+    canonical: inspectionResult.indexStatusResult.googleCanonical
+    mobile: inspectionResult.mobileUsabilityResult.verdict
+price:
+  per: free
+  source: https://developers.google.com/webmaster-tools/limits
+  checked: 2026-12-20
+  note: No charge. Up to 600 inspections a minute and 2,000 a day per site.
+example: examples/google-search-console/url-inspect.json
+checked: 2026-12-20

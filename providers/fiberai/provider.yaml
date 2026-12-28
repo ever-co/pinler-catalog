@@ -1,0 +1,28 @@
+kind: provider
+version: 1
+id: fiberai
+title: Fiber AI
+about: People and company data paid by credits of 0.02 USD each. Pinler uses its work-address search by name and company domain, one credit a search.
+home: https://www.fiber.ai
+docs: https://api.fiber.ai/openapi.json
+openapi: https://api.fiber.ai/openapi.json
+areas: [contacts]
+origin: https://api.fiber.ai
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "From the Fiber AI dashboard; plans start with a seven-day trial" }
+  send: { body: apiKey, as: "${key}" }
+errors:
+  - { status: [401, 403], is: keyRefused, say: "message || error" }
+  - { status: 402, is: outOfCredit, say: "message || error" }
+  - { status: 429, is: tooManyRequests, say: "message || error" }
+  - { status: [400, 422], is: inputRefused, say: "message || error" }
+  - { status: [500, 503], is: busy, say: "message || error" }
+pace: { perMinute: 30, note: "Thirty work-address searches a minute." }
+terms:
+  resale: ownKeyOnly
+  source: https://www.fiber.ai/terms
+  checked: 2026-12-21
+  note: Contact data may not go into the customer's own products, so it runs on the customer's own key.
+checked: 2026-12-21

@@ -1,0 +1,57 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://own-server.example.com/api/v1/trends/tags?limit=10"
+  },
+  "answer": [
+    {
+      "id": "201",
+      "name": "winterfair",
+      "url": "https://mastodon.example/tags/winterfair",
+      "history": [
+        {
+          "day": "1766188800",
+          "uses": "130",
+          "accounts": "95"
+        },
+        {
+          "day": "1766102400",
+          "uses": "40",
+          "accounts": "31"
+        }
+      ]
+    },
+    {
+      "id": "695",
+      "name": "smallbusiness",
+      "url": "https://mastodon.example/tags/smallbusiness",
+      "history": [
+        {
+          "day": "1766188800",
+          "uses": "88",
+          "accounts": "60"
+        },
+        {
+          "day": "1766102400",
+          "uses": "70",
+          "accounts": "52"
+        }
+      ]
+    }
+  ],
+  "job": [
+    {
+      "title": "winterfair",
+      "url": "https://mastodon.example/tags/winterfair",
+      "kind": "hashtag",
+      "uses": 130
+    },
+    {
+      "title": "smallbusiness",
+      "url": "https://mastodon.example/tags/smallbusiness",
+      "kind": "hashtag",
+      "uses": 88
+    }
+  ]
+}

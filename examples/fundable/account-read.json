@@ -1,0 +1,27 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://www.tryfundable.ai/api/v1/credits"
+  },
+  "answer": {
+    "success": true,
+    "data": {
+      "tier": "Free",
+      "is_unlimited": false,
+      "monthly_remaining": 0,
+      "purchased_remaining": 250,
+      "total_available": 250,
+      "has_included_credits": false
+    },
+    "meta": {
+      "page": 0,
+      "page_size": 1,
+      "credits_used": 0
+    }
+  },
+  "job": {
+    "credits": 250,
+    "plan": "Free"
+  }
+}

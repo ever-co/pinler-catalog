@@ -1,0 +1,43 @@
+kind: tool
+version: 1
+id: recherche-entreprises.company-search
+does: company.register
+title: Search French companies by name or number
+about: Finds companies registered in France by name or by their SIREN or SIRET number, with state, legal form code, head office address, activity code and dates.
+docs: https://recherche-entreprises.api.gouv.fr/docs/
+effect: read
+input:
+  type: object
+  anyOf: [{ required: [company] }, { required: [number] }]
+  properties:
+    company: { type: string, description: Name or a part of it, examples: [Example] }
+    number: { type: string, description: The SIREN of 9 digits or the SIRET of 14, examples: ["123456789"] }
+    country: { type: string, enum: [FR], default: FR }
+    limit: { type: integer, minimum: 1, maximum: 25, default: 10 }
+request:
+  method: GET
+  path: /search
+  query:
+    q: { $from: "input.number || input.company" }
+    per_page: "${input.limit}"
+    minimal: "true"
+    include: siege
+answer:
+  form: json
+  rows: results
+  total: total_results
+  job:
+    name: nom_complet
+    status: { $from: etat_administratif, $words: { A: active, C: closed } }
+    kind: nature_juridique
+    address: siege.adresse
+    city: siege.libelle_commune
+    postcode: siege.code_postal
+    country: "'FR'"
+    registeredAt: { $from: date_creation, $as: day }
+    closedAt: { $from: date_fermeture, $as: day }
+    industry: activite_principale
+next: { page: query.page, first: 1, more: "page < total_pages" }
+price: { per: free, source: https://recherche-entreprises.api.gouv.fr/docs/, checked: 2026-12-20 }
+example: examples/recherche-entreprises/company-search.json
+checked: 2026-12-20

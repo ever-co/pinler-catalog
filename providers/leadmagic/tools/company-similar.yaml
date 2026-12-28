@@ -1,0 +1,51 @@
+kind: tool
+version: 1
+id: leadmagic.company-similar
+does: company.similar
+title: Find companies like a given one
+about: Lists companies that look like the company behind one domain, closest first, with a score, an optional headquarters country and size range. Five credits when companies come back, nothing when none do.
+docs: https://leadmagic.io/docs/api-reference/company-lookalike
+effect: read
+input:
+  type: object
+  required: [domains]
+  properties:
+    domains:
+      type: array
+      description: One domain; the service compares with one company at a time
+      items: { type: string }
+      minItems: 1
+      maxItems: 1
+      examples: [[example.com]]
+    countries: { type: array, description: Two-letter country codes of the headquarters, items: { type: string }, examples: [[DE, FR]] }
+    employeesMin: { type: integer, minimum: 0 }
+    employeesMax: { type: integer, minimum: 1 }
+    limit: { type: integer, minimum: 1, maximum: 100, default: 25 }
+request:
+  method: POST
+  path: /v3/companies/lookalike
+  body:
+    company_domain: { $from: "input.domains[0]" }
+    company_filters:
+      country_codes: "${input.countries}"
+      min_employees: "${input.employeesMin}"
+      max_employees: "${input.employeesMax}"
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: companies
+  job:
+    name: company_name
+    domain: company_domain
+    website: company_website
+    industry: company_industry_linkedin
+    employeesRange: employee_range
+    revenueRange: revenue_range
+    city: hq_city
+    region: hq_state
+    country: hq_country_code
+    logo: company_logo_url
+    score: { $from: similarity, $as: number }
+price: { per: hit, amount: 5, unit: credit, usd: 0.099, plan: "Essential, 5,000 credits a month for 99 USD", source: https://leadmagic.io/docs/v1/credits, checked: 2026-12-20, note: Five credits for the whole list. }
+example: examples/leadmagic/company-similar.json
+checked: 2026-12-20

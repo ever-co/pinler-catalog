@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:slavakurilyak/awesome-ai-agents",
+  "kind": "curated-list",
+  "name": "Awesome AI Agents (slavakurilyak)",
+  "url": "https://github.com/slavakurilyak/awesome-ai-agents",
+  "topics": [
+    "ai agents",
+    "agent frameworks"
+  ],
+  "accepts": [
+    "ai-agent",
+    "library",
+    "developer-tool",
+    "cli"
+  ],
+  "method": "github-issue",
+  "automation": "prepared",
+  "issue": {
+    "repository": "slavakurilyak/awesome-ai-agents",
+    "title": "Project submission: {{name}}",
+    "form": ".github/ISSUE_TEMPLATE/project-submission.yml",
+    "body": "Project: {{name}}\n\nDescription: {{summary}}\n\nRepository: {{repositoryUrl}}"
+  },
+  "eligibility": [
+    {
+      "fact": "repository.lastPushDays",
+      "max": 183,
+      "reason": "The list accepts projects with a commit in the last six months."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "disclose",
+    "rulesUrl": "https://github.com/slavakurilyak/awesome-ai-agents/blob/main/CONTRIBUTING.md",
+    "checklist": [
+      "Answer the form's question about AI: say whether you used AI, which tools, and how.",
+      "The project needs a public repository with a real, non-automated commit in the last six months.",
+      "No license or star minimum applies."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 282,
+    "openPullRequests": 13,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

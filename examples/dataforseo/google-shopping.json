@@ -1,0 +1,196 @@
+{
+  "input": {
+    "query": "standing desk",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.dataforseo.com/v3/merchant/google/products/task_post",
+    "body": [
+      {
+        "keyword": "standing desk",
+        "location_code": 2840,
+        "language_code": "en",
+        "depth": 2,
+        "priority": 2
+      }
+    ]
+  },
+  "started": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0,
+    "tasks": [
+      {
+        "id": "12201215-1535-0139-0000-5d2e8f0a1b2c",
+        "status_code": 20100,
+        "status_message": "Task Created.",
+        "time": "0.01 sec.",
+        "cost": 0,
+        "result_count": 0,
+        "path": [
+          "v3",
+          "task_post"
+        ],
+        "data": {},
+        "result": null
+      }
+    ]
+  },
+  "answer": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0,
+    "tasks": [
+      {
+        "id": "12201215-1535-0139-0000-5d2e8f0a1b2c",
+        "status_code": 20000,
+        "status_message": "Ok.",
+        "time": "0.1 sec.",
+        "cost": 0,
+        "result_count": 1,
+        "path": [
+          "v3",
+          "merchant",
+          "google",
+          "products",
+          "task_get",
+          "advanced",
+          "12201215-1535-0139-0000-5d2e8f0a1b2c"
+        ],
+        "data": {
+          "api": "merchant",
+          "function": "products",
+          "se": "google",
+          "keyword": "standing desk",
+          "location_code": 2840,
+          "language_code": "en",
+          "depth": 2,
+          "priority": 2
+        },
+        "result": [
+          {
+            "keyword": "standing desk",
+            "type": "shopping",
+            "se_domain": "google.com",
+            "location_code": 2840,
+            "language_code": "en",
+            "datetime": "2026-12-20 09:38:00 +00:00",
+            "item_types": [
+              "google_shopping_serp"
+            ],
+            "items_count": 2,
+            "items": [
+              {
+                "type": "google_shopping_serp",
+                "rank_group": 1,
+                "rank_absolute": 1,
+                "position": "left",
+                "domain": null,
+                "title": "Example Electric Standing Desk",
+                "description": "Two motors, memory buttons.",
+                "url": null,
+                "shopping_url": "https://shopping.example.com/p/1",
+                "tags": [],
+                "price": 219,
+                "old_price": 259,
+                "currency": "USD",
+                "product_id": "1000000000000000001",
+                "data_docid": "2000000000000000001",
+                "seller": "Example Corp",
+                "reviews_count": 410,
+                "is_best_match": false,
+                "product_rating": {
+                  "type": "rating_element",
+                  "position": "left",
+                  "rating_type": "Max5",
+                  "value": "4.6",
+                  "votes_count": 410,
+                  "rating_max": null
+                },
+                "product_images": [
+                  "https://images.example.com/sdesk1.jpg"
+                ],
+                "delivery_info": {
+                  "delivery_message": "Free delivery",
+                  "delivery_price": null
+                }
+              },
+              {
+                "type": "google_shopping_serp",
+                "rank_group": 2,
+                "rank_absolute": 2,
+                "position": "left",
+                "domain": null,
+                "title": "Example Desk Frame",
+                "description": "Steel frame for any top.",
+                "url": null,
+                "shopping_url": "https://shopping.example.com/p/2",
+                "tags": [
+                  "Sale"
+                ],
+                "price": 149.5,
+                "old_price": null,
+                "currency": "USD",
+                "product_id": "1000000000000000002",
+                "data_docid": "2000000000000000002",
+                "seller": "Example Org",
+                "reviews_count": 85,
+                "is_best_match": false,
+                "product_rating": {
+                  "type": "rating_element",
+                  "position": "left",
+                  "rating_type": "Max5",
+                  "value": "4.1",
+                  "votes_count": 85,
+                  "rating_max": null
+                },
+                "product_images": [
+                  "https://images.example.com/sdesk2.jpg"
+                ],
+                "delivery_info": {
+                  "delivery_message": "Delivery 5.99 USD",
+                  "delivery_price": null
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "job": [
+    {
+      "title": "Example Electric Standing Desk",
+      "price": 219,
+      "currency": "USD",
+      "seller": "Example Corp",
+      "url": "https://shopping.example.com/p/1",
+      "rating": 4.6,
+      "reviews": 410,
+      "image": "https://images.example.com/sdesk1.jpg",
+      "delivery": "Free delivery",
+      "id": "1000000000000000001"
+    },
+    {
+      "title": "Example Desk Frame",
+      "price": 149.5,
+      "currency": "USD",
+      "seller": "Example Org",
+      "url": "https://shopping.example.com/p/2",
+      "rating": 4.1,
+      "reviews": 85,
+      "image": "https://images.example.com/sdesk2.jpg",
+      "delivery": "Delivery 5.99 USD",
+      "id": "1000000000000000002"
+    }
+  ]
+}

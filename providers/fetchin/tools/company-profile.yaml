@@ -1,0 +1,42 @@
+kind: tool
+version: 1
+id: fetchin.company-profile
+does: company.profile
+title: Read a company page on LinkedIn
+about: Reads the public LinkedIn page of a company, with site, industry, size, founding year, headquarters, followers and description. One credit, also when the page is not found.
+docs: https://docs.fetchin.io/
+effect: read
+warning: "LinkedIn does not allow its pages to be read by script. This runs at the provider with your own key, and you answer for how it is used."
+input:
+  type: object
+  required: [linkedin]
+  properties:
+    linkedin: { type: string, format: uri, description: Address of the company page, examples: ["https://www.linkedin.com/company/example"] }
+request:
+  method: GET
+  path: /api/v1/company
+  query:
+    companyUrlOrUrn: "${input.linkedin}"
+answer:
+  form: json
+  emptyStatus: [404]
+  job:
+    name: name
+    domain: { $from: "domain || websiteUrl", $as: domain }
+    website: websiteUrl
+    description: "description || tagline"
+    industry: industry
+    employees: employeeCount
+    employeesRange: "employeeCountRange.start && join('-', [to_string(employeeCountRange.start), to_string(employeeCountRange.end)])"
+    founded: foundedOn.year
+    kind: companyType
+    city: headquarter.city
+    region: headquarter.geographicArea
+    country: headquarter.country
+    phone: phone
+    linkedin: url
+    logo: logoUrl
+    id: companyId
+price: { per: call, amount: 1, unit: credit, usd: 0.0015, plan: "Pay as you go, 50,000 credits for 75 USD", source: https://fetchin.io/pricing, checked: 2026-12-21, note: "Failed calls cost nothing; a page that is not found costs one credit. Monthly plans take no new customers at the moment." }
+example: examples/fetchin/company-profile.json
+checked: 2026-12-21

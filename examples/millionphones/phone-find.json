@@ -1,0 +1,41 @@
+{
+  "input": {
+    "firstName": "Jane",
+    "lastName": "Roe",
+    "domain": "example.com"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://millionphones.com/v1/phone?first_name=Jane&last_name=Roe&company_domain=example.com&verifiedOnly=true"
+  },
+  "answer": {
+    "phone_numbers": [
+      "+12025550142"
+    ],
+    "phones": [
+      {
+        "number": "+12025550142",
+        "dnc": {
+          "listed": "false",
+          "registries": []
+        }
+      }
+    ],
+    "tier": "verified",
+    "person": {
+      "person_id": "p-1",
+      "first_name": "Jane",
+      "last_name": "Roe",
+      "title": "Head of Sales",
+      "company_name": "Example Corp",
+      "company_domain": "example.com"
+    },
+    "credits_charged": 10
+  },
+  "job": {
+    "phone": "+12025550142",
+    "status": "verified",
+    "fullName": "Jane Roe",
+    "source": "millionphones"
+  }
+}

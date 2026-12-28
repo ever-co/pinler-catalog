@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:ots-at",
+  "kind": "directory",
+  "name": "APA-OTS",
+  "url": "https://www.ots.at",
+  "description": "The Austrian news wire for press releases.",
+  "topics": [
+    "press release",
+    "news wire",
+    "austria"
+  ],
+  "accepts": [
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://pr-desk.apa.at/",
+    "host": "pr-desk.apa.at"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Releases are sent through its own desk site. No prices are published.",
+      "The site is in German."
+    ]
+  },
+  "cost": "unknown",
+  "verifiedAt": "2026-12-22"
+}

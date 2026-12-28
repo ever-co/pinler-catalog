@@ -1,0 +1,90 @@
+{
+  "input": {
+    "company": "Example",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://recherche-entreprises.api.gouv.fr/search?q=Example&per_page=2&minimal=true&include=siege"
+  },
+  "answer": {
+    "results": [
+      {
+        "siren": "123456789",
+        "nom_complet": "EXAMPLE CORP",
+        "nom_raison_sociale": "EXAMPLE CORP",
+        "nombre_etablissements": 2,
+        "nombre_etablissements_ouverts": 1,
+        "siege": {
+          "activite_principale": "62.01Z",
+          "adresse": "1 RUE DE L'EXEMPLE 69001 LYON",
+          "code_postal": "69001",
+          "commune": "69381",
+          "date_creation": "2016-05-01",
+          "est_siege": true,
+          "etat_administratif": "A",
+          "libelle_commune": "LYON",
+          "siret": "12345678900011"
+        },
+        "activite_principale": "62.01Z",
+        "categorie_entreprise": "PME",
+        "date_creation": "2016-05-01",
+        "etat_administratif": "A",
+        "nature_juridique": "5710"
+      },
+      {
+        "siren": "987654321",
+        "nom_complet": "EXAMPLE SERVICES",
+        "nom_raison_sociale": "EXAMPLE SERVICES",
+        "nombre_etablissements": 1,
+        "nombre_etablissements_ouverts": 0,
+        "siege": {
+          "activite_principale": "70.22Z",
+          "adresse": "2 AVENUE DU TEST 75002 PARIS",
+          "code_postal": "75002",
+          "date_creation": "2009-11-20",
+          "date_fermeture": "2021-12-31",
+          "est_siege": true,
+          "etat_administratif": "F",
+          "libelle_commune": "PARIS",
+          "siret": "98765432100012"
+        },
+        "activite_principale": "70.22Z",
+        "date_creation": "2009-11-20",
+        "date_fermeture": "2021-12-31",
+        "etat_administratif": "C",
+        "nature_juridique": "5499"
+      }
+    ],
+    "total_results": 3,
+    "page": 1,
+    "per_page": 2,
+    "total_pages": 2
+  },
+  "job": [
+    {
+      "name": "EXAMPLE CORP",
+      "status": "active",
+      "kind": "5710",
+      "address": "1 RUE DE L'EXEMPLE 69001 LYON",
+      "city": "LYON",
+      "postcode": "69001",
+      "country": "FR",
+      "registeredAt": "2016-05-01",
+      "industry": "62.01Z"
+    },
+    {
+      "name": "EXAMPLE SERVICES",
+      "status": "closed",
+      "kind": "5499",
+      "address": "2 AVENUE DU TEST 75002 PARIS",
+      "city": "PARIS",
+      "postcode": "75002",
+      "country": "FR",
+      "registeredAt": "2009-11-20",
+      "closedAt": "2021-12-31",
+      "industry": "70.22Z"
+    }
+  ],
+  "total": 3
+}

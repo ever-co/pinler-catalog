@@ -1,0 +1,39 @@
+{
+  "input": {
+    "handle": "examplecorp.bsky.social"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/bluesky/profile?handle=examplecorp.bsky.social"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24940,
+    "credits_charged": 1,
+    "did": "did:plc:example000000000000000001",
+    "handle": "examplecorp.bsky.social",
+    "displayName": "Example Corp",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:example000000000000000001/example@jpeg",
+    "createdAt": "2024-11-25T21:49:49.345Z",
+    "verification": {
+      "verifiedStatus": "none",
+      "trustedVerifierStatus": "none"
+    },
+    "description": "Desks and chairs for small offices.",
+    "followersCount": 900,
+    "followsCount": 40,
+    "postsCount": 120
+  },
+  "job": {
+    "handle": "examplecorp.bsky.social",
+    "name": "Example Corp",
+    "url": "https://bsky.app/profile/examplecorp.bsky.social",
+    "bio": "Desks and chairs for small offices.",
+    "followers": 900,
+    "following": 40,
+    "posts": 120,
+    "verified": false,
+    "image": "https://cdn.bsky.app/img/avatar/plain/did:plc:example000000000000000001/example@jpeg",
+    "id": "did:plc:example000000000000000001"
+  }
+}

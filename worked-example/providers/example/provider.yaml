@@ -1,0 +1,26 @@
+kind: provider
+version: 1
+id: example
+title: Example
+about: A made-up service that finds people in companies. It shows how the files fit together.
+home: https://example.com
+docs: https://docs.example.com
+areas: [people]
+origin: https://api.example.com/v1
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Account, then API" }
+  send: { header: Authorization, as: "Bearer ${key}" }
+headers: { Accept: application/json }
+# Where the service leaves the usual statuses: a 400 with this code means the credits are gone.
+errors:
+  - { status: 400, when: "code == 'NO_CREDITS'", is: outOfCredit, say: message }
+pace: { perSecond: 5, atOnce: 3 }
+terms:
+  resale: ownKeyOnly
+  source: https://example.com/terms
+  checked: 2026-12-20
+  note: Results are for the account holder and may not be sold on.
+probe: { tool: example.account-read }
+checked: 2026-12-20

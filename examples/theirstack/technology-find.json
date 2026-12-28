@@ -1,0 +1,48 @@
+{
+  "input": {
+    "query": "example crm",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.theirstack.com/v0/catalog/keywords?q=example+crm&limit=2"
+  },
+  "answer": {
+    "data": [
+      {
+        "name": "Example CRM",
+        "category": "Customer Relationship Management",
+        "type": "software_product",
+        "slug": "example-crm",
+        "jobs": 5210,
+        "companies": 1930,
+        "companies_found_last_week": 12
+      },
+      {
+        "name": "Example CRM Marketing",
+        "type": "software_product",
+        "slug": "example-crm-marketing",
+        "jobs": 140,
+        "companies": 88,
+        "companies_found_last_week": 1
+      }
+    ]
+  },
+  "job": [
+    {
+      "slug": "example-crm",
+      "name": "Example CRM",
+      "kind": "software_product",
+      "category": "Customer Relationship Management",
+      "companies": 1930,
+      "jobs": 5210
+    },
+    {
+      "slug": "example-crm-marketing",
+      "name": "Example CRM Marketing",
+      "kind": "software_product",
+      "companies": 88,
+      "jobs": 140
+    }
+  ]
+}

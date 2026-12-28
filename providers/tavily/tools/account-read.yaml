@@ -1,0 +1,26 @@
+kind: tool
+version: 1
+id: tavily.account-read
+title: Read the credits used
+about: Shows the plan and how many credits of it are used this month. It proves that a key works.
+docs: https://docs.tavily.com/documentation/api-reference/endpoint/usage
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [used]
+  properties:
+    plan: { type: string }
+    used: { type: integer, description: Credits used this month }
+    limit: { type: integer, description: Credits the plan gives each month }
+request: { method: GET, path: /usage }
+answer:
+  form: json
+  job:
+    plan: account.current_plan
+    used: account.plan_usage
+    limit: account.plan_limit
+price: { per: free, source: https://docs.tavily.com/documentation/api-credits, checked: 2026-12-20, note: "The credit page names costs for search, extract, map, crawl and research only." }
+example: examples/tavily/account-read.json
+checked: 2026-12-20

@@ -1,0 +1,67 @@
+{
+  "input": {
+    "handle": "examplecorp.bsky.social"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/bluesky/user/posts?handle=examplecorp.bsky.social"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24939,
+    "credits_charged": 1,
+    "feed": [
+      {
+        "uri": "at://did:plc:example000000000000000001/app.bsky.feed.post/3lexample0001",
+        "cid": "bafyexample0001",
+        "author": {
+          "handle": "examplecorp.bsky.social"
+        },
+        "record": {
+          "createdAt": "2026-12-15T10:00:00.000Z",
+          "text": "Our new standing desk is out."
+        },
+        "replyCount": 3,
+        "repostCount": 2,
+        "likeCount": 24,
+        "quoteCount": 0
+      },
+      {
+        "uri": "at://did:plc:example000000000000000001/app.bsky.feed.post/3lexample0002",
+        "cid": "bafyexample0002",
+        "author": {
+          "handle": "examplecorp.bsky.social"
+        },
+        "record": {
+          "createdAt": "2026-12-08T09:30:00.000Z",
+          "text": "We are open on Saturday."
+        },
+        "replyCount": 0,
+        "repostCount": 1,
+        "likeCount": 6,
+        "quoteCount": 0
+      }
+    ],
+    "cursor": "2026-12-01T17:02:02.847Z"
+  },
+  "job": [
+    {
+      "text": "Our new standing desk is out.",
+      "author": "examplecorp.bsky.social",
+      "postedAt": "2026-12-15T10:00:00Z",
+      "likes": 24,
+      "comments": 3,
+      "shares": 2,
+      "id": "at://did:plc:example000000000000000001/app.bsky.feed.post/3lexample0001"
+    },
+    {
+      "text": "We are open on Saturday.",
+      "author": "examplecorp.bsky.social",
+      "postedAt": "2026-12-08T09:30:00Z",
+      "likes": 6,
+      "comments": 0,
+      "shares": 1,
+      "id": "at://did:plc:example000000000000000001/app.bsky.feed.post/3lexample0002"
+    }
+  ]
+}

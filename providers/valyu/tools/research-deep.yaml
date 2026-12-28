@@ -1,0 +1,36 @@
+kind: tool
+version: 1
+id: valyu.research-deep
+does: research.deep
+title: Write a research report
+about: Plans and runs many searches over the web and specialist sources, then writes a Markdown report with its sources. It runs in the background for minutes.
+docs: https://docs.valyu.ai/api-reference/endpoint/deepresearch-create
+effect: read
+input:
+  type: object
+  required: [question]
+  properties:
+    question: { type: string, maxLength: 25000, examples: [How do small firms choose a CRM?] }
+    depth: { type: string, enum: [low, medium, high], default: medium, description: "low, medium and high cost 25, 100 and 500 credits" }
+request:
+  method: POST
+  path: /v1/deepresearch/tasks
+  body:
+    query: "${input.question}"
+    mode: { $from: input.depth, $words: { low: fast, medium: standard, high: heavy } }
+    tools: { x_search: false }
+wait:
+  id: deepresearch_id
+  poll: /v1/deepresearch/tasks/${id}/status
+  every: 20s
+  until: "status == 'completed'"
+  failed: "status == 'failed' || status == 'cancelled'"
+  atMost: 1h
+answer:
+  form: json
+  job:
+    report: "markdown || output"
+    sources: "sources[].{url: url, title: title}"
+price: { per: unit, amount: 1, unit: credit, usd: 0.00625, most: "input.depth == 'high' && `500` || input.depth == 'low' && `25` || `100`", actual: cost_credits, plan: "Pay as you go, 1,600 credits for 10 USD, with 1,000 to 2,000 free credits a month", source: https://docs.valyu.ai/pricing, checked: 2026-12-21, note: "A fixed number of credits for each finished report; failed reports are free." }
+example: examples/valyu/research-deep.json
+checked: 2026-12-21

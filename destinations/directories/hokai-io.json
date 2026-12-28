@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:hokai-io",
+  "kind": "directory",
+  "name": "Hokai",
+  "url": "https://hokai.io/for-vendors",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "agent-api",
+  "automation": "prepared",
+  "form": {
+    "url": "https://hokai.io/for-vendors"
+  },
+  "agents": [
+    {
+      "kind": "mcp",
+      "docs": "https://hokai.io/llms.txt",
+      "draftOnly": true
+    }
+  ],
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free with their badge, or $25 once.",
+      "Decide first whether you want their badge or a link to them on your site. The free route needs it, and taking it down can end the entry.",
+      "The directory is for AI tools. Say what the product does with AI.",
+      "The link in the badge may carry nofollow. They check it every week.",
+      "An agent can start an entry over MCP. It gets a payment link that a person completes.",
+      "The route for agents is described at https://hokai.io/llms.txt"
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free with their badge",
+      "price": 0
+    },
+    {
+      "name": "$25 once",
+      "price": 25,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "backlink": {
+    "required": "free-route",
+    "kind": "either",
+    "checkAfterDays": 7
+  },
+  "verifiedAt": "2026-12-20"
+}

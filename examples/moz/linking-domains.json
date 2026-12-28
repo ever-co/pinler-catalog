@@ -1,0 +1,103 @@
+{
+  "input": {
+    "target": "example.com",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.moz.com/jsonrpc",
+    "body": {
+      "jsonrpc": "2.0",
+      "id": "00000000-0000-4000-8000-000000000000",
+      "method": "data.site.linking-domain.list",
+      "params": {
+        "data": {
+          "site_query": {
+            "query": "example.com",
+            "scope": "domain"
+          },
+          "options": {
+            "sort": "source_domain_authority",
+            "filters": [
+              "external"
+            ]
+          },
+          "offset": {
+            "limit": 2
+          }
+        }
+      }
+    }
+  },
+  "answer": {
+    "id": "00000000-0000-4000-8000-000000000000",
+    "jsonrpc": "2.0",
+    "result": {
+      "site_query": {
+        "query": "example.com",
+        "scope": "domain"
+      },
+      "offset": {
+        "provided_token": null,
+        "token": "AAAAAQAAAAIAAAADbGlua2luZy1kb21haW5zLTI",
+        "limit": 2
+      },
+      "linking_domains": [
+        {
+          "site_metrics": {
+            "page": "example.net/",
+            "subdomain": "example.net",
+            "root_domain": "example.net",
+            "title": "Example Net",
+            "last_crawled": "2026-11-30",
+            "http_code": 200,
+            "page_authority": 52,
+            "domain_authority": 61,
+            "spam_score": 1
+          },
+          "link_propensity": 0.021,
+          "targeted_pages": 245,
+          "targeted_nofollow_pages": 12,
+          "targeted_redirect_pages": 0,
+          "targeted_deleted_pages": 8
+        },
+        {
+          "site_metrics": {
+            "page": "example.org/",
+            "subdomain": "example.org",
+            "root_domain": "example.org",
+            "title": "Example Org forum",
+            "last_crawled": "2026-11-25",
+            "http_code": 200,
+            "page_authority": 41,
+            "domain_authority": 38,
+            "spam_score": 4
+          },
+          "link_propensity": 0.104,
+          "targeted_pages": 156,
+          "targeted_nofollow_pages": 140,
+          "targeted_redirect_pages": 1,
+          "targeted_deleted_pages": 22
+        }
+      ],
+      "options": {
+        "sort": "source_domain_authority",
+        "filters": [
+          "external"
+        ]
+      }
+    }
+  },
+  "job": [
+    {
+      "domain": "example.net",
+      "links": 245,
+      "strength": 61
+    },
+    {
+      "domain": "example.org",
+      "links": 156,
+      "strength": 38
+    }
+  ]
+}

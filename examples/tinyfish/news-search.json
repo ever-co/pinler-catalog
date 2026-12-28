@@ -1,0 +1,51 @@
+{
+  "input": {
+    "query": "electric delivery vans",
+    "since": "2026-12-01"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.search.tinyfish.ai/?query=electric+delivery+vans&domain_type=news&after_date=2026-12-01"
+  },
+  "answer": {
+    "query": "electric delivery vans",
+    "results": [
+      {
+        "position": 1,
+        "site_name": "news.example.com",
+        "title": "Example Corp adds 400 electric vans to its city fleet",
+        "snippet": "The vans will serve the inner city from January.",
+        "url": "https://news.example.com/2026/12/example-corp-electric-vans",
+        "date": "2026-12-18",
+        "publisher": "Example News"
+      },
+      {
+        "position": 2,
+        "site_name": "www.example.net",
+        "title": "Charging depots become the bottleneck for delivery fleets",
+        "snippet": "The grid connection now takes longer than buying the vans.",
+        "url": "https://www.example.net/logistics/charging-depots",
+        "date": "2026-12-03",
+        "publisher": "Example Logistics Weekly"
+      }
+    ],
+    "total_results": 2,
+    "page": 0
+  },
+  "job": [
+    {
+      "title": "Example Corp adds 400 electric vans to its city fleet",
+      "url": "https://news.example.com/2026/12/example-corp-electric-vans",
+      "source": "Example News",
+      "publishedAt": "2026-12-18",
+      "snippet": "The vans will serve the inner city from January."
+    },
+    {
+      "title": "Charging depots become the bottleneck for delivery fleets",
+      "url": "https://www.example.net/logistics/charging-depots",
+      "source": "Example Logistics Weekly",
+      "publishedAt": "2026-12-03",
+      "snippet": "The grid connection now takes longer than buying the vans."
+    }
+  ]
+}

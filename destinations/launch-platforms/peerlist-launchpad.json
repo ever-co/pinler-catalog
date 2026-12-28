@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "platform:peerlist-launchpad",
+  "kind": "launch-platform",
+  "name": "Peerlist Launchpad",
+  "url": "https://peerlist.io/launchpad",
+  "topics": [
+    "product launch",
+    "makers"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "mobile-app",
+    "desktop-app",
+    "ai-agent",
+    "developer-tool",
+    "api"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://peerlist.io/launchpad"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://help.peerlist.io/individual/launchpad/guidelines-faqs",
+    "checklist": [
+      "Launch from a verified individual profile with a real name and photo. Agencies may not launch for clients.",
+      "The project must be 100% complete: name, tagline, cover image, demo link and description.",
+      "Launches happen on Mondays. Other weeks can be scheduled.",
+      "Do not spam for upvotes."
+    ]
+  },
+  "cost": "unknown",
+  "verifiedAt": "2026-12-07"
+}

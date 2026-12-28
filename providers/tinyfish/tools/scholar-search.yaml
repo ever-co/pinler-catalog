@@ -1,0 +1,38 @@
+kind: tool
+version: 1
+id: tinyfish.scholar-search
+does: search.scholar
+title: Find research papers
+about: Searches academic papers and gives each with its authors, journal or conference, year, citation count and a PDF when one is known. Free on the Hobby plan.
+docs: https://docs.tinyfish.ai/tinysearch/api/search
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, maxLength: 2000, examples: [email open rate] }
+    yearFrom: { type: integer, minimum: 0, maximum: 9999 }
+    yearTo: { type: integer, minimum: 0, maximum: 9999 }
+request:
+  method: GET
+  path: /
+  query:
+    query: "${input.query}"
+    domain_type: research_paper
+    pub_year_min: "${input.yearFrom}"
+    pub_year_max: "${input.yearTo}"
+answer:
+  form: json
+  rows: results
+  job:
+    title: title
+    url: url
+    authors: authors
+    year: year
+    source: venue
+    citations: cited_by_count
+    freeCopy: pdf_url
+    abstract: snippet
+price: { per: free, plan: "Hobby, free up to 500 searches an hour", source: https://www.tinyfish.ai/pricing, checked: 2026-12-21, note: "The Builder plan has higher limits and no free allowance, at 0.005 USD a search from a prepaid wallet." }
+example: examples/tinyfish/scholar-search.json
+checked: 2026-12-21

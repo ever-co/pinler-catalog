@@ -1,0 +1,51 @@
+kind: tool
+version: 1
+id: x.profile
+does: social.profile
+title: Show an X profile
+about: >-
+  Gives the public facts of one X account: name, bio, picture, website, counts of followers, follows and posts,
+  and whether it is verified.
+docs: https://docs.x.com/x-api/users/get-user-by-username
+effect: read
+personal: true
+input:
+  type: object
+  required: [ handle ]
+  properties:
+    network: { type: string, enum: [ x ], default: x }
+    handle:
+      type: string
+      pattern: "^[A-Za-z0-9_]{1,20}$"
+      description: "Name of the account, without @"
+      examples: [ example ]
+request:
+  method: GET
+  path: /2/users/by/username/${input.handle}
+  query:
+    user.fields: id,name,username,description,url,profile_image_url,public_metrics,verified
+answer:
+  form: json
+  empty: "!data"
+  job:
+    handle: data.username
+    name: data.name
+    bio: data.description
+    followers: data.public_metrics.followers_count
+    following: data.public_metrics.following_count
+    posts: data.public_metrics.post_count
+    verified: data.verified
+    image: data.profile_image_url
+    website: data.url
+    id: data.id
+price:
+  per: call
+  amount: 0.01
+  unit: USD
+  usd: 0.01
+  plan: Pay per use from prepaid credits, no subscription
+  source: https://docs.x.com/x-api/getting-started/pricing
+  checked: 2026-12-21
+  note: "One user read; X may change the rates, which its console always shows."
+example: examples/x/profile.json
+checked: 2026-12-21

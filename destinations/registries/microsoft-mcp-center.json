@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "registry:microsoft-mcp-center",
+  "revision": 1,
+  "kind": "registry",
+  "name": "Microsoft MCP Center",
+  "url": "https://github.com/Azure/mcp-center",
+  "description": "Microsoft's MCP Center. Authors comment on issue #4 of the Azure/mcp-center repository, and the team onboards the server to the API Center MCP discovery page and the MCP Center page.",
+  "topics": [
+    "mcp",
+    "mcp-servers",
+    "azure"
+  ],
+  "accepts": [
+    "mcp-server"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://github.com/Azure/mcp-center/issues/4"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://raw.githubusercontent.com/Azure/mcp-center/main/README.md",
+    "checklist": [
+      "Comment on issue #4 with the MCP type (local or remote), server name, description, OAuth 2.1 support, repository link, icon URL and category.",
+      "Onboarding typically takes 1 to 2 weeks from submission."
+    ]
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07",
+  "staleAfterDays": 60
+}

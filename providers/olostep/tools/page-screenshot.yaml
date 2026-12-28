@@ -1,0 +1,36 @@
+kind: tool
+version: 1
+id: olostep.page-screenshot
+does: page.screenshot
+title: Take a picture of a page
+about: Opens one public page in a browser of the chosen size and takes a picture of the part in view or of the whole page, kept at a hosted address.
+docs: https://docs.olostep.com/api-reference/scrapes/create
+effect: read
+input:
+  type: object
+  required: [url]
+  properties:
+    url: { type: string, format: uri, examples: [https://example.com] }
+    fullPage: { type: boolean, default: false }
+    width: { type: integer, minimum: 200, maximum: 4000 }
+    height: { type: integer, minimum: 200, maximum: 4000 }
+    device: { type: string, enum: [desktop, mobile] }
+    country: { type: string, enum: [US, CA, IT, IN, GB, JP, MX, AU, ID, RU], description: Country the page is opened from }
+request:
+  method: POST
+  path: /v1/scrapes
+  atMost: 2m
+  body:
+    url_to_scrape: "${input.url}"
+    formats: [screenshot]
+    screenshot: { full_page: "${input.fullPage}" }
+    screen_size: { screen_type: "${input.device}", screen_width: "${input.width}", screen_height: "${input.height}" }
+    country: "${input.country}"
+answer:
+  form: json
+  empty: "!(result.screenshot_hosted_url)"
+  job:
+    image: result.screenshot_hosted_url
+price: { per: call, amount: 1, unit: credit, usd: 0.0016, actual: credits_consumed, plan: "Starter, 5,000 credits a month for 8 USD", source: https://www.olostep.com/pricing, checked: 2026-12-21, note: "One credit for each page, priced from the Starter plan; the price list names no extra cost for the picture." }
+example: examples/olostep/page-screenshot.json
+checked: 2026-12-21

@@ -1,0 +1,50 @@
+kind: tool
+version: 1
+id: mobiusengine.jobs-search
+does: jobs.search
+title: Search open jobs on career pages
+about: Searches the open jobs that companies post on their own career pages, newest first, by title words, country, place, company, skills and day. Each job returned costs a little; an empty page is free.
+docs: https://jobs-api.arihaan.ai/v1/openapi.json
+effect: read
+input:
+  type: object
+  properties:
+    query: { type: string, description: Words of the job title, examples: [sales manager] }
+    countries: { type: array, description: Two-letter country codes, items: { type: string }, examples: [[DE, FR]] }
+    location: { type: string, description: "A city, a region, or both as City, Region", examples: ["Berlin"] }
+    since: { type: string, format: date }
+    companies: { type: array, description: Names of companies, items: { type: string }, examples: [[Example Corp]] }
+    technologies: { type: array, description: Skills the job names, items: { type: string }, examples: [[Python]] }
+    remote: { type: boolean }
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 25 }
+request:
+  method: GET
+  path: /v1/jobs
+  query:
+    title: "${input.query}"
+    countries: "${input.countries}"
+    locations: "${input.location}"
+    posted_since: { $from: input.since, $as: day }
+    company: "${input.companies}"
+    skills: "${input.technologies}"
+    remote_friendly: "${input.remote}"
+    limit: { $from: "input.limit > `100` && `100` || input.limit" }
+answer:
+  form: json
+  rows: jobs
+  job:
+    id: id
+    title: title
+    company: organization
+    location: "locations_derived[0]"
+    country: "countries_derived[0]"
+    remote: remote_friendly
+    kind: "ai_employment_type[0]"
+    salary: "has_salary && ai_salary_min_value && join('', [to_string(ai_salary_min_value), ' to ', to_string(ai_salary_max_value || ai_salary_min_value), ' ', ai_salary_currency || ''])"
+    url: url
+    publishedAt: { $from: "date_posted || date_first_seen", $as: date }
+    technologies: ai_key_skills
+next: { cursor: next_cursor, into: query.cursor }
+price: { per: row, amount: 1, unit: job, usd: 0.00016, most: input.limit, plan: "Pay per job, without the description text", source: https://jobs-api.arihaan.ai/v1/rates, checked: 2026-12-21, note: "An empty page is free. An account on a monthly limit counts one request per call instead." }
+example: examples/mobiusengine/jobs-search.json
+checked: 2026-12-21

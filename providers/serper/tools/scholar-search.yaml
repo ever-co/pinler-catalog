@@ -1,0 +1,31 @@
+kind: tool
+version: 1
+id: serper.scholar-search
+does: search.scholar
+title: Find papers on Google Scholar
+about: Reads the Google Scholar results for some words, with the year, the times each paper was cited and where it appeared.
+docs: https://serper.dev/playground
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, examples: [email open rate] }
+request:
+  method: POST
+  path: /scholar
+  body:
+    q: "${input.query}"
+answer:
+  form: json
+  rows: organic
+  job:
+    title: title
+    url: link
+    year: year
+    citations: citedBy
+    source: publicationInfo
+    abstract: snippet
+price: { per: call, amount: 1, unit: credit, usd: 0.001, plan: "Starter, 50,000 credits for 50 USD that last six months", source: https://serper.dev/playground, checked: 2026-12-21, note: "One credit for each query that gets an answer, as the playground shows; 2,500 free queries after sign-up. Dollars from the price list on serper.dev." }
+example: examples/serper/scholar-search.json
+checked: 2026-12-21

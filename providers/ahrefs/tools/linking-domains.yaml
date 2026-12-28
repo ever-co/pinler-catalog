@@ -1,0 +1,49 @@
+kind: tool
+version: 1
+id: ahrefs.linking-domains
+does: link.sites
+title: List the sites that link to a site
+about: >-
+  Lists the domains that link to a site or page, one row for each, with the number of links from it, its Domain Rating
+  from 0 to 100 and when its first link was found.
+docs: https://docs.ahrefs.com/reference/site-explorer.json
+effect: read
+input:
+  type: object
+  required: [ target ]
+  properties:
+    target:
+      type: string
+      description: A domain or the address of a page or folder
+      examples: [ example.com ]
+    scope:
+      type: string
+      description: "subdomains: the domain with all its subdomains; domain: that host only; prefix: every page under the address; exact: that page only"
+      enum: [ subdomains, domain, prefix, exact ]
+      default: subdomains
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+request:
+  method: GET
+  path: /site-explorer/refdomains
+  query:
+    target: "${input.target}"
+    mode: "${input.scope}"
+    select: domain,links_to_target,domain_rating,first_seen
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: refdomains
+  job:
+    domain: domain
+    links: links_to_target
+    strength: domain_rating
+    firstSeen: { $from: first_seen, $as: date }
+price:
+  per: plan
+  source: https://ahrefs.com/pricing
+  checked: 2026-12-21
+  note: >-
+    4 API units for each site given and at least 50 a call, from the units of a paid plan with API access; the cheapest,
+    Lite, costs 119 EUR a month.
+example: examples/ahrefs/linking-domains.json
+checked: 2026-12-21

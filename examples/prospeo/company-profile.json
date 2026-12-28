@@ -1,0 +1,136 @@
+{
+  "input": {
+    "domain": "example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.prospeo.io/enrich-company",
+    "body": {
+      "data": {
+        "company_website": "example.com"
+      }
+    }
+  },
+  "answer": {
+    "error": false,
+    "free_enrichment": false,
+    "company": {
+      "company_id": "cccc0000000000000000001",
+      "name": "Example Corp",
+      "website": "https://example.com",
+      "domain": "example.com",
+      "other_websites": [],
+      "description": "Example Corp makes software that plans shifts for small shops.",
+      "description_seo": "Shift planning for small shops",
+      "description_ai": "Example Corp sells shift planning software to small shops.",
+      "type": "Private",
+      "industry": "Software Development",
+      "employee_count": 120,
+      "employee_count_on_prospeo": 85,
+      "employee_range": "51-200",
+      "location": {
+        "country": "Germany",
+        "country_code": "DE",
+        "state": "Berlin",
+        "city": "Berlin",
+        "raw_address": "1 Example Street, 10115 Berlin, DE"
+      },
+      "sic_codes": [
+        "737"
+      ],
+      "naics_codes": [],
+      "email_tech": {
+        "domain": "example.com",
+        "mx_provider": "Google"
+      },
+      "linkedin_url": "https://www.linkedin.com/company/example",
+      "twitter_url": null,
+      "facebook_url": null,
+      "crunchbase_url": null,
+      "instagram_url": null,
+      "youtube_url": null,
+      "phone_hq": {
+        "phone_hq": "+12025550100",
+        "phone_hq_national": "(202) 555-0100",
+        "phone_hq_international": "+12025550100",
+        "phone_hq_country": "United States",
+        "phone_hq_country_code": "US"
+      },
+      "linkedin_id": null,
+      "founded": 2015,
+      "revenue_range": {
+        "min": 10000000,
+        "max": 50000000
+      },
+      "revenue_range_printed": "10M",
+      "keywords": [
+        "Shift Planning",
+        "Retail"
+      ],
+      "logo_url": "https://example.com/logo.png",
+      "attributes": {
+        "is_b2b": true,
+        "has_demo": true,
+        "has_free_trial": true,
+        "has_downloadable": false,
+        "has_mobile_apps": true,
+        "has_online_reviews": true,
+        "has_pricing": true
+      },
+      "funding": {
+        "count": 1,
+        "total_funding": 5000000,
+        "total_funding_printed": "$5.0M",
+        "latest_funding_date": "2024-03-01T00:00:00",
+        "latest_funding_stage": "Series A",
+        "funding_events": []
+      },
+      "technology": {
+        "count": 2,
+        "technology_names": [
+          "Example CMS",
+          "Example Analytics"
+        ],
+        "technology_list": [
+          {
+            "name": "Example CMS",
+            "category": "CMS"
+          },
+          {
+            "name": "Example Analytics",
+            "category": "Analytics"
+          }
+        ]
+      },
+      "job_postings": {
+        "active_count": 1,
+        "active_titles": [
+          "sales manager"
+        ]
+      }
+    }
+  },
+  "job": {
+    "name": "Example Corp",
+    "domain": "example.com",
+    "website": "https://example.com",
+    "description": "Example Corp makes software that plans shifts for small shops.",
+    "industry": "Software Development",
+    "employees": 120,
+    "employeesRange": "51-200",
+    "revenueRange": "10M",
+    "founded": 2015,
+    "kind": "Private",
+    "city": "Berlin",
+    "region": "Berlin",
+    "country": "DE",
+    "phone": "+12025550100",
+    "linkedin": "https://www.linkedin.com/company/example",
+    "logo": "https://example.com/logo.png",
+    "technologies": [
+      "Example CMS",
+      "Example Analytics"
+    ],
+    "id": "cccc0000000000000000001"
+  }
+}

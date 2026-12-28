@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:prurgent",
+  "kind": "directory",
+  "name": "PR Urgent",
+  "url": "https://www.prurgent.com",
+  "description": "A low priced press release site.",
+  "topics": [
+    "press release",
+    "worldwide"
+  ],
+  "accepts": [
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.prurgent.com/submit.php"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://www.prurgent.com/pr-guidelines.htm",
+    "checklist": [
+      "Write 400 to 700 words with a headline of 6 to 20 words. Original, factual and with news in it.",
+      "Give the company name and description, its website, and a contact name and email.",
+      "One or two links in the text. No affiliate or shortened links.",
+      "No false claims, adverts written as news or copied text."
+    ]
+  },
+  "cost": "paid",
+  "plans": [
+    {
+      "name": "Express",
+      "price": 5,
+      "currency": "USD",
+      "period": "once"
+    },
+    {
+      "name": "Sponsored",
+      "price": 10,
+      "currency": "USD",
+      "period": "once"
+    },
+    {
+      "name": "Ten Express",
+      "price": 50,
+      "currency": "USD",
+      "period": "once"
+    },
+    {
+      "name": "Ten Sponsored",
+      "price": 100,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "review": {
+    "days": 1,
+    "source": "https://www.prurgent.com/pr-guidelines.htm",
+    "readAt": "2026-12-22"
+  },
+  "verifiedAt": "2026-12-22"
+}

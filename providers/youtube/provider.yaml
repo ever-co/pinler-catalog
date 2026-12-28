@@ -1,0 +1,33 @@
+kind: provider
+version: 1
+id: youtube
+title: YouTube Data API
+about: >-
+  The official API of YouTube for public channels, videos and search. It is free within a daily quota for each Google
+  Cloud project, and each call needs a key of that project.
+home: https://developers.google.com/youtube/data
+docs: https://developers.google.com/youtube/data/reference/rest
+areas: [social]
+origin: https://youtube.googleapis.com/youtube/v3
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Free: in a Google Cloud project, turn on the YouTube Data API v3 and make an API key" }
+  send: { query: key, as: "${key}" }
+# The API answers 403 both for a refused key and for a used-up quota; the reason in the answer tells them apart.
+errors:
+  - { status: 403, when: "contains(to_string(@), 'quotaExceeded')", is: tooManyRequests }
+  - { status: 403, when: "contains(to_string(@), 'rateLimitExceeded')", is: tooManyRequests }
+pace: { perDay: 10000, note: "A project gets 10,000 quota units a day by default, and most reads cost one unit. Search has its own quota of 100 calls a day. Quotas start again at midnight Pacific time." }
+terms:
+  resale: ownKeyOnly
+  source: https://developers.google.com/youtube/terms/api-services-terms-of-service
+  checked: 2026-12-20
+  keepDays: 30
+  note: >-
+    Each user needs a key of their own project. The developer policies that the terms include allow keeping data at
+    most 30 days: after that it must be fetched again or deleted, and channel statistics such as subscriber counts may
+    not be kept longer. They also forbid selling the data or access to the API, combining data of channels of different
+    owners, and scraping YouTube, and they ask for YouTube's own attribution where results are shown.
+probe: { tool: youtube.channel-read, input: { handle: "@YouTube" } }
+checked: 2026-12-20

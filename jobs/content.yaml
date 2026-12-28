@@ -1,0 +1,128 @@
+kind: jobs
+version: 1
+area: content
+title: Content
+about: "Pictures, sound and checks for texts."
+jobs:
+  - id: write.check
+    title: Grade a text
+    about: Grades a text for clarity and for how well it answers a query.
+    words: [ readability, content score ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ text ]
+      properties:
+        text:
+          type: string
+          description: The text to grade
+          examples: [ Our shop sells desks that go up and down. ]
+        query: { type: string, examples: [ standing desk ] }
+    output:
+      type: object
+      required: [ score ]
+      properties:
+        score: { type: number, minimum: 0, maximum: 100 }
+        findings: { type: array, items: { type: string } }
+  - id: write.draft
+    title: Draft a message or an article from found facts
+    about: "Writes a first text from facts, with the source of each claim."
+    words: [ copywriting, first line, personalised message ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ facts ]
+      properties:
+        facts:
+          type: object
+          description: "The facts to use, with their sources"
+          examples: [ { company: Example Corp, news: Opened an office in Lyon } ]
+        kind: { type: string, enum: [ message, post, article ], default: message }
+        tone: { type: string, examples: [ friendly ] }
+        words: { type: integer, minimum: 10, maximum: 5000 }
+    output:
+      type: object
+      required: [ text ]
+      properties: { text: { type: string }, sources: { type: array, items: { type: string } } }
+  - id: media.image
+    title: Make a picture
+    about: Makes a picture from a description.
+    words: [ image generation, illustration ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ prompt ]
+      properties:
+        prompt:
+          type: string
+          examples: [ "A bright small shop with plants, drawn with few lines" ]
+        ratio: { type: string, description: Width to height, examples: [ 16:9 ] }
+        image: { type: string, description: A picture to start from, format: uri }
+    output:
+      type: object
+      required: [ mimeType ]
+      properties:
+        image: { type: string, description: Address of the picture }
+        mimeType: { type: string }
+        data:
+          type: string
+          description: The picture as base64 when the service gives no address
+  - id: media.image.find
+    title: Find a free picture
+    about: Finds photos with a licence for free use.
+    words: [ stock photos ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ query ]
+      properties:
+        query: { type: string, examples: [ small shop ] }
+        orientation: { type: string, enum: [ landscape, portrait, squarish ] }
+        limit: { type: integer, minimum: 1, maximum: 30, default: 10 }
+    output:
+      type: object
+      required: [ image ]
+      properties:
+        image: { type: string }
+        page: { type: string }
+        author: { type: string }
+        authorUrl: { type: string }
+        description: { type: string }
+        width: { type: integer }
+        height: { type: integer }
+  - id: media.video
+    title: Make a short video
+    about: Makes a short video from a description or a picture.
+    words: [ video generation ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ prompt ]
+      properties:
+        prompt: { type: string, examples: [ A slow walk through a small shop ] }
+        image: { type: string, format: uri }
+        seconds: { type: integer, minimum: 1, maximum: 60 }
+        ratio: { type: string }
+    output: { type: object, required: [ video ], properties: { video: { type: string } } }
+  - id: media.voice
+    title: Read a text aloud
+    about: Turns text into speech.
+    words: [ text to speech, voice over ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ text ]
+      properties:
+        text: { type: string, examples: [ We opened a new shop in Berlin. ] }
+        voice: { type: string }
+        language: { type: string, description: Two-letter language code, examples: [ en ] }
+    output:
+      type: object
+      required: [ mimeType ]
+      properties: { audio: { type: string }, mimeType: { type: string }, data: { type: string } }

@@ -1,0 +1,84 @@
+{
+  "input": {
+    "query": "standing desk review"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/youtube/search?query=standing+desk+review"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24976,
+    "credits_charged": 1,
+    "videos": [
+      {
+        "type": "video",
+        "id": "EXAMPLEv021",
+        "url": "https://www.youtube.com/watch?v=EXAMPLEv021",
+        "title": "Standing desk review after one year",
+        "thumbnail": "https://i.ytimg.com/vi/EXAMPLEv021/hq720.jpg",
+        "channel": {
+          "id": "UCexample000000000000003",
+          "title": "Desk Reviews Example",
+          "handle": "deskreviews"
+        },
+        "viewCountText": "88,000 views",
+        "viewCountInt": 88000,
+        "publishedTimeText": "1 month ago",
+        "publishedTime": "2026-11-18T10:00:00.000Z",
+        "lengthText": "12:04",
+        "lengthSeconds": 724
+      }
+    ],
+    "channels": [],
+    "playlists": [],
+    "shorts": [
+      {
+        "type": "short",
+        "id": "EXAMPLEs022",
+        "url": "https://www.youtube.com/watch?v=EXAMPLEs022",
+        "title": "Desk up in two seconds",
+        "thumbnail": "https://i.ytimg.com/vi/EXAMPLEs022/hq720.jpg",
+        "channel": {
+          "id": "UCexample000000000000001",
+          "title": "Example Corp",
+          "handle": "examplecorp"
+        },
+        "viewCountText": "5,100 views",
+        "viewCountInt": 5100,
+        "publishedTimeText": "5 days ago",
+        "publishedTime": "2026-12-15T10:00:00.000Z",
+        "lengthText": "0:30",
+        "lengthSeconds": 30
+      }
+    ],
+    "lives": [],
+    "continuationToken": "example-token-2"
+  },
+  "job": [
+    {
+      "url": "https://www.youtube.com/watch?v=EXAMPLEv021",
+      "title": "Standing desk review after one year",
+      "author": "Desk Reviews Example",
+      "postedAt": "2026-11-18T10:00:00Z",
+      "views": 88000,
+      "media": [
+        "https://i.ytimg.com/vi/EXAMPLEv021/hq720.jpg"
+      ],
+      "kind": "video",
+      "id": "EXAMPLEv021"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=EXAMPLEs022",
+      "title": "Desk up in two seconds",
+      "author": "Example Corp",
+      "postedAt": "2026-12-15T10:00:00Z",
+      "views": 5100,
+      "media": [
+        "https://i.ytimg.com/vi/EXAMPLEs022/hq720.jpg"
+      ],
+      "kind": "short",
+      "id": "EXAMPLEs022"
+    }
+  ]
+}

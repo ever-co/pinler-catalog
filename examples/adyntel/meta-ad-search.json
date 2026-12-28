@@ -1,0 +1,147 @@
+{
+  "input": {
+    "search": "standing desk",
+    "country": "US"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.adyntel.com/facebook_ad_search",
+    "body": {
+      "keyword": "standing desk",
+      "country_code": "US"
+    }
+  },
+  "answer": {
+    "active_status": "all",
+    "ad_type": "all",
+    "continuation_token": "AQHRexamplenextpage02",
+    "country_code": "US",
+    "is_result_complete": false,
+    "media_types": "all",
+    "number_of_ads": 1840,
+    "platform": [
+      "ALL"
+    ],
+    "query": "standing desk",
+    "results": [
+      [
+        {
+          "adArchiveID": "1300000000000003",
+          "adid": "0",
+          "categories": [
+            0
+          ],
+          "collationCount": null,
+          "collationID": null,
+          "currency": "",
+          "endDate": 1766016000,
+          "entityType": "person_profile",
+          "isActive": false,
+          "pageID": "100000000000002",
+          "pageName": "Example Desks",
+          "publisherPlatform": [
+            "facebook",
+            "instagram"
+          ],
+          "snapshot": {
+            "body": {
+              "markup": {
+                "__html": "A standing desk for small rooms."
+              }
+            },
+            "caption": "example.org",
+            "cards": [],
+            "cta_text": "Learn more",
+            "cta_type": "LEARN_MORE",
+            "display_format": "image",
+            "images": [
+              {
+                "original_image_url": "https://cdn.example.org/ads/small-desk.jpg",
+                "resized_image_url": "https://cdn.example.org/ads/small-desk-600.jpg"
+              }
+            ],
+            "link_url": "https://example.org/small-desk",
+            "page_id": 100000000000002,
+            "page_name": "Example Desks",
+            "title": "Small desk, big change",
+            "videos": []
+          },
+          "spend": null,
+          "startDate": 1765497600
+        }
+      ],
+      [
+        {
+          "adArchiveID": "1300000000000004",
+          "endDate": 1766102400,
+          "isActive": true,
+          "pageID": "100000000000001",
+          "pageName": "Example Corp",
+          "publisherPlatform": [
+            "facebook"
+          ],
+          "snapshot": {
+            "body": {
+              "markup": {
+                "__html": "Stand up for your back."
+              }
+            },
+            "cards": [],
+            "display_format": "image",
+            "images": [
+              {
+                "original_image_url": "https://cdn.example.com/ads/desk-2.jpg"
+              }
+            ],
+            "link_url": "https://example.com/desks",
+            "page_name": "Example Corp",
+            "title": "The new oak desk",
+            "videos": []
+          },
+          "startDate": 1765584000
+        }
+      ]
+    ],
+    "search_type": "keyword_unordered",
+    "start_max_date": null,
+    "start_min_date": null
+  },
+  "job": [
+    {
+      "id": "1300000000000003",
+      "advertiser": "Example Desks",
+      "title": "Small desk, big change",
+      "text": "A standing desk for small rooms.",
+      "media": [
+        "https://cdn.example.org/ads/small-desk.jpg"
+      ],
+      "format": "image",
+      "landingPage": "https://example.org/small-desk",
+      "startedAt": "2025-12-12T00:00:00Z",
+      "endedAt": "2025-12-18T00:00:00Z",
+      "active": false,
+      "platforms": [
+        "facebook",
+        "instagram"
+      ]
+    },
+    {
+      "id": "1300000000000004",
+      "advertiser": "Example Corp",
+      "title": "The new oak desk",
+      "text": "Stand up for your back.",
+      "media": [
+        "https://cdn.example.com/ads/desk-2.jpg"
+      ],
+      "format": "image",
+      "landingPage": "https://example.com/desks",
+      "startedAt": "2025-12-13T00:00:00Z",
+      "endedAt": "2025-12-19T00:00:00Z",
+      "active": true,
+      "platforms": [
+        "facebook"
+      ]
+    }
+  ],
+  "total": 1840
+}

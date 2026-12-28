@@ -1,0 +1,37 @@
+{
+  "input": {
+    "fullName": "John Doe",
+    "domain": "example.org"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.fiber.ai/v1/contact-details/basic-work-email",
+    "body": {
+      "name": {
+        "mode": "fullName",
+        "fullName": "John Doe"
+      },
+      "company": {
+        "mode": "domain",
+        "domain": "example.org"
+      }
+    }
+  },
+  "answer": {
+    "output": {
+      "emails": [
+        {
+          "emailAddress": "john.doe@example.net",
+          "type": "personal",
+          "validationStatus": "valid",
+          "isCatchAll": false
+        }
+      ]
+    },
+    "chargeInfo": {
+      "method": "charged-now",
+      "creditsCharged": 1
+    },
+    "warnings": []
+  }
+}

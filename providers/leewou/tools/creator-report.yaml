@@ -1,0 +1,39 @@
+kind: tool
+version: 1
+id: leewou.creator-report
+does: creator.report
+title: Judge the numbers of a creator
+about: Reads the full numbers of one Instagram, TikTok or YouTube creator, with followers, engagement, average likes, views and comments, posts, country and topics. 65 credits, then free for the same creator for 30 days.
+docs: https://api.leewou.com/v1/openapi.json
+effect: read
+personal: true
+input:
+  type: object
+  required: [handle]
+  properties:
+    network: { type: string, enum: [instagram, tiktok, youtube], default: instagram }
+    handle: { type: string, description: "Name of the account, without @", examples: [example] }
+request:
+  method: POST
+  path: /v1/creators/report
+  body:
+    platform: "${input.network}"
+    username: "${input.handle}"
+  atMost: 1m
+answer:
+  form: json
+  job:
+    handle: username
+    name: full_name
+    url: url
+    followers: stats.followers
+    engagement: { $from: stats.engagement_rate, $times: 100 }
+    averageLikes: stats.avg_likes
+    averageViews: stats.avg_views
+    averageComments: stats.avg_comments
+    posts: stats.posts
+    country: location.country
+    topics: "topics[].tag"
+price: { per: call, amount: 65, unit: credit, usd: 0.32, plan: "Starter, 20,000 credits a month for 99 USD", source: https://api.leewou.com/v1/openapi.json, checked: 2026-12-21, note: "Free again for the same creator for 30 days." }
+example: examples/leewou/creator-report.json
+checked: 2026-12-21

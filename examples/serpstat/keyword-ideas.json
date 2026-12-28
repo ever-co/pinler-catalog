@@ -1,0 +1,80 @@
+{
+  "input": {
+    "query": "standing desk",
+    "country": "US",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.serpstat.com/v4/",
+    "body": {
+      "id": "1",
+      "method": "SerpstatKeywordProcedure.getRelatedKeywords",
+      "params": {
+        "keyword": "standing desk",
+        "se": "g_us",
+        "sort": {
+          "region_queries_count": "desc"
+        },
+        "size": 2
+      }
+    }
+  },
+  "answer": {
+    "id": "1",
+    "result": {
+      "data": [
+        {
+          "keyword": "adjustable standing desk",
+          "region_queries_count": 12100,
+          "cost": 2.05,
+          "concurrency": 68,
+          "geo_names": [],
+          "types": [
+            "shopping_top",
+            "related_search"
+          ],
+          "right_spelling": null,
+          "weight": 3,
+          "difficulty": 55
+        },
+        {
+          "keyword": "standing desk converter",
+          "region_queries_count": 8100,
+          "cost": 1.4,
+          "concurrency": 61,
+          "geo_names": [],
+          "types": [
+            "shopping_top",
+            "video"
+          ],
+          "right_spelling": null,
+          "weight": 2,
+          "difficulty": 45
+        }
+      ],
+      "summary_info": {
+        "page": 1,
+        "total": 1240,
+        "left_lines": 398745
+      }
+    }
+  },
+  "job": [
+    {
+      "query": "adjustable standing desk",
+      "volume": 12100,
+      "clickPriceUsd": 2.05,
+      "competition": 0.68,
+      "difficulty": 55
+    },
+    {
+      "query": "standing desk converter",
+      "volume": 8100,
+      "clickPriceUsd": 1.4,
+      "competition": 0.61,
+      "difficulty": 45
+    }
+  ],
+  "total": 1240
+}

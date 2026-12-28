@@ -1,0 +1,53 @@
+kind: tool
+version: 1
+id: openmart.place-find
+does: place.find
+title: List local businesses in an area
+about: Lists local businesses of a kind in a city or around a point, with address, phone, website, rating and reviews. Staff names and owner contacts in the answer are not read. Each call counts as one company search of the plan; the basic facts cost no credits.
+docs: https://app.openmart.com/api-docs/search-businesses
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, description: What kind of business, examples: [dentist] }
+    location: { type: string, description: A city name, examples: [Austin] }
+    country: { type: string, description: Two-letter country code, examples: [US] }
+    latitude: { type: number }
+    longitude: { type: number }
+    radiusKm: { type: number }
+    limit: { type: integer, minimum: 1, maximum: 500, default: 20 }
+request:
+  method: POST
+  path: /api/v1/search
+  body:
+    query: "${input.query}"
+    city: "${input.location}"
+    country: "${input.country}"
+    lat: "${input.latitude}"
+    long: "${input.longitude}"
+    geo_radius: { $from: input.radiusKm, $times: 1000, $as: integer }
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: "@"
+  job:
+    name: "content.store_name || content.business_name"
+    address: content.street_address
+    city: content.city
+    region: content.state
+    postcode: content.zipcode
+    country: content.country
+    phone: "content.store_phones[0] || content.business_phones[0]"
+    website: content.website_url
+    category: content.business_type
+    rating: content.google_rating
+    reviews: content.google_reviews_count
+    latitude: content.latitude
+    longitude: content.longitude
+    url: content.from_sources.GOOGLE_MAP.ref_url
+    id: id
+next: { cursor: "[-1].cursor", into: body.cursor }
+price: { per: plan, plan: "Free plan, 50 company searches a month; Starter, 135 USD a month billed yearly, 2,400 searches a year", source: https://www.openmart.com/pricing, checked: 2026-12-21, note: "Name, address, website and business email are free; owner emails and phones would use credits but are not asked for here." }
+example: examples/openmart/place-find.json
+checked: 2026-12-21

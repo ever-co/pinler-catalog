@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:google-business-profile",
+  "kind": "directory",
+  "name": "Google Business Profile",
+  "url": "https://www.google.com/business/",
+  "description": "The profile of a place on Google Search and Maps, kept by its owner.",
+  "topics": [
+    "local business",
+    "maps",
+    "reviews",
+    "worldwide"
+  ],
+  "accepts": [
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://business.google.com/add"
+  },
+  "signIn": {
+    "required": true,
+    "providers": [
+      "google"
+    ]
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://support.google.com/business/answer/3038177?hl=en",
+    "checklist": [
+      "Use the name the business has on its sign and in print, without slogans, codes, hours, phone numbers or web addresses.",
+      "Give a precise street address. A post office box or a remote mailbox is refused.",
+      "Give a phone number of the place itself, under its direct control. Premium rate numbers are refused.",
+      "Virtual offices, shared desks without signs and staff, and lone sales agents are not eligible.",
+      "A business that visits its customers hides its address and names the area it serves.",
+      "If the place already shows on Maps, claim it there instead of adding it again. Google then offers ways to verify the owner."
+    ]
+  },
+  "cost": "free",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    }
+  ],
+  "verifiedAt": "2026-12-22"
+}

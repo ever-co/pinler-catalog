@@ -1,0 +1,80 @@
+{
+  "input": {
+    "board": "example"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://www.workable.com/api/accounts/example?details=true"
+  },
+  "answer": {
+    "name": "Example Corp",
+    "description": "We make examples.",
+    "jobs": [
+      {
+        "title": "Marketing Coordinator",
+        "shortcode": "A1B2C3D4E5",
+        "code": "MKT-1",
+        "employment_type": "Full-time",
+        "telecommuting": false,
+        "department": "Marketing",
+        "url": "https://apply.workable.com/j/A1B2C3D4E5",
+        "shortlink": "https://apply.workable.com/j/A1B2C3D4E5",
+        "application_url": "https://apply.workable.com/j/A1B2C3D4E5/apply",
+        "published_on": "2026-12-04",
+        "created_at": "2026-12-04",
+        "country": "Greece",
+        "city": "Athens",
+        "state": "Attica",
+        "description": "<p>Plan our campaigns.</p>",
+        "industry": "Computer Software",
+        "function": "Marketing",
+        "experience": "Associate",
+        "education": "",
+        "workplace_type": "on_site"
+      },
+      {
+        "title": "Recruiter",
+        "shortcode": "F6G7H8I9J0",
+        "code": "",
+        "employment_type": "Contract",
+        "telecommuting": true,
+        "department": "People",
+        "url": "https://apply.workable.com/j/F6G7H8I9J0",
+        "shortlink": "https://apply.workable.com/j/F6G7H8I9J0",
+        "application_url": "https://apply.workable.com/j/F6G7H8I9J0/apply",
+        "published_on": "2026-12-12",
+        "created_at": "2026-12-12",
+        "country": "United Kingdom",
+        "city": "",
+        "state": "",
+        "description": "<p>Find good people.</p>",
+        "workplace_type": "remote"
+      }
+    ]
+  },
+  "job": [
+    {
+      "title": "Marketing Coordinator",
+      "location": "Athens, Attica",
+      "country": "Greece",
+      "remote": false,
+      "kind": "Full-time",
+      "department": "Marketing",
+      "description": "<p>Plan our campaigns.</p>",
+      "url": "https://apply.workable.com/j/A1B2C3D4E5",
+      "publishedAt": "2026-12-04T00:00:00Z",
+      "id": "A1B2C3D4E5"
+    },
+    {
+      "title": "Recruiter",
+      "country": "United Kingdom",
+      "remote": true,
+      "kind": "Contract",
+      "department": "People",
+      "description": "<p>Find good people.</p>",
+      "url": "https://apply.workable.com/j/F6G7H8I9J0",
+      "publishedAt": "2026-12-12T00:00:00Z",
+      "id": "F6G7H8I9J0"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "input": {
+    "domain": "example.com",
+    "country": "US",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.spyfu.com/apis/serp_api/v2/seo/getSeoKeywords?query=example.com&searchType=MostValuable&countryCode=US&sortBy=SearchVolume&sortOrder=Descending&pageSize=2"
+  },
+  "answer": {
+    "resultCount": 2,
+    "totalMatchingResults": 3120,
+    "results": [
+      {
+        "keyword": "oak standing desk",
+        "topRankedUrl": "https://example.com/desks/oak",
+        "rank": 3,
+        "rankChange": 1,
+        "searchVolume": 2400,
+        "keywordDifficulty": 44,
+        "broadCostPerClick": 1.68,
+        "phraseCostPerClick": 1.5,
+        "exactCostPerClick": 1.41,
+        "seoClicks": 310,
+        "seoClicksChange": 25,
+        "totalMonthlyClicks": 1700,
+        "percentMobileSearches": 0.5,
+        "percentDesktopSearches": 0.5,
+        "percentNotClicked": 0.3,
+        "percentPaidClicks": 0.11,
+        "percentOrganicClicks": 0.59,
+        "broadMonthlyCost": 330,
+        "phraseMonthlyCost": 220,
+        "exactMonthlyCost": 150,
+        "paidCompetitors": 9,
+        "rankingHomepages": 0,
+        "yourRank": null,
+        "yourRankChange": null,
+        "yourUrl": null
+      },
+      {
+        "keyword": "desk for small room",
+        "topRankedUrl": "https://example.com/desks/small",
+        "rank": 7,
+        "rankChange": -1,
+        "searchVolume": 880,
+        "keywordDifficulty": 29,
+        "broadCostPerClick": 0.9,
+        "phraseCostPerClick": 0.82,
+        "exactCostPerClick": 0.75,
+        "seoClicks": 42,
+        "seoClicksChange": -6,
+        "totalMonthlyClicks": 610,
+        "percentMobileSearches": 0.63,
+        "percentDesktopSearches": 0.37,
+        "percentNotClicked": 0.33,
+        "percentPaidClicks": 0.08,
+        "percentOrganicClicks": 0.59,
+        "broadMonthlyCost": 45,
+        "phraseMonthlyCost": 30,
+        "exactMonthlyCost": 20,
+        "paidCompetitors": 3,
+        "rankingHomepages": 1,
+        "yourRank": null,
+        "yourRankChange": null,
+        "yourUrl": null
+      }
+    ]
+  },
+  "job": [
+    {
+      "query": "oak standing desk",
+      "position": 3,
+      "url": "https://example.com/desks/oak",
+      "volume": 2400,
+      "difficulty": 44,
+      "visits": 310
+    },
+    {
+      "query": "desk for small room",
+      "position": 7,
+      "url": "https://example.com/desks/small",
+      "volume": 880,
+      "difficulty": 29,
+      "visits": 42
+    }
+  ],
+  "total": 3120
+}

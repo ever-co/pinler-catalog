@@ -1,0 +1,32 @@
+{
+  "input": {
+    "url": "https://example.com/old-page"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.valyu.ai/v1/contents",
+    "body": {
+      "urls": [
+        "https://example.com/old-page"
+      ]
+    }
+  },
+  "status": 206,
+  "answer": {
+    "success": true,
+    "error": "1 URL failed",
+    "tx_id": "tx_42345678-abcd-4ef0-9876-123456789abc",
+    "urls_requested": 1,
+    "urls_processed": 0,
+    "urls_failed": 1,
+    "results": [
+      {
+        "url": "https://example.com/old-page",
+        "status": "not_found",
+        "error": "The page was not found."
+      }
+    ],
+    "total_cost_dollars": 0,
+    "total_characters": 0
+  }
+}

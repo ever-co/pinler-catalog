@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "platform:pitchwall-co",
+  "kind": "launch-platform",
+  "name": "Pitchwall",
+  "url": "https://pitchwall.co/submit",
+  "topics": [
+    "product launch",
+    "ai tools"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://pitchwall.co/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free, $49 or $99.",
+      "Their link to your site is followed.",
+      "A free launch waits at least 30 days and stays on the homepage for one day.",
+      "Every entry is checked by hand."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    },
+    {
+      "name": "$49",
+      "price": 49,
+      "currency": "USD"
+    },
+    {
+      "name": "$99",
+      "price": 99,
+      "currency": "USD"
+    }
+  ],
+  "linkKind": "followed",
+  "backlink": {
+    "required": "no"
+  },
+  "launch": {
+    "kind": "queue"
+  },
+  "verifiedAt": "2026-12-20"
+}

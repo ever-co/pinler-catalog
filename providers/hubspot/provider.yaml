@@ -1,0 +1,47 @@
+kind: provider
+version: 1
+id: hubspot
+title: HubSpot
+about: >-
+  A CRM with a free plan. Its API reads and changes the contacts, companies and deals of the customer's own account.
+  The person signs in to HubSpot and allows our app to read and add records.
+home: https://www.hubspot.com/
+docs: https://developers.hubspot.com/docs/api-reference/overview
+openapi: https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/main/PublicApiSpecs/CRM/Contacts/Rollouts/424/2026-09/contacts.json
+areas: [outreach]
+origin: https://api.hubapi.com
+access:
+  way: oauth
+  oauth:
+    grant: person
+    authorize: https://app.hubspot.com/oauth/authorize
+    token: https://api.hubapi.com/oauth/v3/token
+    scopes:
+      - oauth
+      - crm.objects.contacts.read
+      - crm.objects.contacts.write
+      - crm.objects.companies.read
+      - crm.objects.companies.write
+      - crm.objects.deals.read
+    pkce: false
+    clientHelp: https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-an-app
+  send: { header: Authorization, as: "Bearer ${token}" }
+# A failed call carries HubSpot's own sentence under "message".
+errors:
+  - { status: [401, 403], is: keyRefused, say: message }
+  - { status: 429, is: tooManyRequests, say: message }
+  - { status: [400, 404, 409], is: inputRefused, say: message }
+pace:
+  perSecond: 5
+  note: Searches take five calls a second per account. All other calls of an app take 110 every ten seconds per account.
+terms:
+  resale: ownKeyOnly
+  source: https://legal.hubspot.com/developer-terms
+  checked: 2026-12-20
+  note: >-
+    Our app reads and changes a customer's account only as far as that customer allowed, and may not pass the data to
+    others without the customer's express permission or use it to train AI models. Data is kept only for a reasonable
+    time and deleted with the tokens when the customer stops using the app or asks. HubSpot's own features may not be
+    sold on to users.
+probe: { tool: hubspot.companies-list, input: { limit: 1 } }
+checked: 2026-12-20

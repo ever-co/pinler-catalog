@@ -1,0 +1,69 @@
+{
+  "input": {
+    "query": "how do buyers choose a crm",
+    "limit": 2,
+    "since": "2026-01-01",
+    "country": "US"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.parallel.ai/v1/search",
+    "body": {
+      "objective": "how do buyers choose a crm",
+      "search_queries": [
+        "how do buyers choose a crm"
+      ],
+      "mode": "advanced",
+      "advanced_settings": {
+        "max_results": 2,
+        "location": "us",
+        "source_policy": {
+          "after_date": "2026-01-01"
+        }
+      }
+    }
+  },
+  "answer": {
+    "search_id": "search_0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+    "results": [
+      {
+        "url": "https://blog.example.com/choosing-a-crm",
+        "title": "Choosing a CRM for a small sales team",
+        "publish_date": "2026-11-14",
+        "excerpts": [
+          "Most small teams start from the pipeline view and the price per seat.",
+          "Import from spreadsheets decides how fast a team can switch."
+        ]
+      },
+      {
+        "url": "https://www.example.org/guides/crm",
+        "title": "CRM buying guide",
+        "publish_date": null,
+        "excerpts": [
+          "Buyers compare data import, reports and how long the setup takes."
+        ]
+      }
+    ],
+    "warnings": null,
+    "usage": [
+      {
+        "name": "sku_search",
+        "count": 1
+      }
+    ],
+    "session_id": "session_0a1b2c3d4e5f"
+  },
+  "job": [
+    {
+      "url": "https://blog.example.com/choosing-a-crm",
+      "title": "Choosing a CRM for a small sales team",
+      "text": "Most small teams start from the pipeline view and the price per seat.\n\nImport from spreadsheets decides how fast a team can switch.",
+      "publishedAt": "2026-11-14T00:00:00Z"
+    },
+    {
+      "url": "https://www.example.org/guides/crm",
+      "title": "CRM buying guide",
+      "text": "Buyers compare data import, reports and how long the setup takes."
+    }
+  ]
+}

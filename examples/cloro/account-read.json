@@ -1,0 +1,17 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.cloro.dev/v1/credits"
+  },
+  "answer": {
+    "remaining": 2840.5,
+    "perCycle": 3000,
+    "cycleResetsAt": "2027-01-01T00:00:00.000Z"
+  },
+  "job": {
+    "credits": 2840.5,
+    "perMonth": 3000,
+    "resetsAt": "2027-01-01T00:00:00.000Z"
+  }
+}

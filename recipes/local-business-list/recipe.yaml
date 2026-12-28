@@ -1,0 +1,33 @@
+kind: recipe
+version: 1
+id: local-business-list
+title: Local businesses with their contacts
+about: Finds businesses of one kind in a place, then reads the addresses, numbers and profiles each of them publishes on its own site.
+words: [local leads, business directory, places]
+input:
+  type: object
+  required: [kind, place]
+  properties:
+    kind: { type: string, description: What kind of business, examples: [bakery] }
+    place: { type: string, description: City or area, examples: [Lisbon] }
+    country: { type: string, description: Two-letter country code, examples: [PT] }
+    limit: { type: integer, minimum: 1, maximum: 100, default: 50 }
+    withContacts: { type: boolean, description: "Also read the contacts on each site, one call per business" }
+steps:
+  - id: places
+    title: Find the businesses
+    job: place.find
+    with: { query: "${input.kind}", location: "${input.place}", country: "${input.country}", limit: "${input.limit}" }
+  - id: contacts
+    title: Read the contacts on their sites
+    job: page.contacts
+    each: places.rows[?website]
+    most: 100
+    with: { domain: { $from: item.website, $as: domain } }
+    when: input.withContacts
+    optional: true
+result:
+  rows: places.rows
+  key: [name, address]
+  join: { contacts: contacts }
+schedule: { suggest: monthly }

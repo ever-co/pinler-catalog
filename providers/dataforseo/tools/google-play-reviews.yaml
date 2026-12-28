@@ -1,0 +1,69 @@
+kind: tool
+version: 1
+id: dataforseo.google-play-reviews
+does: review.app
+title: Read the Google Play reviews of an app
+about: "Collects the reviews of an app on Google Play in one country, newest or most relevant first, with stars, text, version and the answer of the maker."
+docs: https://docs.dataforseo.com/v3/app_data/google/app_reviews/task_post/
+effect: read
+input:
+  type: object
+  required: [ store, app ]
+  properties:
+    store: { type: string, enum: [ google ], default: google }
+    app:
+      type: string
+      description: The id of the app in its Google Play address
+      examples: [ com.example.timer ]
+    country: { type: string, description: Two-letter country code, default: US, examples: [ US ] }
+    language:
+      type: string
+      description: Two-letter language code
+      default: en
+      examples: [ en ]
+    sort:
+      type: string
+      enum: [ newest, best ]
+      description: "newest gives the most recent first, best the most relevant"
+    limit: { type: integer, minimum: 1, maximum: 150, default: 50 }
+request:
+  method: POST
+  path: /app_data/google/app_reviews/task_post
+  body:
+    - app_id: "${input.app}"
+      location_code: { $from: input.country, $words: countries }
+      language_code: "${input.language}"
+      depth: "${input.limit}"
+      sort_by: { $from: input.sort, $words: { newest: newest, "*": most_relevant } }
+      priority: 2
+wait:
+  id: "tasks[0].id"
+  every: 5s
+  until: "contains([`20000`, `40102`], tasks[0].status_code)"
+  failed: "!contains([`20000`, `40102`, `40601`, `40602`], tasks[0].status_code)"
+  atMost: 5m
+  poll: "/app_data/google/app_reviews/task_get/advanced/${id}"
+answer:
+  form: json
+  rows: "tasks[0].result[0].items"
+  total: "tasks[0].result[0].reviews_count"
+  job:
+    rating: rating.value
+    text: review_text
+    postedAt: { $from: timestamp, $as: date }
+    reply: "responses[0].text"
+    helpful: helpful_count
+    id: id
+    version: version
+    source: "'google'"
+price:
+  per: call
+  amount: 0.0015
+  unit: USD
+  usd: 0.0015
+  plan: "Pay as you go from a balance, first payment at least 50 USD"
+  note: "High priority, so it is ready within about a minute. One block of up to 150 reviews."
+  source: https://dataforseo.com/pricing/app-data/google-play
+  checked: 2026-12-20
+example: examples/dataforseo/google-play-reviews.json
+checked: 2026-12-20

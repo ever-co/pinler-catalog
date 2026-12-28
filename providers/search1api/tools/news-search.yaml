@@ -1,0 +1,35 @@
+kind: tool
+version: 1
+id: search1api.news-search
+does: search.news
+title: Search the news
+about: Searches recent news from known publishers and gives up to 50 articles with a short passage and the publishing date.
+docs: https://s1.dev/docs
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, examples: [electric delivery vans] }
+    limit: { type: integer, minimum: 1, maximum: 50, default: 5 }
+    language: { type: string, description: "Language of the articles, such as en", examples: [en] }
+request:
+  method: POST
+  path: /news
+  atMost: 1m
+  body:
+    query: "${input.query}"
+    max_results: "${input.limit}"
+    language: "${input.language}"
+answer:
+  form: json
+  rows: results
+  job:
+    title: title
+    url: link
+    source: { $from: link, $as: domain }
+    publishedAt: published_date
+    snippet: snippet
+price: { per: call, amount: 1, unit: credit, usd: 0.00076, plan: "Basic, 25,000 credits a month for 19 USD", source: https://s1.dev/pricing, checked: 2026-12-21, note: "One credit for each search that reads no pages." }
+example: examples/search1api/news-search.json
+checked: 2026-12-21

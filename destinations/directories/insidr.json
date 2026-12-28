@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:insidr",
+  "kind": "directory",
+  "name": "Insidr.ai",
+  "url": "https://www.insidr.ai/submit-tools/",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.insidr.ai/submit-tools/"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "The form asks for the tool name, website, category, pricing, a description, your name and email."
+    ]
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

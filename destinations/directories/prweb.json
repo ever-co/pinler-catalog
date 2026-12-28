@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:prweb",
+  "kind": "directory",
+  "name": "PRWeb",
+  "url": "https://www.prweb.com",
+  "description": "A press release service with editors who read each release.",
+  "topics": [
+    "press release",
+    "news wire",
+    "united states"
+  ],
+  "accepts": [
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://app.prweb.com/"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://www.prweb.com/editorial-guidelines/",
+    "checklist": [
+      "Write 300 to 800 words with a summary of one or two sentences, and at most one link per 100 words.",
+      "Give a contact name, phone number and email address.",
+      "Templated, reprinted and duplicate releases are refused.",
+      "Refused: adverts, legal content, crypto, venture capital, stock tips, gambling, payday loans and explicit content.",
+      "Its pricing page gives no prices."
+    ]
+  },
+  "cost": "unknown",
+  "verifiedAt": "2026-12-22"
+}

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:aitoolscapital",
+  "kind": "directory",
+  "name": "AI Tools Capital",
+  "url": "https://aitoolscapital.com/submit-tool/",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://aitoolscapital.com/submit-tool/"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free.",
+      "The directory is for AI tools. Say what the product does with AI.",
+      "Say in 10 to 500 characters why they should review it."
+    ]
+  },
+  "cost": "free",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    }
+  ],
+  "backlink": {
+    "required": "no"
+  },
+  "review": {
+    "days": 1,
+    "source": "https://aitoolscapital.com/submit-tool/",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

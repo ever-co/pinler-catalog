@@ -1,0 +1,53 @@
+kind: tool
+version: 1
+id: moz.linking-domains
+does: link.sites
+title: List the sites that link to a site
+about: >-
+  Lists the root domains that link to a domain, subdomain, folder or page, with how many of their pages link to it and
+  their Domain Authority, the highest first.
+docs: https://moz.com/api/docs/methods/DataSiteLinkingDomainListAction
+effect: read
+input:
+  type: object
+  required: [ target ]
+  properties:
+    target: { type: string, description: A domain or the address of a folder or page, examples: [ example.com ] }
+    scope:
+      type: string
+      description: Which part of the target counts
+      enum: [ domain, subdomain, subfolder, url ]
+      default: domain
+    limit: { type: integer, minimum: 1, maximum: 50, default: 50 }
+request:
+  method: POST
+  path: /jsonrpc
+  body:
+    jsonrpc: "2.0"
+    id: 00000000-0000-4000-8000-000000000000
+    method: data.site.linking-domain.list
+    params:
+      data:
+        site_query: { query: "${input.target}", scope: "${input.scope}" }
+        options: { sort: source_domain_authority, filters: [ external ] }
+        offset: { limit: "${input.limit}" }
+answer:
+  form: json
+  rows: result.linking_domains
+  job:
+    domain: site_metrics.root_domain
+    links: targeted_pages
+    strength: site_metrics.domain_authority
+next: { cursor: result.offset.token, into: body.params.data.offset.token }
+price:
+  per: row
+  amount: 1
+  unit: row
+  usd: 0.0067
+  most: input.limit
+  plan: "3,000 rows a month for 20 USD"
+  source: https://moz.com/products/api/pricing
+  checked: 2026-12-21
+  note: One row for each site given.
+example: examples/moz/linking-domains.json
+checked: 2026-12-21

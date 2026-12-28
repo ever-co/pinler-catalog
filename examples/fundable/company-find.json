@@ -1,0 +1,181 @@
+{
+  "input": {
+    "search": "software for dentists",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://www.tryfundable.ai/api/v1/companies",
+    "body": {
+      "company": {
+        "search_query": "software for dentists"
+      },
+      "page": 0,
+      "page_size": 2
+    }
+  },
+  "answer": {
+    "success": true,
+    "data": {
+      "companies": [
+        {
+          "id": "00000000-0000-4000-8000-000000000112",
+          "name": "Example Corp",
+          "legal_name": "Example Corp Inc.",
+          "domain": "example.com",
+          "region": "North America",
+          "operating_status": "active",
+          "founded_date": "2019-01-01T00:00:00Z",
+          "acquired": false,
+          "short_description": "Accounting software for dental clinics.",
+          "num_employees": "11-50",
+          "linkedin": "https://www.linkedin.com/company/example",
+          "ipo_status": "private",
+          "num_funding_rounds": 2,
+          "num_investors": 3,
+          "total_raised": 14000000,
+          "industries": [
+            {
+              "permalink": "software",
+              "name": "Software"
+            }
+          ],
+          "location": {
+            "region": {
+              "name": "North America",
+              "permalink": "north-america"
+            },
+            "country": {
+              "name": "United States",
+              "permalink": "united-states"
+            },
+            "state": {
+              "name": "Illinois",
+              "permalink": "illinois"
+            },
+            "city": {
+              "name": "Springfield",
+              "permalink": "springfield"
+            }
+          },
+          "latest_deal": {
+            "id": "00000000-0000-4000-8000-000000000201",
+            "type": "SERIES_A",
+            "total_round_raised": 12000000,
+            "date": "2026-12-10",
+            "extension": false,
+            "pre": false,
+            "intermediate": "NONE",
+            "investors": [],
+            "angel_investor_ids": [],
+            "financings": [],
+            "articles": [
+              {
+                "link": "https://news.example.org/example-corp-series-a",
+                "date": "2026-12-10",
+                "is_primary": true
+              }
+            ]
+          },
+          "all_investor_ids": []
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000111",
+          "name": "Sample Labs",
+          "legal_name": "Sample Labs Inc.",
+          "domain": "sample.test",
+          "region": "North America",
+          "operating_status": "active",
+          "founded_date": "2019-01-01T00:00:00Z",
+          "acquired": false,
+          "short_description": "Booking tools for dental practices.",
+          "num_employees": "1-10",
+          "linkedin": "https://www.linkedin.com/company/sample",
+          "ipo_status": "private",
+          "num_funding_rounds": 2,
+          "num_investors": 3,
+          "total_raised": 14000000,
+          "industries": [
+            {
+              "permalink": "health care",
+              "name": "Health Care"
+            }
+          ],
+          "location": {
+            "region": {
+              "name": "North America",
+              "permalink": "north-america"
+            },
+            "country": {
+              "name": "United States",
+              "permalink": "united-states"
+            },
+            "state": {
+              "name": "Texas",
+              "permalink": "texas"
+            },
+            "city": {
+              "name": "Austin",
+              "permalink": "austin"
+            }
+          },
+          "latest_deal": {
+            "id": "00000000-0000-4000-8000-000000000202",
+            "type": "SEED",
+            "total_round_raised": 3000000,
+            "date": "2026-12-08",
+            "extension": false,
+            "pre": false,
+            "intermediate": "NONE",
+            "investors": [],
+            "angel_investor_ids": [],
+            "financings": [],
+            "articles": [
+              {
+                "link": "https://news.example.org/sample-labs-seed",
+                "date": "2026-12-08",
+                "is_primary": true
+              }
+            ]
+          },
+          "all_investor_ids": []
+        }
+      ]
+    },
+    "meta": {
+      "total_count": 17,
+      "page": 0,
+      "page_size": 2,
+      "credits_used": 2
+    }
+  },
+  "job": [
+    {
+      "name": "Example Corp",
+      "domain": "example.com",
+      "website": "https://example.com",
+      "description": "Accounting software for dental clinics.",
+      "industry": "Software",
+      "employeesRange": "11-50",
+      "city": "Springfield",
+      "region": "Illinois",
+      "country": "United States",
+      "linkedin": "https://www.linkedin.com/company/example",
+      "id": "00000000-0000-4000-8000-000000000112"
+    },
+    {
+      "name": "Sample Labs",
+      "domain": "sample.test",
+      "website": "https://sample.test",
+      "description": "Booking tools for dental practices.",
+      "industry": "Health Care",
+      "employeesRange": "1-10",
+      "city": "Austin",
+      "region": "Texas",
+      "country": "United States",
+      "linkedin": "https://www.linkedin.com/company/sample",
+      "id": "00000000-0000-4000-8000-000000000111"
+    }
+  ],
+  "total": 17
+}

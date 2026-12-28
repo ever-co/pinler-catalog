@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:pacekit-dev",
+  "kind": "directory",
+  "name": "PaceKit",
+  "url": "https://pacekit.dev/product/new",
+  "topics": [
+    "web directory",
+    "websites"
+  ],
+  "accepts": [
+    "web-app",
+    "saas",
+    "api"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://pacekit.dev/product/new"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free in a waiting line, or $9 once.",
+      "Their link to your site is followed on the paid route."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free in a waiting line",
+      "price": 0
+    },
+    {
+      "name": "$9 once",
+      "price": 9,
+      "currency": "USD",
+      "period": "once",
+      "linkKind": "followed"
+    }
+  ],
+  "linkKind": "followed-if",
+  "backlink": {
+    "required": "no"
+  },
+  "verifiedAt": "2026-12-20"
+}

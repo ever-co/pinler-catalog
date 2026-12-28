@@ -1,0 +1,19 @@
+kind: tool
+version: 1
+id: airscale.account-read
+title: Read the credits left
+about: Shows how many credits the workspace has left. It costs nothing and proves that a key works.
+docs: https://docs.airscale.io/api-reference/api-overview
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [credits]
+  properties:
+    credits: { type: number, description: Credits left }
+request: { method: POST, path: /v1/credits }
+answer: { form: json, job: { credits: response.credits } }
+price: { per: free, source: https://docs.airscale.io/api-reference/api-overview, checked: 2026-12-21 }
+example: examples/airscale/account-read.json
+checked: 2026-12-21

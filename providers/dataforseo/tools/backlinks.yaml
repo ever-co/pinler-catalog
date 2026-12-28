@@ -1,0 +1,53 @@
+kind: tool
+version: 1
+id: dataforseo.backlinks
+does: link.list
+title: List the links to a site
+about: "Lists the pages that link to a domain or page, with link text, follow attribute, rank and when the link was first and last seen."
+docs: https://docs.dataforseo.com/v3/backlinks/backlinks/live/
+effect: read
+input:
+  type: object
+  required: [ target ]
+  properties:
+    target:
+      type: string
+      description: "A domain without https:// and www., or the full address of one page"
+      examples: [ example.com ]
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+request:
+  method: POST
+  path: /backlinks/backlinks/live
+  body: [ { target: "${input.target}", limit: "${input.limit}", rank_scale: one_hundred } ]
+answer:
+  form: json
+  rows: "tasks[0].result[0].items"
+  total: "tasks[0].result[0].total_count"
+  job:
+    page: url_from
+    title: page_from_title
+    target: url_to
+    text: anchor
+    followed: dofollow
+    strength: rank
+    firstSeen: { $from: first_seen, $as: date }
+    lastSeen: { $from: last_seen, $as: date }
+    lost: is_lost
+price:
+  - per: call
+    amount: 0.024
+    unit: USD
+    usd: 0.024
+    plan: "Pay as you go from a balance, first payment at least 50 USD"
+    note: "Each request costs this much, and each row it gives costs a little more."
+    source: https://dataforseo.com/pricing/backlinks/backlinks
+    checked: 2026-12-20
+  - per: row
+    amount: 0.000036
+    unit: USD
+    usd: 0.000036
+    most: input.limit
+    source: https://dataforseo.com/pricing/backlinks/backlinks
+    checked: 2026-12-20
+example: examples/dataforseo/backlinks.json
+checked: 2026-12-20

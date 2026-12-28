@@ -1,0 +1,40 @@
+kind: tool
+version: 1
+id: perplexity.web-search-fast
+does: search.web
+title: Search the web quickly
+about: A quicker and cheaper web search that gives the same kind of answer, up to 20 ranked pages, each with text taken out of the page and its date.
+docs: https://docs.perplexity.ai/docs/search/quickstart
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, minLength: 1, examples: [how do buyers choose a crm] }
+    limit: { type: integer, minimum: 1, maximum: 20, default: 10 }
+    includeDomains: { type: array, items: { type: string }, description: Only results from these sites, examples: [[example.com]] }
+    excludeDomains: { type: array, items: { type: string }, description: No results from these sites }
+    country: { type: string, pattern: "^[A-Z]{2}$", description: "Two-letter country code, in capitals; results that fit that country come first", examples: [US] }
+    language: { type: string, pattern: "^[a-z]{2}$", description: Two-letter language code of the results, examples: [en] }
+request:
+  method: POST
+  path: /search
+  body:
+    query: "${input.query}"
+    search_type: fast
+    max_results: "${input.limit}"
+    country: "${input.country}"
+    search_language_filter: { $from: "input.language && [input.language]" }
+    search_domain_filter:
+      $from: "(input.includeDomains || input.excludeDomains) && [input.includeDomains || `[]`, (input.excludeDomains || `[]`)[].join('', ['-', @])][]"
+answer:
+  form: json
+  rows: results
+  job:
+    url: url
+    title: title
+    text: snippet
+    publishedAt: date
+price: { per: call, amount: 0.001, unit: USD, usd: 0.001, plan: "Prepaid credit, no free amount", source: https://docs.perplexity.ai/docs/getting-started/pricing, checked: 2026-12-20, note: "1 USD for 1,000 searches; a search that fails costs nothing." }
+example: examples/perplexity/web-search-fast.json
+checked: 2026-12-20

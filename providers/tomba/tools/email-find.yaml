@@ -1,0 +1,46 @@
+kind: tool
+version: 1
+id: tomba.email-find
+does: email.find
+title: Find the work address of a person
+about: Finds the work address of a person from the name and the company domain or name, with a confidence, the title and the pages where the address was seen. Webmail domains are refused, phone numbers are not asked for, and gender in the answer is not read. One search credit when an address with a known status is found.
+docs: https://docs.tomba.io/api/finder#email-finder
+effect: read
+personal: true
+input:
+  type: object
+  anyOf:
+    - { required: [fullName, domain] }
+    - { required: [firstName, lastName, domain] }
+    - { required: [fullName, company] }
+    - { required: [firstName, lastName, company] }
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+    company: { type: string, examples: [Example Corp] }
+    fullName: { type: string, examples: [Jane Roe] }
+    firstName: { type: string, examples: [Jane] }
+    lastName: { type: string, examples: [Roe] }
+request:
+  method: GET
+  path: /v1/email-finder
+  query:
+    domain: "${input.domain}"
+    company: "${input.company}"
+    full_name: "${input.fullName}"
+    first_name: "${input.firstName}"
+    last_name: "${input.lastName}"
+    enrich_mobile: "false"
+answer:
+  form: json
+  empty: "!data.email"
+  job:
+    email: data.email
+    confidence: { $from: data.score, $times: 0.01 }
+    fullName: data.full_name
+    title: data.position
+    company: data.company
+    domain: data.website_url
+    source: "data.sources[0].uri"
+price: { per: hit, amount: 1, unit: search credit, usd: 0.0196, plan: "Basic, 49 USD a month for 2,500 searches and 2,500 checks", source: https://tomba.io/pricing, checked: 2026-12-21 }
+example: examples/tomba/email-find.json
+checked: 2026-12-21

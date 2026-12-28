@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:dokeyai",
+  "kind": "directory",
+  "name": "DokeyAI",
+  "url": "https://dokeyai.com/submit",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://dokeyai.com/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free with a link to their partner in your footer, or $29.90.",
+      "Decide first whether you want their badge or a link to them on your site. The free route needs it, and taking it down can end the entry.",
+      "The directory is for AI tools. Say what the product does with AI.",
+      "The free route asks for a link to a partner of theirs, not to the directory. Decide whether you want that link on your site."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free with a link to their partner in your footer",
+      "price": 0
+    },
+    {
+      "name": "$29.90",
+      "price": 29.9,
+      "currency": "USD"
+    }
+  ],
+  "backlink": {
+    "required": "free-route",
+    "kind": "either",
+    "where": "footer"
+  },
+  "review": {
+    "days": 2,
+    "source": "https://dokeyai.com/submit",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

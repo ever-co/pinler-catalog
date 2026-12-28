@@ -1,0 +1,45 @@
+{
+  "input": {
+    "queries": [
+      "heat pump"
+    ],
+    "country": "GB"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.seranking.com/v1/keywords/export?source=uk",
+    "body": {
+      "keywords": [
+        "heat pump"
+      ],
+      "sort": "difficulty",
+      "sort_order": "desc"
+    }
+  },
+  "answer": [
+    {
+      "is_data_found": true,
+      "keyword": "heat pump",
+      "volume": 49500,
+      "cpc": 2.35,
+      "competition": 0.48,
+      "difficulty": 73,
+      "intents": [
+        "I",
+        "C"
+      ],
+      "history_trend": {
+        "2026-10-01": 40500,
+        "2026-11-01": 49500
+      }
+    }
+  ],
+  "job": [
+    {
+      "query": "heat pump",
+      "difficulty": 73,
+      "volume": 49500,
+      "competition": 0.48
+    }
+  ]
+}

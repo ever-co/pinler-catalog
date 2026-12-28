@@ -1,0 +1,34 @@
+kind: tool
+version: 1
+id: crates-io.package-read
+does: code.package
+title: Read the facts of a Rust crate
+about: Gives the downloads of the last 90 days, the highest version, description, home page, repository and last update of a crate on crates.io.
+docs: https://crates.io/api/openapi.json
+effect: read
+input:
+  type: object
+  required: [registry, package]
+  properties:
+    registry: { type: string, enum: [crates], default: crates }
+    package: { type: string, examples: [example-crate] }
+request:
+  method: GET
+  path: /api/v1/crates/${input.package}
+  query: { include: "default_version,downloads" }
+answer:
+  form: json
+  emptyStatus: [404]
+  job:
+    name: crate.name
+    downloads: crate.recent_downloads
+    period: "'last 90 days'"
+    version: "crate.max_stable_version || crate.max_version"
+    description: crate.description
+    url: crate.homepage
+    repository: crate.repository
+    license: "versions[0].license"
+    updatedAt: crate.updated_at
+price: { per: free, source: https://crates.io/data-access, checked: 2026-12-20 }
+example: examples/crates-io/package-read.json
+checked: 2026-12-20

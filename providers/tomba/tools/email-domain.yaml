@@ -1,0 +1,42 @@
+kind: tool
+version: 1
+id: tomba.email-domain
+does: email.domain
+title: List the addresses at a company
+about: Lists the work and role addresses known at a domain, with name, title, department, confidence and the last check. Phone numbers are not asked for, and gender and social profiles in the answer are not read. One search credit for every 10 addresses returned.
+docs: https://docs.tomba.io/api/finder#domain-search
+effect: read
+personal: true
+input:
+  type: object
+  required: [domain]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+    role: { type: boolean, description: "Only addresses such as info@ when true" }
+    limit: { type: integer, enum: [1, 5, 10, 20, 50, 100, 150, 200, 250, 300, 350, 400, 450, 500], default: 10 }
+request:
+  method: GET
+  path: /v1/domain-search
+  query:
+    domain: "${input.domain}"
+    type: { $from: "input.role && 'generic' || `null`" }
+    limit: "${input.limit}"
+    page: "1"
+    enrich_mobile: "false"
+answer:
+  form: json
+  rows: data.emails
+  total: meta.total
+  job:
+    email: email
+    kind: { $from: type, $words: { personal: personal, generic: role } }
+    fullName: full_name
+    title: position
+    department: department
+    confidence: { $from: score, $times: 0.01 }
+    status: verification.status
+    source: "sources[0].uri"
+next: { page: query.page, first: 1, more: "meta.current < meta.total_pages" }
+price: { per: row, amount: 0.1, unit: search credit, usd: 0.00196, plan: "Basic, 49 USD a month for 2,500 searches and 2,500 checks", source: https://tomba.io/pricing, checked: 2026-12-21, note: "One search credit for every 10 addresses returned, rounded up; the free plan returns at most 10." }
+example: examples/tomba/email-domain.json
+checked: 2026-12-21

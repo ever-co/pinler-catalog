@@ -1,0 +1,38 @@
+kind: tool
+version: 1
+id: dataforseo.trend
+does: keyword.trend
+title: Show how interest in a query moves on Google
+about: "Gives the interest in a query over time as Google Trends shows it, from 0 to 100, worldwide or in one country."
+docs: https://docs.dataforseo.com/v3/keywords_data/google_trends/explore/live/
+effect: read
+input:
+  type: object
+  required: [ query ]
+  properties:
+    query: { type: string, maxLength: 100, examples: [ heat pump ] }
+    country: { type: string, description: Two-letter country code, examples: [ US ] }
+    since: { type: string, format: date, description: "Default: one year ago" }
+    until: { type: string, format: date }
+request:
+  method: POST
+  path: /keywords_data/google_trends/explore/live
+  body:
+    - keywords: [ "${input.query}" ]
+      location_code: { $from: input.country, $words: countries }
+      date_from: "${input.since}"
+      date_to: "${input.until}"
+answer:
+  form: json
+  rows: "tasks[0].result[0].items[?type=='google_trends_graph'] | [0].data"
+  job: { date: date_from, interest: "values[0]" }
+price:
+  per: call
+  amount: 0.011
+  unit: USD
+  usd: 0.011
+  plan: "Pay as you go from a balance, first payment at least 50 USD"
+  source: https://dataforseo.com/pricing/keywords-data/google-trends
+  checked: 2026-12-20
+example: examples/dataforseo/trend.json
+checked: 2026-12-20

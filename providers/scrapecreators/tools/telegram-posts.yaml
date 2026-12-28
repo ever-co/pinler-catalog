@@ -1,0 +1,40 @@
+kind: tool
+version: 1
+id: scrapecreators.telegram-posts
+does: social.posts
+title: List the posts of a Telegram channel
+about: "Lists the newest posts of one public Telegram channel with text, time and view count."
+docs: https://docs.scrapecreators.com/v1/telegram/channel/posts
+effect: read
+personal: true
+input:
+  type: object
+  required: [ handle ]
+  properties:
+    network: { type: string, enum: [ telegram ], default: telegram }
+    handle: { type: string, examples: [ examplecorp ] }
+request: { method: GET, path: /v1/telegram/channel/posts, query: { handle: "${input.handle}" } }
+answer:
+  form: json
+  emptyStatus: [ 404 ]
+  rows: posts
+  job:
+    url: url
+    text: text
+    author: channel_handle
+    postedAt: { $from: published_at, $as: date }
+    views: view_count
+    id: id
+price:
+  per: call
+  amount: 1
+  unit: credit
+  usd: 0.00188
+  actual: credits_charged
+  plan: "Freelance, 25,000 prepaid credits for 47 USD that do not expire"
+  source: https://scrapecreators.com/pricing
+  checked: 2026-12-20
+  note: "One credit for each call that succeeds, also when it finds nothing. Failed calls cost nothing."
+next: { cursor: cursor, into: query.cursor, more: has_more }
+example: examples/scrapecreators/telegram-posts.json
+checked: 2026-12-20

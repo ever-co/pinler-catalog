@@ -1,0 +1,36 @@
+kind: tool
+version: 1
+id: serpapi.news-search
+does: search.news
+title: Search Google News
+about: Reads the Google News results for some words, with the source, authors, picture and time of each article.
+docs: https://serpapi.com/google-news-api
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, examples: [electric delivery vans] }
+    country: { type: string, pattern: "^[A-Za-z]{2}$", description: Two-letter country code, examples: [US] }
+    language: { type: string, pattern: "^[a-z]{2,3}(-[a-zA-Z]{2,3})?$", description: Two-letter language code, examples: [en] }
+request:
+  method: GET
+  path: /search
+  query:
+    engine: google_news
+    q: "${input.query}"
+    gl: { $from: input.country, $as: lower }
+    hl: "${input.language}"
+answer:
+  form: json
+  rows: "news_results[?link]"
+  empty: "!(news_results)"
+  job:
+    title: title
+    url: link
+    source: source.name
+    publishedAt: iso_date
+    image: thumbnail
+price: { per: call, amount: 1, unit: search, usd: 0.025, plan: "Starter, 1,000 searches a month for 25 USD", source: https://serpapi.com/pricing, checked: 2026-12-21, note: "One search for each answer, however many results it holds; cached, failed and errored searches are free. The free plan gives 250 searches a month." }
+example: examples/serpapi/news-search.json
+checked: 2026-12-21

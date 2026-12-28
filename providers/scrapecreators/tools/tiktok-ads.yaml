@@ -1,0 +1,57 @@
+kind: tool
+version: 1
+id: scrapecreators.tiktok-ads
+does: adlibrary.tiktok
+title: See the ads a brand runs on TikTok
+about: "Lists ads from the public TikTok ads library by words or by advertiser, with dates shown, videos and the rough audience size. TikTok's library covers ads shown in Europe, not in the United States."
+docs: https://docs.scrapecreators.com/v1/tiktok/ad-library/search
+effect: read
+input:
+  type: object
+  anyOf: [ { required: [ search ] }, { required: [ advertiser ] } ]
+  properties:
+    search:
+      type: string
+      description: "Words in the ads. Give either words or an advertiser, not both."
+      examples: [ standing desk ]
+    advertiser: { type: string, description: Name of the brand, examples: [ Example Corp ] }
+    country:
+      type: string
+      description: "Two-letter country code of a country where the ads ran, such as FR"
+      examples: [ FR ]
+    active: { type: boolean, description: Only ads that run now }
+request:
+  method: GET
+  path: /v1/tiktok/ad-library/search
+  query:
+    query: "${input.search}"
+    advertiser_name: "${input.advertiser}"
+    region: { $from: input.country, $as: upper }
+    ad_status: { $from: input.active, $words: { "true": active, "false": all } }
+answer:
+  form: json
+  emptyStatus: [ 404 ]
+  rows: ads
+  total: total
+  job:
+    id: id
+    url: url
+    advertiser: name
+    media: "[videos[].video_url, image_urls][]"
+    startedAt: { $from: first_shown_date, $as: date }
+    endedAt: { $from: last_shown_date, $as: date }
+    reach: estimated_audience
+    spend: spent
+price:
+  per: call
+  amount: 1
+  unit: credit
+  usd: 0.00188
+  actual: credits_charged
+  plan: "Freelance, 25,000 prepaid credits for 47 USD that do not expire"
+  source: https://scrapecreators.com/pricing
+  checked: 2026-12-20
+  note: "One credit for each call that succeeds, also when it finds nothing. Failed calls cost nothing."
+next: { cursor: cursor, into: query.cursor, more: has_more }
+example: examples/scrapecreators/tiktok-ads.json
+checked: 2026-12-20

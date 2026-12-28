@@ -1,0 +1,98 @@
+{
+  "input": {
+    "domain": "example.com",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.majestic.com/api/json?cmd=GetTopPages&datasource=fresh&Query=example.com&Count=2"
+  },
+  "answer": {
+    "Code": "OK",
+    "ErrorMessage": "",
+    "FullError": "",
+    "ChargedAnalysisResUnits": 5000,
+    "ChargedRetrievalResUnits": 2,
+    "IndexBuildDate": "2026-12-20 06:10:00",
+    "IndexType": 1,
+    "MaxTargetTopics": 10,
+    "RemainingAnalysisResUnits": 99834000,
+    "RemainingRetrievalResUnits": 19996496,
+    "SearchResultCode": 0,
+    "ServerBuild": "2026-12-18 09:00:00",
+    "ServerName": "EXAMPLE1",
+    "ServerVersion": "1.0.0.0",
+    "TargetTopicsCount": 0,
+    "TimeTaken": "0.012",
+    "TotalMatches": 3400,
+    "UniqueIndexID": "20261220061000-FRESH",
+    "DataTables": {
+      "Matches": {
+        "Headers": {},
+        "Data": [
+          {
+            "ACRank": -1,
+            "URL": "https://example.com/",
+            "Title": "Example Corp desks and lamps",
+            "Date": "18 Dec 2026",
+            "FlagPageData": "True",
+            "FlagRedirect": "False",
+            "FlagFrames": "FALSE",
+            "ExtBackLinks": 12600,
+            "RefDomains": 880,
+            "RefIPs": 820,
+            "RefSubNets": 700,
+            "LastCrawlResult": "DownloadedSuccessfully",
+            "FinalRedirectResult": "DownloadedSuccessfully",
+            "RedirectTo": "",
+            "CitationFlow": 38,
+            "TrustFlow": 29,
+            "Language": "en",
+            "LanguageDesc": "English",
+            "LanguageConfidence": "98",
+            "TitleNotPresent": 0
+          },
+          {
+            "ACRank": -1,
+            "URL": "https://example.com/desks",
+            "Title": "Desks - Example Corp",
+            "Date": "17 Dec 2026",
+            "FlagPageData": "True",
+            "FlagRedirect": "False",
+            "FlagFrames": "FALSE",
+            "ExtBackLinks": 1900,
+            "RefDomains": 210,
+            "RefIPs": 200,
+            "RefSubNets": 180,
+            "LastCrawlResult": "DownloadedSuccessfully",
+            "FinalRedirectResult": "DownloadedSuccessfully",
+            "RedirectTo": "",
+            "CitationFlow": 30,
+            "TrustFlow": 24,
+            "Language": "en",
+            "LanguageDesc": "English",
+            "LanguageConfidence": "97",
+            "TitleNotPresent": 0
+          }
+        ]
+      }
+    }
+  },
+  "job": [
+    {
+      "url": "https://example.com/",
+      "title": "Example Corp desks and lamps",
+      "links": 12600,
+      "linkingSites": 880,
+      "strength": 29
+    },
+    {
+      "url": "https://example.com/desks",
+      "title": "Desks - Example Corp",
+      "links": 1900,
+      "linkingSites": 210,
+      "strength": 24
+    }
+  ],
+  "total": 3400
+}

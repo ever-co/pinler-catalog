@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:checked-tools",
+  "kind": "directory",
+  "name": "Checked",
+  "url": "https://checked.tools/submit",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://checked.tools/submit",
+    "fields": [
+      {
+        "name": "name",
+        "max": 60
+      },
+      {
+        "name": "tagline",
+        "max": 70
+      },
+      {
+        "name": "description",
+        "max": 450
+      }
+    ]
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free with their badge, $9 once for a check within 7 days, or $49.",
+      "Decide first whether you want their badge or a link to them on your site. The free route needs it, and taking it down can end the entry.",
+      "The directory is for AI tools. Say what the product does with AI.",
+      "The form takes a name up to 60 characters, a tagline up to 70 and a description up to 450.",
+      "They read the starting price and free plan from your own website, so state them there.",
+      "Free entries wait in line without a date."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free with their badge",
+      "price": 0
+    },
+    {
+      "name": "$9 once for a check within 7 days",
+      "price": 9,
+      "currency": "USD",
+      "period": "once"
+    },
+    {
+      "name": "$49",
+      "price": 49,
+      "currency": "USD"
+    }
+  ],
+  "backlink": {
+    "required": "free-route",
+    "kind": "either"
+  },
+  "verifiedAt": "2026-12-20"
+}

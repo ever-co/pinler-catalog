@@ -1,0 +1,312 @@
+kind: jobs
+version: 1
+area: own
+title: Own accounts
+about: Figures from accounts the person signs in to.
+jobs:
+  - id: own.sites
+    title: List the own sites
+    about: Lists the sites or properties the signed-in person can read.
+    words: [ properties, search console sites ]
+    effect: read
+    gives: list
+    input: { type: object, properties: { limit: { type: integer, minimum: 1, maximum: 1000, default: 100 } } }
+    output:
+      type: object
+      required: [ id ]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        url: { type: string }
+        access: { type: string }
+  - id: own.search
+    title: Show how the own site does in search
+    about: "Gives clicks, views and positions from the search engine itself."
+    words: [ search console, clicks, impressions ]
+    asks: [ Which queries brought clicks to our site last month? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ site, since, until ]
+      properties:
+        site:
+          type: string
+          description: The property as the service names it
+          examples: [ sc-domain:example.com ]
+        since: { type: string, format: date }
+        until: { type: string, format: date }
+        by: { type: string, enum: [ query, page, country, device, date ], default: query }
+        limit: { type: integer, minimum: 1, maximum: 25000, default: 100 }
+    output:
+      type: object
+      required: [ name ]
+      properties:
+        name: { type: string }
+        clicks: { type: number }
+        views: { type: number }
+        clickRate: { type: number }
+        position: { type: number }
+  - id: own.index
+    title: See whether a page is in the index
+    about: "Says whether the search engine has a page in its index, and why not."
+    words: [ url inspection, index status ]
+    asks: [ Is this page indexed by Google? ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ site, url ]
+      properties:
+        site:
+          type: string
+          description: The property as the service names it
+          examples: [ sc-domain:example.com ]
+        url: { type: string, format: uri, examples: [ https://example.com ] }
+    output:
+      type: object
+      required: [ indexed ]
+      properties:
+        indexed: { type: boolean }
+        state: { type: string }
+        reason: { type: string }
+        crawledAt: { type: string, format: date-time }
+        canonical: { type: string }
+        mobile: { type: string }
+  - id: own.sitemaps
+    title: List the sitemaps a search engine knows
+    about: "Lists the sitemaps handed in for a site, with errors."
+    words: [ sitemap status ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ site ]
+      properties:
+        site:
+          type: string
+          description: The property as the service names it
+          examples: [ sc-domain:example.com ]
+    output:
+      type: object
+      required: [ url ]
+      properties:
+        url: { type: string }
+        pending: { type: boolean }
+        errors: { type: integer }
+        warnings: { type: integer }
+        pages: { type: integer }
+        readAt: { type: string, format: date-time }
+  - id: own.traffic
+    title: Show visits and conversions of the own site
+    about: "Gives visits, sources and conversions from the analytics account."
+    words: [ google analytics, sessions, conversions ]
+    asks: [ Where did our visitors come from last month? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ property, since, until ]
+      properties:
+        property: { type: string, description: Number of the property }
+        since: { type: string, format: date }
+        until: { type: string, format: date }
+        by:
+          type: string
+          enum: [ source, page, country, device, campaign, date ]
+          default: source
+        limit: { type: integer, minimum: 1, maximum: 10000, default: 100 }
+    output:
+      type: object
+      required: [ name ]
+      properties:
+        name: { type: string }
+        visits: { type: number }
+        visitors: { type: number }
+        conversions: { type: number }
+        revenue: { type: number }
+        engagedShare: { type: number }
+  - id: own.listing
+    title: List the own business locations
+    about: Lists locations the signed-in person manages.
+    words: [ google business profile, locations ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ account ]
+      properties:
+        account: { type: string, description: Name of the account at the service }
+        limit: { type: integer, minimum: 1, maximum: 100, default: 100 }
+    output:
+      type: object
+      required: [ id ]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        address: { type: string }
+        phone: { type: string }
+        website: { type: string }
+        category: { type: string }
+        status: { type: string }
+  - id: own.listing.stats
+    title: Show calls and clicks of an own location
+    about: "Gives calls, direction requests and site clicks of a location by day."
+    words: [ business profile performance ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ location, since, until ]
+      properties:
+        location:
+          type: string
+          description: Name of the location at the service
+          examples: [ "Berlin, Germany" ]
+        since: { type: string, format: date }
+        until: { type: string, format: date }
+    output:
+      type: object
+      required: [ date, metric ]
+      properties: { date: { type: string }, metric: { type: string }, value: { type: number } }
+  - id: own.reviews
+    title: List reviews of an own location
+    about: Lists reviews of a location the signed-in person manages.
+    words: [ manage reviews ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ location ]
+      properties:
+        location:
+          type: string
+          description: Name of the location at the service
+          examples: [ "Berlin, Germany" ]
+        limit: { type: integer, minimum: 1, maximum: 50, default: 50 }
+    output:
+      type: object
+      required: [ id ]
+      properties:
+        id: { type: string }
+        rating: { type: number }
+        text: { type: string }
+        postedAt: { type: string, format: date-time }
+        reply: { type: string }
+  - id: own.tags
+    title: List the tags of a container
+    about: Lists tags of a tag manager container with their triggers.
+    words: [ tag manager ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ container ]
+      properties: { container: { type: string, description: Full path of the container workspace } }
+    output:
+      type: object
+      required: [ id ]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        kind: { type: string }
+        paused: { type: boolean }
+  - id: own.social
+    title: Show how the own posts do
+    about: Gives reach and reactions of posts on an account the person manages.
+    words: [ insights, post performance ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ account ]
+      properties:
+        account: { type: string, description: Number of the account at the service }
+        since: { type: string, format: date }
+        until: { type: string, format: date }
+        limit: { type: integer, minimum: 1, maximum: 200, default: 25 }
+    output:
+      type: object
+      required: [ id ]
+      properties:
+        id: { type: string }
+        url: { type: string }
+        text: { type: string }
+        postedAt: { type: string }
+        views: { type: integer }
+        reach: { type: integer }
+        likes: { type: integer }
+        comments: { type: integer }
+        shares: { type: integer }
+        clicks: { type: integer }
+  - id: own.outcomes
+    title: "Show money, meetings and leads"
+    about: "Gives payments, customers, meetings or chats from a connected business account."
+    words: [ revenue, stripe, booked meetings ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      properties:
+        since: { type: string, format: date }
+        until: { type: string, format: date }
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 100 }
+    output:
+      type: object
+      required: [ id ]
+      properties:
+        id: { type: string }
+        kind: { type: string }
+        title: { type: string }
+        amount: { type: number }
+        currency: { type: string }
+        createdAt: { type: string, format: date-time }
+        status: { type: string }
+        source: { type: string }
+  - id: own.forms
+    title: Read the answers to an own form
+    about: Lists answers people gave in a form of the signed-in account.
+    words: [ survey, typeform responses ]
+    effect: read
+    personal: true
+    gives: list
+    input:
+      type: object
+      required: [ form ]
+      properties:
+        form: { type: string, description: Id of the form }
+        since: { type: string, format: date }
+        until: { type: string, format: date }
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 100 }
+    output:
+      type: object
+      required: [ id ]
+      properties:
+        id: { type: string }
+        submittedAt: { type: string, format: date-time }
+        answers:
+          type: array
+          items:
+            type: object
+            properties:
+              question: { type: string }
+              answer: { type: string }
+  - id: own.events
+    title: Count events in the own product
+    about: Counts events from a product analytics account.
+    words: [ product analytics, funnel ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ project ]
+      properties:
+        project: { type: string, description: Number of the project }
+        event: { type: string }
+        since: { type: string, format: date }
+        until: { type: string, format: date }
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 100 }
+    output:
+      type: object
+      required: [ name ]
+      properties: { name: { type: string }, date: { type: string }, count: { type: number } }

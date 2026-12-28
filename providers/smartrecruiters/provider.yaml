@@ -1,0 +1,17 @@
+kind: provider
+version: 1
+id: smartrecruiters
+title: SmartRecruiters job boards
+about: Hiring software whose customers publish their open jobs. The posting API lists the public postings of a company without a key.
+home: https://www.smartrecruiters.com
+docs: https://developers.smartrecruiters.com/docs/posting-api
+areas: [hiring]
+origin: https://api.smartrecruiters.com
+access: { way: none }
+terms:
+  resale: unclear
+  source: https://www.smartrecruiters.com/legal/terms-and-conditions/
+  checked: 2026-12-20
+  note: Public postings can be read without a key, but no text gives a licence for the data. Keep links and short facts only.
+probe: { tool: smartrecruiters.jobs-list, input: { board: smartrecruiters } }
+checked: 2026-12-20

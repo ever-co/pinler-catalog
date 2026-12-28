@@ -1,0 +1,23 @@
+kind: provider
+version: 1
+id: indexnow
+title: IndexNow
+about: An open way to tell search engines at once that pages of a site were added, changed or removed. The site owner proves ownership with a key file on the site itself.
+home: https://www.indexnow.org
+docs: https://www.indexnow.org/documentation
+areas: [publishing]
+origin: https://api.indexnow.org
+access:
+  way: key
+  fields:
+    - { id: key, label: IndexNow key, secret: true, pattern: "^[A-Za-z0-9-]{8,128}$", help: "Make a key of 8 to 128 letters, digits and dashes, and put it in a text file named after the key at the root of the site" }
+    - { id: keyLocation, label: Address of the key file, secret: false, optional: true, help: "Only when the key file is not at the root of the site" }
+  send:
+    - { body: key, as: "${key}" }
+    - { body: keyLocation, as: "${keyLocation}" }
+terms:
+  resale: allowed
+  source: https://www.indexnow.org/terms
+  checked: 2026-12-20
+  note: An open protocol that any site may use for its own pages; submitting to one engine shares the change with all engines that take part.
+checked: 2026-12-20

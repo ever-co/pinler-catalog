@@ -1,0 +1,44 @@
+kind: tool
+version: 1
+id: ahrefs.top-pages
+does: link.pages
+title: List the most linked pages of a site
+about: >-
+  Lists the pages of a domain that other sites link to most, with the number of links and linking sites, the page title,
+  its URL Rating from 0 to 100 and its last status code.
+docs: https://docs.ahrefs.com/reference/site-explorer.json
+effect: read
+input:
+  type: object
+  required: [ domain ]
+  properties:
+    domain: { type: string, format: hostname, examples: [ example.com ] }
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+request:
+  method: GET
+  path: /site-explorer/pages-by-backlinks
+  query:
+    target: "${input.domain}"
+    mode: subdomains
+    select: url_to,title_target,links_to_target,refdomains_target,url_rating_target,http_code_target
+    order_by: refdomains_target:desc
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: pages
+  job:
+    url: url_to
+    title: title_target
+    links: links_to_target
+    linkingSites: refdomains_target
+    strength: url_rating_target
+    status: http_code_target
+price:
+  per: plan
+  source: https://ahrefs.com/pricing
+  checked: 2026-12-21
+  note: >-
+    10 API units for each page given and at least 50 a call, from the units of a paid plan with API access; the
+    cheapest, Lite, costs 119 EUR a month.
+example: examples/ahrefs/top-pages.json
+checked: 2026-12-21

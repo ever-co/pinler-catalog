@@ -1,0 +1,36 @@
+kind: tool
+version: 1
+id: contextdev.site-brand
+does: site.brand
+title: Collect the brand of a company
+about: Gathers the name, short description, slogan, logo, square icon, colours, fonts and social profiles of a company from its domain.
+docs: https://docs.context.dev/api-reference/brand-intelligence/brand
+effect: read
+input:
+  type: object
+  required: [domain]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+request:
+  method: POST
+  path: /brand
+  atMost: 1m
+  body:
+    type: by_domain
+    domain: "${input.domain}"
+answer:
+  form: json
+  empty: "brand == null"
+  job:
+    domain: brand.domain
+    name: brand.name
+    description: brand.description
+    slogan: brand.slogan
+    logo: brand.logo.light.url || brand.logo.dark.url
+    icon: brand.icon.light.url || brand.icon.dark.url || brand.favicon.url
+    colors: brand.colors.palette[].hex
+    fonts: brand.fonts[].family
+    profiles: values(brand.socials || `{}`)
+price: { per: call, amount: 10, unit: credit, usd: 0.02, plan: "Pay as you go, 2 USD for 1,000 credits", actualHeader: X-Credits-Used, source: https://docs.context.dev/account/credits, checked: 2026-12-20, note: "Ten credits a brand; a brand that is not found costs nothing. Dollars from context.dev/pricing." }
+example: examples/contextdev/site-brand.json
+checked: 2026-12-20

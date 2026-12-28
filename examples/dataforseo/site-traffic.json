@@ -1,0 +1,99 @@
+{
+  "input": {
+    "domain": "example.com",
+    "country": "US"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.dataforseo.com/v3/dataforseo_labs/google/domain_rank_overview/live",
+    "body": [
+      {
+        "target": "example.com",
+        "location_code": 2840
+      }
+    ]
+  },
+  "answer": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0.01212,
+    "tasks": [
+      {
+        "id": "12201216-1535-0139-0000-f8091a2b3c4d",
+        "status_code": 20000,
+        "status_message": "Ok.",
+        "time": "0.7 sec.",
+        "cost": 0.01212,
+        "result_count": 1,
+        "path": [
+          "v3",
+          "dataforseo_labs",
+          "google",
+          "domain_rank_overview",
+          "live"
+        ],
+        "data": {
+          "api": "dataforseo_labs",
+          "function": "domain_rank_overview",
+          "se_type": "google",
+          "target": "example.com",
+          "location_code": 2840
+        },
+        "result": [
+          {
+            "se_type": "google",
+            "target": "example.com",
+            "location_code": 2840,
+            "language_code": null,
+            "total_count": 1,
+            "items_count": 1,
+            "items": [
+              {
+                "se_type": "google",
+                "location_code": 2840,
+                "language_code": "en",
+                "metrics": {
+                  "organic": {
+                    "pos_1": 120,
+                    "pos_2_3": 310,
+                    "pos_4_10": 940,
+                    "etv": 18450.7,
+                    "count": 3150,
+                    "estimated_paid_traffic_cost": 96310.4,
+                    "is_new": 40,
+                    "is_up": 210,
+                    "is_down": 180,
+                    "is_lost": 35
+                  },
+                  "paid": {
+                    "pos_1": 12,
+                    "pos_2_3": 30,
+                    "pos_4_10": 4,
+                    "etv": 2210.3,
+                    "count": 214,
+                    "estimated_paid_traffic_cost": 30110.9,
+                    "is_new": 8,
+                    "is_up": 10,
+                    "is_down": 6,
+                    "is_lost": 3
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "job": {
+    "domain": "example.com",
+    "organicVisits": 18450.7,
+    "paidVisits": 2210.3,
+    "keywords": 3150,
+    "visitsUsd": 96310.4
+  }
+}

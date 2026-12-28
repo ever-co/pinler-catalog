@@ -1,0 +1,91 @@
+{
+  "input": {
+    "queries": [
+      "standing desk",
+      "desk lamp"
+    ],
+    "country": "US"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.serpstat.com/v4/",
+    "body": {
+      "id": "1",
+      "method": "SerpstatKeywordProcedure.getKeywordsInfo",
+      "params": {
+        "keywords": [
+          "standing desk",
+          "desk lamp"
+        ],
+        "se": "g_us"
+      }
+    }
+  },
+  "answer": {
+    "id": "1",
+    "result": {
+      "data": [
+        {
+          "keyword": "standing desk",
+          "cost": 1.92,
+          "concurrency": 71,
+          "found_results": 412000000,
+          "region_queries_count": 74000,
+          "region_queries_count_wide": 0,
+          "types": [
+            "shopping_top",
+            "related_search"
+          ],
+          "geo_names": [],
+          "social_domains": [
+            "youtube"
+          ],
+          "right_spelling": null,
+          "lang": "en",
+          "difficulty": 68,
+          "suggestions_count": 0,
+          "keywords_count": 18200
+        },
+        {
+          "keyword": "desk lamp",
+          "cost": 0.71,
+          "concurrency": 64,
+          "found_results": 298000000,
+          "region_queries_count": 33100,
+          "region_queries_count_wide": 0,
+          "types": [
+            "shopping_top",
+            "pic"
+          ],
+          "geo_names": [],
+          "social_domains": [],
+          "right_spelling": null,
+          "lang": "en",
+          "difficulty": 41,
+          "suggestions_count": 0,
+          "keywords_count": 9100
+        }
+      ],
+      "summary_info": {
+        "page": 1,
+        "left_lines": 398748
+      }
+    }
+  },
+  "job": [
+    {
+      "query": "standing desk",
+      "volume": 74000,
+      "clickPriceUsd": 1.92,
+      "competition": 0.71,
+      "difficulty": 68
+    },
+    {
+      "query": "desk lamp",
+      "volume": 33100,
+      "clickPriceUsd": 0.71,
+      "competition": 0.64,
+      "difficulty": 41
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "input": {
+    "question": "How do small firms choose a CRM?",
+    "country": "US"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.you.com/v1/answer",
+    "body": {
+      "query": "How do small firms choose a CRM?",
+      "country": "US"
+    }
+  },
+  "answer": {
+    "answer": "Small firms mostly compare the price per seat and the pipeline view first, then check how easily their data can be imported. [[1, 2]]",
+    "citations": [
+      {
+        "source": "https://blog.example.com/choosing-a-crm",
+        "excerpts": [
+          "Most small teams start from the pipeline view and the price per seat."
+        ]
+      },
+      {
+        "source": "https://www.example.org/guides/crm",
+        "excerpts": [
+          "Buyers compare data import, reports and how long the setup takes."
+        ]
+      }
+    ],
+    "results": {
+      "web": [
+        {
+          "url": "https://blog.example.com/choosing-a-crm",
+          "title": "Choosing a CRM for a small sales team",
+          "snippets": [
+            "Most small teams start from the pipeline view and the price per seat."
+          ]
+        }
+      ]
+    }
+  },
+  "job": {
+    "answer": "Small firms mostly compare the price per seat and the pipeline view first, then check how easily their data can be imported. [[1, 2]]",
+    "sources": [
+      {
+        "url": "https://blog.example.com/choosing-a-crm",
+        "text": "Most small teams start from the pipeline view and the price per seat."
+      },
+      {
+        "url": "https://www.example.org/guides/crm",
+        "text": "Buyers compare data import, reports and how long the setup takes."
+      }
+    ]
+  }
+}

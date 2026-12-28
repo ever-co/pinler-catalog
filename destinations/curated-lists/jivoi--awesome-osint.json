@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:jivoi/awesome-osint",
+  "kind": "curated-list",
+  "name": "Awesome OSINT",
+  "url": "https://github.com/jivoi/awesome-osint",
+  "topics": [
+    "osint",
+    "security",
+    "research tools"
+  ],
+  "accepts": [
+    "developer-tool",
+    "web-app",
+    "cli",
+    "saas"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "jivoi/awesome-osint",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "alphabetical"
+  },
+  "entry": {
+    "template": "[{{name}}]({{url}})  - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "forbidden",
+    "rulesUrl": "https://github.com/jivoi/awesome-osint/blob/master/CONTRIBUTING.md",
+    "checklist": [
+      "An LLM or an agent may not submit a pull request here. Write the line and open the pull request yourself.",
+      "Say at the start of the pull request that it is your own project, and any affiliation."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 63,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

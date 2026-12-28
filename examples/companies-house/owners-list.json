@@ -1,0 +1,58 @@
+{
+  "input": {
+    "number": "01234567"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.company-information.service.gov.uk/company/01234567/persons-with-significant-control?items_per_page=25"
+  },
+  "answer": {
+    "items_per_page": 25,
+    "start_index": 0,
+    "total_results": 2,
+    "active_count": 2,
+    "ceased_count": 0,
+    "items": [
+      {
+        "name": "Ms Jane Roe",
+        "kind": "individual-person-with-significant-control",
+        "natures_of_control": [
+          "ownership-of-shares-50-to-75-percent",
+          "voting-rights-50-to-75-percent"
+        ],
+        "notified_on": "2016-04-06",
+        "ceased": false,
+        "links": {
+          "self": "/company/01234567/persons-with-significant-control/individual/example-1"
+        }
+      },
+      {
+        "name": "Example Holdings Ltd",
+        "kind": "corporate-entity-person-with-significant-control",
+        "natures_of_control": [
+          "ownership-of-shares-25-to-50-percent"
+        ],
+        "notified_on": "2018-09-12",
+        "ceased": false,
+        "links": {
+          "self": "/company/01234567/persons-with-significant-control/corporate-entity/example-2"
+        }
+      }
+    ]
+  },
+  "job": [
+    {
+      "name": "Ms Jane Roe",
+      "kind": "individual-person-with-significant-control",
+      "share": "ownership-of-shares-50-to-75-percent, voting-rights-50-to-75-percent",
+      "since": "2016-04-06"
+    },
+    {
+      "name": "Example Holdings Ltd",
+      "kind": "corporate-entity-person-with-significant-control",
+      "share": "ownership-of-shares-25-to-50-percent",
+      "since": "2018-09-12"
+    }
+  ],
+  "total": 2
+}

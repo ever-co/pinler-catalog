@@ -1,0 +1,60 @@
+kind: tool
+version: 1
+id: litescrape.tripadvisor-reviews
+does: review.list
+title: Collect the Tripadvisor reviews of a place
+about: "Collects up to twenty reviews of a hotel, restaurant or sight on Tripadvisor, newest or most relevant first, with stars, title, text and the answer of the owner."
+docs: https://litescrape.com/docs/tripadvisor-reviews
+effect: read
+input:
+  type: object
+  required: [ site, business ]
+  properties:
+    site: { type: string, enum: [ tripadvisor ], default: tripadvisor }
+    business:
+      type: string
+      pattern: "^[0-9]+$"
+      description: The number of the place in its Tripadvisor address
+      examples: [ "1000001" ]
+    language:
+      type: string
+      description: "Language code, alone or with a country, such as en or en-US"
+      examples: [ en-US ]
+    sort:
+      type: string
+      enum: [ newest, best, worst ]
+      description: "newest gives the most recent first, the others the most relevant"
+    limit: { type: integer, minimum: 1, maximum: 20, default: 20 }
+request:
+  method: GET
+  path: /api/tripadvisor/reviews
+  query:
+    place_id: "${input.business}"
+    locale: "${input.language}"
+    sort_by: { $from: input.sort, $words: { newest: recent, "*": relevance } }
+    num: "${input.limit}"
+answer:
+  form: json
+  rows: reviews
+  total: search_information.total_results
+  job:
+    rating: rating
+    title: title
+    text: text
+    language: language
+    url: link
+    reply: owner_response.text
+    helpful: helpful_votes
+    id: id
+    source: "'tripadvisor'"
+price:
+  per: call
+  amount: 0.00015
+  unit: USD
+  usd: 0.00015
+  plan: Prepaid credits from 10 USD that last six months
+  note: "One flat price of 0.15 USD for 1,000 calls; calls that fail are not billed."
+  source: https://litescrape.com/pricing
+  checked: 2026-12-20
+example: examples/litescrape/tripadvisor-reviews.json
+checked: 2026-12-20

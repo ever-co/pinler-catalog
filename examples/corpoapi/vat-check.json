@@ -1,0 +1,25 @@
+{
+  "input": {
+    "number": "DE123456789"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.corpoapi.com/v1/vat/DE123456789"
+  },
+  "answer": {
+    "vat_number": "DE123456789",
+    "country": "DE",
+    "valid": true,
+    "name": "---",
+    "address": "---",
+    "consultation_number": null,
+    "checked_at": "2026-12-20T09:00:00Z",
+    "company": null
+  },
+  "job": {
+    "valid": true,
+    "country": "DE",
+    "number": "DE123456789",
+    "checkedAt": "2026-12-20T09:00:00Z"
+  }
+}

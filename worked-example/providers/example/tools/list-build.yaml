@@ -1,0 +1,35 @@
+kind: tool
+version: 1
+id: example.list-build
+does: people.profile.search
+title: Build a long list of people
+about: Starts a search that runs for some minutes and gives the finished list as a table.
+docs: https://docs.example.com/list-build
+effect: read
+personal: true
+input:
+  type: object
+  required: [titles]
+  properties:
+    titles: { type: array, items: { type: string }, minItems: 1, examples: [[Head of Marketing]] }
+    limit: { type: integer, minimum: 1, maximum: 100, default: 100 }
+request:
+  method: POST
+  path: /lists
+  form: { "title[]": "${input.titles}", size: "${input.limit}" }
+wait:
+  id: list.id
+  poll: /lists/${id}
+  every: 5s
+  until: "state == 'ready'"
+  failed: "state == 'failed'"
+  atMost: 10m
+  result: /lists/${id}/rows.csv
+answer:
+  form: csv
+  separator: ";"
+  rows: "@"
+  job: { fullName: Name, title: Title, domain: Domain }
+price: { per: call, amount: 50, unit: credit, usd: 0.5, source: https://example.com/pricing, checked: 2026-12-20 }
+example: examples/example/list-build.json
+checked: 2026-12-20

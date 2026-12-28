@@ -1,0 +1,38 @@
+kind: tool
+version: 1
+id: google-search-console.sitemap-submit
+does: publish.sitemap
+title: Hand a sitemap to Google
+about: >-
+  Hands in the address of a sitemap for an own site, so that Google reads it soon. It runs only after the person says yes,
+  and it changes the list of sitemaps in Search Console.
+docs: https://developers.google.com/webmaster-tools/v1/sitemaps/submit
+effect: write
+needs: [https://www.googleapis.com/auth/webmasters]
+input:
+  type: object
+  required: [site, url]
+  properties:
+    site:
+      type: string
+      description: The site as Search Console names it, sc-domain:example.com or the full address with a slash at the end
+      examples: [sc-domain:example.com]
+    url:
+      type: string
+      format: uri
+      description: Full address of the sitemap, which must belong to the site
+      examples: [https://example.com/sitemap.xml]
+request:
+  method: PUT
+  path: /webmasters/v3/sites/${input.site}/sitemaps/${input.url}
+answer:
+  form: text
+  job:
+    accepted: "`true`"
+price:
+  per: free
+  source: https://developers.google.com/webmaster-tools/limits
+  checked: 2026-12-20
+  note: No charge. Up to 20 calls a second and 200 a minute per signed-in person.
+example: examples/google-search-console/sitemap-submit.json
+checked: 2026-12-20

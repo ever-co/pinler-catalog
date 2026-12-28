@@ -1,0 +1,31 @@
+kind: tool
+version: 1
+id: leadmagic.company-funding
+does: company.funding
+title: Show the money a company raised
+about: Lists the funding rounds of a company with dates and investors, from its domain. Four credits when the company is known, even when it has no rounds; nothing when it is not known.
+docs: https://leadmagic.io/docs/api-reference/company-funding
+effect: read
+input:
+  type: object
+  required: [domain]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+    company: { type: string, description: Helps when the domain is shared, examples: [Example Corp] }
+request:
+  method: POST
+  path: /v1/companies/company-funding
+  body:
+    company_domain: "${input.domain}"
+    company_name: "${input.company}"
+answer:
+  form: json
+  rows: financialInfo.fundingHistory
+  job:
+    round: round
+    amount: { $from: amount, $as: number }
+    announcedAt: { $from: date, $as: day }
+    investors: investors
+price: { per: hit, amount: 4, unit: credit, usd: 0.0792, plan: "Essential, 5,000 credits a month for 99 USD", source: https://leadmagic.io/docs/v1/credits, checked: 2026-12-20 }
+example: examples/leadmagic/company-funding.json
+checked: 2026-12-20

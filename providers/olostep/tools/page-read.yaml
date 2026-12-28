@@ -1,0 +1,35 @@
+kind: tool
+version: 1
+id: olostep.page-read
+does: page.read
+title: Read a page as Markdown
+about: Opens one public page in a browser, strips menus and footers and gives the text as Markdown with the title and the links on the page.
+docs: https://docs.olostep.com/api-reference/scrapes/create
+effect: read
+input:
+  type: object
+  required: [url]
+  properties:
+    url: { type: string, format: uri, examples: [https://example.com] }
+    country: { type: string, enum: [US, CA, IT, IN, GB, JP, MX, AU, ID, RU], description: Country the page is opened from }
+request:
+  method: POST
+  path: /v1/scrapes
+  atMost: 2m
+  body:
+    url_to_scrape: "${input.url}"
+    formats: [markdown]
+    remove_css_selectors: default
+    links_on_page: {}
+    country: "${input.country}"
+answer:
+  form: json
+  empty: "!(result.markdown_content)"
+  job:
+    text: result.markdown_content
+    url: url_to_scrape
+    title: result.page_metadata.title
+    links: result.links_on_page
+price: { per: call, amount: 1, unit: credit, usd: 0.0016, actual: credits_consumed, plan: "Starter, 5,000 credits a month for 8 USD", source: https://www.olostep.com/pricing, checked: 2026-12-21, note: "One credit for each page, priced from the Starter plan." }
+example: examples/olostep/page-read.json
+checked: 2026-12-21

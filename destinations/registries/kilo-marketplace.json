@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "registry:kilo-marketplace",
+  "revision": 1,
+  "kind": "registry",
+  "name": "Kilo Marketplace (MCP servers)",
+  "url": "https://github.com/Kilo-Org/kilo-marketplace",
+  "description": "The Kilo marketplace of MCP servers. A pull request adds mcps/<service-name>/MCP.yaml, and contributions are accepted through pull requests only.",
+  "topics": [
+    "mcp",
+    "mcp-servers",
+    "ai-coding"
+  ],
+  "accepts": [
+    "mcp-server"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "layout": "file-per-entry",
+    "repository": "Kilo-Org/kilo-marketplace",
+    "path": "mcps/{{slug}}/MCP.yaml",
+    "content": "id: {{slug|json}}\nname: {{name|json}}\ndescription: {{summary|json}}\nurl: {{url|json}}\ncategory: {{category|json}}\n"
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://raw.githubusercontent.com/Kilo-Org/kilo-marketplace/main/CONTRIBUTING.md",
+    "checklist": [
+      "Choose the category from business, data, development, observability, productivity, search or web-automation.",
+      "Add the author and content fields described in the contributing guide."
+    ]
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07",
+  "staleAfterDays": 60
+}

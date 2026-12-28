@@ -1,0 +1,36 @@
+kind: tool
+version: 1
+id: leadmagic.people-profile
+does: people.profile
+title: Tell the work history of a person
+about: Gives the title, company, summary, skills and past jobs of one person from the address of their profile page. Schooling, languages, personal websites and the home region in the answer are not read. One credit for a profile.
+docs: https://leadmagic.io/docs/api-reference/profile-search
+effect: read
+personal: true
+warning: LinkedIn does not allow its pages to be read by script. This runs at the provider with your own key, and you answer for how it is used.
+input:
+  type: object
+  required: [profileUrl]
+  properties:
+    profileUrl: { type: string, format: uri, examples: ["https://www.linkedin.com/in/example-person"] }
+request:
+  method: POST
+  path: /v1/people/profile-search
+  body:
+    profile_url: "${input.profileUrl}"
+answer:
+  form: json
+  job:
+    fullName: full_name
+    firstName: first_name
+    lastName: last_name
+    title: professional_title
+    company: company_name
+    domain: { $from: company_website, $as: domain }
+    linkedin: profile_url
+    about: bio
+    skills: skills
+    jobs: "work_experience[].{title: position_title, company: company_name}"
+price: { per: hit, amount: 1, unit: credit, usd: 0.0198, plan: "Essential, 5,000 credits a month for 99 USD", source: https://leadmagic.io/docs/v1/credits, checked: 2026-12-20 }
+example: examples/leadmagic/people-profile.json
+checked: 2026-12-20

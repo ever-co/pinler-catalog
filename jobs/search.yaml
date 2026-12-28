@@ -1,0 +1,257 @@
+kind: jobs
+version: 1
+area: search
+title: Search results
+about: "What search engines show for a query, and search made for agents."
+jobs:
+  - id: search.google
+    title: Show the Google results for a query
+    about: Shows the ranked Google results for a query in one place and language.
+    words: [ serp, google search, ranking check ]
+    asks: [ What ranks on Google for crm software in Germany? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ query ]
+      properties:
+        query: { type: string, examples: [ project management software ] }
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        location:
+          type: string
+          description: A city or region in words
+          examples: [ "Berlin, Germany" ]
+        language: { type: string, description: Two-letter language code, examples: [ en ] }
+        device: { type: string, enum: [ desktop, mobile ] }
+        limit: { type: integer, minimum: 1, maximum: 100, default: 10 }
+    output:
+      type: object
+      required: [ url ]
+      properties:
+        url: { type: string }
+        position: { type: integer }
+        title: { type: string }
+        domain: { type: string }
+        snippet: { type: string }
+        publishedAt: { type: string }
+        kind: { type: string, description: "organic, ad, or the name of a box" }
+  - id: search.bing
+    title: Show the Bing results for a query
+    about: Shows the ranked Bing results for a query.
+    words: [ bing serp ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ query ]
+      properties:
+        query: { type: string, examples: [ project management software ] }
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        location:
+          type: string
+          description: A city or region in words
+          examples: [ "Berlin, Germany" ]
+        language: { type: string, description: Two-letter language code, examples: [ en ] }
+        device: { type: string, enum: [ desktop, mobile ] }
+        limit: { type: integer, minimum: 1, maximum: 100, default: 10 }
+    output:
+      type: object
+      required: [ url ]
+      properties:
+        url: { type: string }
+        position: { type: integer }
+        title: { type: string }
+        domain: { type: string }
+        snippet: { type: string }
+        publishedAt: { type: string }
+        kind: { type: string, description: "organic, ad, or the name of a box" }
+  - id: search.web
+    title: Search the web
+    about: "Searches the web and gives readable results with a passage of each page, made for agents and research."
+    words: [ web search api, find pages, research ]
+    asks: [ Find recent articles about answer engine optimization ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ query ]
+      properties:
+        query: { type: string, examples: [ how do buyers choose a crm ] }
+        limit: { type: integer, minimum: 1, maximum: 100, default: 10 }
+        since: { type: string, description: Only pages from this day on, format: date }
+        until: { type: string, format: date }
+        includeDomains:
+          type: array
+          description: Only results from these sites
+          items: { type: string }
+          examples: [ [ example.com ] ]
+        excludeDomains:
+          type: array
+          description: No results from these sites
+          items: { type: string }
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        language: { type: string, description: Two-letter language code, examples: [ en ] }
+    output:
+      type: object
+      required: [ url ]
+      properties:
+        url: { type: string }
+        title: { type: string }
+        text: { type: string, description: A passage or the text of the page }
+        publishedAt: { type: string }
+        author: { type: string }
+        score: { type: number }
+  - id: search.news
+    title: Search the news
+    about: Finds news articles about a name or a topic.
+    words: [ news search, press coverage, headlines ]
+    asks: [ What was written about Example Corp this month? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ query ]
+      properties:
+        query: { type: string, examples: [ electric delivery vans ] }
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        language: { type: string, description: Two-letter language code, examples: [ en ] }
+        since: { type: string, format: date }
+        until: { type: string, format: date }
+        limit: { type: integer, minimum: 1, maximum: 250, default: 10 }
+    output:
+      type: object
+      required: [ title ]
+      properties:
+        title: { type: string }
+        url: { type: string }
+        source: { type: string }
+        publishedAt: { type: string }
+        snippet: { type: string }
+        image: { type: string }
+        language: { type: string }
+        country: { type: string }
+  - id: search.images
+    title: Search for pictures
+    about: Finds pictures on the web for some words.
+    words: [ image search ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ query ]
+      properties:
+        query: { type: string, examples: [ standing desk ] }
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        language: { type: string, description: Two-letter language code, examples: [ en ] }
+        limit: { type: integer, minimum: 1, maximum: 200, default: 10 }
+    output:
+      type: object
+      required: [ image ]
+      properties:
+        image: { type: string }
+        title: { type: string }
+        page: { type: string }
+        source: { type: string }
+        width: { type: integer }
+        height: { type: integer }
+  - id: search.videos
+    title: Search for videos
+    about: Finds videos on the web for some words.
+    words: [ video search ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ query ]
+      properties:
+        query: { type: string, examples: [ standing desk review ] }
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        language: { type: string, description: Two-letter language code, examples: [ en ] }
+        limit: { type: integer, minimum: 1, maximum: 100, default: 10 }
+    output:
+      type: object
+      required: [ url ]
+      properties:
+        url: { type: string }
+        title: { type: string }
+        source: { type: string }
+        channel: { type: string }
+        duration: { type: string }
+        publishedAt: { type: string }
+        snippet: { type: string }
+  - id: search.similar.sites
+    title: Find sites like a given one
+    about: Finds pages or sites that are about the same thing as a given address.
+    words: [ similar websites, related sites, alternatives ]
+    asks: [ Which sites are like example.com? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ url ]
+      properties:
+        url: { type: string, format: uri, examples: [ https://example.com ] }
+        limit: { type: integer, minimum: 1, maximum: 100, default: 10 }
+    output:
+      type: object
+      required: [ url ]
+      properties:
+        url: { type: string }
+        title: { type: string }
+        text: { type: string }
+        score: { type: number }
+  - id: search.scholar
+    title: Find papers
+    about: "Finds scientific papers with their authors, citations and a free copy when there is one."
+    words: [ google scholar, research papers, citations ]
+    asks: [ Find studies about email open rates ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ query ]
+      properties:
+        query: { type: string, examples: [ email open rate ] }
+        yearFrom: { type: integer }
+        yearTo: { type: integer }
+        limit: { type: integer, minimum: 1, maximum: 100, default: 10 }
+    output:
+      type: object
+      required: [ title ]
+      properties:
+        title: { type: string }
+        url: { type: string }
+        authors: { type: array, items: { type: string } }
+        year: { type: integer }
+        source: { type: string }
+        citations: { type: integer }
+        freeCopy: { type: string }
+        abstract: { type: string }
+  - id: search.rank
+    title: See where a site ranks
+    about: "Says on which position a site stands for a query, and with which page."
+    words: [ rank tracker, position check ]
+    asks: [ Where do we rank for crm software? ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ domain, query ]
+      properties:
+        domain: { type: string, format: hostname, examples: [ example.com ] }
+        query: { type: string, examples: [ crm software ] }
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        location:
+          type: string
+          description: A city or region in words
+          examples: [ "Berlin, Germany" ]
+        language: { type: string, description: Two-letter language code, examples: [ en ] }
+        device: { type: string, enum: [ desktop, mobile ] }
+    output:
+      type: object
+      required: [ position ]
+      properties:
+        position: { type: integer }
+        url: { type: string }
+        title: { type: string }
+        checkedAt: { type: string, format: date-time }

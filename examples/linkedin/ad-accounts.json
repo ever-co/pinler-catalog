@@ -1,0 +1,80 @@
+{
+  "input": {
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.linkedin.com/rest/adAccounts?q=search&pageSize=2",
+    "headers": {
+      "Linkedin-Version": "202611",
+      "X-Restli-Protocol-Version": "2.0.0"
+    }
+  },
+  "answer": {
+    "elements": [
+      {
+        "test": false,
+        "changeAuditStamps": {
+          "created": {
+            "time": 1790000000000
+          },
+          "lastModified": {
+            "time": 1790000004534
+          }
+        },
+        "currency": "USD",
+        "id": 507400001,
+        "name": "Example Corp ads",
+        "reference": "urn:li:organization:2414183",
+        "servingStatuses": [
+          "RUNNABLE"
+        ],
+        "status": "ACTIVE",
+        "type": "BUSINESS",
+        "version": {
+          "versionTag": "4"
+        }
+      },
+      {
+        "test": true,
+        "changeAuditStamps": {
+          "created": {
+            "time": 1791000000000
+          },
+          "lastModified": {
+            "time": 1791000001000
+          }
+        },
+        "currency": "EUR",
+        "id": 507400002,
+        "name": "Example Corp test",
+        "reference": "urn:li:organization:2414183",
+        "servingStatuses": [
+          "RUNNABLE"
+        ],
+        "status": "DRAFT",
+        "type": "BUSINESS",
+        "version": {
+          "versionTag": "1"
+        }
+      }
+    ],
+    "metadata": {
+      "nextPageToken": "DgGerr1iVQreCJVjZDOW_example"
+    }
+  },
+  "job": [
+    {
+      "id": "507400001",
+      "name": "Example Corp ads",
+      "currency": "USD",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "507400002",
+      "name": "Example Corp test",
+      "currency": "EUR",
+      "status": "DRAFT"
+    }
+  ]
+}

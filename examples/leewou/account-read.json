@@ -1,0 +1,22 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.leewou.com/v1/account/credits"
+  },
+  "answer": {
+    "charged": false,
+    "balance": 935,
+    "reserved": 0,
+    "plan": {
+      "plan": "trial",
+      "status": "active"
+    },
+    "requests": 12,
+    "billable_requests": 3
+  },
+  "job": {
+    "plan": "trial",
+    "credits": 935
+  }
+}

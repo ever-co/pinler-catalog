@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:wmariuss/awesome-devops",
+  "kind": "curated-list",
+  "name": "Awesome DevOps",
+  "url": "https://github.com/wmariuss/awesome-devops",
+  "topics": [
+    "devops",
+    "infrastructure",
+    "ci cd"
+  ],
+  "accepts": [
+    "developer-tool",
+    "cli",
+    "saas"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "wmariuss/awesome-devops",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "append"
+  },
+  "entry": {
+    "template": "[{{name}}]({{url}}) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/wmariuss/awesome-devops/blob/main/CONTRIBUTING.md",
+    "checklist": [
+      "Add the pricing tags after the description: free, paid or self-hosted.",
+      "The tool needs at least 100 stars and 6 months of history, or a domain at least 6 months old.",
+      "Add one tool per pull request.",
+      "The ordering rule is not written. Check where neighbouring entries go before sending."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 88,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

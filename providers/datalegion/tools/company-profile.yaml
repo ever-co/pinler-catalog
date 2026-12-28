@@ -1,0 +1,42 @@
+kind: tool
+version: 1
+id: datalegion.company-profile
+does: company.profile
+title: Describe a company
+about: Finds the best matching company by domain, name or company page address and gives its name, domain, industry, size, founding year, main office and profile links.
+docs: https://www.datalegion.ai/docs/api-reference/openapi.json
+effect: read
+warning: "LinkedIn does not allow its pages to be read by script. This runs at the provider with your own key, and you answer for how it is used."
+input:
+  type: object
+  anyOf: [{ required: [domain] }, { required: [company] }, { required: [linkedin] }]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+    company: { type: string, description: Name of the company, examples: [Example Corp] }
+    linkedin: { type: string, format: uri, description: Address of the company page, examples: ["https://www.linkedin.com/company/example"] }
+request:
+  method: POST
+  path: /company/enrich
+  body:
+    domain: "${input.domain}"
+    name: { $from: "input.domain == null && input.company || `null`" }
+    social_url: { $from: "input.domain == null && input.company == null && input.linkedin || `null`" }
+answer:
+  form: json
+  emptyStatus: [404]
+  job:
+    name: "matches[0].company.name.display || matches[0].company.name.raw[0]"
+    domain: matches[0].company.domain
+    description: "matches[0].company.description.raw[0] || matches[0].company.headline.raw[0]"
+    industry: matches[0].company.industry
+    employeesRange: matches[0].company.size
+    founded: matches[0].company.founded
+    kind: matches[0].company.type
+    city: "matches[0].company.locations[?primary] | [0].city"
+    region: "matches[0].company.locations[?primary] | [0].state"
+    country: "matches[0].company.locations[?primary] | [0].country_code"
+    linkedin: matches[0].company.linkedin_url
+    id: matches[0].company.legion_id
+price: { per: call, amount: 1, unit: credit, usd: 0.01, plan: "Company Base credits, prepaid from 10 USD", source: https://www.datalegion.ai/pricing, checked: 2026-12-20, note: "One credit for a company found; a lookup with no match costs nothing. Premium credits at 0.04 USD add workforce figures." }
+example: examples/datalegion/company-profile.json
+checked: 2026-12-20

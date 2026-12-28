@@ -1,0 +1,113 @@
+{
+  "input": {
+    "target": "example.com",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.semrush.com/apis/v4/backlinks/v1/links?url=example.com&scope=ROOT_DOMAIN&limit=2"
+  },
+  "answer": {
+    "meta": {
+      "direction": "DESC",
+      "effective_url": "https://example.com",
+      "filter": null,
+      "limit": 2,
+      "offset": 0,
+      "order_by": "page_score",
+      "request_id": "aa2b3c4d5e6f70818293a4b5c6d7e8f9",
+      "scope": "ROOT_DOMAIN",
+      "status_code": 200,
+      "success": true,
+      "total": 18240,
+      "url": "https://example.com"
+    },
+    "data": [
+      {
+        "anchor": "the oak desk we use",
+        "domain_score": 61,
+        "external_links_count": 14,
+        "first_seen_at": "2025-03-15T10:22:05",
+        "image_alt": "",
+        "image_url": "",
+        "internal_links_count": 120,
+        "ip_address": "192.0.2.20",
+        "is_form": false,
+        "is_frame": false,
+        "is_image": false,
+        "is_lost": false,
+        "is_new": false,
+        "is_nofollow": false,
+        "is_sitewide_main": false,
+        "is_sponsored": false,
+        "is_ugc": false,
+        "lang": "en",
+        "last_seen_at": "2026-12-12T14:10:33",
+        "page_score": 47,
+        "redirect_url": "",
+        "response_code": 200,
+        "source_domain": "blog.example.net",
+        "source_size": 38200,
+        "source_title": "Our home office in 2026",
+        "source_url": "https://blog.example.net/home-office",
+        "target_title": "",
+        "target_url": "https://example.com/desks/oak"
+      },
+      {
+        "anchor": "Example Corp",
+        "domain_score": 38,
+        "external_links_count": 60,
+        "first_seen_at": "2024-07-22T08:15:12",
+        "image_alt": "",
+        "image_url": "",
+        "internal_links_count": 40,
+        "ip_address": "192.0.2.30",
+        "is_form": false,
+        "is_frame": false,
+        "is_image": false,
+        "is_lost": false,
+        "is_new": false,
+        "is_nofollow": true,
+        "is_sitewide_main": false,
+        "is_sponsored": false,
+        "is_ugc": true,
+        "lang": "en",
+        "last_seen_at": "2026-12-10T22:45:10",
+        "page_score": 22,
+        "redirect_url": "",
+        "response_code": 200,
+        "source_domain": "forum.example.org",
+        "source_size": 51200,
+        "source_title": "Which standing desk did you buy?",
+        "source_url": "https://forum.example.org/t/standing-desks",
+        "target_title": "",
+        "target_url": "https://example.com/"
+      }
+    ]
+  },
+  "job": [
+    {
+      "page": "https://blog.example.net/home-office",
+      "title": "Our home office in 2026",
+      "target": "https://example.com/desks/oak",
+      "text": "the oak desk we use",
+      "followed": true,
+      "strength": 47,
+      "firstSeen": "2025-03-15T10:22:05Z",
+      "lastSeen": "2026-12-12T14:10:33Z",
+      "lost": false
+    },
+    {
+      "page": "https://forum.example.org/t/standing-desks",
+      "title": "Which standing desk did you buy?",
+      "target": "https://example.com/",
+      "text": "Example Corp",
+      "followed": false,
+      "strength": 22,
+      "firstSeen": "2024-07-22T08:15:12Z",
+      "lastSeen": "2026-12-10T22:45:10Z",
+      "lost": false
+    }
+  ],
+  "total": 18240
+}

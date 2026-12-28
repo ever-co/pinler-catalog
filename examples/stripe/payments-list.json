@@ -1,0 +1,69 @@
+{
+  "input": {
+    "since": "2026-12-01",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.stripe.com/v1/charges?limit=2&created%5Bgte%5D=1796083200"
+  },
+  "answer": {
+    "object": "list",
+    "url": "/v1/charges",
+    "has_more": true,
+    "data": [
+      {
+        "id": "ch_000000000000000000000001",
+        "object": "charge",
+        "amount": 4900,
+        "amount_refunded": 0,
+        "created": 1797670800,
+        "currency": "usd",
+        "description": "Pro plan, December",
+        "paid": true,
+        "refunded": false,
+        "status": "succeeded",
+        "billing_details": {
+          "name": null,
+          "email": null
+        }
+      },
+      {
+        "id": "ch_000000000000000000000002",
+        "object": "charge",
+        "amount": 5000,
+        "amount_refunded": 5000,
+        "created": 1797584400,
+        "currency": "jpy",
+        "description": null,
+        "paid": true,
+        "refunded": true,
+        "status": "succeeded",
+        "billing_details": {
+          "name": null,
+          "email": null
+        }
+      }
+    ]
+  },
+  "job": [
+    {
+      "id": "ch_000000000000000000000001",
+      "kind": "payment",
+      "title": "Pro plan, December",
+      "amount": 49,
+      "currency": "USD",
+      "createdAt": "2026-12-19T09:00:00Z",
+      "status": "succeeded",
+      "source": "stripe"
+    },
+    {
+      "id": "ch_000000000000000000000002",
+      "kind": "payment",
+      "currency": "JPY",
+      "createdAt": "2026-12-18T09:00:00Z",
+      "status": "refunded",
+      "source": "stripe"
+    }
+  ]
+}

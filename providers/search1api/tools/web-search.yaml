@@ -1,0 +1,40 @@
+kind: tool
+version: 1
+id: search1api.web-search
+does: search.web
+title: Search the web
+about: Searches the live web through one of several engines and gives up to 50 results with a short passage and the publishing date when known.
+docs: https://s1.dev/docs
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, examples: [how do buyers choose a crm] }
+    limit: { type: integer, minimum: 1, maximum: 50, default: 5 }
+    includeDomains: { type: array, items: { type: string }, description: Only results from these sites, examples: [[example.com]] }
+    excludeDomains: { type: array, items: { type: string }, description: No results from these sites }
+    language: { type: string, description: "Language of the results, such as en", examples: [en] }
+    engine: { type: string, enum: [google, bing, duckduckgo, yahoo, yandex, baidu], description: The engine to ask; the service picks one when left out }
+request:
+  method: POST
+  path: /search
+  atMost: 1m
+  body:
+    query: "${input.query}"
+    max_results: "${input.limit}"
+    include_sites: "${input.includeDomains}"
+    exclude_sites: "${input.excludeDomains}"
+    language: "${input.language}"
+    search_service: "${input.engine}"
+answer:
+  form: json
+  rows: results
+  job:
+    url: link
+    title: title
+    text: snippet
+    publishedAt: { $from: published_date, $as: date }
+price: { per: call, amount: 1, unit: credit, usd: 0.00076, plan: "Basic, 25,000 credits a month for 19 USD", source: https://s1.dev/pricing, checked: 2026-12-21, note: "One credit for each search that reads no pages." }
+example: examples/search1api/web-search.json
+checked: 2026-12-21

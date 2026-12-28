@@ -1,0 +1,88 @@
+{
+  "input": {
+    "url": "https://example.com"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https%3A%2F%2Fexample.com&strategy=MOBILE&category=PERFORMANCE"
+  },
+  "answer": {
+    "id": "https://example.com/",
+    "analysisUTCTimestamp": "2026-12-20T10:00:00.000Z",
+    "lighthouseResult": {
+      "requestedUrl": "https://example.com",
+      "finalUrl": "https://example.com/",
+      "categories": {
+        "performance": {
+          "id": "performance",
+          "title": "Performance",
+          "score": 0.72
+        }
+      },
+      "audits": {
+        "first-contentful-paint": {
+          "id": "first-contentful-paint",
+          "title": "First Contentful Paint",
+          "score": 0.6,
+          "numericValue": 2400.5,
+          "displayValue": "2.4 s"
+        },
+        "largest-contentful-paint": {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint",
+          "score": 0.45,
+          "numericValue": 4100.2,
+          "displayValue": "4.1 s"
+        },
+        "cumulative-layout-shift": {
+          "id": "cumulative-layout-shift",
+          "title": "Cumulative Layout Shift",
+          "score": 0.9,
+          "numericValue": 0.08,
+          "displayValue": "0.08"
+        },
+        "total-blocking-time": {
+          "id": "total-blocking-time",
+          "title": "Total Blocking Time",
+          "score": 0.8,
+          "numericValue": 230,
+          "displayValue": "230 ms"
+        },
+        "server-response-time": {
+          "id": "server-response-time",
+          "title": "Initial server response time was short",
+          "score": 1,
+          "numericValue": 120,
+          "displayValue": "Root document took 120 ms"
+        },
+        "render-blocking-resources": {
+          "id": "render-blocking-resources",
+          "title": "Eliminate render-blocking resources",
+          "score": 0.3,
+          "details": {
+            "type": "opportunity",
+            "overallSavingsMs": 900
+          }
+        },
+        "unused-javascript": {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.95,
+          "details": {
+            "type": "opportunity",
+            "overallSavingsMs": 50
+          }
+        }
+      }
+    }
+  },
+  "job": {
+    "url": "https://example.com/",
+    "score": 72,
+    "largestPaintMs": 4100.2,
+    "firstPaintMs": 2400.5,
+    "layoutShift": 0.08,
+    "blockingMs": 230,
+    "fromVisitors": false
+  }
+}

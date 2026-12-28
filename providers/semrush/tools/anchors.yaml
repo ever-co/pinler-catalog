@@ -1,0 +1,47 @@
+kind: tool
+version: 1
+id: semrush.anchors
+does: link.texts
+title: List the words others use to link to a site
+about: >-
+  Lists the link texts that point to a domain or page, with how many links and how many linking sites use each, the most
+  used first.
+docs: https://developer.semrush.com/api/v4/seo/backlinks/
+effect: read
+input:
+  type: object
+  required: [ target ]
+  properties:
+    target:
+      type: string
+      description: A domain or the address of one page
+      examples: [ example.com ]
+    scope:
+      type: string
+      description: Which part of the target counts
+      enum: [ domain, subdomain, folder, page ]
+      default: domain
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+request:
+  method: GET
+  path: /backlinks/v1/anchors
+  query:
+    url: "${input.target}"
+    scope: { $from: input.scope, $words: { domain: ROOT_DOMAIN, subdomain: SUBDOMAIN, folder: SUBFOLDER, page: PAGE } }
+    order_by: backlinks_count
+    direction: DESC
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: data
+  job:
+    text: anchor
+    links: backlinks_count
+    linkingSites: domains_count
+price:
+  per: plan
+  source: https://www.semrush.com/pricing/semrush-api/
+  checked: 2026-12-20
+  note: "40 API units for each text given, from the 1,000,000 units a month of the SEO API plan, which costs 575 EUR a month."
+example: examples/semrush/anchors.json
+checked: 2026-12-20

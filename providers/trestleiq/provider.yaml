@@ -1,0 +1,34 @@
+kind: provider
+version: 1
+id: trestleiq
+title: TrestleIQ
+about: >-
+  A paid identity data service. This catalog uses only its phone check, which tells whether a number is valid, its line
+  type, carrier and country, and how active it has been in the last year. Calls that name the person behind a number are
+  left out.
+home: https://trestleiq.com/
+docs: https://docs.trestleiq.com/api-reference/phone-validation-api
+openapi: https://docs.trestleiq.com/openapi/phone-validation.openapi.yaml
+areas: [contacts]
+origin: https://api.trestleiq.com
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Made in the Trestle portal after a free trial sign-up" }
+  send: { header: x-api-key, as: "${key}" }
+errors:
+  - { status: 403, is: keyRefused, say: message }
+  - { status: 429, when: "errorCode == 'QUOTA_EXCEEDED'", is: outOfCredit, say: message }
+  - { status: 429, is: tooManyRequests, say: message }
+  - { status: 400, is: inputRefused, say: message }
+  - { status: 500, is: failed, say: message }
+terms:
+  resale: unclear
+  source: https://trestleiq.com/terms-of-service/
+  checked: 2026-12-20
+  note: >-
+    The terms, last changed on 30 September 2026, allow resale only with Trestle's permission and set extra duties for
+    resellers. Use with your own key for your own work is the plain case; offering the answers to others needs their
+    consent first.
+probe: { tool: trestleiq.phone-check, input: { phone: "+12025550123" } }
+checked: 2026-12-20

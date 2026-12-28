@@ -1,0 +1,139 @@
+{
+  "input": {
+    "domain": "example.com",
+    "country": "US",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.semrush.com/apis/v4/domain-analytics/v1/paid-search/keywords/monthly?url=example.com&scope=ROOT_DOMAIN&country=US&device_type=DESKTOP&limit=2"
+  },
+  "answer": {
+    "meta": {
+      "request_id": "5a2b3c4d5e6f70818293a4b5c6d7e8f9",
+      "status_code": 200,
+      "success": true,
+      "country": "US",
+      "device_type": "DESKTOP",
+      "url": "example.com",
+      "scope": "ROOT_DOMAIN",
+      "month": "2026-11",
+      "limit": 2,
+      "offset": 0
+    },
+    "data": [
+      {
+        "keyword": "standing desk sale",
+        "position": 1,
+        "position_previous": 2,
+        "position_difference": 1,
+        "volume": 9900,
+        "block": "TOP",
+        "cpc": {
+          "value": 2.1,
+          "currency": "USD"
+        },
+        "traffic": 1300,
+        "traffic_percent": 31.5,
+        "traffic_cost": {
+          "value": 2730,
+          "currency": "USD"
+        },
+        "traffic_cost_percent": 34.2,
+        "competition_density": 92,
+        "results": 41000000,
+        "keyword_difficulty": 48,
+        "title": "Oak Standing Desks - Free Delivery",
+        "description": "Desks that go up in two seconds. Order today.",
+        "url": "https://example.com/desks",
+        "url_visible": "example.com/desks",
+        "crawled_time": "2026-11-28T09:14:00Z",
+        "ad_id": "9900000000000001",
+        "traffic_difference": 210,
+        "traffic_difference_abs": 210,
+        "trends": [
+          55,
+          60,
+          58,
+          62,
+          66,
+          70,
+          74,
+          80,
+          85,
+          92,
+          100,
+          98
+        ]
+      },
+      {
+        "keyword": "desk lamp",
+        "position": 3,
+        "position_previous": 0,
+        "position_difference": -3,
+        "volume": 33100,
+        "block": "TOP",
+        "cpc": {
+          "value": 0.8,
+          "currency": "USD"
+        },
+        "traffic": 640,
+        "traffic_percent": 15.5,
+        "traffic_cost": {
+          "value": 512,
+          "currency": "USD"
+        },
+        "traffic_cost_percent": 6.4,
+        "competition_density": 100,
+        "results": 98000000,
+        "keyword_difficulty": 58,
+        "title": "A Lamp For Long Days",
+        "description": "Warm light that follows your work hours.",
+        "url": "https://example.com/lamps",
+        "url_visible": "example.com/lamps",
+        "crawled_time": "2026-11-30T17:40:00Z",
+        "ad_id": "9900000000000002",
+        "traffic_difference": 640,
+        "traffic_difference_abs": 640,
+        "trends": [
+          90,
+          84,
+          80,
+          76,
+          72,
+          70,
+          74,
+          81,
+          88,
+          93,
+          97,
+          100
+        ]
+      }
+    ]
+  },
+  "job": [
+    {
+      "query": "standing desk sale",
+      "position": 1,
+      "url": "https://example.com/desks",
+      "adTitle": "Oak Standing Desks - Free Delivery",
+      "adText": "Desks that go up in two seconds. Order today.",
+      "volume": 9900,
+      "clickPriceUsd": 2.1,
+      "costUsd": 2730,
+      "lastSeen": "2026-11-28T09:14:00Z"
+    },
+    {
+      "query": "desk lamp",
+      "position": 3,
+      "url": "https://example.com/lamps",
+      "adTitle": "A Lamp For Long Days",
+      "adText": "Warm light that follows your work hours.",
+      "volume": 33100,
+      "clickPriceUsd": 0.8,
+      "costUsd": 512,
+      "lastSeen": "2026-11-30T17:40:00Z"
+    }
+  ]
+}

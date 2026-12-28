@@ -1,0 +1,40 @@
+kind: tool
+version: 1
+id: firecrawl.page-render
+does: page.render
+title: Read a page after its scripts ran
+about: Opens one public page in a browser, waits for an element or some seconds and gives the main text as Markdown, the cleaned HTML and the links.
+docs: https://docs.firecrawl.dev/api-reference/endpoint/scrape
+effect: read
+warning: LinkedIn does not allow its pages to be read by script. This runs at the provider with your own key, and you answer for how it is used.
+input:
+  type: object
+  required: [url]
+  properties:
+    url: { type: string, format: uri, examples: [https://example.com] }
+    waitFor: { type: string, maxLength: 2048, description: A CSS selector to wait for, examples: ["#prices"] }
+    waitSeconds: { type: number, minimum: 0, maximum: 60 }
+    country: { type: string, pattern: "^[A-Z]{2}$", description: "Two-letter country code, in capitals, of the place the page is opened from", examples: [US] }
+request:
+  method: POST
+  path: /scrape
+  atMost: 3m
+  body:
+    url: "${input.url}"
+    formats: [{ type: markdown }, { type: html }, { type: links }]
+    onlyMainContent: true
+    waitFor: { $from: input.waitSeconds, $times: 1000, $as: integer }
+    actions: { $from: "input.waitFor && [{type: 'wait', selector: input.waitFor}]" }
+    location: { country: "${input.country}" }
+answer:
+  form: json
+  empty: "!(data.markdown) && !(data.html)"
+  job:
+    text: data.markdown
+    url: "data.metadata.url || data.metadata.sourceURL"
+    title: data.metadata.title
+    html: data.html
+    links: data.links
+price: { per: call, amount: 1, unit: credit, usd: 0.0038, plan: "Hobby, 5,000 credits a month for 19 USD", source: https://docs.firecrawl.dev/billing, checked: 2026-12-21, note: "One credit for each page that comes back, also with an error status; blocked pages cost nothing. Pages of LinkedIn, Instagram, TikTok and X are answered by other data services at their own price, up to 40 credits. Dollars from firecrawl.dev/pricing." }
+example: examples/firecrawl/page-render.json
+checked: 2026-12-21

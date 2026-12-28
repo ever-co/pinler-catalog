@@ -1,0 +1,108 @@
+{
+  "input": {
+    "query": "heat pump",
+    "country": "DE"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.dataforseo.com/v3/keywords_data/google_trends/explore/live",
+    "body": [
+      {
+        "keywords": [
+          "heat pump"
+        ],
+        "location_code": 2276
+      }
+    ]
+  },
+  "answer": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0.011,
+    "tasks": [
+      {
+        "id": "12201211-1535-0139-0000-a3b4c5d6e7f8",
+        "status_code": 20000,
+        "status_message": "Ok.",
+        "time": "5.3 sec.",
+        "cost": 0.011,
+        "result_count": 1,
+        "path": [
+          "v3",
+          "keywords_data",
+          "google_trends",
+          "explore",
+          "live"
+        ],
+        "data": {
+          "api": "keywords_data",
+          "function": "explore",
+          "se": "google_trends",
+          "keywords": [
+            "heat pump"
+          ],
+          "location_code": 2276
+        },
+        "result": [
+          {
+            "keywords": [
+              "heat pump"
+            ],
+            "type": "web",
+            "location_code": 2276,
+            "language_code": "en",
+            "datetime": "2026-12-20 09:22:00 +00:00",
+            "items_count": 1,
+            "items": [
+              {
+                "type": "google_trends_graph",
+                "position": 1,
+                "title": "Interest over time",
+                "keywords": [
+                  "heat pump"
+                ],
+                "data": [
+                  {
+                    "date_from": "2026-11-30",
+                    "date_to": "2026-12-06",
+                    "timestamp": 1764460800,
+                    "missing_data": false,
+                    "values": [
+                      87
+                    ]
+                  },
+                  {
+                    "date_from": "2026-12-07",
+                    "date_to": "2026-12-13",
+                    "timestamp": 1765065600,
+                    "missing_data": false,
+                    "values": [
+                      100
+                    ]
+                  }
+                ],
+                "averages": [
+                  91
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "job": [
+    {
+      "date": "2026-11-30",
+      "interest": 87
+    },
+    {
+      "date": "2026-12-07",
+      "interest": 100
+    }
+  ]
+}

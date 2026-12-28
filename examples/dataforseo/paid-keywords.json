@@ -1,0 +1,130 @@
+{
+  "input": {
+    "domain": "example.com",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.dataforseo.com/v3/dataforseo_labs/google/ranked_keywords/live",
+    "body": [
+      {
+        "target": "example.com",
+        "item_types": [
+          "paid"
+        ],
+        "limit": 2
+      }
+    ]
+  },
+  "answer": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0.01224,
+    "tasks": [
+      {
+        "id": "12201213-1535-0139-0000-c5d6e7f8091a",
+        "status_code": 20000,
+        "status_message": "Ok.",
+        "time": "1.6 sec.",
+        "cost": 0.01224,
+        "result_count": 1,
+        "path": [
+          "v3",
+          "dataforseo_labs",
+          "google",
+          "ranked_keywords",
+          "live"
+        ],
+        "data": {
+          "api": "dataforseo_labs",
+          "function": "ranked_keywords",
+          "se_type": "google",
+          "target": "example.com",
+          "item_types": [
+            "paid"
+          ],
+          "limit": 2
+        },
+        "result": [
+          {
+            "se_type": "google",
+            "target": "example.com",
+            "location_code": null,
+            "language_code": null,
+            "total_count": 214,
+            "items_count": 2,
+            "items": [
+              {
+                "keyword_data": {
+                  "keyword": "crm software",
+                  "keyword_info": {
+                    "search_volume": 74000,
+                    "cpc": 32.5
+                  }
+                },
+                "ranked_serp_element": {
+                  "serp_item": {
+                    "type": "paid",
+                    "rank_group": 1,
+                    "rank_absolute": 1,
+                    "url": "https://www.example.com/crm/trial",
+                    "title": "Try Example CRM Free",
+                    "description": "Set up in ten minutes. No card needed."
+                  },
+                  "last_updated_time": "2026-12-16 11:02:45 +00:00"
+                }
+              },
+              {
+                "keyword_data": {
+                  "keyword": "sales pipeline tool",
+                  "keyword_info": {
+                    "search_volume": 2900,
+                    "cpc": 18.2
+                  }
+                },
+                "ranked_serp_element": {
+                  "serp_item": {
+                    "type": "paid",
+                    "rank_group": 2,
+                    "rank_absolute": 2,
+                    "url": "https://www.example.com/pipeline",
+                    "title": "See Every Deal at Once",
+                    "description": "Pipelines your team will keep up to date."
+                  },
+                  "last_updated_time": "2026-12-14 08:30:12 +00:00"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "job": [
+    {
+      "query": "crm software",
+      "position": 1,
+      "url": "https://www.example.com/crm/trial",
+      "adTitle": "Try Example CRM Free",
+      "adText": "Set up in ten minutes. No card needed.",
+      "volume": 74000,
+      "clickPriceUsd": 32.5,
+      "lastSeen": "2026-12-16T11:02:45Z"
+    },
+    {
+      "query": "sales pipeline tool",
+      "position": 2,
+      "url": "https://www.example.com/pipeline",
+      "adTitle": "See Every Deal at Once",
+      "adText": "Pipelines your team will keep up to date.",
+      "volume": 2900,
+      "clickPriceUsd": 18.2,
+      "lastSeen": "2026-12-14T08:30:12Z"
+    }
+  ],
+  "total": 214
+}

@@ -1,0 +1,40 @@
+kind: tool
+version: 1
+id: leadocean.people-profile
+does: people.profile
+title: Tell the work history of a person
+about: Gives the headline, current role, employer and past jobs of one person from a profile address. Addresses and phone numbers are not asked for, and the person's place, picture, gender, schools and other private facts in the answer are not read. Each lookup counts as one record, also when nobody is found.
+docs: https://leadocean.io/docs/enrich
+effect: read
+personal: true
+warning: "LinkedIn does not allow its pages to be read by script. This runs at the provider with your own key, and you answer for how it is used."
+input:
+  type: object
+  required: [profileUrl]
+  properties:
+    profileUrl: { type: string, format: uri, examples: ["https://www.linkedin.com/in/example-person"] }
+request:
+  method: POST
+  path: /v1/people/enrich
+  body:
+    linkedin_url: "${input.profileUrl}"
+    reveal_email: false
+answer:
+  form: json
+  emptyStatus: [404]
+  empty: "!data.profile_data"
+  job:
+    fullName: data.profile_data.profile_full_name
+    firstName: data.profile_data.profile_first_name
+    lastName: data.profile_data.profile_last_name
+    headline: data.profile_data.profile_headline
+    title: "data.contact_data.contact_current_experiences[0].job_title"
+    level: "data.contact_data.contact_current_experiences[0].job_seniority.job_level"
+    company: "data.contact_data.contact_current_experiences[0].company_name"
+    domain: "data.contact_data.contact_current_experiences[0].company_domain"
+    linkedin: data.profile_data.profile_url
+    emailStatus: data.contact_data.email_status
+    jobs: "data.resume_data.experiences[].{title: job_title || '', company: company_name || '', since: start_date || '', until: end_date || ''}"
+price: { per: plan, plan: "Solo, 97 USD a month, with 10,000 enrichments every 5 hours; the free plan has 1,000 records once", source: https://leadocean.io/pricing, checked: 2026-12-21, note: "Each lookup counts as one record against the plan's pace." }
+example: examples/leadocean/people-profile.json
+checked: 2026-12-21

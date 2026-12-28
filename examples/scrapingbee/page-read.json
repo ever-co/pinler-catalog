@@ -1,0 +1,13 @@
+{
+  "input": {
+    "url": "https://example.com/pricing"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://app.scrapingbee.com/api/v1?url=https%3A%2F%2Fexample.com%2Fpricing&return_page_text=true"
+  },
+  "answer": "Pricing\nStarter 9 USD a month\nPro 29 USD a month\nAsk us about larger teams.",
+  "job": {
+    "text": "Pricing\nStarter 9 USD a month\nPro 29 USD a month\nAsk us about larger teams."
+  }
+}

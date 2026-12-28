@@ -1,0 +1,49 @@
+{
+  "input": {
+    "url": "https://example.com/pricing"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.valyu.ai/v1/contents",
+    "body": {
+      "urls": [
+        "https://example.com/pricing"
+      ]
+    }
+  },
+  "answer": {
+    "success": true,
+    "error": null,
+    "tx_id": "tx_32345678-abcd-4ef0-9876-123456789abc",
+    "urls_requested": 1,
+    "urls_processed": 1,
+    "urls_failed": 0,
+    "results": [
+      {
+        "url": "https://example.com/pricing",
+        "status": "success",
+        "title": "Prices - Example Corp",
+        "content": "# Prices\n\nStarter costs 9 USD a month for one person. Team costs 29 USD a month for up to ten people.",
+        "description": "Plans for small sales teams.",
+        "source": "web",
+        "price": 0.00125,
+        "length": 101,
+        "data_type": "unstructured",
+        "source_type": "website",
+        "publication_date": "",
+        "cache_state": "miss",
+        "crawled_at": "2026-12-21T09:30:00Z",
+        "final_url": "https://www.example.com/pricing",
+        "id": "https://example.com/pricing"
+      }
+    ],
+    "total_cost_dollars": 0.00125,
+    "total_characters": 101
+  },
+  "job": {
+    "text": "# Prices\n\nStarter costs 9 USD a month for one person. Team costs 29 USD a month for up to ten people.",
+    "url": "https://www.example.com/pricing",
+    "title": "Prices - Example Corp",
+    "description": "Plans for small sales teams."
+  }
+}

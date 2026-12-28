@@ -1,0 +1,60 @@
+{
+  "input": {
+    "repository": "examplecorp/desk-planner"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/github/repository?url=https%3A%2F%2Fgithub.com%2Fexamplecorp%2Fdesk-planner"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24923,
+    "credits_charged": 1,
+    "repository": {
+      "id": 700000001,
+      "name": "desk-planner",
+      "full_name": "examplecorp/desk-planner",
+      "url": "https://github.com/examplecorp/desk-planner",
+      "description": "Plan the layout of a small office.",
+      "language": "TypeScript",
+      "forks_count": 41,
+      "stars_count": 530,
+      "watchers_count": 530,
+      "default_branch": "main",
+      "open_issues_count": 12,
+      "topics": [
+        "office",
+        "planner"
+      ],
+      "visibility": "public",
+      "license": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "spdx_id": "Apache-2.0"
+      },
+      "homepage": "https://example.com/planner",
+      "archived": false,
+      "pushed_at": "2026-12-18T16:23:10Z",
+      "created_at": "2022-03-04T22:48:12Z"
+    }
+  },
+  "job": {
+    "name": "examplecorp/desk-planner",
+    "description": "Plan the layout of a small office.",
+    "url": "https://github.com/examplecorp/desk-planner",
+    "stars": 530,
+    "forks": 41,
+    "issues": 12,
+    "watchers": 530,
+    "language": "TypeScript",
+    "license": "Apache-2.0",
+    "topics": [
+      "office",
+      "planner"
+    ],
+    "createdAt": "2022-03-04T22:48:12Z",
+    "pushedAt": "2026-12-18T16:23:10Z",
+    "archived": false,
+    "homepage": "https://example.com/planner"
+  }
+}

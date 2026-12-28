@@ -1,0 +1,48 @@
+kind: tool
+version: 1
+id: majestic.backlinks
+does: link.list
+title: List the links to a site or page
+about: >-
+  Lists the top links to a domain, subdomain or page from Majestic's fresh index, with the linking page and its title,
+  the linked address, the link text, whether it is followed, the Trust Flow of the linking page, when the link was
+  first and last seen and whether it is gone.
+docs: https://developer-support.majestic.com/api/commands/get-back-link-data.shtml
+effect: read
+input:
+  type: object
+  required: [ target ]
+  properties:
+    target: { type: string, description: "A domain, a subdomain or a page address", examples: [ example.com ] }
+    limit: { type: integer, minimum: 1, maximum: 50000, default: 50 }
+request:
+  method: GET
+  path: /api/json
+  query:
+    cmd: GetBackLinkData
+    datasource: fresh
+    item: "${input.target}"
+    Count: "${input.limit}"
+answer:
+  form: json
+  rows: DataTables.BackLinks.Data
+  total: DataTables.BackLinks.Headers.TotalBackLinks
+  job:
+    page: SourceURL
+    title: SourceTitle
+    target: TargetURL
+    text: AnchorText
+    followed: "FlagNoFollow == `0`"
+    strength: SourceTrustFlow
+    firstSeen: FirstIndexedDate
+    lastSeen: LastSeenDate
+    lost: "FlagDeleted == `1`"
+price:
+  per: plan
+  source: https://majestic.com/plans-pricing
+  checked: 2026-12-21
+  note: >-
+    5,000 analysis units a call and one retrieval unit for each link given, from the 100 million analysis and 20
+    million retrieval units a month of the API plan, which the developer site gives as 399.99 USD a month.
+example: examples/majestic/backlinks.json
+checked: 2026-12-21

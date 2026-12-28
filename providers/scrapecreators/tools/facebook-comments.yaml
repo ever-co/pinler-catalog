@@ -1,0 +1,37 @@
+kind: tool
+version: 1
+id: scrapecreators.facebook-comments
+does: social.comments
+title: Read the comments under a Facebook post
+about: "Lists the public comments under one Facebook post or reel with their time and reply count, without the names of the writers."
+docs: https://docs.scrapecreators.com/v1/facebook/post/comments
+effect: read
+personal: true
+input:
+  type: object
+  required: [ url ]
+  properties:
+    network: { type: string, enum: [ facebook ], default: facebook }
+    url:
+      type: string
+      format: uri
+      examples: [ https://www.facebook.com/reel/1200000000000001 ]
+request: { method: GET, path: /v1/facebook/post/comments, query: { url: "${input.url}" } }
+answer:
+  form: json
+  emptyStatus: [ 404 ]
+  rows: comments
+  job: { text: text, postedAt: { $from: created_at, $as: date }, replies: reply_count, id: id }
+price:
+  per: call
+  amount: 1
+  unit: credit
+  usd: 0.00188
+  actual: credits_charged
+  plan: "Freelance, 25,000 prepaid credits for 47 USD that do not expire"
+  source: https://scrapecreators.com/pricing
+  checked: 2026-12-20
+  note: "One credit for each call that succeeds, also when it finds nothing. Failed calls cost nothing."
+next: { cursor: cursor, into: query.cursor, more: has_next_page }
+example: examples/scrapecreators/facebook-comments.json
+checked: 2026-12-20

@@ -1,0 +1,85 @@
+{
+  "input": {
+    "domain": "example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.datalegion.ai/company/enrich",
+    "body": {
+      "domain": "example.com"
+    }
+  },
+  "answer": {
+    "matches": [
+      {
+        "company": {
+          "legion_id": "00000000-0000-4000-8000-000000000001",
+          "name": {
+            "cleaned": "example corp",
+            "display": "Example Corp",
+            "raw": [
+              "Example Corp",
+              "Example Corporation"
+            ]
+          },
+          "headline": {
+            "cleaned": "tools for small teams",
+            "raw": [
+              "Tools for small teams"
+            ]
+          },
+          "description": {
+            "cleaned": "example corp makes tools for small teams.",
+            "raw": [
+              "Example Corp makes tools for small teams."
+            ]
+          },
+          "domain": "example.com",
+          "linkedin_url": "https://www.linkedin.com/company/example",
+          "industry": "computer software",
+          "type": "private",
+          "size": "51-200",
+          "founded": 2015,
+          "domains": [
+            {
+              "domain": "example.com"
+            }
+          ],
+          "locations": [
+            {
+              "city": "Austin",
+              "state": "Texas",
+              "state_code": "TX",
+              "country": "United States",
+              "country_code": "US",
+              "current": true,
+              "primary": true
+            },
+            {
+              "city": "Berlin",
+              "state": "Berlin",
+              "country": "Germany",
+              "country_code": "DE",
+              "current": true,
+              "primary": false
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "job": {
+    "name": "Example Corp",
+    "domain": "example.com",
+    "description": "Example Corp makes tools for small teams.",
+    "industry": "computer software",
+    "employeesRange": "51-200",
+    "founded": 2015,
+    "kind": "private",
+    "city": "Austin",
+    "region": "Texas",
+    "country": "US",
+    "linkedin": "https://www.linkedin.com/company/example",
+    "id": "00000000-0000-4000-8000-000000000001"
+  }
+}

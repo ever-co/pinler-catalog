@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:trustradius",
+  "kind": "directory",
+  "name": "TrustRadius",
+  "url": "https://solutions.trustradius.com/claim-your-profile/",
+  "description": "A business software review site where vendors claim a free product profile.",
+  "topics": [
+    "software reviews",
+    "saas"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "desktop-app"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://solutions.trustradius.com/claim-your-profile/"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://www.trustradius.com/static/content-integrity",
+    "checklist": [
+      "Listing, gathering reviews and answering them cost nothing.",
+      "Claim the free profile to edit it: features, pricing, security facts, demos and videos.",
+      "Premium adds lead capture, a call-to-action button and review campaigns.",
+      "Their pages refuse automated reads, so a person fills in the form."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free profile",
+      "price": 0
+    }
+  ],
+  "verifiedAt": "2026-12-22"
+}

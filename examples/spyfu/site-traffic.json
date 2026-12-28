@@ -1,0 +1,37 @@
+{
+  "input": {
+    "domain": "example.com",
+    "country": "US"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.spyfu.com/apis/domain_stats_api/v2/getLatestDomainStats?domain=example.com&countryCode=US&pastNMonths=1"
+  },
+  "answer": {
+    "domain": "example.com",
+    "results": [
+      {
+        "searchMonth": 11,
+        "searchYear": 2026,
+        "averageOrganicRank": 24.6,
+        "monthlyPaidClicks": 4120,
+        "averageAdRank": 2.8,
+        "totalOrganicResults": 3120,
+        "monthlyBudget": 6800,
+        "monthlyOrganicValue": 6120.5,
+        "totalAdsPurchased": 412,
+        "monthlyOrganicClicks": 4850,
+        "strength": 38,
+        "totalInverseRank": 51200,
+        "areStatsNormalized": false
+      }
+    ],
+    "resultCount": 1
+  },
+  "job": {
+    "domain": "example.com",
+    "organicVisits": 4850,
+    "paidVisits": 4120,
+    "keywords": 3120
+  }
+}

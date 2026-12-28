@@ -1,0 +1,32 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.tomba.io/v1/usage?duration=30"
+  },
+  "answer": {
+    "data": [
+      {
+        "id": 1,
+        "user_id": 100,
+        "search": 12,
+        "verifier": 30,
+        "export": 0,
+        "sources": 0,
+        "email_count": 0,
+        "source_api": 42,
+        "created_at": "2026-12-20"
+      }
+    ],
+    "total": {
+      "search": 12,
+      "verifier": 30,
+      "export": 0,
+      "sources": 0
+    }
+  },
+  "job": {
+    "searchesUsed": 12,
+    "checksUsed": 30
+  }
+}

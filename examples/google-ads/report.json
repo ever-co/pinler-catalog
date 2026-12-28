@@ -1,0 +1,82 @@
+{
+  "input": {
+    "account": "2345678901",
+    "since": "2026-11-01",
+    "until": "2026-11-30",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://googleads.googleapis.com/v26/customers/2345678901/googleAds:search",
+    "headers": {
+      "login-customer-id": "example"
+    },
+    "body": {
+      "query": "SELECT campaign.id, campaign.name, customer.currency_code, metrics.cost_micros, metrics.impressions, metrics.clicks, metrics.conversions, metrics.conversions_value FROM campaign WHERE segments.date BETWEEN \"2026-11-01\" AND \"2026-11-30\" ORDER BY metrics.cost_micros DESC LIMIT 2"
+    }
+  },
+  "answer": {
+    "results": [
+      {
+        "customer": {
+          "resourceName": "customers/2345678901",
+          "currencyCode": "EUR"
+        },
+        "campaign": {
+          "resourceName": "customers/2345678901/campaigns/111111111",
+          "name": "Desks search",
+          "id": "111111111"
+        },
+        "metrics": {
+          "clicks": "812",
+          "conversionsValue": 9640.5,
+          "conversions": 41,
+          "costMicros": "1104250000",
+          "impressions": "20340"
+        }
+      },
+      {
+        "customer": {
+          "resourceName": "customers/2345678901",
+          "currencyCode": "EUR"
+        },
+        "campaign": {
+          "resourceName": "customers/2345678901/campaigns/333333333",
+          "name": "Lamps all channels",
+          "id": "333333333"
+        },
+        "metrics": {
+          "clicks": "305",
+          "conversionsValue": 2210,
+          "conversions": 12.5,
+          "costMicros": "380900000",
+          "impressions": "48120"
+        }
+      }
+    ],
+    "fieldMask": "campaign.id,campaign.name,customer.currencyCode,metrics.costMicros,metrics.impressions,metrics.clicks,metrics.conversions,metrics.conversionsValue",
+    "queryResourceConsumption": "310"
+  },
+  "job": [
+    {
+      "name": "Desks search",
+      "id": "111111111",
+      "spend": 1104.25,
+      "currency": "EUR",
+      "views": 20340,
+      "clicks": 812,
+      "conversions": 41,
+      "value": 9640.5
+    },
+    {
+      "name": "Lamps all channels",
+      "id": "333333333",
+      "spend": 380.9,
+      "currency": "EUR",
+      "views": 48120,
+      "clicks": 305,
+      "conversions": 12.5,
+      "value": 2210
+    }
+  ]
+}

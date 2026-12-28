@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:pagesjaunes",
+  "kind": "directory",
+  "name": "PagesJaunes",
+  "url": "https://www.pagesjaunes.fr",
+  "description": "The French yellow pages, online.",
+  "topics": [
+    "local business",
+    "france"
+  ],
+  "accepts": [
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.pagesjaunes.fr/plusdeservices/gerer-ma-fiche-pagesjaunes"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://www.pagesjaunes.fr/infoslegales/cgu-compte/",
+    "checklist": [
+      "The listing of the business is free. A paid plan adds more, from EUR 25 a month.",
+      "The site and its terms are in French."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    },
+    {
+      "name": "PagesJaunes+",
+      "price": 25,
+      "currency": "EUR",
+      "period": "month",
+      "from": true
+    }
+  ],
+  "verifiedAt": "2026-12-22"
+}

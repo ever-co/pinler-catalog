@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:andyrewlee/awesome-agent-orchestrators",
+  "kind": "curated-list",
+  "name": "Awesome Agent Orchestrators",
+  "url": "https://github.com/andyrewlee/awesome-agent-orchestrators",
+  "topics": [
+    "ai agents",
+    "orchestration",
+    "coding agents"
+  ],
+  "accepts": [
+    "ai-agent",
+    "developer-tool",
+    "cli",
+    "desktop-app"
+  ],
+  "method": "github-pull-request",
+  "automation": "automatic",
+  "target": {
+    "repository": "andyrewlee/awesome-agent-orchestrators",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "alphabetical"
+  },
+  "entry": {
+    "template": "[{{name}}]({{repositoryUrl}}) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}} to {{category}}",
+    "body": "Adds {{name}}: {{summary}}"
+  },
+  "eligibility": [
+    {
+      "fact": "repository.stars",
+      "min": 5,
+      "reason": "The list accepts projects with at least 5 GitHub stars."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/andyrewlee/awesome-agent-orchestrators/blob/main/CONTRIBUTING.md",
+    "checklist": [
+      "The project must be open source or source-available, with a GitHub repository.",
+      "Start the description with a capital letter and end it with a period.",
+      "Say what it does and which agents it supports."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 204,
+    "openPullRequests": 91,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

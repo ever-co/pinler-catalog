@@ -1,0 +1,56 @@
+kind: tool
+version: 1
+id: serpstat.keyword-gap
+does: keyword.gap
+title: Find queries a competitor ranks for and we do not
+about: >-
+  Lists the queries for which a competitor ranks in the unpaid Google results of a country and the own domain does
+  not, with the competitor's position and page, searches, click price in dollars and difficulty.
+docs: https://api-docs.serpstat.com/api/domain-analysis/getDomainsUniqKeywords
+effect: read
+input:
+  type: object
+  required: [ domain, competitor ]
+  properties:
+    domain: { type: string, format: hostname, description: The own site, examples: [ example.com ] }
+    competitor: { type: string, format: hostname, examples: [ example.org ] }
+    country:
+      type: string
+      description: Two-letter country code
+      default: US
+      examples: [ US ]
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+request:
+  method: POST
+  path: /v4/
+  body:
+    id: "1"
+    method: SerpstatDomainProcedure.getDomainsUniqKeywords
+    params:
+      se: { $from: "join('', ['g_', input.country == 'GB' && 'uk' || input.country])", $as: lower }
+      domains: { $from: "[input.competitor]" }
+      minusDomain: "${input.domain}"
+      size: "${input.limit}"
+answer:
+  form: json
+  rows: result.data
+  total: result.summary_info.total
+  job:
+    query: keyword
+    competitorPosition: position
+    url: url
+    volume: region_queries_count
+    clickPriceUsd: cost
+    difficulty: difficulty
+price:
+  per: row
+  amount: 1
+  unit: credit
+  usd: 0.0004
+  most: input.limit
+  plan: "API and MCP pack, 50,000 credits for 20 USD, valid 12 months"
+  source: https://serpstat.com/page/pricing-plans/
+  checked: 2026-12-21
+  note: "1 credit for each query given, and 1 credit when nothing is found."
+example: examples/serpstat/keyword-gap.json
+checked: 2026-12-21

@@ -1,0 +1,91 @@
+{
+  "input": {
+    "domain": "example.com",
+    "competitor": "example.org",
+    "country": "US",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.spyfu.com/apis/keyword_api/v2/kombat/getCompetingSeoKeywords?includeDomainsCsv=example.org&excludeDomainsCsv=example.com&isIntersection=true&countryCode=US&sortBy=SearchVolume&sortOrder=Descending&pageSize=2"
+  },
+  "answer": {
+    "resultCount": 2,
+    "totalMatchingResults": 730,
+    "results": [
+      {
+        "keyword": "walnut standing desk",
+        "searchVolume": 1900,
+        "liveSearchVolume": 2100,
+        "rankingDifficulty": 39,
+        "totalMonthlyClicks": 1300,
+        "percentMobileSearches": 0.48,
+        "percentDesktopSearches": 0.52,
+        "percentSearchesNotClicked": 0.29,
+        "percentPaidClicks": 0.13,
+        "percentOrganicClicks": 0.58,
+        "broadCostPerClick": 1.95,
+        "phraseCostPerClick": 1.8,
+        "exactCostPerClick": 1.7,
+        "broadMonthlyClicks": 170,
+        "phraseMonthlyClicks": 120,
+        "exactMonthlyClicks": 85,
+        "broadMonthlyCost": 330,
+        "phraseMonthlyCost": 215,
+        "exactMonthlyCost": 145,
+        "paidCompetitors": 7,
+        "distinctCompetitors": [
+          "example.org"
+        ],
+        "rankingHomepages": 0,
+        "serpFeaturesCsv": "shopping",
+        "serpFirstResult": "example.org",
+        "isQuestion": false,
+        "isNotSafeForWork": false
+      },
+      {
+        "keyword": "desk cable tray",
+        "searchVolume": 1300,
+        "liveSearchVolume": 1250,
+        "rankingDifficulty": 22,
+        "totalMonthlyClicks": 950,
+        "percentMobileSearches": 0.44,
+        "percentDesktopSearches": 0.56,
+        "percentSearchesNotClicked": 0.26,
+        "percentPaidClicks": 0.16,
+        "percentOrganicClicks": 0.58,
+        "broadCostPerClick": 0.75,
+        "phraseCostPerClick": 0.7,
+        "exactCostPerClick": 0.66,
+        "broadMonthlyClicks": 150,
+        "phraseMonthlyClicks": 105,
+        "exactMonthlyClicks": 75,
+        "broadMonthlyCost": 110,
+        "phraseMonthlyCost": 75,
+        "exactMonthlyCost": 50,
+        "paidCompetitors": 5,
+        "distinctCompetitors": [
+          "example.org"
+        ],
+        "rankingHomepages": 0,
+        "serpFeaturesCsv": "shopping,images",
+        "serpFirstResult": "example.org",
+        "isQuestion": false,
+        "isNotSafeForWork": false
+      }
+    ]
+  },
+  "job": [
+    {
+      "query": "walnut standing desk",
+      "volume": 1900,
+      "difficulty": 39
+    },
+    {
+      "query": "desk cable tray",
+      "volume": 1300,
+      "difficulty": 22
+    }
+  ],
+  "total": 730
+}

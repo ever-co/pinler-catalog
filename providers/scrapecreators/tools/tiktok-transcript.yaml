@@ -1,0 +1,39 @@
+kind: tool
+version: 1
+id: scrapecreators.tiktok-transcript
+does: video.transcript
+title: Read the captions of a TikTok video
+about: "Gives the captions that come with a public TikTok video as text, with times when the service has them. It uses no speech recognition, so a video without captions gives nothing."
+docs: https://docs.scrapecreators.com/v1/tiktok/video/transcript
+effect: read
+input:
+  type: object
+  required: [ url ]
+  properties:
+    network: { type: string, enum: [ tiktok ], default: tiktok }
+    url:
+      type: string
+      format: uri
+      examples: [ "https://www.tiktok.com/@examplecorp/video/7400000000000000001" ]
+    language: { type: string, description: Two-letter language code, examples: [ en ] }
+request:
+  method: GET
+  path: /v1/tiktok/video/transcript
+  query: { url: "${input.url}", language: "${input.language}" }
+answer:
+  form: json
+  emptyStatus: [ 404 ]
+  empty: "transcript == null || transcript == ''"
+  job: { text: transcript, parts: "transcript_with_timestamp[].{start: start, text: text}" }
+price:
+  per: hit
+  amount: 1
+  unit: credit
+  usd: 0.00188
+  actual: credits_charged
+  plan: "Freelance, 25,000 prepaid credits for 47 USD that do not expire"
+  source: https://scrapecreators.com/pricing
+  checked: 2026-12-20
+  note: One credit only when something comes back; an empty answer or a failed call costs nothing.
+example: examples/scrapecreators/tiktok-transcript.json
+checked: 2026-12-20

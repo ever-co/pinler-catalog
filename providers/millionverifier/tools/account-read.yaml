@@ -1,0 +1,19 @@
+kind: tool
+version: 1
+id: millionverifier.account-read
+title: Read the credits left
+about: Shows how many check credits are left. It costs nothing and proves that a key works.
+docs: https://developer.millionverifier.com/
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [credits]
+  properties:
+    credits: { type: number, description: Credits left }
+request: { method: GET, path: /api/v3/credits }
+answer: { form: json, job: { credits: credits } }
+price: { per: free, source: https://developer.millionverifier.com/, checked: 2026-12-20 }
+example: examples/millionverifier/account-read.json
+checked: 2026-12-20

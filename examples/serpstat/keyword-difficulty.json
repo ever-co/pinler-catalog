@@ -1,0 +1,61 @@
+{
+  "input": {
+    "queries": [
+      "heat pump"
+    ],
+    "country": "GB"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.serpstat.com/v4/",
+    "body": {
+      "id": "1",
+      "method": "SerpstatKeywordProcedure.getKeywordsInfo",
+      "params": {
+        "keywords": [
+          "heat pump"
+        ],
+        "se": "g_uk"
+      }
+    }
+  },
+  "answer": {
+    "id": "1",
+    "result": {
+      "data": [
+        {
+          "keyword": "heat pump",
+          "cost": 2.35,
+          "concurrency": 48,
+          "found_results": 356000000,
+          "region_queries_count": 49500,
+          "region_queries_count_wide": 0,
+          "types": [
+            "also_asks",
+            "local_pack"
+          ],
+          "geo_names": [],
+          "social_domains": [
+            "youtube"
+          ],
+          "right_spelling": null,
+          "lang": "en",
+          "difficulty": 73,
+          "suggestions_count": 0,
+          "keywords_count": 15400
+        }
+      ],
+      "summary_info": {
+        "page": 1,
+        "left_lines": 398747
+      }
+    }
+  },
+  "job": [
+    {
+      "query": "heat pump",
+      "difficulty": 73,
+      "volume": 49500
+    }
+  ]
+}

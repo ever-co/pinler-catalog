@@ -1,0 +1,42 @@
+{
+  "input": {
+    "url": "https://example.com/pricing"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.getanyapi.com/v1/run/web.scrape",
+    "body": {
+      "url": "https://example.com/pricing",
+      "formats": [
+        "markdown"
+      ],
+      "onlyMainContent": true
+    }
+  },
+  "answer": {
+    "costUsd": 0.00063,
+    "items": 1,
+    "output": {
+      "found": true,
+      "data": {
+        "url": "https://example.com/pricing",
+        "title": "Pricing - Example Corp",
+        "description": "Plans for teams of every size.",
+        "language": "en",
+        "statusCode": 200,
+        "contentType": "text/html; charset=utf-8",
+        "markdown": "# Pricing\n\nStarter costs 10 USD a month. Team costs 30 USD a month."
+      }
+    },
+    "provider": "web",
+    "replayed": false,
+    "resultId": "res_example0001"
+  },
+  "job": {
+    "text": "# Pricing\n\nStarter costs 10 USD a month. Team costs 30 USD a month.",
+    "url": "https://example.com/pricing",
+    "title": "Pricing - Example Corp",
+    "description": "Plans for teams of every size.",
+    "language": "en"
+  }
+}

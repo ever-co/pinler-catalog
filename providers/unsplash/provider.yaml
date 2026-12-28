@@ -1,0 +1,26 @@
+kind: provider
+version: 1
+id: unsplash
+title: Unsplash
+about: A large collection of free photos. Pinler searches it for pictures to go with posts and pages; each photo is shown from its own address with the name of the photographer.
+home: https://unsplash.com
+docs: https://unsplash.com/documentation
+areas: [content]
+origin: https://api.unsplash.com
+access:
+  way: key
+  fields:
+    - { id: key, label: Access key, secret: true, help: "The access key of an application made on the Unsplash developers page" }
+  send: { header: Authorization, as: "Client-ID ${key}" }
+headers: { Accept-Version: v1 }
+pace: { perMinute: 0.8, note: "50 calls an hour for a new application and 1,000 an hour once Unsplash approves it for production." }
+terms:
+  resale: unclear
+  source: https://unsplash.com/api-terms
+  checked: 2026-12-21
+  credit: "Photo by <photographer> on Unsplash"
+  note: >-
+    Photos must be shown from the addresses the API gives, with the photographer and Unsplash named and linked, and a
+    download must be reported to the service. The study did not find a clear word on passing results on, so it runs on
+    the customer's own key.
+checked: 2026-12-21

@@ -1,0 +1,44 @@
+kind: tool
+version: 1
+id: scrapecreators.tiktok-posts
+does: social.posts
+title: List the videos of a TikTok account
+about: "Lists the newest videos of one TikTok account, with caption, time, cover picture and counts of views, likes, comments and shares."
+docs: https://docs.scrapecreators.com/v3/tiktok/profile/videos
+effect: read
+personal: true
+input:
+  type: object
+  required: [ handle ]
+  properties:
+    network: { type: string, enum: [ tiktok ], default: tiktok }
+    handle: { type: string, description: "The handle without @", examples: [ examplecorp ] }
+request: { method: GET, path: /v3/tiktok/profile/videos, query: { sort_by: latest, handle: "${input.handle}" } }
+answer:
+  form: json
+  emptyStatus: [ 404 ]
+  rows: aweme_list
+  job:
+    url: url
+    text: desc
+    author: author.unique_id
+    postedAt: { $from: create_time, $as: date }
+    likes: statistics.digg_count
+    comments: statistics.comment_count
+    shares: statistics.share_count
+    views: statistics.play_count
+    media: "video.cover.url_list[:1]"
+    id: aweme_id
+price:
+  per: call
+  amount: 1
+  unit: credit
+  usd: 0.00188
+  actual: credits_charged
+  plan: "Freelance, 25,000 prepaid credits for 47 USD that do not expire"
+  source: https://scrapecreators.com/pricing
+  checked: 2026-12-20
+  note: "One credit for each call that succeeds, also when it finds nothing. Failed calls cost nothing."
+next: { cursor: max_cursor, into: query.max_cursor }
+example: examples/scrapecreators/tiktok-posts.json
+checked: 2026-12-20

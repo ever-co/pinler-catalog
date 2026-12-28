@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "registry:acp-registry",
+  "revision": 1,
+  "kind": "registry",
+  "name": "ACP Registry",
+  "url": "https://github.com/agentclientprotocol/registry",
+  "description": "The Agent Client Protocol registry of coding agents that editors read. A pull request adds <agent-id>/agent.json and an icon, and versions then update automatically every hour.",
+  "topics": [
+    "acp",
+    "coding-agents",
+    "agent-client-protocol"
+  ],
+  "accepts": [
+    "ai-agent"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "layout": "file-per-entry",
+    "repository": "agentclientprotocol/registry",
+    "path": "{{slug}}/agent.json",
+    "content": "{\n  \"id\": {{slug|json}},\n  \"name\": {{name|json}},\n  \"description\": {{summary|json}}\n}\n"
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://raw.githubusercontent.com/agentclientprotocol/registry/main/CONTRIBUTING.md",
+    "checklist": [
+      "Add the required version, license_url and distribution fields. Distribution is binary, npx or uvx with a pinned package, and latest is not allowed.",
+      "Add icon.svg: 16 by 16, monochrome, using currentColor.",
+      "The agent must return authMethods in its initialize response.",
+      "CI validates the schema, the URLs, the icon and authentication."
+    ]
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07",
+  "staleAfterDays": 60
+}

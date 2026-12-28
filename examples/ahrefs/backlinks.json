@@ -1,0 +1,56 @@
+{
+  "input": {
+    "target": "example.com",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.ahrefs.com/v3/site-explorer/all-backlinks?target=example.com&mode=subdomains&select=url_from%2Ctitle%2Curl_to%2Canchor%2Cis_dofollow%2Curl_rating_source%2Cfirst_seen_link%2Cis_lost&limit=2"
+  },
+  "answer": {
+    "backlinks": [
+      {
+        "url_from": "https://blog.example.net/home-office",
+        "title": "Our home office in 2026",
+        "url_to": "https://example.com/desks/oak",
+        "anchor": "the oak desk we use",
+        "is_dofollow": true,
+        "url_rating_source": 24.5,
+        "first_seen_link": "2025-03-15T10:22:05Z",
+        "is_lost": false
+      },
+      {
+        "url_from": "https://forum.example.org/t/standing-desks",
+        "title": "Which standing desk did you buy?",
+        "url_to": "https://example.com/",
+        "anchor": "Example Corp",
+        "is_dofollow": false,
+        "url_rating_source": 11.2,
+        "first_seen_link": "2024-07-22T08:15:12Z",
+        "is_lost": true
+      }
+    ]
+  },
+  "job": [
+    {
+      "page": "https://blog.example.net/home-office",
+      "title": "Our home office in 2026",
+      "target": "https://example.com/desks/oak",
+      "text": "the oak desk we use",
+      "followed": true,
+      "strength": 24.5,
+      "firstSeen": "2025-03-15T10:22:05Z",
+      "lost": false
+    },
+    {
+      "page": "https://forum.example.org/t/standing-desks",
+      "title": "Which standing desk did you buy?",
+      "target": "https://example.com/",
+      "text": "Example Corp",
+      "followed": false,
+      "strength": 11.2,
+      "firstSeen": "2024-07-22T08:15:12Z",
+      "lost": true
+    }
+  ]
+}

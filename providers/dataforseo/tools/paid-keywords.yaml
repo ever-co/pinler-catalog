@@ -1,0 +1,54 @@
+kind: tool
+version: 1
+id: dataforseo.paid-keywords
+does: keyword.site.paid
+title: List the Google queries a site buys ads for
+about: "Lists the queries for which a site was seen with a Google search ad, with the title and text of the ad."
+docs: https://docs.dataforseo.com/v3/dataforseo_labs/google/ranked_keywords/live/
+effect: read
+input:
+  type: object
+  required: [ domain ]
+  properties:
+    domain: { type: string, format: hostname, examples: [ example.com ] }
+    country: { type: string, description: Two-letter country code, examples: [ US ] }
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+request:
+  method: POST
+  path: /dataforseo_labs/google/ranked_keywords/live
+  body:
+    - target: { $from: input.domain, $as: domain }
+      location_code: { $from: input.country, $words: countries }
+      item_types: [ paid ]
+      limit: "${input.limit}"
+answer:
+  form: json
+  rows: "tasks[0].result[0].items"
+  total: "tasks[0].result[0].total_count"
+  job:
+    query: keyword_data.keyword
+    position: ranked_serp_element.serp_item.rank_group
+    url: ranked_serp_element.serp_item.url
+    adTitle: ranked_serp_element.serp_item.title
+    adText: ranked_serp_element.serp_item.description
+    volume: keyword_data.keyword_info.search_volume
+    clickPriceUsd: keyword_data.keyword_info.cpc
+    lastSeen: { $from: ranked_serp_element.last_updated_time, $as: date }
+price:
+  - per: call
+    amount: 0.012
+    unit: USD
+    usd: 0.012
+    plan: "Pay as you go from a balance, first payment at least 50 USD"
+    note: "Each task costs this much, and each row it gives costs a little more."
+    source: https://dataforseo.com/pricing/dataforseo-labs/dataforseo-google-api
+    checked: 2026-12-20
+  - per: row
+    amount: 0.00012
+    unit: USD
+    usd: 0.00012
+    source: https://dataforseo.com/pricing/dataforseo-labs/dataforseo-google-api
+    checked: 2026-12-20
+    most: input.limit
+example: examples/dataforseo/paid-keywords.json
+checked: 2026-12-20

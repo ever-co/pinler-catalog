@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:capterra",
+  "kind": "directory",
+  "name": "Capterra",
+  "url": "https://www.capterra.com/vendors/",
+  "description": "A business software comparison site with reviews, run by Gartner Digital Markets.",
+  "topics": [
+    "software reviews",
+    "saas"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "desktop-app"
+  ],
+  "operator": {
+    "id": "gartner-digital-markets",
+    "name": "Gartner Digital Markets, which runs Capterra, GetApp and Software Advice"
+  },
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.capterra.com/vendors/"
+  },
+  "signIn": {
+    "required": true
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://www.capterra.com/legal/general-vendor-terms/",
+    "checklist": [
+      "Capterra lists providers that do not pay as well as those that do. Sponsored profiles are the paid part.",
+      "Create the listing from their vendor page with a vendor account.",
+      "Reviews collected here also show on GetApp and Software Advice.",
+      "Their pages refuse automated reads, so a person fills in the form."
+    ]
+  },
+  "cost": "freemium",
+  "verifiedAt": "2026-12-22"
+}

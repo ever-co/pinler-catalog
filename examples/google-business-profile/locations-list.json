@@ -1,0 +1,85 @@
+{
+  "input": {
+    "account": "1000",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://mybusinessbusinessinformation.googleapis.com/v1/accounts/1000/locations?readMask=name%2Ctitle%2CstorefrontAddress%2CphoneNumbers%2CwebsiteUri%2Ccategories%2CopenInfo&pageSize=2"
+  },
+  "answer": {
+    "locations": [
+      {
+        "name": "locations/4561",
+        "title": "Example Corp Coffee",
+        "storefrontAddress": {
+          "regionCode": "US",
+          "postalCode": "20001",
+          "administrativeArea": "DC",
+          "locality": "Washington",
+          "addressLines": [
+            "100 Example Street"
+          ]
+        },
+        "phoneNumbers": {
+          "primaryPhone": "+1 202-555-0142"
+        },
+        "websiteUri": "https://example.com/coffee",
+        "categories": {
+          "primaryCategory": {
+            "name": "categories/gcid:coffee_shop",
+            "displayName": "Coffee shop"
+          }
+        },
+        "openInfo": {
+          "status": "OPEN"
+        }
+      },
+      {
+        "name": "locations/4562",
+        "title": "Example Corp Bakery",
+        "storefrontAddress": {
+          "regionCode": "US",
+          "postalCode": "20002",
+          "locality": "Washington",
+          "addressLines": [
+            "200 Example Avenue",
+            "Suite 3"
+          ]
+        },
+        "phoneNumbers": {
+          "primaryPhone": "+1 202-555-0143"
+        },
+        "categories": {
+          "primaryCategory": {
+            "name": "categories/gcid:bakery",
+            "displayName": "Bakery"
+          }
+        },
+        "openInfo": {
+          "status": "CLOSED_TEMPORARILY"
+        }
+      }
+    ],
+    "nextPageToken": "page-2"
+  },
+  "job": [
+    {
+      "id": "locations/4561",
+      "name": "Example Corp Coffee",
+      "address": "100 Example Street, 20001, Washington, US",
+      "phone": "+1 202-555-0142",
+      "website": "https://example.com/coffee",
+      "category": "Coffee shop",
+      "status": "OPEN"
+    },
+    {
+      "id": "locations/4562",
+      "name": "Example Corp Bakery",
+      "address": "200 Example Avenue Suite 3, 20002, Washington, US",
+      "phone": "+1 202-555-0143",
+      "category": "Bakery",
+      "status": "CLOSED_TEMPORARILY"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+kind: provider
+version: 1
+id: openmart
+title: Openmart
+about: A database of local businesses such as shops, salons and restaurants, searchable by kind and place, with websites, phones, ratings and the number of locations.
+home: https://www.openmart.com
+docs: https://app.openmart.com/api-docs
+areas: [local, companies]
+origin: https://api.openmart.ai
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Made in the API settings of the Openmart app" }
+  send: { header: Authorization, as: "Bearer ${key}" }
+# Failed calls answer { detail: ... }.
+errors:
+  - { status: 401, is: keyRefused, say: detail }
+  - { status: 402, is: outOfCredit, say: detail }
+  - { status: 403, is: keyRefused, say: detail }
+  - { status: [400, 422], is: inputRefused, say: detail }
+  - { status: 429, is: tooManyRequests, say: detail }
+terms:
+  resale: unclear
+  source: https://www.openmart.com/terms-of-use
+  checked: 2026-12-21
+  note: "The terms show no licence for the data, so whether results may be shown to our customers has to be asked; until then it runs on the customer's own key."
+probe: { tool: openmart.account-read }
+checked: 2026-12-21

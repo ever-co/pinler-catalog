@@ -1,0 +1,67 @@
+{
+  "input": {
+    "domain": "example.com",
+    "limit": 50
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.theirstack.com/v1/companies/technologies",
+    "body": {
+      "company_domain": "example.com",
+      "limit": 50,
+      "page": 0
+    }
+  },
+  "answer": {
+    "metadata": {
+      "total_results": null
+    },
+    "data": [
+      {
+        "technology": {
+          "name": "PostgreSQL",
+          "category": "Databases",
+          "type": "technology",
+          "slug": "postgresql",
+          "category_slug": "databases"
+        },
+        "confidence": "high",
+        "jobs": 14,
+        "jobs_last_7_days": 1,
+        "jobs_last_30_days": 3,
+        "jobs_last_180_days": 9,
+        "first_date_found": "2024-03-11",
+        "last_date_found": "2026-12-02",
+        "rank_within_category": 1,
+        "relative_occurrence_within_category": 0.8
+      },
+      {
+        "technology": {
+          "name": "Example CRM",
+          "type": "software_product",
+          "slug": "example-crm"
+        },
+        "confidence": "medium",
+        "jobs": 2,
+        "jobs_last_7_days": 1,
+        "jobs_last_30_days": 1,
+        "jobs_last_180_days": 2,
+        "first_date_found": "2026-09-20",
+        "last_date_found": "2026-12-14",
+        "rank_within_category": 2,
+        "relative_occurrence_within_category": 0.2
+      }
+    ]
+  },
+  "job": [
+    {
+      "name": "PostgreSQL",
+      "category": "Databases",
+      "seenAt": "2026-12-02"
+    },
+    {
+      "name": "Example CRM",
+      "seenAt": "2026-12-14"
+    }
+  ]
+}

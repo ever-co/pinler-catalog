@@ -1,0 +1,35 @@
+kind: tool
+version: 1
+id: tavily.research-deep
+does: research.deep
+title: Write a research report
+about: Runs a research task on the smaller model, which searches and reads many pages and writes a report with numbered sources. It runs in the background for some minutes.
+docs: https://docs.tavily.com/documentation/api-reference/endpoint/research
+effect: read
+input:
+  type: object
+  required: [question]
+  properties:
+    question: { type: string, examples: [How do dentists in Spain buy software?] }
+request:
+  method: POST
+  path: /research
+  body:
+    input: "${input.question}"
+    model: mini
+wait:
+  id: request_id
+  poll: { method: GET, path: "/research/${id}", query: { include_usage: true } }
+  every: 10s
+  until: "status == 'completed'"
+  failed: "status == 'failed'"
+  atMost: 15m
+answer:
+  form: json
+  empty: "content == null || content == ''"
+  job:
+    report: content
+    sources: "sources[].{url: url, title: title}"
+price: { per: call, amount: 110, unit: credit, usd: 0.88, actual: usage.credits, plan: "Pay as you go at 0.008 USD a credit, after 1,000 free credits a month", source: https://docs.tavily.com/documentation/api-credits, checked: 2026-12-20, note: "A task on the smaller model costs between 4 and 110 credits, so this is the highest price; the answer says what was used." }
+example: examples/tavily/research-deep.json
+checked: 2026-12-20

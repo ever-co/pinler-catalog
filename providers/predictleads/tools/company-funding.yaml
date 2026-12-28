@@ -1,0 +1,31 @@
+kind: tool
+version: 1
+id: predictleads.company-funding
+does: company.funding
+title: Show the money a company raised
+about: Lists the funding rounds found for a company, with the kind of round, the amount and the date, and the article that names it. Investor names are not read. One credit per call.
+docs: https://docs.predictleads.com/v3/api_endpoints/financing_events_dataset/get_financing_events
+effect: read
+input:
+  type: object
+  required: [domain]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+    limit: { type: integer, minimum: 1, maximum: 100, default: 20 }
+request:
+  method: GET
+  path: "/api/v3/companies/${input.domain}/financing_events"
+  query:
+    limit: "${input.limit}"
+answer:
+  form: json
+  emptyStatus: [404]
+  rows: data
+  job:
+    round: attributes.financing_type
+    amount: { $from: attributes.amount_normalized, $as: number }
+    announcedAt: { $from: attributes.effective_date, $as: day }
+    source: "attributes.source_urls[0]"
+price: { per: call, amount: 1, unit: credit, usd: 0.04, plan: "Top up from 10 USD, 0.04 USD a credit below 150 USD", source: https://predictleads.com/pricing, checked: 2026-12-21, note: One credit gives up to 1000 rows. }
+example: examples/predictleads/company-funding.json
+checked: 2026-12-21

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:aiagentsdirectory",
+  "kind": "directory",
+  "name": "AI Agents Directory",
+  "url": "https://aiagentsdirectory.com/submit-agent",
+  "topics": [
+    "ai agents",
+    "ai directory"
+  ],
+  "accepts": [
+    "ai-agent",
+    "developer-tool",
+    "library",
+    "saas"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://aiagentsdirectory.com/submit-agent"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free."
+    ]
+  },
+  "cost": "free",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    }
+  ],
+  "backlink": {
+    "required": "no"
+  },
+  "verifiedAt": "2026-12-20"
+}

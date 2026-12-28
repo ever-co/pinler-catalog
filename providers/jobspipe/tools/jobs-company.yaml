@@ -1,0 +1,49 @@
+kind: tool
+version: 1
+id: jobspipe.jobs-company
+does: jobs.company
+title: List the open jobs of one company
+about: Lists the open job posts of one company, found by its domain or its name, newest first.
+docs: https://docs.jobspipe.dev
+effect: read
+warning: "LinkedIn does not allow its pages to be read by script. This runs at the provider with your own key, and you answer for how it is used."
+input:
+  type: object
+  anyOf:
+    - required: [domain]
+    - required: [company]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+    company: { type: string, description: "The name of the company; case, punctuation and a legal ending such as Inc are ignored", examples: [Example Corp] }
+    limit: { type: integer, minimum: 1, maximum: 500, default: 100, description: "At most 25 on the free plan and 100 below 300,000 credits a month" }
+request:
+  method: POST
+  path: /v1/jobs/search
+  body:
+    company_domain_or: ["${input.domain}"]
+    company_name_or: { $from: "input.domain == null && input.company && [input.company] || `null`" }
+    status: active
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: data
+  total: metadata.total_results
+  job:
+    title: job_title
+    company: company
+    domain: company_domain
+    location: location
+    country: country_code
+    remote: remote
+    kind: employment_statuses[0]
+    department: job_function
+    salary: salary_string
+    description: description
+    url: url
+    publishedAt: { $from: date_posted, $as: date }
+    technologies: technology_slugs
+    id: to_string(id)
+next: { cursor: metadata.next_cursor, into: body.cursor }
+price: { per: row, amount: 1, unit: credit, usd: 0.00196, plan: "Seeker, 10,000 credits a month for 19.60 USD", most: input.limit, source: https://jobspipe.dev/pricing, checked: 2026-12-20, note: "One credit for each post given; a post already paid this month is free again, and a search with no posts costs nothing." }
+example: examples/jobspipe/jobs-company.json
+checked: 2026-12-20

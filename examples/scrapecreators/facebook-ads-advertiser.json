@@ -1,0 +1,116 @@
+{
+  "input": {
+    "advertiser": "Example Corp",
+    "active": true
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/facebook/adLibrary/company/ads?companyName=Example+Corp&status=ACTIVE"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24960,
+    "credits_charged": 1,
+    "results": [
+      {
+        "ad_archive_id": "1300000000000001",
+        "is_active": true,
+        "page_id": "100000000000001",
+        "page_name": "Example Corp",
+        "snapshot": {
+          "page_name": "Example Corp",
+          "body": {
+            "text": "Desks that go up in two seconds."
+          },
+          "cta_text": "Shop now",
+          "display_format": "IMAGE",
+          "images": [
+            {
+              "original_image_url": "https://scontent.xx.fbcdn.net/v/example-ad-1.jpg"
+            }
+          ],
+          "link_url": "https://example.com/desks",
+          "title": "The new oak desk"
+        },
+        "start_date": 1765497600,
+        "end_date": 1766016000,
+        "publisher_platform": [
+          "FACEBOOK",
+          "INSTAGRAM"
+        ],
+        "url": "https://www.facebook.com/ads/library?id=1300000000000001",
+        "start_date_string": "2025-12-12T00:00:00.000Z",
+        "end_date_string": "2025-12-18T00:00:00.000Z"
+      },
+      {
+        "ad_archive_id": "1300000000000003",
+        "is_active": true,
+        "page_id": "100000000000001",
+        "page_name": "Example Corp",
+        "snapshot": {
+          "page_name": "Example Corp",
+          "body": {
+            "text": "Our office chair is back in stock."
+          },
+          "cta_text": "Shop now",
+          "display_format": "VIDEO",
+          "videos": [
+            {
+              "video_hd_url": "https://video.xx.fbcdn.net/v/example-ad-3.mp4"
+            }
+          ],
+          "link_url": "https://example.com/chairs",
+          "title": "Back in stock"
+        },
+        "start_date": 1765584000,
+        "end_date": 1766016000,
+        "publisher_platform": [
+          "INSTAGRAM"
+        ],
+        "url": "https://www.facebook.com/ads/library?id=1300000000000003",
+        "start_date_string": "2025-12-13T00:00:00.000Z",
+        "end_date_string": "2025-12-18T00:00:00.000Z"
+      }
+    ],
+    "cursor": "example-cursor-2"
+  },
+  "job": [
+    {
+      "id": "1300000000000001",
+      "url": "https://www.facebook.com/ads/library?id=1300000000000001",
+      "advertiser": "Example Corp",
+      "title": "The new oak desk",
+      "text": "Desks that go up in two seconds.",
+      "media": [
+        "https://scontent.xx.fbcdn.net/v/example-ad-1.jpg"
+      ],
+      "format": "IMAGE",
+      "landingPage": "https://example.com/desks",
+      "startedAt": "2025-12-12T00:00:00Z",
+      "endedAt": "2025-12-18T00:00:00Z",
+      "active": true,
+      "platforms": [
+        "FACEBOOK",
+        "INSTAGRAM"
+      ]
+    },
+    {
+      "id": "1300000000000003",
+      "url": "https://www.facebook.com/ads/library?id=1300000000000003",
+      "advertiser": "Example Corp",
+      "title": "Back in stock",
+      "text": "Our office chair is back in stock.",
+      "media": [
+        "https://video.xx.fbcdn.net/v/example-ad-3.mp4"
+      ],
+      "format": "VIDEO",
+      "landingPage": "https://example.com/chairs",
+      "startedAt": "2025-12-13T00:00:00Z",
+      "endedAt": "2025-12-18T00:00:00Z",
+      "active": true,
+      "platforms": [
+        "INSTAGRAM"
+      ]
+    }
+  ]
+}

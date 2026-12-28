@@ -1,0 +1,73 @@
+{
+  "input": {
+    "board": "example",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.lever.co/v0/postings/example?mode=json&limit=2"
+  },
+  "answer": [
+    {
+      "id": "0a1b2c3d-0000-4000-8000-000000000001",
+      "text": "Product Marketing Manager",
+      "categories": {
+        "commitment": "Full-time",
+        "department": "Marketing",
+        "location": "Lisbon",
+        "team": "Growth",
+        "allLocations": [
+          "Lisbon"
+        ]
+      },
+      "country": "PT",
+      "workplaceType": "on-site",
+      "hostedUrl": "https://jobs.lever.co/example/0a1b2c3d-0000-4000-8000-000000000001",
+      "applyUrl": "https://jobs.lever.co/example/0a1b2c3d-0000-4000-8000-000000000001/apply",
+      "descriptionPlain": "Tell the story of our product.",
+      "salaryDescriptionPlain": "50,000 to 60,000 EUR a year"
+    },
+    {
+      "id": "0a1b2c3d-0000-4000-8000-000000000002",
+      "text": "Sales Engineer",
+      "categories": {
+        "commitment": "Full-time",
+        "location": "Remote",
+        "team": "Sales",
+        "allLocations": [
+          "Remote"
+        ]
+      },
+      "country": "US",
+      "workplaceType": "remote",
+      "hostedUrl": "https://jobs.lever.co/example/0a1b2c3d-0000-4000-8000-000000000002",
+      "applyUrl": "https://jobs.lever.co/example/0a1b2c3d-0000-4000-8000-000000000002/apply",
+      "descriptionPlain": "Show customers how it works."
+    }
+  ],
+  "job": [
+    {
+      "title": "Product Marketing Manager",
+      "location": "Lisbon",
+      "country": "PT",
+      "remote": false,
+      "kind": "Full-time",
+      "department": "Marketing",
+      "salary": "50,000 to 60,000 EUR a year",
+      "description": "Tell the story of our product.",
+      "url": "https://jobs.lever.co/example/0a1b2c3d-0000-4000-8000-000000000001",
+      "id": "0a1b2c3d-0000-4000-8000-000000000001"
+    },
+    {
+      "title": "Sales Engineer",
+      "location": "Remote",
+      "country": "US",
+      "remote": true,
+      "kind": "Full-time",
+      "department": "Sales",
+      "description": "Show customers how it works.",
+      "url": "https://jobs.lever.co/example/0a1b2c3d-0000-4000-8000-000000000002",
+      "id": "0a1b2c3d-0000-4000-8000-000000000002"
+    }
+  ]
+}

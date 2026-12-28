@@ -1,0 +1,71 @@
+kind: tool
+version: 1
+id: dataforseo.maps-search
+does: place.find
+title: List businesses on Google Maps
+about: "Reads the Google Maps results for a kind of business in a country, a town named in words or around a point, with address, phone, site and rating."
+docs: https://docs.dataforseo.com/v3/serp/google/maps/live/advanced/
+effect: read
+input:
+  type: object
+  required: [ query ]
+  properties:
+    query: { type: string, description: What kind of business, examples: [ dentist ] }
+    location:
+      type: string
+      description: "A town or region in words, added to the search words"
+      examples: [ "Valencia, Spain" ]
+    country:
+      type: string
+      description: "Two-letter country code, used when no point is given"
+      default: US
+      examples: [ US ]
+    language:
+      type: string
+      description: Two-letter language code
+      default: en
+      examples: [ en ]
+    latitude: { type: number, examples: [ 39.4699 ] }
+    longitude: { type: number, examples: [ -0.3763 ] }
+    limit: { type: integer, minimum: 1, maximum: 100, default: 20 }
+request:
+  method: POST
+  path: /serp/google/maps/live/advanced
+  body:
+    - keyword: { $from: "join(' ', [input.query, input.location][?@])" }
+      location_code:
+        $from: "(!(input.latitude) || !(input.longitude)) && input.country"
+        $words: countries
+      location_coordinate:
+        $from: "input.latitude && input.longitude && join(',', [to_string(input.latitude), to_string(input.longitude)])"
+      language_code: "${input.language}"
+      depth: "${input.limit}"
+answer:
+  form: json
+  rows: "tasks[0].result[0].items[?type=='maps_search']"
+  job:
+    name: title
+    address: address
+    city: address_info.city
+    region: address_info.region
+    postcode: address_info.zip
+    country: address_info.country_code
+    phone: phone
+    website: url
+    category: category
+    rating: rating.value
+    reviews: rating.votes_count
+    latitude: latitude
+    longitude: longitude
+    id: place_id
+price:
+  per: call
+  amount: 0.002
+  unit: USD
+  usd: 0.002
+  plan: "Pay as you go from a balance, first payment at least 50 USD"
+  note: Live mode bills one page of up to 100 places.
+  source: https://dataforseo.com/pricing/google-serp/google-maps-serp-api
+  checked: 2026-12-20
+example: examples/dataforseo/maps-search.json
+checked: 2026-12-20

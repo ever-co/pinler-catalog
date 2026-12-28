@@ -1,0 +1,31 @@
+{
+  "input": {
+    "search": "Nothing Example"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.hubapi.com/crm/objects/2026-09/companies/search",
+    "body": {
+      "query": "Nothing Example",
+      "sorts": [
+        {
+          "propertyName": "createdate",
+          "direction": "DESCENDING"
+        }
+      ],
+      "properties": [
+        "name",
+        "domain",
+        "industry",
+        "phone",
+        "city",
+        "createdate"
+      ],
+      "limit": 100
+    }
+  },
+  "answer": {
+    "total": 0,
+    "results": []
+  }
+}

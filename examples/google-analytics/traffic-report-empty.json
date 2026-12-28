@@ -1,0 +1,84 @@
+{
+  "input": {
+    "property": "123456789",
+    "since": "2026-11-01",
+    "until": "2026-11-30"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://analyticsdata.googleapis.com/v1beta/properties/123456789:runReport",
+    "body": {
+      "dateRanges": [
+        {
+          "startDate": "2026-11-01",
+          "endDate": "2026-11-30"
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "sessionSource"
+        }
+      ],
+      "metrics": [
+        {
+          "name": "sessions"
+        },
+        {
+          "name": "totalUsers"
+        },
+        {
+          "name": "keyEvents"
+        },
+        {
+          "name": "totalRevenue"
+        },
+        {
+          "name": "engagementRate"
+        }
+      ],
+      "orderBys": [
+        {
+          "metric": {
+            "metricName": "sessions"
+          },
+          "desc": true
+        }
+      ],
+      "limit": 100
+    }
+  },
+  "answer": {
+    "dimensionHeaders": [
+      {
+        "name": "sessionSource"
+      }
+    ],
+    "metricHeaders": [
+      {
+        "name": "sessions",
+        "type": "TYPE_INTEGER"
+      },
+      {
+        "name": "totalUsers",
+        "type": "TYPE_INTEGER"
+      },
+      {
+        "name": "keyEvents",
+        "type": "TYPE_FLOAT"
+      },
+      {
+        "name": "totalRevenue",
+        "type": "TYPE_CURRENCY"
+      },
+      {
+        "name": "engagementRate",
+        "type": "TYPE_FLOAT"
+      }
+    ],
+    "metadata": {
+      "currencyCode": "USD",
+      "timeZone": "America/New_York"
+    },
+    "kind": "analyticsData#runReport"
+  }
+}

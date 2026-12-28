@@ -1,0 +1,45 @@
+kind: tool
+version: 1
+id: semrush.link-summary
+does: link.summary
+title: Show how many sites link to a site
+about: >-
+  Counts the links, linking sites and followed links of a domain or page in Semrush's link index,
+  with its score from 0 to 100.
+docs: https://developer.semrush.com/api/v4/seo/backlinks/
+effect: read
+input:
+  type: object
+  required: [ target ]
+  properties:
+    target:
+      type: string
+      description: A domain or the address of one page
+      examples: [ example.com ]
+    scope:
+      type: string
+      description: Which part of the target counts
+      enum: [ domain, subdomain, folder, page ]
+      default: domain
+request:
+  method: GET
+  path: /backlinks/v1/overview
+  query:
+    url: "${input.target}"
+    scope: { $from: input.scope, $words: { domain: ROOT_DOMAIN, subdomain: SUBDOMAIN, folder: SUBFOLDER, page: PAGE } }
+answer:
+  form: json
+  job:
+    target: "meta.url || meta.effective_url"
+    links: data.backlinks_count
+    linkingSites: data.domains_count
+    followedLinks: data.follows_count
+    strength: data.score
+    strengthName: "'score'"
+price:
+  per: plan
+  source: https://www.semrush.com/pricing/semrush-api/
+  checked: 2026-12-20
+  note: "45 API units per call, from the 1,000,000 units a month of the SEO API plan, which costs 575 EUR a month."
+example: examples/semrush/link-summary.json
+checked: 2026-12-20

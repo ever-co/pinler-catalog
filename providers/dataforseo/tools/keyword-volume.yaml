@@ -1,0 +1,61 @@
+kind: tool
+version: 1
+id: dataforseo.keyword-volume
+does: keyword.volume
+title: Give the monthly Google searches of queries
+about: "Gives for up to 700 queries how often each is searched on Google in a month, with click price, difficulty, intent and the last twelve months."
+docs: https://docs.dataforseo.com/v3/dataforseo_labs/google/keyword_overview/live/
+effect: read
+input:
+  type: object
+  required: [ queries ]
+  properties:
+    queries:
+      type: array
+      items: { type: string }
+      minItems: 1
+      maxItems: 700
+      examples: [ [ standing desk, desk lamp ] ]
+    country: { type: string, description: Two-letter country code, default: US, examples: [ US ] }
+    language:
+      type: string
+      description: Two-letter language code
+      default: en
+      examples: [ en ]
+request:
+  method: POST
+  path: /dataforseo_labs/google/keyword_overview/live
+  body:
+    - keywords: "${input.queries}"
+      location_code: { $from: input.country, $words: countries }
+      language_code: "${input.language}"
+answer:
+  form: json
+  rows: "tasks[0].result[0].items"
+  job:
+    query: keyword
+    volume: keyword_info.search_volume
+    clickPriceUsd: keyword_info.cpc
+    competition: keyword_info.competition
+    difficulty: keyword_properties.keyword_difficulty
+    intent: search_intent_info.main_intent
+    trend:
+      $from: "keyword_info.monthly_searches[].{month: join('-', [to_string(year), (month < `10` && join('', ['0', to_string(month)])) || to_string(month)]), volume: search_volume}"
+price:
+  - per: call
+    amount: 0.012
+    unit: USD
+    usd: 0.012
+    plan: "Pay as you go from a balance, first payment at least 50 USD"
+    note: "Each task costs this much, and each row it gives costs a little more."
+    source: https://dataforseo.com/pricing/dataforseo-labs/dataforseo-google-api
+    checked: 2026-12-20
+  - per: row
+    amount: 0.00012
+    unit: USD
+    usd: 0.00012
+    source: https://dataforseo.com/pricing/dataforseo-labs/dataforseo-google-api
+    checked: 2026-12-20
+    most: length(input.queries)
+example: examples/dataforseo/keyword-volume.json
+checked: 2026-12-20

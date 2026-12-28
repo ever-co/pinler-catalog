@@ -1,0 +1,47 @@
+kind: tool
+version: 1
+id: scrapecreators.pinterest-profile
+does: social.profile
+title: Show a Pinterest profile
+about: "Gives the public facts of one Pinterest account: name, text, picture, website and counts of followers, follows and pins."
+docs: https://docs.scrapecreators.com/v1/pinterest/profile
+effect: read
+personal: true
+input:
+  type: object
+  required: [ network ]
+  anyOf: [ { required: [ handle ] }, { required: [ url ] } ]
+  properties:
+    network: { type: string, enum: [ pinterest ], default: pinterest }
+    handle: { type: string, examples: [ examplecorp ] }
+    url: { type: string, format: uri, examples: [ https://www.pinterest.com/examplecorp/ ] }
+request:
+  method: GET
+  path: /v1/pinterest/profile
+  query: { url: { $from: "input.url || join('', ['https://www.pinterest.com/', input.handle, '/'])" } }
+answer:
+  form: json
+  emptyStatus: [ 404 ]
+  job:
+    handle: username
+    name: full_name
+    url: url
+    bio: about
+    followers: follower_count
+    following: following_count
+    posts: pin_count
+    image: image_url
+    website: website_url
+    id: id
+price:
+  per: call
+  amount: 1
+  unit: credit
+  usd: 0.00188
+  actual: credits_charged
+  plan: "Freelance, 25,000 prepaid credits for 47 USD that do not expire"
+  source: https://scrapecreators.com/pricing
+  checked: 2026-12-20
+  note: "One credit for each call that succeeds, also when it finds nothing. Failed calls cost nothing."
+example: examples/scrapecreators/pinterest-profile.json
+checked: 2026-12-20

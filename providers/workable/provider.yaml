@@ -1,0 +1,17 @@
+kind: provider
+version: 1
+id: workable
+title: Workable job boards
+about: Hiring software whose customers publish their open jobs on public career pages. The accounts API lists those jobs without a key.
+home: https://www.workable.com
+docs: https://workable.readme.io/reference/jobs-1
+areas: [hiring]
+origin: https://www.workable.com/api
+access: { way: none }
+terms:
+  resale: unclear
+  source: https://www.workable.com/terms
+  checked: 2026-12-20
+  note: The jobs of an account are public and need no key, but no text gives a licence for the data. Keep links and short facts only.
+probe: { tool: workable.jobs-list, input: { board: careers } }
+checked: 2026-12-20

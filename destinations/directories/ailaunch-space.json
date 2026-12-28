@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:ailaunch-space",
+  "kind": "directory",
+  "name": "AI Launch Space",
+  "url": "https://ailaunch.space/pricing",
+  "description": "AI tools built by indie makers, founders and small teams.",
+  "topics": [
+    "ai tools",
+    "product launch"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "developer-tool",
+    "mobile-app",
+    "desktop-app"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://ailaunch.space/pricing"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://ailaunch.space/submission-policy",
+    "checklist": [
+      "Price: free, or $4.99 per launch to skip the wait.",
+      "The free listing waits about two weeks for review and needs their badge on your site during review and after.",
+      "Both listings carry a followed link.",
+      "They take working, public products: SaaS, web and mobile apps, AI and developer tools, templates.",
+      "They refuse adult or companion apps, deepfakes and voice cloning, scrapers, AI-detection evaders, gambling, crypto, health claims, agencies and placeholder or waitlist pages.",
+      "Send only a product you own. A refusal comes by email with its reason, and you may send it again after fixing it.",
+      "The directory is for AI tools. Say what the product does with AI."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Standard listing, free with their badge",
+      "price": 0
+    },
+    {
+      "name": "Premium listing",
+      "price": 4.99,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "linkKind": "followed",
+  "backlink": {
+    "required": "free-route",
+    "kind": "badge"
+  },
+  "review": {
+    "days": 14,
+    "source": "https://ailaunch.space/pricing",
+    "readAt": "2026-12-22"
+  },
+  "verifiedAt": "2026-12-22"
+}

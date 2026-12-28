@@ -1,0 +1,26 @@
+kind: provider
+version: 1
+id: typeform
+title: Typeform
+about: A service for forms and surveys. Pinler reads the answers people gave in the customer's own forms, such as sign-ups or feedback.
+home: https://www.typeform.com
+docs: https://www.typeform.com/developers/get-started/
+areas: [own]
+origin: https://api.typeform.com
+access:
+  way: key
+  fields:
+    - { id: key, label: Personal access token, secret: true, help: "Under Account, Personal tokens in Typeform; give it the scopes forms:read, responses:read and accounts:read" }
+  send: { header: Authorization, as: "Bearer ${key}" }
+errors:
+  - { status: [401, 403], is: keyRefused, say: description }
+  - { status: 429, is: tooManyRequests, say: description }
+  - { status: [400, 404], is: inputRefused, say: description }
+pace: { perSecond: 2, note: "Two calls a second for each account." }
+terms:
+  resale: ownKeyOnly
+  source: https://www.typeform.com/terms-service/
+  checked: 2026-12-21
+  note: Reads only the customer's own forms. The answers belong to the people who gave them, under the customer's own privacy notice.
+probe: { tool: typeform.account-read }
+checked: 2026-12-21

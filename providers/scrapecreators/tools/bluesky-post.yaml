@@ -1,0 +1,42 @@
+kind: tool
+version: 1
+id: scrapecreators.bluesky-post
+does: social.post
+title: Show one Bluesky post
+about: "Gives the text, author, time and counts of likes, replies and reposts of one public Bluesky post."
+docs: https://docs.scrapecreators.com/v1/bluesky/post
+effect: read
+personal: true
+input:
+  type: object
+  required: [ url ]
+  properties:
+    network: { type: string, enum: [ bluesky ], default: bluesky }
+    url:
+      type: string
+      format: uri
+      examples: [ https://bsky.app/profile/examplecorp.bsky.social/post/3lexample0001 ]
+request: { method: GET, path: /v1/bluesky/post, query: { url: "${input.url}" } }
+answer:
+  form: json
+  emptyStatus: [ 404 ]
+  job:
+    text: post.record.text
+    author: post.author.handle
+    postedAt: { $from: post.record.createdAt, $as: date }
+    likes: post.likeCount
+    comments: post.replyCount
+    shares: post.repostCount
+    id: post.uri
+price:
+  per: call
+  amount: 1
+  unit: credit
+  usd: 0.00188
+  actual: credits_charged
+  plan: "Freelance, 25,000 prepaid credits for 47 USD that do not expire"
+  source: https://scrapecreators.com/pricing
+  checked: 2026-12-20
+  note: "One credit for each call that succeeds, also when it finds nothing. Failed calls cost nothing."
+example: examples/scrapecreators/bluesky-post.json
+checked: 2026-12-20

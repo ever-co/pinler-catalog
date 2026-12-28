@@ -1,0 +1,37 @@
+kind: tool
+version: 1
+id: tavily.site-crawl
+does: site.crawl
+title: Read many pages of a site
+about: Starts at one address, follows the links of the same site to the depth asked for and gives the text of each page as Markdown. It waits for the end, at most two and a half minutes.
+docs: https://docs.tavily.com/documentation/api-reference/endpoint/crawl
+effect: read
+input:
+  type: object
+  required: [url]
+  properties:
+    url: { type: string, format: uri, examples: [https://example.com] }
+    limit: { type: integer, minimum: 1, maximum: 500, default: 25 }
+    depth: { type: integer, minimum: 1, maximum: 5, default: 1, description: How many links away from the start }
+request:
+  method: POST
+  path: /crawl
+  atMost: 3m
+  body:
+    url: "${input.url}"
+    limit: "${input.limit}"
+    max_depth: "${input.depth}"
+    allow_external: false
+    extract_depth: basic
+    format: markdown
+errors:
+  - { status: 403, is: inputRefused, say: "detail.error || detail" }
+answer:
+  form: json
+  rows: results
+  job:
+    url: url
+    text: raw_content
+price: { per: row, amount: 0.3, unit: credit, usd: 0.0024, most: input.limit, plan: "Pay as you go at 0.008 USD a credit, after 1,000 free credits a month", source: https://docs.tavily.com/documentation/api-credits, checked: 2026-12-20, note: "Finding the pages costs one credit for each ten, reading them one credit for each five, so three credits for ten pages." }
+example: examples/tavily/site-crawl.json
+checked: 2026-12-20

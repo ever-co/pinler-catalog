@@ -1,0 +1,38 @@
+kind: tool
+version: 1
+id: corpoapi.company-officers
+does: company.officers
+title: List the directors in the register
+about: Lists the current directors and officers of a company with their role and start date, where the register publishes them. Most registers do not, and then nothing comes back and nothing is charged.
+docs: https://docs.corpoapi.com/endpoints/listofficers
+effect: read
+personal: true
+input:
+  type: object
+  required: [number, country]
+  properties:
+    number: { type: string, description: Number in the register, examples: [EX000001] }
+    country:
+      type: string
+      pattern: "^[A-Za-z]{2}(-[A-Za-z]{2})?$"
+      description: "Two-letter country code, or us- and the state for the United States, such as us-de"
+      examples: [gb]
+    limit: { type: integer, minimum: 1, maximum: 100, default: 35 }
+request:
+  method: GET
+  path: /v1/companies/${input.country}/${input.number}/officers
+  query:
+    limit: "${input.limit}"
+answer:
+  form: json
+  emptyStatus: [404, 409]
+  rows: data
+  job:
+    name: name
+    role: "role_source || role"
+    since: start_date
+    until: end_date
+next: { cursor: pagination.next_cursor, into: query.cursor }
+price: { per: hit, amount: 0.05, unit: USD, usd: 0.05, source: https://corpoapi.com/pricing, checked: 2026-12-20, note: "Prepaid. Charged once per company and UTC day when the register has data." }
+example: examples/corpoapi/company-officers.json
+checked: 2026-12-20

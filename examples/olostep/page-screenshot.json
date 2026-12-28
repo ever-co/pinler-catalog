@@ -1,0 +1,42 @@
+{
+  "input": {
+    "url": "https://example.com",
+    "fullPage": true,
+    "device": "desktop"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.olostep.com/v1/scrapes",
+    "body": {
+      "url_to_scrape": "https://example.com",
+      "formats": [
+        "screenshot"
+      ],
+      "screenshot": {
+        "full_page": true
+      },
+      "screen_size": {
+        "screen_type": "desktop"
+      }
+    }
+  },
+  "answer": {
+    "id": "scrape_def456",
+    "object": "scrape",
+    "created": 1797840000,
+    "metadata": {},
+    "url_to_scrape": "https://example.com",
+    "result": {
+      "screenshot_hosted_url": "https://storage.example.com/scrape_def456.png",
+      "page_metadata": {
+        "status_code": 200,
+        "title": "Example Corp"
+      }
+    },
+    "credits_consumed": 1,
+    "cost_usd": 0.0016
+  },
+  "job": {
+    "image": "https://storage.example.com/scrape_def456.png"
+  }
+}

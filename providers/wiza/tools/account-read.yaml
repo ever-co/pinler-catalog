@@ -1,0 +1,20 @@
+kind: tool
+version: 1
+id: wiza.account-read
+title: Read the credits left
+about: Shows how many credits for use by API and for addresses are left. It costs nothing and proves that a key works.
+docs: https://wiza.co/api/api-docs/v1/openapi.yaml
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [credits]
+  properties:
+    credits: { type: number, description: Credits left for use by API }
+    emailCredits: { type: string, description: "Address credits left, or unlimited" }
+request: { method: GET, path: /api/meta/credits }
+answer: { form: json, job: { credits: credits.api_credits, emailCredits: "to_string(credits.email_credits)" } }
+price: { per: free, source: https://wiza.co/api/api-docs/v1/openapi.yaml, checked: 2026-12-21 }
+example: examples/wiza/account-read.json
+checked: 2026-12-21

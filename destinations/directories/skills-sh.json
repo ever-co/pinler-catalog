@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:skills-sh",
+  "kind": "directory",
+  "name": "skills.sh",
+  "url": "https://skills.sh",
+  "topics": [
+    "agent skills",
+    "skills"
+  ],
+  "accepts": [
+    "plugin"
+  ],
+  "method": "none",
+  "automation": "prepared",
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "There is no submission. Skills are listed and ranked from installs made with npx skills add owner/repo.",
+      "Keep the skill folders in a public GitHub repository."
+    ]
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "platform:makerhunt-io",
+  "kind": "launch-platform",
+  "name": "MakerHunt",
+  "url": "https://makerhunt.io/submit",
+  "topics": [
+    "product launch",
+    "startups"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "mobile-app",
+    "desktop-app",
+    "ai-agent",
+    "developer-tool",
+    "api"
+  ],
+  "operator": {
+    "id": "makerhunt-sidehunt",
+    "name": "Two launch sites with the same plans"
+  },
+  "method": "agent-api",
+  "automation": "prepared",
+  "form": {
+    "url": "https://makerhunt.io/submit"
+  },
+  "agents": [
+    {
+      "kind": "mcp",
+      "docs": "https://makerhunt.io/llms.txt"
+    }
+  ],
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free with their badge, free without links that count, or $29.",
+      "Their badge or a link to them is optional. Add it only if you want what it brings.",
+      "Their link to your site is not followed, except for the weekly top 3 or the paid launch.",
+      "Pick a launch week. Launches run for 7 days.",
+      "The site publishes its form and rules at https://makerhunt.io/submit.md.",
+      "The site also takes entries from agents. The route is described at https://makerhunt.io/llms.txt"
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free with their badge",
+      "price": 0
+    },
+    {
+      "name": "Free without links that count",
+      "price": 0,
+      "linkKind": "not-followed"
+    },
+    {
+      "name": "$29",
+      "price": 29,
+      "currency": "USD"
+    }
+  ],
+  "linkKind": "followed-if",
+  "backlink": {
+    "required": "optional",
+    "kind": "either"
+  },
+  "launch": {
+    "kind": "date",
+    "cohort": "week"
+  },
+  "verifiedAt": "2026-12-20"
+}

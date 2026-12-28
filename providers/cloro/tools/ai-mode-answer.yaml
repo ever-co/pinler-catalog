@@ -1,0 +1,33 @@
+kind: tool
+version: 1
+id: cloro.ai-mode-answer
+does: answer.capture
+title: Record what Google AI Mode answers
+about: Asks Google AI Mode a question from a browser in the chosen country and keeps the answer with the pages it cites.
+docs: https://cloro.com/docs/api-reference/endpoint/monitor-aimode
+effect: read
+input:
+  type: object
+  required: [question]
+  properties:
+    question: { type: string, maxLength: 10000, examples: [What is the best CRM for a small team?] }
+    engine: { type: string, enum: [google-ai-mode], default: google-ai-mode }
+    country: { type: string, pattern: "^[A-Za-z]{2}$", default: US, description: Two-letter country code, examples: [US] }
+    language: { type: string, description: "Language of the page, such as en or pt-BR", examples: [en] }
+request:
+  method: POST
+  path: /monitor/aimode
+  atMost: 2m
+  body:
+    prompt: "${input.question}"
+    country: { $from: input.country, $as: upper }
+    hl: "${input.language}"
+answer:
+  form: json
+  empty: "result.text == null || result.text == ''"
+  job:
+    answer: result.text
+    sources: "result.sources[].merge({url: url, title: label}, description && {text: description} || `{}`)"
+price: { per: hit, amount: 4, unit: credit, usd: 0.0032, plan: "Lite, 37,500 credits a month for 30 USD", actualHeader: X-Credits-Charged, source: https://cloro.com/docs/guides/providers, checked: 2026-12-20, note: Only answers that come back are charged. The free plan gives up to 3000 credits a month. }
+example: examples/cloro/ai-mode-answer.json
+checked: 2026-12-20

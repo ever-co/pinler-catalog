@@ -1,0 +1,53 @@
+{
+  "input": {
+    "domain": "example.com",
+    "country": "US"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.seranking.com/v1/domain/overview/db?source=us&domain=example.com"
+  },
+  "answer": {
+    "organic": {
+      "base_domain": "example.com",
+      "price_sum": 6120.5,
+      "traffic_sum": 4850,
+      "keywords_new_count": 120,
+      "keywords_down_count": 85,
+      "keywords_up_count": 140,
+      "keywords_equal_count": 2700,
+      "keywords_lost_count": 60,
+      "keywords_count": 3120,
+      "top1_5": 210,
+      "top6_10": 330,
+      "top11_20": 540,
+      "top21_50": 920,
+      "top51_100": 1120,
+      "year": 2026,
+      "month": 11
+    },
+    "adv": {
+      "base_domain": "example.com",
+      "price_sum": 2900,
+      "traffic_sum": 4120,
+      "keywords_new_count": 12,
+      "keywords_down_count": 4,
+      "keywords_up_count": 6,
+      "keywords_equal_count": 390,
+      "keywords_lost_count": 8,
+      "keywords_count": 412,
+      "top1_2": 260,
+      "top3_5": 110,
+      "top6_8": 30,
+      "top9_11": 12,
+      "year": 2026,
+      "month": 11
+    }
+  },
+  "job": {
+    "domain": "example.com",
+    "organicVisits": 4850,
+    "paidVisits": 4120,
+    "keywords": 3120
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "input": {
+    "profileUrl": "https://www.linkedin.com/in/john-doe-example"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://wiza.co/api/individual_reveals",
+    "body": {
+      "individual_reveal": {
+        "profile_url": "https://www.linkedin.com/in/john-doe-example"
+      },
+      "enrichment_level": "partial",
+      "email_options": {
+        "accept_work": true,
+        "accept_personal": false
+      }
+    }
+  },
+  "answer": {
+    "status": {
+      "code": 200,
+      "message": ""
+    },
+    "type": "individual_reveal",
+    "data": {
+      "id": 33,
+      "status": "finished",
+      "is_complete": true,
+      "name": "John Doe",
+      "email": null,
+      "email_status": "unfound"
+    }
+  }
+}

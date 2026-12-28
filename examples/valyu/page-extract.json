@@ -1,0 +1,105 @@
+{
+  "input": {
+    "url": "https://example.com/pricing",
+    "wanted": "Name and monthly price of each plan",
+    "shape": {
+      "type": "object",
+      "properties": {
+        "plans": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "monthly": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.valyu.ai/v1/contents",
+    "body": {
+      "urls": [
+        "https://example.com/pricing"
+      ],
+      "summary": {
+        "type": "object",
+        "properties": {
+          "plans": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "monthly": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "answer": {
+    "success": true,
+    "error": null,
+    "tx_id": "tx_52345678-abcd-4ef0-9876-123456789abc",
+    "urls_requested": 1,
+    "urls_processed": 1,
+    "urls_failed": 0,
+    "results": [
+      {
+        "url": "https://example.com/pricing",
+        "status": "success",
+        "title": "Prices - Example Corp",
+        "content": "# Prices\n\nStarter costs 9 USD a month. Team costs 29 USD a month.",
+        "source": "web",
+        "price": 0.00125,
+        "length": 64,
+        "data_type": "unstructured",
+        "source_type": "website",
+        "summary": {
+          "plans": [
+            {
+              "name": "Starter",
+              "monthly": 9
+            },
+            {
+              "name": "Team",
+              "monthly": 29
+            }
+          ]
+        },
+        "summary_success": true,
+        "id": "https://example.com/pricing"
+      }
+    ],
+    "total_cost_dollars": 0.00375,
+    "total_characters": 64
+  },
+  "job": {
+    "facts": {
+      "plans": [
+        {
+          "name": "Starter",
+          "monthly": 9
+        },
+        {
+          "name": "Team",
+          "monthly": 29
+        }
+      ]
+    },
+    "url": "https://example.com/pricing"
+  }
+}

@@ -1,0 +1,45 @@
+kind: tool
+version: 1
+id: adyntel.tiktok-ads
+does: adlibrary.tiktok
+title: See the TikTok ads of a brand
+about: >-
+  Lists the videos a brand runs as ads on its own TikTok account, found by the brand's own domain, with text, the day
+  posted, the country and a link to each video.
+docs: https://docs.adyntel.com/ad-libraries/tiktok
+effect: read
+input:
+  type: object
+  required: [ domain ]
+  properties:
+    domain:
+      type: string
+      format: hostname
+      description: "The brand's own domain, not a TikTok address"
+      examples: [ example.com ]
+request:
+  method: POST
+  path: /tiktok
+  body:
+    company_domain: "${input.domain}"
+answer:
+  form: json
+  rows: brand_ads
+  job:
+    id: aweme_id
+    url: url
+    text: desc
+    startedAt: { $from: posted_at, $as: date }
+    countries: "region && [region]"
+price:
+  per: hit
+  amount: 1
+  unit: credit
+  usd: 0.0088
+  plan: "5,000 credits a month for 44 USD"
+  source: https://www.adyntel.com/
+  checked: 2026-12-20
+  note: One credit for each call that finds ads. A call that finds nothing or fails costs nothing.
+next: { cursor: continuation_tokens.brand_ads, into: body.continuation_tokens.brand_ads }
+example: examples/adyntel/tiktok-ads.json
+checked: 2026-12-20

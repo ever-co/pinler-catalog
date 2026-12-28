@@ -1,0 +1,42 @@
+{
+  "input": {
+    "url": "https://www.tiktok.com/@examplecorp/video/7400000000000000001",
+    "language": "en"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/tiktok/video/transcript?url=https%3A%2F%2Fwww.tiktok.com%2F%40examplecorp%2Fvideo%2F7400000000000000001&language=en"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24996,
+    "id": "7400000000000000001",
+    "url": "https://www.tiktok.com/@examplecorp/video/7400000000000000001",
+    "transcript_with_timestamp": [
+      {
+        "start": 0.12,
+        "end": 1.8,
+        "text": "Here is our new desk."
+      },
+      {
+        "start": 1.81,
+        "end": 3.5,
+        "text": "It goes up in two seconds."
+      }
+    ],
+    "transcript": "WEBVTT\n\n00:00:00.120 --> 00:00:01.800\nHere is our new desk.\n\n00:00:01.810 --> 00:00:03.500\nIt goes up in two seconds."
+  },
+  "job": {
+    "text": "WEBVTT\n\n00:00:00.120 --> 00:00:01.800\nHere is our new desk.\n\n00:00:01.810 --> 00:00:03.500\nIt goes up in two seconds.",
+    "parts": [
+      {
+        "start": 0.12,
+        "text": "Here is our new desk."
+      },
+      {
+        "start": 1.81,
+        "text": "It goes up in two seconds."
+      }
+    ]
+  }
+}

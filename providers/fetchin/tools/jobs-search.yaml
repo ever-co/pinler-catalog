@@ -1,0 +1,40 @@
+kind: tool
+version: 1
+id: fetchin.jobs-search
+does: jobs.search
+title: Search job ads on LinkedIn
+about: Searches the public job ads on LinkedIn by words and place, newest first, one credit for each page of results.
+docs: https://docs.fetchin.io/
+effect: read
+warning: "LinkedIn does not allow its pages to be read by script. This runs at the provider with your own key, and you answer for how it is used."
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, examples: [sales manager] }
+    location: { type: string, description: A city or region in words, examples: ["Berlin, Germany"] }
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 25 }
+request:
+  method: GET
+  path: /api/v1/jobs/search
+  query:
+    search: "${input.query}"
+    location: "${input.location}"
+    sortBy: date
+answer:
+  form: json
+  rows: elements
+  total: pagination.totalElements
+  job:
+    id: id
+    title: title
+    company: company.name
+    location: location.text
+    remote: "workplaceType == 'remote'"
+    salary: salary
+    url: url
+    publishedAt: { $from: postedDate, $as: date }
+next: { page: query.page, first: 1, more: "pagination.pageNumber < pagination.totalPages" }
+price: { per: call, amount: 1, unit: credit, usd: 0.0015, plan: "Pay as you go, 50,000 credits for 75 USD", source: https://fetchin.io/pricing, checked: 2026-12-21 }
+example: examples/fetchin/jobs-search.json
+checked: 2026-12-21

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:aifordevelopers-org",
+  "kind": "directory",
+  "name": "AI for Developers",
+  "url": "https://aifordevelopers.org/submit",
+  "topics": [
+    "ai tools",
+    "developer tools"
+  ],
+  "accepts": [
+    "ai-agent",
+    "developer-tool",
+    "api",
+    "library",
+    "cli",
+    "saas",
+    "web-app"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://aifordevelopers.org/submit"
+  },
+  "signIn": {
+    "required": true
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Sign in first. The form opens after that.",
+      "Only AI tools for developers are approved: coding assistants, frameworks, LLM tooling, agents and APIs."
+    ]
+  },
+  "cost": "unknown",
+  "verifiedAt": "2026-12-20"
+}

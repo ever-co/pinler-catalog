@@ -1,0 +1,37 @@
+kind: provider
+version: 1
+id: spider
+title: Spider
+about: >-
+  A fast service that reads public pages as Markdown, crawls whole sites and searches the web. It bills each call for
+  the data it moves and the computer time it uses, from prepaid credit, and page reading also has a slow free tier
+  that needs no account.
+home: https://spider.cloud/
+docs: https://spider.cloud/docs/api/
+openapi: https://spider.cloud/openapi.yaml
+areas: [pages, search]
+origin: https://api.spider.cloud
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Made at spider.cloud/api-keys. The word free works too, for page reading only and at a low rate" }
+  send: { header: Authorization, as: "Bearer ${key}" }
+# The body of a refusal can be empty; when there is one it has error.
+errors:
+  - { status: 401, is: keyRefused, say: error }
+  - { status: 402, is: outOfCredit, say: error }
+  - { status: 429, is: tooManyRequests, say: error }
+  - { status: 400, is: inputRefused, say: error }
+  - { status: [500, 503], is: busy, say: error }
+pace:
+  perMinute: 10000
+  note: >-
+    Paid accounts start at 10,000 calls a minute. The free page reading tier is limited for each network address.
+terms:
+  resale: ownKeyOnly
+  source: https://spider.cloud/eula
+  checked: 2026-12-21
+  note: >-
+    The terms let Spider slow or stop accounts that pass their access on to others. Use it on the customer's own key.
+probe: { tool: spider.page-read, input: { url: "https://example.com" } }
+checked: 2026-12-21

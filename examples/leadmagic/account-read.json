@@ -1,0 +1,16 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.leadmagic.io/v1/credits"
+  },
+  "answer": {
+    "credits": 4980,
+    "is_frozen": false,
+    "credits_frozen": 0,
+    "credits_available": 4980
+  },
+  "job": {
+    "credits": 4980
+  }
+}

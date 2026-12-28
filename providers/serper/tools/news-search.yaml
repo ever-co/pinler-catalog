@@ -1,0 +1,35 @@
+kind: tool
+version: 1
+id: serper.news-search
+does: search.news
+title: Search Google News
+about: Reads the Google News results for some words, with the source, date, picture and a short passage of each article.
+docs: https://serper.dev/playground
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, examples: [electric delivery vans] }
+    country: { type: string, pattern: "^[A-Za-z]{2}$", description: Two-letter country code, examples: [US] }
+    language: { type: string, pattern: "^[a-z]{2}$", description: Two-letter language code, examples: [en] }
+request:
+  method: POST
+  path: /news
+  body:
+    q: "${input.query}"
+    gl: { $from: input.country, $as: lower }
+    hl: "${input.language}"
+answer:
+  form: json
+  rows: news
+  job:
+    title: title
+    url: link
+    source: source
+    publishedAt: date
+    snippet: snippet
+    image: imageUrl
+price: { per: call, amount: 1, unit: credit, usd: 0.001, plan: "Starter, 50,000 credits for 50 USD that last six months", source: https://serper.dev/playground, checked: 2026-12-21, note: "One credit for each query that gets an answer, as the playground shows; 2,500 free queries after sign-up. Dollars from the price list on serper.dev." }
+example: examples/serper/news-search.json
+checked: 2026-12-21

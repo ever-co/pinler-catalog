@@ -1,0 +1,37 @@
+kind: provider
+version: 1
+id: linkedin
+title: LinkedIn
+about: >-
+  The professional network. Its official Marketing API gives the posts of a company page the person runs and the ad
+  accounts the person can open. The person signs in with the LinkedIn account that holds the page or ad account role.
+home: https://www.linkedin.com/
+docs: https://learn.microsoft.com/en-us/linkedin/marketing/
+areas: [own, ads]
+origin: https://api.linkedin.com
+access:
+  way: oauth
+  oauth:
+    grant: person
+    authorize: https://www.linkedin.com/oauth/v2/authorization
+    token: https://www.linkedin.com/oauth/v2/accessToken
+    scopes: [r_organization_social, r_ads]
+    pkce: false
+    clientHelp: https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow
+  send: { header: Authorization, as: "Bearer ${token}" }
+# Every versioned call names a version that has not been sunset and the Rest.li protocol.
+headers: { Linkedin-Version: "202611", X-Restli-Protocol-Version: 2.0.0 }
+errors:
+  - { status: [401, 403], is: keyRefused, say: message }
+  - { status: 429, is: tooManyRequests, say: message }
+  - { status: [400, 404], is: inputRefused, say: message }
+terms:
+  resale: ownKeyOnly
+  source: https://www.linkedin.com/legal/l/api-terms-of-use
+  checked: 2026-12-21
+  note: >-
+    Each customer signs in with its own LinkedIn account through our app and reads only its own page and ad accounts.
+    The terms forbid selling, sharing or sublicensing the content beyond showing it to the app's own users, and giving
+    third parties access to the API.
+probe: { tool: linkedin.ad-accounts }
+checked: 2026-12-21

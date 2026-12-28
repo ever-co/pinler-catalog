@@ -1,0 +1,46 @@
+{
+  "input": {
+    "handle": "example"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.getxapi.com/twitter/user/tweets?userName=example"
+  },
+  "answer": {
+    "has_more": false,
+    "next_cursor": "",
+    "userName": "example",
+    "userId": "100000001",
+    "tweet_count": 1,
+    "tweets": [
+      {
+        "type": "tweet",
+        "id": "1900000000000000002",
+        "url": "https://x.com/example/status/1900000000000000002",
+        "text": "We opened our second shop today.",
+        "retweetCount": 1,
+        "replyCount": 2,
+        "likeCount": 30,
+        "viewCount": 900,
+        "createdAt": "Fri Dec 18 09:00:00 +0000 2026",
+        "author": {
+          "userName": "example"
+        },
+        "media": []
+      }
+    ]
+  },
+  "job": [
+    {
+      "id": "1900000000000000002",
+      "url": "https://x.com/example/status/1900000000000000002",
+      "text": "We opened our second shop today.",
+      "author": "example",
+      "likes": 30,
+      "comments": 2,
+      "shares": 1,
+      "views": 900,
+      "media": []
+    }
+  ]
+}

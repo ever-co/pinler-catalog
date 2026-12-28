@@ -1,0 +1,31 @@
+kind: provider
+version: 1
+id: ahrefs
+title: Ahrefs
+about: >-
+  A search marketing suite with its own link index and keyword data. Its API gives keyword figures and the links to a site,
+  and each call takes API units from the monthly allowance of a paid plan.
+home: https://ahrefs.com/
+docs: https://docs.ahrefs.com/
+areas: [keywords, links]
+origin: https://api.ahrefs.com/v3
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "In Ahrefs, under Account settings, API keys. Only owners and admins of a workspace see it." }
+  send: { header: Authorization, as: "Bearer ${key}" }
+# Failed calls carry the reason under error.
+errors:
+  - { status: 401, is: keyRefused, say: error }
+  - { status: 403, is: outOfCredit, say: error }
+  - { status: 429, is: tooManyRequests, say: error }
+  - { status: 400, is: inputRefused, say: error }
+terms:
+  resale: ownKeyOnly
+  source: https://ahrefs.com/terms
+  checked: 2026-12-21
+  note: >-
+    The licence is for the customer's own business and may not be passed on; selling or publishing the data needs Ahrefs'
+    written consent. It runs only on the customer's own key, which the terms allow as the way to automate.
+probe: { tool: ahrefs.account-read }
+checked: 2026-12-21

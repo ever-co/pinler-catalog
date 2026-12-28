@@ -1,0 +1,33 @@
+kind: tool
+version: 1
+id: firecrawl.site-map
+does: site.map
+title: List the pages of a site
+about: Lists the addresses of a site from its sitemaps and the links it finds, with the title and description of each when known, and can order them by a word.
+docs: https://docs.firecrawl.dev/api-reference/endpoint/map
+effect: read
+input:
+  type: object
+  required: [domain]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+    search: { type: string, description: "Pages with this word in the address come first", examples: [blog] }
+    limit: { type: integer, minimum: 1, maximum: 100000, default: 100 }
+request:
+  method: POST
+  path: /map
+  atMost: 2m
+  body:
+    url: "https://${input.domain}"
+    search: "${input.search}"
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: links
+  job:
+    url: url
+    title: title
+    description: description
+price: { per: call, amount: 1, unit: credit, usd: 0.0038, plan: "Hobby, 5,000 credits a month for 19 USD", source: https://docs.firecrawl.dev/billing, checked: 2026-12-21, note: "One credit for each call, however many addresses come back. Dollars from firecrawl.dev/pricing." }
+example: examples/firecrawl/site-map.json
+checked: 2026-12-21

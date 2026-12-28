@@ -1,0 +1,36 @@
+kind: provider
+version: 1
+id: you-com
+title: You.com
+about: >-
+  A paid search service for AI tools: web search with ranked results and passages, clean text of a page or PDF, and
+  short answers with sources. Calls are paid from prepaid credit, with free credit at sign-up.
+home: https://you.com/
+docs: https://you.com/docs/welcome
+openapi: https://you.com/specs/openapi_search_v1.yaml
+areas: [search, pages]
+origin: https://ydc-index.io
+extraOrigins: [https://api.you.com]
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Made on you.com/platform after a free sign-up" }
+  send: { header: X-API-Key, as: "${key}" }
+# The calls answer refusals in a few shapes: detail, error with message, or errors with title.
+errors:
+  - { status: 401, is: keyRefused, say: "detail || error.message || message" }
+  - { status: 403, is: keyRefused, say: "detail || error.message || message" }
+  - { status: 402, is: outOfCredit, say: "message || error.message || detail" }
+  - { status: 429, is: tooManyRequests, say: "errors[0].title || detail || error.message" }
+  - { status: [400, 422], is: inputRefused, say: "error.message || error || detail" }
+  - { status: [500, 503], is: busy, say: "error.message || detail || message" }
+pace: { perSecond: 10, note: "For each kind of call on self-serve accounts." }
+terms:
+  resale: unclear
+  source: https://you.com/terms
+  checked: 2026-12-21
+  note: >-
+    The general terms do not allow passing the service on to others, and the API contract is not public. Use it on the
+    customer's own key.
+probe: { tool: you-com.page-read, input: { url: "https://example.com" } }
+checked: 2026-12-21

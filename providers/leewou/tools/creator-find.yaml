@@ -1,0 +1,49 @@
+kind: tool
+version: 1
+id: leewou.creator-find
+does: creator.find
+title: Find creators by topic
+about: Finds Instagram, TikTok or YouTube creators who post about one or two words, with followers, engagement and language filters, 50 a page. One credit for each creator returned.
+docs: https://api.leewou.com/v1/openapi.json
+effect: read
+personal: true
+input:
+  type: object
+  required: [query]
+  properties:
+    network: { type: string, enum: [instagram, tiktok, youtube], default: instagram }
+    query: { type: string, maxLength: 200, description: One or two words that name the niche, examples: [vegan food] }
+    language: { type: string, description: Two-letter language code, examples: [en] }
+    followersMin: { type: integer, minimum: 0 }
+    followersMax: { type: integer, minimum: 1 }
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 25 }
+request:
+  method: POST
+  path: /v1/creators/search
+  body:
+    platform: "${input.network}"
+    filters:
+      content:
+        keywords: "${input.query}"
+      creator:
+        followers:
+          min: "${input.followersMin}"
+          max: "${input.followersMax}"
+        language: "${input.language}"
+    page_size: { $from: "input.limit > `50` && `50` || input.limit" }
+answer:
+  form: json
+  rows: creators
+  total: total
+  job:
+    handle: username
+    name: full_name
+    network: "contains(url, 'tiktok.com') && 'tiktok' || contains(url, 'youtube.com') && 'youtube' || 'instagram'"
+    url: url
+    followers: followers
+    engagement: { $from: engagement_rate, $times: 100 }
+    image: picture
+next: { page: body.page, first: 1, more: has_more }
+price: { per: row, amount: 1, unit: credit, usd: 0.00495, most: input.limit, plan: "Starter, 20,000 credits a month for 99 USD", source: https://api.leewou.com/v1/openapi.json, checked: 2026-12-21, note: "One credit for each creator returned; an empty page is free." }
+example: examples/leewou/creator-find.json
+checked: 2026-12-21

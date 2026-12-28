@@ -1,0 +1,40 @@
+kind: tool
+version: 1
+id: majestic.link-summary
+does: link.summary
+title: Sum up the links to a site or page
+about: >-
+  Gives the number of external links to a domain, subdomain or page, how many sites they come from, and its Trust Flow
+  and Citation Flow, from Majestic's fresh index.
+docs: https://developer-support.majestic.com/api/commands/get-index-item-info.shtml
+effect: read
+input:
+  type: object
+  required: [ target ]
+  properties:
+    target: { type: string, description: "A domain, a subdomain or a page address", examples: [ example.com ] }
+request:
+  method: GET
+  path: /api/json
+  query:
+    cmd: GetIndexItemInfo
+    datasource: fresh
+    items: 1
+    item0: "${input.target}"
+answer:
+  form: json
+  job:
+    target: "DataTables.Results.Data[0].Item"
+    links: "DataTables.Results.Data[0].ExtBackLinks"
+    linkingSites: "DataTables.Results.Data[0].RefDomains"
+    strength: "DataTables.Results.Data[0].TrustFlow"
+    strengthName: "'Trust Flow'"
+price:
+  per: plan
+  source: https://majestic.com/plans-pricing
+  checked: 2026-12-21
+  note: >-
+    One index item unit for each address asked, from the 500,000 a month of the API plan, which the developer site
+    gives as 399.99 USD a month.
+example: examples/majestic/link-summary.json
+checked: 2026-12-21

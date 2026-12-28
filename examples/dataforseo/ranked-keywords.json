@@ -1,0 +1,149 @@
+{
+  "input": {
+    "domain": "example.com",
+    "country": "US",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.dataforseo.com/v3/dataforseo_labs/google/ranked_keywords/live",
+    "body": [
+      {
+        "target": "example.com",
+        "location_code": 2840,
+        "item_types": [
+          "organic"
+        ],
+        "limit": 2
+      }
+    ]
+  },
+  "answer": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0.01224,
+    "tasks": [
+      {
+        "id": "12201212-1535-0139-0000-b4c5d6e7f809",
+        "status_code": 20000,
+        "status_message": "Ok.",
+        "time": "1.8 sec.",
+        "cost": 0.01224,
+        "result_count": 1,
+        "path": [
+          "v3",
+          "dataforseo_labs",
+          "google",
+          "ranked_keywords",
+          "live"
+        ],
+        "data": {
+          "api": "dataforseo_labs",
+          "function": "ranked_keywords",
+          "se_type": "google",
+          "target": "example.com",
+          "location_code": 2840,
+          "item_types": [
+            "organic"
+          ],
+          "limit": 2
+        },
+        "result": [
+          {
+            "se_type": "google",
+            "target": "example.com",
+            "location_code": 2840,
+            "language_code": "en",
+            "total_count": 3150,
+            "items_count": 2,
+            "items": [
+              {
+                "keyword_data": {
+                  "keyword": "crm for small business",
+                  "keyword_info": {
+                    "search_volume": 9900,
+                    "cpc": 21.4
+                  },
+                  "keyword_properties": {
+                    "keyword_difficulty": 48
+                  }
+                },
+                "ranked_serp_element": {
+                  "serp_item": {
+                    "type": "organic",
+                    "rank_group": 3,
+                    "rank_absolute": 4,
+                    "url": "https://www.example.com/crm",
+                    "title": "CRM for Small Teams - Example Corp",
+                    "description": "Keep every customer in one place.",
+                    "etv": 742.5,
+                    "estimated_paid_traffic_cost": 15889.5,
+                    "rank_changes": {
+                      "previous_rank_absolute": 6
+                    }
+                  },
+                  "keyword_difficulty": 48,
+                  "last_updated_time": "2026-12-18 04:11:20 +00:00"
+                }
+              },
+              {
+                "keyword_data": {
+                  "keyword": "what is a crm",
+                  "keyword_info": {
+                    "search_volume": 22200,
+                    "cpc": 9.1
+                  },
+                  "keyword_properties": {
+                    "keyword_difficulty": 66
+                  }
+                },
+                "ranked_serp_element": {
+                  "serp_item": {
+                    "type": "organic",
+                    "rank_group": 9,
+                    "rank_absolute": 12,
+                    "url": "https://www.example.com/blog/what-is-crm",
+                    "title": "What Is a CRM? - Example Corp",
+                    "description": "A short guide for owners.",
+                    "etv": 133.2,
+                    "estimated_paid_traffic_cost": 1212.1,
+                    "rank_changes": {
+                      "previous_rank_absolute": null
+                    }
+                  },
+                  "keyword_difficulty": 66,
+                  "last_updated_time": "2026-12-17 21:40:02 +00:00"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "job": [
+    {
+      "query": "crm for small business",
+      "position": 3,
+      "url": "https://www.example.com/crm",
+      "volume": 9900,
+      "clickPriceUsd": 21.4,
+      "difficulty": 48,
+      "visits": 742.5
+    },
+    {
+      "query": "what is a crm",
+      "position": 9,
+      "url": "https://www.example.com/blog/what-is-crm",
+      "volume": 22200,
+      "clickPriceUsd": 9.1,
+      "difficulty": 66,
+      "visits": 133.2
+    }
+  ],
+  "total": 3150
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:the-rundown-supertools",
+  "kind": "directory",
+  "name": "Supertools (The Rundown)",
+  "url": "https://www.therundown.ai/submit",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.therundown.ai/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "The form asks for the tool name, URL, category and a one-sentence description."
+    ]
+  },
+  "cost": "unknown",
+  "verifiedAt": "2026-12-07"
+}

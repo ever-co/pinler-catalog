@@ -1,0 +1,21 @@
+{
+  "input": {
+    "registry": "npm",
+    "package": "example-package"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.npmjs.org/downloads/point/last-month/example-package"
+  },
+  "answer": {
+    "downloads": 31623,
+    "start": "2026-11-20",
+    "end": "2026-12-19",
+    "package": "example-package"
+  },
+  "job": {
+    "name": "example-package",
+    "downloads": 31623,
+    "period": "2026-11-20 to 2026-12-19"
+  }
+}

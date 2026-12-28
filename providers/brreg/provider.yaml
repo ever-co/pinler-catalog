@@ -1,0 +1,23 @@
+kind: provider
+version: 1
+id: brreg
+title: Norwegian company register
+about: The free register of legal entities of the Norwegian state, run by the Brønnøysund Register Centre. It finds companies and other bodies in Norway by name or organisation number, without a key.
+home: https://www.brreg.no/
+docs: https://data.brreg.no/enhetsregisteret/api/dokumentasjon/en/index.html
+areas: [companies]
+origin: https://data.brreg.no
+access: { way: none }
+errors:
+  - { status: 400, is: inputRefused, say: feilmelding }
+  - { status: 500, is: failed, say: feilmelding }
+terms:
+  resale: allowed
+  source: https://data.norge.no/nlod/en/2.0
+  checked: 2026-12-20
+  note: >-
+    The data is open under the Norwegian licence for open government data 2.0, which allows copying, changing and
+    passing it on, also for money, as long as the source is named. Sole traders appear under their own names.
+  credit: Contains data under the Norwegian licence for Open Government data (NLOD) made available by the Brønnøysund Register Centre.
+probe: { tool: brreg.company-search, input: { company: sesam } }
+checked: 2026-12-20

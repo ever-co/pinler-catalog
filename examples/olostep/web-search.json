@@ -1,0 +1,55 @@
+{
+  "input": {
+    "query": "how do buyers choose a crm",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.olostep.com/v1/searches",
+    "body": {
+      "query": "how do buyers choose a crm",
+      "limit": 2
+    }
+  },
+  "answer": {
+    "storage": {
+      "expires_in": "7d"
+    },
+    "id": "search_9bi0sbj9xa",
+    "object": "search",
+    "created": 1797840000,
+    "metadata": {},
+    "query": "how do buyers choose a crm",
+    "credits_consumed": 15,
+    "result": {
+      "json_content": null,
+      "json_hosted_url": "https://storage.example.com/search_9bi0sbj9xa.json",
+      "size_exceeded": false,
+      "credits_consumed": 15,
+      "links": [
+        {
+          "url": "https://blog.example.com/choosing-a-crm",
+          "title": "Choosing a CRM for a small sales team",
+          "description": "Most small teams start from the pipeline view and the price per seat."
+        },
+        {
+          "url": "https://www.example.org/guides/crm",
+          "title": "CRM buying guide",
+          "description": "Buyers compare data import, reports and how long the setup takes."
+        }
+      ]
+    }
+  },
+  "job": [
+    {
+      "url": "https://blog.example.com/choosing-a-crm",
+      "title": "Choosing a CRM for a small sales team",
+      "text": "Most small teams start from the pipeline view and the price per seat."
+    },
+    {
+      "url": "https://www.example.org/guides/crm",
+      "title": "CRM buying guide",
+      "text": "Buyers compare data import, reports and how long the setup takes."
+    }
+  ]
+}

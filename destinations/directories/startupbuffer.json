@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:startupbuffer",
+  "kind": "directory",
+  "name": "Startup Buffer",
+  "url": "https://startupbuffer.com/site/submit",
+  "description": "A public startup directory by market, location and tags, online since 2015.",
+  "topics": [
+    "startups",
+    "startup directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool",
+    "ai-agent",
+    "api"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://startupbuffer.com/site/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Free. Each profile is reviewed before it shows.",
+      "Give a business email. The private edit link is sent there.",
+      "The pitch is one clear sentence. The full description needs at least 3 to 4 sentences.",
+      "A screenshot of the product or home page is required, up to 15 MB.",
+      "Country, city, category, up to 8 tags, a video and social pages are optional."
+    ]
+  },
+  "cost": "free",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    }
+  ],
+  "verifiedAt": "2026-12-22"
+}

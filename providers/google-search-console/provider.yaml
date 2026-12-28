@@ -1,0 +1,43 @@
+kind: provider
+version: 1
+id: google-search-console
+title: Google Search Console
+about: >-
+  Google's own report on how a site does in Google Search: clicks, views and positions by query or page, whether a page is
+  in the index, and the sitemaps handed in. The person signs in with the Google account that has access to the site.
+home: https://search.google.com/search-console/about
+docs: https://developers.google.com/webmaster-tools/v1/api_reference_index
+areas: [own, publishing]
+origin: https://searchconsole.googleapis.com
+access:
+  way: oauth
+  oauth:
+    grant: person
+    authorize: https://accounts.google.com/o/oauth2/v2/auth
+    token: https://oauth2.googleapis.com/token
+    scopes:
+      - https://www.googleapis.com/auth/webmasters.readonly
+      - https://www.googleapis.com/auth/webmasters
+    pkce: false
+    clientHelp: https://developers.google.com/webmaster-tools/v1/how-tos/authorizing
+  send: { header: Authorization, as: "Bearer ${token}" }
+# Google APIs answer a failed call with an error object that carries the reason under error.message.
+errors:
+  - { status: [401, 403], is: keyRefused, say: error.message }
+  - { status: 429, is: tooManyRequests, say: error.message }
+  - { status: [400, 404], is: inputRefused, say: error.message }
+pace:
+  perMinute: 200
+  note: >-
+    Per signed-in person: 20 calls a second and 200 a minute for sites and sitemaps, 1,200 a minute for search figures,
+    and 600 a minute and 2,000 a day per site for page inspections.
+terms:
+  resale: ownKeyOnly
+  source: https://developers.google.com/terms
+  checked: 2026-12-20
+  note: >-
+    Each customer signs in with its own Google account through our registered app, and the figures stay with that customer.
+    The API may not be sublicensed or rebuilt as an API for others, returned content may not be kept as a permanent copy,
+    and the quotas may not be worked around.
+probe: { tool: google-search-console.sites-list }
+checked: 2026-12-20

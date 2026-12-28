@@ -1,0 +1,66 @@
+kind: tool
+version: 1
+id: dataforseo.trustpilot-reviews
+does: review.list
+title: Collect the Trustpilot reviews of a business
+about: "Collects the reviews of a business on Trustpilot, newest or most relevant first, with stars, title, text, date and the answer of the business."
+docs: https://docs.dataforseo.com/v3/business_data/trustpilot/reviews/task_post/
+effect: read
+input:
+  type: object
+  required: [ site, business ]
+  properties:
+    site: { type: string, enum: [ trustpilot ], default: trustpilot }
+    business:
+      type: string
+      description: The domain of the business as Trustpilot writes it in the review address
+      examples: [ www.example.com ]
+    sort:
+      type: string
+      enum: [ newest, best, worst ]
+      description: "newest gives the most recent first, the others the most relevant"
+    limit:
+      type: integer
+      description: Billed in blocks of twenty reviews
+      enum: [ 20, 40, 60, 80, 100, 200 ]
+      default: 40
+request:
+  method: POST
+  path: /business_data/trustpilot/reviews/task_post
+  body:
+    - domain: "${input.business}"
+      depth: "${input.limit}"
+      sort_by: { $from: input.sort, $words: { newest: recency, "*": relevance } }
+      priority: 2
+wait:
+  id: "tasks[0].id"
+  every: 5s
+  until: "contains([`20000`, `40102`], tasks[0].status_code)"
+  failed: "!contains([`20000`, `40102`, `40601`, `40602`], tasks[0].status_code)"
+  atMost: 5m
+  poll: "/business_data/trustpilot/reviews/task_get/${id}"
+answer:
+  form: json
+  rows: "tasks[0].result[0].items"
+  total: "tasks[0].result[0].reviews_count"
+  job:
+    rating: rating.value
+    text: review_text
+    title: title
+    postedAt: { $from: timestamp, $as: date }
+    url: url
+    reply: "responses[0].text"
+    language: language
+    source: "'trustpilot'"
+price:
+  per: row
+  amount: 0.000075
+  unit: USD
+  usd: 0.000075
+  most: input.limit
+  plan: "Pay as you go from a balance, first payment at least 50 USD"
+  note: "High priority, so it is ready within about a minute. Billed per block of twenty reviews, 0.0015 USD a block."
+  source: https://dataforseo.com/pricing/business-data/business-data-api-trustpilot-reviews-pricing
+  checked: 2026-12-20
+example: examples/dataforseo/trustpilot-reviews.json
+checked: 2026-12-20

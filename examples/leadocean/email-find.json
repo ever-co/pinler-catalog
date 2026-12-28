@@ -1,0 +1,22 @@
+{
+  "input": {
+    "profileUrl": "https://www.linkedin.com/in/example-person"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.leadocean.io/v2/people/email/work?linkedin_url=https%3A%2F%2Fwww.linkedin.com%2Fin%2Fexample-person"
+  },
+  "answer": {
+    "success": true,
+    "data": {
+      "email": "jane.roe@example.com",
+      "status": "verified",
+      "verified_batch_date": "2026-12-01",
+      "esp": "google"
+    }
+  },
+  "job": {
+    "email": "jane.roe@example.com",
+    "status": "valid"
+  }
+}

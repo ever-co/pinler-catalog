@@ -1,0 +1,63 @@
+{
+  "input": {
+    "target": "example.com",
+    "scope": "domain",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.seranking.com/v1/backlinks/all?target=example.com&mode=domain&order_by=date_found&limit=2"
+  },
+  "answer": {
+    "backlinks": [
+      {
+        "url_from": "https://blog.example.org/best-desks",
+        "url_to": "https://example.com/desks",
+        "title": "The best desks this year",
+        "anchor": "oak standing desks",
+        "alt": "",
+        "nofollow": false,
+        "image": false,
+        "image_source": "",
+        "inlink_rank": 41,
+        "domain_inlink_rank": 58,
+        "first_seen": "2026-11-28",
+        "last_visited": "2026-12-15"
+      },
+      {
+        "url_from": "https://forum.example.net/thread/desk-setup",
+        "url_to": "https://example.com/",
+        "title": "Show your desk setup",
+        "anchor": "Example Corp",
+        "alt": "",
+        "nofollow": true,
+        "image": false,
+        "image_source": "",
+        "inlink_rank": 12,
+        "domain_inlink_rank": 35,
+        "first_seen": "2026-11-20",
+        "last_visited": "2026-12-10"
+      }
+    ]
+  },
+  "job": [
+    {
+      "page": "https://blog.example.org/best-desks",
+      "title": "The best desks this year",
+      "target": "https://example.com/desks",
+      "text": "oak standing desks",
+      "followed": true,
+      "strength": 41,
+      "firstSeen": "2026-11-28"
+    },
+    {
+      "page": "https://forum.example.net/thread/desk-setup",
+      "title": "Show your desk setup",
+      "target": "https://example.com/",
+      "text": "Example Corp",
+      "followed": false,
+      "strength": 12,
+      "firstSeen": "2026-11-20"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+kind: tool
+version: 1
+id: scrapecreators.pinterest-post
+does: social.post
+title: Show one Pinterest pin
+about: "Gives the text, picture, time, author and counts of saves and shares of one public pin."
+docs: https://docs.scrapecreators.com/v1/pinterest/pin
+effect: read
+personal: true
+input:
+  type: object
+  required: [ url ]
+  properties:
+    network: { type: string, enum: [ pinterest ], default: pinterest }
+    url:
+      type: string
+      format: uri
+      examples: [ https://www.pinterest.com/pin/800000000000000101/ ]
+request: { method: GET, path: /v1/pinterest/pin, query: { url: "${input.url}" } }
+answer:
+  form: json
+  emptyStatus: [ 404 ]
+  job:
+    url: "entityId && join('', ['https://www.pinterest.com/pin/', entityId, '/'])"
+    text: description
+    author: pinner.username
+    postedAt: { $from: createdAt, $as: date }
+    likes: totalReactionCount
+    shares: shareCount
+    media: "imageSpec_orig.url && [imageSpec_orig.url]"
+    kind: "'pin'"
+    id: entityId
+price:
+  per: call
+  amount: 1
+  unit: credit
+  usd: 0.00188
+  actual: credits_charged
+  plan: "Freelance, 25,000 prepaid credits for 47 USD that do not expire"
+  source: https://scrapecreators.com/pricing
+  checked: 2026-12-20
+  note: "One credit for each call that succeeds, also when it finds nothing. Failed calls cost nothing."
+example: examples/scrapecreators/pinterest-post.json
+checked: 2026-12-20

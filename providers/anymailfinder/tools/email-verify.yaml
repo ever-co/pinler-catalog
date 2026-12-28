@@ -1,0 +1,27 @@
+kind: tool
+version: 1
+id: anymailfinder.email-verify
+does: email.verify
+title: Check an address
+about: Says whether an address can receive mail, and also checks domains that accept every address. Each check costs a fifth of a credit whatever the result.
+docs: https://anymailfinder.com/email-finder-api/docs/verify-email
+effect: read
+input:
+  type: object
+  required: [email]
+  properties:
+    email: { type: string, format: email, examples: ["jane.roe@example.com"] }
+request:
+  method: POST
+  path: /v5.1/verify-email
+  atMost: 3m
+  body:
+    email: "${input.email}"
+answer:
+  form: json
+  job:
+    status: email_status
+    mailServer: mx_host
+price: { per: call, amount: 0.2, unit: credit, usd: 0.0145, plan: "Standard, 400 credits a month for 29 USD", source: https://anymailfinder.com/pricing?currency=usd, checked: 2026-12-20, note: The same address checked again within 30 days is free. }
+example: examples/anymailfinder/email-verify.json
+checked: 2026-12-20

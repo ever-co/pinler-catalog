@@ -1,0 +1,60 @@
+{
+  "input": {
+    "handle": "@examplecorp"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://youtube.googleapis.com/youtube/v3/channels?part=snippet%2Cstatistics&forHandle=%40examplecorp"
+  },
+  "answer": {
+    "kind": "youtube#channelListResponse",
+    "etag": "example-etag-1",
+    "pageInfo": {
+      "totalResults": 1,
+      "resultsPerPage": 5
+    },
+    "items": [
+      {
+        "kind": "youtube#channel",
+        "etag": "example-etag-2",
+        "id": "UCexample000000000000001",
+        "snippet": {
+          "title": "Example Corp",
+          "description": "Desks and chairs for small offices.",
+          "customUrl": "@examplecorp",
+          "publishedAt": "2019-05-01T10:00:00Z",
+          "thumbnails": {
+            "default": {
+              "url": "https://yt3.ggpht.com/example=s88",
+              "width": 88,
+              "height": 88
+            },
+            "high": {
+              "url": "https://yt3.ggpht.com/example=s800",
+              "width": 800,
+              "height": 800
+            }
+          },
+          "country": "US"
+        },
+        "statistics": {
+          "viewCount": "1250000",
+          "subscriberCount": "8400",
+          "hiddenSubscriberCount": false,
+          "videoCount": "85"
+        }
+      }
+    ]
+  },
+  "job": {
+    "handle": "@examplecorp",
+    "name": "Example Corp",
+    "url": "https://www.youtube.com/channel/UCexample000000000000001",
+    "bio": "Desks and chairs for small offices.",
+    "followers": 8400,
+    "posts": 85,
+    "image": "https://yt3.ggpht.com/example=s800",
+    "country": "US",
+    "id": "UCexample000000000000001"
+  }
+}

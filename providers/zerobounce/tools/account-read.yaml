@@ -1,0 +1,24 @@
+kind: tool
+version: 1
+id: zerobounce.account-read
+title: Read the credits left
+about: Shows how many credits are left. It costs nothing and proves that a key works.
+docs: https://www.zerobounce.net/docs/email-validation-api-quickstart/v2-credit-balance
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [credits]
+  properties:
+    credits: { type: number, description: Credits left }
+request: { method: GET, path: /v2/getcredits }
+errors:
+  - { status: 200, when: "to_string(Credits) == '-1'", is: keyRefused }
+answer:
+  form: json
+  job:
+    credits: { $from: Credits, $as: number }
+price: { per: free, source: https://www.zerobounce.net/docs/email-validation-api-quickstart/v2-credit-balance, checked: 2026-12-21 }
+example: examples/zerobounce/account-read.json
+checked: 2026-12-21

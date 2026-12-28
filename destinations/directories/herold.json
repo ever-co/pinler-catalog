@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:herold",
+  "kind": "directory",
+  "name": "Herold",
+  "url": "https://www.herold.at",
+  "description": "The Austrian business directory and yellow pages.",
+  "topics": [
+    "local business",
+    "austria"
+  ],
+  "accepts": [
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.herold.at/firmeneintrag/"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://www.herold.at/nutzungsbedingungen/",
+    "checklist": [
+      "The company entry is free.",
+      "The site and its terms are in German."
+    ]
+  },
+  "cost": "free",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    }
+  ],
+  "verifiedAt": "2026-12-22"
+}

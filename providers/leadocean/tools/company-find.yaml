@@ -1,0 +1,59 @@
+kind: tool
+version: 1
+id: leadocean.company-find
+does: company.find
+title: Find companies that match a description
+about: Lists companies by words, industry, head office country, headcount, founding year and the software found on their website. Each company returned counts as one record.
+docs: https://leadocean.io/docs/search
+effect: read
+input:
+  type: object
+  properties:
+    search: { type: string, description: Words to look for in the name and description, examples: [accounting software] }
+    industries: { type: array, description: "Industry labels as the service lists them at /v1/enums/industry", items: { type: string }, examples: [[Software Development]] }
+    countries: { type: array, description: Two-letter codes of the head office country, items: { type: string }, examples: [[DE, FR]] }
+    employeesMin: { type: integer, minimum: 0 }
+    employeesMax: { type: integer, minimum: 1 }
+    foundedFrom: { type: integer }
+    foundedTo: { type: integer }
+    technologies: { type: array, items: { type: string }, examples: [[Shopify]] }
+    keywords: { type: array, description: Words that describe the company, items: { type: string } }
+    limit: { type: integer, minimum: 1, maximum: 100, default: 25 }
+request:
+  method: POST
+  path: /v1/companies/search
+  body:
+    q: "${input.search}"
+    industry: "${input.industries}"
+    hqCountry: "${input.countries}"
+    minEmployees: "${input.employeesMin}"
+    maxEmployees: "${input.employeesMax}"
+    minFounded: "${input.foundedFrom}"
+    maxFounded: "${input.foundedTo}"
+    technologies: "${input.technologies}"
+    keywords: "${input.keywords}"
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: data
+  total: meta.total
+  job:
+    name: company_data.company_name
+    domain: company_data.company_domain
+    website: company_data.company_web_address
+    description: company_data.company_description
+    industry: "company_data.company_industries[0].name2"
+    employees: company_data.company_employees.number_of_employees
+    employeesRange: company_data.company_employees.number_of_employees_code
+    founded: { $from: company_data.company_profile.date_founded, $as: integer }
+    kind: company_data.company_type
+    city: company_data.company_primary_address.city
+    region: company_data.company_primary_address.state
+    country: company_data.company_primary_address.country_code
+    linkedin: company_data.company_social_links.linkedin.url
+    logo: company_data.company_logo_url
+    id: { $from: company_data.company_id, $as: text }
+next: { cursor: meta.nextCursor, into: body.cursor }
+price: { per: plan, plan: "Solo, 97 USD a month, with 25,000 search records every 5 hours; the free plan has 1,000 records once", source: https://leadocean.io/pricing, checked: 2026-12-21, note: "Each company returned counts as one record against the plan's pace." }
+example: examples/leadocean/company-find.json
+checked: 2026-12-21

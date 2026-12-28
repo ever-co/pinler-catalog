@@ -1,0 +1,40 @@
+kind: tool
+version: 1
+id: octen.web-search
+does: search.web
+title: Search the web
+about: Searches the live web and gives up to 100 pages with a passage ready for a model, newest first when a time window is set.
+docs: https://docs.octen.ai/
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, maxLength: 1000, examples: [how do buyers choose a crm] }
+    limit: { type: integer, minimum: 1, maximum: 100, default: 10 }
+    since: { type: string, format: date, description: Only pages from this day on }
+    until: { type: string, format: date }
+    includeDomains: { type: array, maxItems: 1200, items: { type: string }, examples: [[example.com]] }
+    excludeDomains: { type: array, maxItems: 1200, items: { type: string } }
+request:
+  method: POST
+  path: /search
+  body:
+    query: "${input.query}"
+    count: "${input.limit}"
+    start_time: { $from: input.since, $as: date }
+    end_time: { $from: input.until, $as: date }
+    include_domains: "${input.includeDomains}"
+    exclude_domains: "${input.excludeDomains}"
+answer:
+  form: json
+  rows: data.results
+  job:
+    url: url
+    title: title
+    text: highlight
+    author: authors
+    publishedAt: { $from: time_published, $as: date }
+price: { per: call, amount: 1, unit: search, usd: 0.001, plan: "Pay as you go, 1 USD for 1,000 calls; or 20 USD a month for unlimited web search", source: https://octen.ai/pricing, checked: 2026-12-21, note: "New accounts get 5 USD to use." }
+example: examples/octen/web-search.json
+checked: 2026-12-21

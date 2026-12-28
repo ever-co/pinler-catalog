@@ -1,0 +1,42 @@
+kind: tool
+version: 1
+id: majestic.linking-domains
+does: link.sites
+title: List the sites that link to a site or page
+about: >-
+  Lists the domains that link to a domain, subdomain or page in Majestic's fresh index, the highest Trust Flow first,
+  with the number of their links to it.
+docs: https://developer-support.majestic.com/api/commands/get-ref-domains.shtml
+effect: read
+input:
+  type: object
+  required: [ target ]
+  properties:
+    target: { type: string, description: "A domain, a subdomain or a page address", examples: [ example.com ] }
+    limit: { type: integer, minimum: 1, maximum: 10000, default: 50 }
+request:
+  method: GET
+  path: /api/json
+  query:
+    cmd: GetRefDomains
+    datasource: fresh
+    item0: "${input.target}"
+    Count: "${input.limit}"
+    OrderBy1: 13
+    OrderDir1: 1
+answer:
+  form: json
+  rows: DataTables.Results.Data
+  job:
+    domain: Domain
+    links: MatchedLinks
+    strength: TrustFlow
+price:
+  per: plan
+  source: https://majestic.com/plans-pricing
+  checked: 2026-12-21
+  note: >-
+    1,000 analysis units a call and one retrieval unit for each site given, from the 100 million analysis and 20 million
+    retrieval units a month of the API plan, which the developer site gives as 399.99 USD a month.
+example: examples/majestic/linking-domains.json
+checked: 2026-12-21

@@ -1,0 +1,28 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.blitz-api.ai/v2/account/key-info"
+  },
+  "answer": {
+    "valid": true,
+    "id": "key-1",
+    "records_remaining": 198000,
+    "next_reset_at": "2027-01-21T10:25:23.155Z",
+    "max_requests_per_seconds": 10,
+    "allowed_apis": [
+      "enrichment"
+    ],
+    "active_plans": [
+      {
+        "name": "Start",
+        "status": "active",
+        "started_at": "2026-12-01T00:00:00Z"
+      }
+    ]
+  },
+  "job": {
+    "credits": 198000,
+    "resetsOn": "2027-01-21T10:25:23Z"
+  }
+}

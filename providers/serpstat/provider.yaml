@@ -1,0 +1,38 @@
+kind: provider
+version: 1
+id: serpstat
+title: Serpstat
+about: >-
+  An SEO platform whose API gives keyword figures, the queries, ads and competitors of a domain, and backlinks. Calls
+  spend API credits, mostly one for each row given back.
+home: https://serpstat.com/
+docs: https://api-docs.serpstat.com/
+areas: [keywords, ads, pages]
+origin: https://api.serpstat.com
+access:
+  way: key
+  fields:
+    - { id: key, label: API token, secret: true, help: "In Serpstat, on the API page of the profile" }
+  send: { header: token, as: "${key}" }
+# The API answers with status 200 even when a call fails; the reason is under error.message.
+errors:
+  - when: "contains(error.message || '', 'token') || contains(error.message || '', 'uthoriz')"
+    is: keyRefused
+    say: error.message
+  - { when: "contains(error.message || '', 'redit')", is: outOfCredit, say: error.message }
+  - when: "contains(error.message || '', 'frequency') || contains(error.message || '', 'Too many')"
+    is: tooManyRequests
+    say: error.message
+  - { when: error, is: failed, say: error.message }
+pace:
+  perSecond: 1
+  note: On the Team plan. The Agency plan allows 10 requests a second.
+probe: { tool: serpstat.account-read }
+terms:
+  resale: unclear
+  source: https://serpstat.com/page/license-agreement/
+  checked: 2026-12-21
+  note: >-
+    The licence page covers payment, renewal and cancellation only and says nothing clear about passing data on. It runs
+    only on the customer's own token and for the customer's own work.
+checked: 2026-12-21

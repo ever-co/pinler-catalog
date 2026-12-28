@@ -1,0 +1,37 @@
+kind: provider
+version: 1
+id: jina-ai
+title: Jina AI
+about: >-
+  A page reader that turns any public address into clean Markdown, also for pages that need a browser and for PDF
+  files. It works without a key at a low rate; a key raises the rate and is billed by the tokens of the text given
+  back.
+home: https://jina.ai/
+docs: https://jina.ai/reader/
+openapi: https://r.jina.ai/openapi.json
+areas: [pages]
+origin: https://r.jina.ai
+access:
+  way: key
+  optional: true
+  fields:
+    - { id: key, label: API key, secret: true, help: "Made in the Jina API dashboard at jina.ai/api-dashboard/key-manager, starts with jina_" }
+  send: { header: Authorization, as: "Bearer ${key}" }
+headers: { Accept: application/json }
+# Refusals carry code, status and message, often with a readableMessage for people.
+errors:
+  - { status: 401, is: keyRefused, say: "readableMessage || message" }
+  - { status: 402, is: outOfCredit, say: "readableMessage || message" }
+  - { status: 429, is: tooManyRequests, say: "readableMessage || message" }
+  - { status: [400, 413, 422, 451], is: inputRefused, say: "readableMessage || message" }
+  - { status: [500, 503], is: busy, say: "readableMessage || message" }
+pace: { perMinute: 20, note: "Without a key; 500 a minute with a free or paid key and 5,000 with a premium key." }
+terms:
+  resale: unclear
+  source: https://jina.ai/legal/
+  checked: 2026-12-21
+  note: >-
+    The customer may use the output freely but may not build a competing service with it, and the right to use the
+    service cannot be passed on without consent. Use it on the customer's own key or without a key.
+probe: { tool: jina-ai.page-read, input: { url: "https://example.com" } }
+checked: 2026-12-21

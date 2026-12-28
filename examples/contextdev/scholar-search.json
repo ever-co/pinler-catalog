@@ -1,0 +1,59 @@
+{
+  "input": {
+    "query": "email open rate",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.context.dev/v1/scholar/search",
+    "body": {
+      "query": "email open rate",
+      "limit": 2
+    }
+  },
+  "answer": {
+    "data": [
+      {
+        "id": "paper-0001",
+        "url": "https://papers.example.org/abs/0001",
+        "title": "What makes people open an email",
+        "snippet": "Subject lines with a question were opened more often.",
+        "published_at": "2024-05-01T00:00:00Z",
+        "full_text_url": "https://papers.example.org/pdf/0001",
+        "full_text_format": "pdf"
+      },
+      {
+        "id": "paper-0002",
+        "url": "https://papers.example.org/abs/0002",
+        "title": "Send times and replies",
+        "snippet": "Morning sends got more replies in our sample.",
+        "published_at": null,
+        "full_text_url": "https://papers.example.org/html/0002",
+        "full_text_format": "html"
+      }
+    ],
+    "has_more": true,
+    "next_cursor": "cursor-page-2",
+    "meta": {
+      "count": 2
+    },
+    "key_metadata": {
+      "credits_consumed": 1,
+      "credits_remaining": 782,
+      "burst": false
+    },
+    "request_id": "req_example0011"
+  },
+  "job": [
+    {
+      "title": "What makes people open an email",
+      "url": "https://papers.example.org/abs/0001",
+      "freeCopy": "https://papers.example.org/pdf/0001"
+    },
+    {
+      "title": "Send times and replies",
+      "url": "https://papers.example.org/abs/0002",
+      "freeCopy": "https://papers.example.org/html/0002"
+    }
+  ]
+}

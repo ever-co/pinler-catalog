@@ -1,0 +1,28 @@
+kind: tool
+version: 1
+id: dataforseo.site-technology
+does: site.technology
+title: Tell which software a site runs
+about: "Names the software the service found on a site the last time it visited, such as the shop system, analytics and frameworks."
+docs: https://docs.dataforseo.com/v3/domain_analytics/technologies/domain_technologies/live/
+effect: read
+input:
+  type: object
+  required: [ domain ]
+  properties: { domain: { type: string, format: hostname, examples: [ example.com ] } }
+request:
+  method: POST
+  path: /domain_analytics/technologies/domain_technologies/live
+  body: [ { target: { $from: input.domain, $as: domain } } ]
+answer: { form: json, rows: "values(tasks[0].result[0].technologies)[].values(@)[][]", job: { name: "@" } }
+price:
+  per: call
+  amount: 0.012
+  unit: USD
+  usd: 0.012
+  plan: "Pay as you go from a balance, first payment at least 50 USD"
+  note: "A flat price for each site, with no charge per item."
+  source: https://dataforseo.com/pricing/domain-analytics-api/domain-technologies-api
+  checked: 2026-12-20
+example: examples/dataforseo/site-technology.json
+checked: 2026-12-20

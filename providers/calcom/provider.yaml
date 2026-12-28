@@ -1,0 +1,26 @@
+kind: provider
+version: 1
+id: calcom
+title: Cal.com
+about: A scheduling service. Pinler reads the meetings people booked with the customer, so booked calls can be counted beside the campaigns and pages that brought them. It never books, moves or cancels a meeting.
+home: https://cal.com
+docs: https://cal.com/docs/api-reference/v2/introduction
+areas: [own]
+origin: https://api.cal.com
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, pattern: "^cal_", help: "Under Settings, Developer, API keys in Cal.com; it starts with cal_" }
+  send: { header: Authorization, as: "Bearer ${key}" }
+headers: { cal-api-version: "2026-05-01" }
+errors:
+  - { status: [401, 403], is: keyRefused, say: "error.message || message" }
+  - { status: 429, is: tooManyRequests, say: "error.message || message" }
+  - { status: [400, 404], is: inputRefused, say: "error.message || message" }
+terms:
+  resale: ownKeyOnly
+  source: https://cal.com/terms
+  checked: 2026-12-21
+  note: Reads only the customer's own bookings. The addresses of the people who booked are not read.
+probe: { tool: calcom.bookings-list, input: { limit: 1 } }
+checked: 2026-12-21

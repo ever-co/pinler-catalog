@@ -1,0 +1,38 @@
+kind: tool
+version: 1
+id: semrush.keyword-questions
+does: keyword.questions
+title: List the questions people search around a topic
+about: >-
+  Lists questions typed into Google that hold a seed query in any order, such as how and what questions, with their
+  monthly searches in a country, the most searched first.
+docs: https://developer.semrush.com/api/v4/seo/keyword-reports/
+effect: read
+input:
+  type: object
+  required: [ query ]
+  properties:
+    query: { type: string, examples: [ heat pump ] }
+    country: { type: string, description: Two-letter country code, default: US, examples: [ US ] }
+    limit: { type: integer, minimum: 1, maximum: 200, default: 20 }
+request:
+  method: GET
+  path: /keywords/v1/ideas/broad-match
+  query:
+    keyword: "${input.query}"
+    country: "${input.country}"
+    limit: "${input.limit}"
+    is_question: true
+answer:
+  form: json
+  rows: data
+  job:
+    question: keyword
+    volume: metrics.search_volume
+price:
+  per: plan
+  source: https://www.semrush.com/pricing/semrush-api/
+  checked: 2026-12-20
+  note: "40 API units for each question given, from the 1,000,000 units a month of the SEO API plan, which costs 575 EUR a month."
+example: examples/semrush/keyword-questions.json
+checked: 2026-12-20

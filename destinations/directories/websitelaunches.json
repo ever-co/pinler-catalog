@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:websitelaunches",
+  "kind": "directory",
+  "name": "Website Launches",
+  "url": "https://websitelaunches.com/submit-site.php",
+  "topics": [
+    "web directory",
+    "websites"
+  ],
+  "accepts": [
+    "web-app",
+    "saas",
+    "api"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://websitelaunches.com/submit-site.php"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free.",
+      "The site finds new websites by itself. The form asks it to look at one it missed."
+    ]
+  },
+  "cost": "free",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    }
+  ],
+  "backlink": {
+    "required": "no"
+  },
+  "verifiedAt": "2026-12-20"
+}

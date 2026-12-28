@@ -1,0 +1,52 @@
+{
+  "input": {
+    "domain": "example.com",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.context.dev/v1/web/urls?domain=example.com&maxLinks=2"
+  },
+  "answer": {
+    "success": true,
+    "domain": "example.com",
+    "urls": [
+      {
+        "url": "https://example.com/",
+        "title": "Example Corp",
+        "description": "Tools for small teams.",
+        "keywords": [
+          "tools",
+          "teams"
+        ],
+        "language": "en"
+      },
+      {
+        "url": "https://example.com/pricing",
+        "title": "Pricing - Example Corp"
+      }
+    ],
+    "partial": false,
+    "cache_metadata": {
+      "status": "hit",
+      "age_ms": 3600000
+    },
+    "key_metadata": {
+      "credits_consumed": 1,
+      "credits_remaining": 808,
+      "burst": false
+    },
+    "request_id": "req_example0005"
+  },
+  "job": [
+    {
+      "url": "https://example.com/",
+      "title": "Example Corp",
+      "description": "Tools for small teams."
+    },
+    {
+      "url": "https://example.com/pricing",
+      "title": "Pricing - Example Corp"
+    }
+  ]
+}

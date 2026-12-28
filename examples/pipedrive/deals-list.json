@@ -1,0 +1,80 @@
+{
+  "input": {
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.pipedrive.com/api/v2/deals?sort_by=update_time&sort_direction=desc&limit=2"
+  },
+  "answer": {
+    "success": true,
+    "data": [
+      {
+        "id": 501,
+        "title": "Example Corp, 40 seats",
+        "owner_id": 7,
+        "person_id": 101,
+        "org_id": 31,
+        "pipeline_id": 1,
+        "stage_id": 3,
+        "value": 12000,
+        "currency": "USD",
+        "add_time": "2026-11-05T09:00:00Z",
+        "update_time": "2026-12-18T14:02:11Z",
+        "stage_change_time": "2026-12-18T14:02:11Z",
+        "is_deleted": false,
+        "is_archived": false,
+        "status": "open",
+        "probability": 60,
+        "expected_close_date": "2027-01-31",
+        "label_ids": []
+      },
+      {
+        "id": 502,
+        "title": "Example Shop, yearly plan",
+        "owner_id": 8,
+        "person_id": 102,
+        "org_id": 32,
+        "pipeline_id": 1,
+        "stage_id": 5,
+        "value": 1800,
+        "currency": "EUR",
+        "add_time": "2026-12-03T11:00:00Z",
+        "update_time": "2026-12-12T10:00:00Z",
+        "stage_change_time": "2026-12-12T10:00:00Z",
+        "is_deleted": false,
+        "is_archived": false,
+        "status": "won",
+        "probability": null,
+        "won_time": "2026-12-12T10:00:00Z",
+        "expected_close_date": "2026-12-15",
+        "label_ids": []
+      }
+    ],
+    "additional_data": {
+      "next_cursor": "eyJmaWVsZCI6ImlkIiwiaWQiOjUwMn0"
+    }
+  },
+  "job": [
+    {
+      "id": "501",
+      "name": "Example Corp, 40 seats",
+      "amount": 12000,
+      "currency": "USD",
+      "stage": "3",
+      "createdAt": "2026-11-05T09:00:00Z",
+      "closesAt": "2027-01-31",
+      "status": "open"
+    },
+    {
+      "id": "502",
+      "name": "Example Shop, yearly plan",
+      "amount": 1800,
+      "currency": "EUR",
+      "stage": "5",
+      "createdAt": "2026-12-03T11:00:00Z",
+      "closesAt": "2026-12-15",
+      "status": "won"
+    }
+  ]
+}

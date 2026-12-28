@@ -1,0 +1,35 @@
+kind: provider
+version: 1
+id: hirebase
+title: Hirebase
+about: >-
+  A paid jobs data service that reads company career pages and hiring systems. It searches open job posts with pay
+  where given and tells which technologies a company names in its posts. A free start of 1,000 jobs, then a prepaid
+  balance or a monthly plan.
+home: https://www.hirebase.org/
+docs: https://www.hirebase.org/docs
+areas: [hiring, companies]
+origin: https://api.hirebase.org
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Made in the Hirebase web app after a free sign-up" }
+  send: { header: x-api-key, as: "${key}" }
+# Every refusal carries detail: a sentence, or a list of field errors for a wrong request.
+errors:
+  - { status: 401, is: keyRefused, say: detail }
+  - { status: 429, when: "code == 'insufficient_balance' || code == 'spend_limit_reached'", is: outOfCredit, say: message }
+  - { status: 429, is: tooManyRequests, say: detail }
+  - { status: [400, 403, 404, 422], is: inputRefused, say: "detail[0].msg || detail" }
+  - { status: 500, is: failed, say: detail }
+pace: { perMinute: 30, note: "On the free plan; 240 a minute on Starter, up to 1,000 on Scale." }
+terms:
+  resale: allowed
+  source: https://www.hirebase.org/terms
+  checked: 2026-12-20
+  note: >-
+    The terms, last changed on 16 December 2026, allow showing the data publicly in our own products and combining it
+    with other data. They forbid passing it on as raw data, a file, a feed or an API, bulk downloads by our users, and
+    building a competing data product. Closed posts should be taken down promptly.
+probe: { tool: hirebase.account-read }
+checked: 2026-12-20

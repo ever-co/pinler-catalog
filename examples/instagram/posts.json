@@ -1,0 +1,54 @@
+{
+  "input": {
+    "account": "17841400000000001",
+    "since": "2026-12-01",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://graph.instagram.com/v27.0/17841400000000001/media?fields=id%2Cpermalink%2Ctimestamp%2Clike_count%2Ccomments_count%2Cmedia_type&since=1796083200&limit=2"
+  },
+  "answer": {
+    "data": [
+      {
+        "id": "17900000000000001",
+        "permalink": "https://www.instagram.com/p/EXAMPLE1/",
+        "timestamp": "2026-12-18T15:02:11+0000",
+        "like_count": 412,
+        "comments_count": 23,
+        "media_type": "IMAGE"
+      },
+      {
+        "id": "17900000000000002",
+        "permalink": "https://www.instagram.com/p/EXAMPLE2/",
+        "timestamp": "2026-12-12T09:40:57+0000",
+        "like_count": 198,
+        "comments_count": 7,
+        "media_type": "CAROUSEL_ALBUM"
+      }
+    ],
+    "paging": {
+      "cursors": {
+        "before": "QVFIUmV4YW1wbGUx",
+        "after": "QVFIUmV4YW1wbGUy"
+      },
+      "next": "https://graph.instagram.com/v27.0/17841400000000001/media?fields=id%2Cpermalink%2Ctimestamp%2Clike_count%2Ccomments_count%2Cmedia_type&limit=2&after=QVFIUmV4YW1wbGUy"
+    }
+  },
+  "job": [
+    {
+      "id": "17900000000000001",
+      "url": "https://www.instagram.com/p/EXAMPLE1/",
+      "postedAt": "2026-12-18T15:02:11+0000",
+      "likes": 412,
+      "comments": 23
+    },
+    {
+      "id": "17900000000000002",
+      "url": "https://www.instagram.com/p/EXAMPLE2/",
+      "postedAt": "2026-12-12T09:40:57+0000",
+      "likes": 198,
+      "comments": 7
+    }
+  ]
+}

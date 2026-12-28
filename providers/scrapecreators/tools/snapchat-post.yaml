@@ -1,0 +1,44 @@
+kind: tool
+version: 1
+id: scrapecreators.snapchat-post
+does: social.post
+title: Show one Snapchat Spotlight video
+about: "Gives the text, author, time, picture and counts of views, shares and comments of one public Spotlight video."
+docs: https://docs.scrapecreators.com/v1/snapchat/spotlight
+effect: read
+personal: true
+input:
+  type: object
+  required: [ url ]
+  properties:
+    network: { type: string, enum: [ snapchat ], default: snapchat }
+    url:
+      type: string
+      format: uri
+      examples: [ https://www.snapchat.com/spotlight/EXAMPLEsnap0001 ]
+request: { method: GET, path: /v1/snapchat/spotlight, query: { url: "${input.url}" } }
+answer:
+  form: json
+  emptyStatus: [ 404 ]
+  job:
+    text: spotlight.description
+    author: spotlight.creator.personCreator.username
+    postedAt: { $from: spotlight.uploadDateMs, $as: date }
+    views: spotlight.viewCount
+    shares: spotlight.shareCount
+    comments: spotlight.commentCount
+    media: "spotlight.thumbnailUrl && [spotlight.thumbnailUrl]"
+    kind: "'video'"
+    id: spotlight.snapId
+price:
+  per: call
+  amount: 1
+  unit: credit
+  usd: 0.00188
+  actual: credits_charged
+  plan: "Freelance, 25,000 prepaid credits for 47 USD that do not expire"
+  source: https://scrapecreators.com/pricing
+  checked: 2026-12-20
+  note: "One credit for each call that succeeds, also when it finds nothing. Failed calls cost nothing."
+example: examples/scrapecreators/snapchat-post.json
+checked: 2026-12-20

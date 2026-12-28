@@ -1,0 +1,43 @@
+kind: tool
+version: 1
+id: leadmagic.email-find
+does: email.find
+title: Find the work address of a person
+about: Finds the work address of a person from the name and the company domain or name, and says whether it was checked. An address on another company's domain is treated as not found. One credit when an address is found, nothing otherwise.
+docs: https://leadmagic.io/docs/api-reference/email-finder
+effect: read
+personal: true
+input:
+  type: object
+  anyOf:
+    - required: [fullName, domain]
+    - required: [firstName, lastName, domain]
+    - required: [fullName, company]
+    - required: [firstName, lastName, company]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+    company: { type: string, description: Used when no domain is given, examples: [Example Corp] }
+    fullName: { type: string, examples: [Jane Roe] }
+    firstName: { type: string, examples: [Jane] }
+    lastName: { type: string, examples: [Roe] }
+request:
+  method: POST
+  path: /v1/people/email-finder
+  body:
+    full_name: "${input.fullName}"
+    first_name: "${input.firstName}"
+    last_name: "${input.lastName}"
+    domain: "${input.domain}"
+    company_name: "${input.company}"
+answer:
+  form: json
+  empty: "!email"
+  job:
+    email: email
+    status: { $from: status, $words: { valid: valid, invalid: invalid, "*": unknown } }
+    fullName: "first_name && last_name && join(' ', [first_name, last_name])"
+    company: company_name
+    domain: domain
+price: { per: hit, amount: 1, unit: credit, usd: 0.0198, plan: "Essential, 5,000 credits a month for 99 USD", source: https://leadmagic.io/docs/v1/credits, checked: 2026-12-20 }
+example: examples/leadmagic/email-find.json
+checked: 2026-12-20

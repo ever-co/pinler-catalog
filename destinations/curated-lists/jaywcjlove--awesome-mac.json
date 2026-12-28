@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:jaywcjlove/awesome-mac",
+  "kind": "curated-list",
+  "name": "Awesome Mac",
+  "url": "https://github.com/jaywcjlove/awesome-mac",
+  "topics": [
+    "macos",
+    "mac apps",
+    "desktop apps"
+  ],
+  "accepts": [
+    "desktop-app"
+  ],
+  "method": "github-issue",
+  "automation": "prepared",
+  "issue": {
+    "repository": "jaywcjlove/awesome-mac",
+    "title": "Add {{name}}",
+    "form": ".github/ISSUE_TEMPLATE/NEW_ADDITION_TO_LIST.yml",
+    "body": "Link: {{url}}\n\nReason: {{summary}}"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/jaywcjlove/awesome-mac/blob/master/.github/ISSUE_TEMPLATE/NEW_ADDITION_TO_LIST.yml",
+    "checklist": [
+      "Describe the app in one sentence.",
+      "Say whether the app is open source or free.",
+      "A pull request must change the README and its three translations together. The issue form avoids that."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 614,
+    "openPullRequests": 2529,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

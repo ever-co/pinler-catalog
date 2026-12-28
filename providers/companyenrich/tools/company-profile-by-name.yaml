@@ -1,0 +1,45 @@
+kind: tool
+version: 1
+id: companyenrich.company-profile-by-name
+does: company.profile
+title: Tell what a company is, from its name or company page
+about: Finds the company that fits a name or the address of its company page and gives its profile. When several fit, it takes the best known one. A name that leads to no company is still charged.
+docs: https://docs.companyenrich.com/api-reference/v2/post-companies-enrich
+effect: read
+input:
+  type: object
+  anyOf:
+    - required: [company]
+    - required: [linkedin]
+  properties:
+    company: { type: string, description: Name of the company, examples: [Example Corp] }
+    linkedin: { type: string, format: uri, description: Address of the company page, examples: ["https://www.linkedin.com/company/example"] }
+request:
+  method: POST
+  path: /v2/companies/enrich
+  body:
+    name: "${input.company}"
+    linkedinUrl: "${input.linkedin}"
+answer:
+  form: json
+  emptyStatus: [404]
+  job:
+    name: name
+    domain: domain
+    website: website
+    description: description
+    industry: industry
+    employeesRange: employees
+    revenueRange: revenue
+    founded: foundedYear
+    kind: type
+    city: location.city.name
+    region: location.state.name
+    country: location.country.code
+    phone: location.phone
+    linkedin: socials.linkedinUrl
+    logo: logoUrl
+    id: id
+price: { per: call, amount: 1, unit: credit, usd: 0.0098, plan: "Starter, 5,000 credits a month for 49 USD", actualHeader: x-credit-cost, source: https://docs.companyenrich.com/api-reference/v2/post-companies-enrich, checked: 2026-12-20, note: Charged when a company comes back and also when the name leads to no domain. Dollars from companyenrich.com/pricing. }
+example: examples/companyenrich/company-profile-by-name.json
+checked: 2026-12-20

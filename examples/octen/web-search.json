@@ -1,0 +1,57 @@
+{
+  "input": {
+    "query": "open source crm",
+    "limit": 2,
+    "since": "2026-01-01"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.octen.ai/search",
+    "body": {
+      "query": "open source crm",
+      "count": 2,
+      "start_time": "2026-01-01T00:00:00Z"
+    }
+  },
+  "answer": {
+    "code": 0,
+    "msg": "success",
+    "request_id": "r-1",
+    "data": {
+      "query": "open source crm",
+      "results": [
+        {
+          "title": "Ten open source CRMs compared",
+          "url": "https://blog.example.com/open-source-crm",
+          "highlight": "We installed ten open source CRMs and compared setup, pipelines and mail sync.",
+          "authors": "Jane Roe",
+          "time_published": "2026-03-04T08:00:00Z"
+        },
+        {
+          "title": "Example CRM",
+          "url": "https://example.org/",
+          "highlight": "A free CRM for small teams."
+        }
+      ]
+    },
+    "meta": {
+      "usage": {
+        "num_search_queries": 1
+      }
+    }
+  },
+  "job": [
+    {
+      "url": "https://blog.example.com/open-source-crm",
+      "title": "Ten open source CRMs compared",
+      "text": "We installed ten open source CRMs and compared setup, pipelines and mail sync.",
+      "author": "Jane Roe",
+      "publishedAt": "2026-03-04T08:00:00Z"
+    },
+    {
+      "url": "https://example.org/",
+      "title": "Example CRM",
+      "text": "A free CRM for small teams."
+    }
+  ]
+}

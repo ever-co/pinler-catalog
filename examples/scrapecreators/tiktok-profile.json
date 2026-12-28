@@ -1,0 +1,54 @@
+{
+  "input": {
+    "handle": "examplecorp"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/tiktok/profile?handle=examplecorp"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24999,
+    "credits_charged": 1,
+    "user": {
+      "id": "7000000000000000001",
+      "uniqueId": "examplecorp",
+      "nickname": "Example Corp",
+      "avatarLarger": "https://p16-sign-va.tiktokcdn.com/tos-maliva-avt-0068/example~c5_1080x1080.jpeg",
+      "signature": "Desks and chairs for small offices.",
+      "createTime": 1600000000,
+      "verified": false,
+      "secUid": "MS4wLjABAAAAexample0001",
+      "bioLink": {
+        "link": "https://example.com",
+        "risk": 0
+      },
+      "privateAccount": false,
+      "language": "en"
+    },
+    "stats": {
+      "followerCount": 12500,
+      "followingCount": 40,
+      "heart": 310000,
+      "heartCount": 310000,
+      "videoCount": 85,
+      "diggCount": 0,
+      "friendCount": 12
+    },
+    "itemList": []
+  },
+  "job": {
+    "handle": "examplecorp",
+    "name": "Example Corp",
+    "url": "https://www.tiktok.com/@examplecorp",
+    "bio": "Desks and chairs for small offices.",
+    "followers": 12500,
+    "following": 40,
+    "posts": 85,
+    "likes": 310000,
+    "verified": false,
+    "image": "https://p16-sign-va.tiktokcdn.com/tos-maliva-avt-0068/example~c5_1080x1080.jpeg",
+    "website": "https://example.com",
+    "id": "7000000000000000001"
+  }
+}

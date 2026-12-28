@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "platform:saascity-io",
+  "kind": "launch-platform",
+  "name": "SaaSCity",
+  "url": "https://saascity.io/saascity?submit=1",
+  "topics": [
+    "product launch",
+    "startups"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "api",
+    "developer-tool"
+  ],
+  "method": "agent-api",
+  "automation": "prepared",
+  "form": {
+    "url": "https://saascity.io/saascity?submit=1"
+  },
+  "agents": [
+    {
+      "kind": "mcp",
+      "docs": "https://saascity.io/.well-known/mcp/server-card.json",
+      "draftOnly": true
+    }
+  ],
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free with their badge, or $19.99 once.",
+      "Decide first whether you want their badge or a link to them on your site. The free route needs it, and taking it down can end the entry.",
+      "They pick few of the free entries.",
+      "An agent can save an unpublished draft over MCP and return a claim link.",
+      "The route for agents is described at https://saascity.io/.well-known/mcp/server-card.json"
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free with their badge",
+      "price": 0
+    },
+    {
+      "name": "$19.99 once",
+      "price": 19.99,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "backlink": {
+    "required": "free-route",
+    "kind": "either"
+  },
+  "verifiedAt": "2026-12-20"
+}

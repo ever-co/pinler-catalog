@@ -1,0 +1,123 @@
+kind: jobs
+version: 1
+area: domains
+title: Domains
+about: "Names, records, registration and mail health of a domain."
+jobs:
+  - id: domain.records
+    title: Read the records of a domain
+    about: "Shows the name server records of a domain, such as its web and mail servers."
+    words: [ dns lookup, mx, txt record, nameserver ]
+    asks: [ Who hosts the email of example.com? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ domain ]
+      properties:
+        domain: { type: string, format: hostname, examples: [ example.com ] }
+        kind: { type: string, enum: [ A, AAAA, CNAME, MX, NS, TXT, CAA, SOA ], default: A }
+    output:
+      type: object
+      required: [ value ]
+      properties:
+        value: { type: string }
+        name: { type: string }
+        kind: { type: string }
+        secondsToLive: { type: integer }
+  - id: domain.registration
+    title: See when a domain was registered
+    about: "Shows the registrar, the dates and the state of a domain, without data about people."
+    words: [ whois, rdap, domain age, expiry ]
+    asks: [ How old is example.com?, When does this domain expire? ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ domain ]
+      properties: { domain: { type: string, format: hostname, examples: [ example.com ] } }
+    output:
+      type: object
+      required: [ domain ]
+      properties:
+        domain: { type: string }
+        registrar: { type: string }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+        expiresAt: { type: string, format: date-time }
+        status: { type: array, items: { type: string } }
+        nameServers: { type: array, items: { type: string } }
+  - id: domain.names
+    title: List the host names of a domain
+    about: "Lists known host names below a domain, such as shop.example.com, from public certificates."
+    words: [ subdomains, certificate transparency ]
+    asks: [ Which subdomains does example.com have? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ domain ]
+      properties:
+        domain: { type: string, format: hostname, examples: [ example.com ] }
+        limit: { type: integer, minimum: 1, maximum: 5000, default: 100 }
+    output:
+      type: object
+      required: [ name ]
+      properties:
+        name: { type: string }
+        firstSeen: { type: string, format: date-time }
+        issuer: { type: string }
+  - id: domain.mail.health
+    title: Check whether a domain is fit for sending email
+    about: "Checks the sender records, mail servers and block lists of a domain and says what to fix."
+    words: [ spf, dkim, dmarc, deliverability, blacklist ]
+    asks: [ Why do my emails land in spam?, Is DMARC set up for example.com? ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ domain ]
+      properties:
+        domain: { type: string, format: hostname, examples: [ example.com ] }
+        selector:
+          type: string
+          description: DKIM selector of the sending service
+          examples: [ google ]
+    output:
+      type: object
+      required: [ domain ]
+      properties:
+        domain: { type: string }
+        spf: { type: string }
+        dkim: { type: string }
+        dmarc: { type: string }
+        mailServers: { type: array, items: { type: string } }
+        listed:
+          type: array
+          description: Block lists that name the domain
+          items: { type: string }
+        problems: { type: array, items: { type: string } }
+        score: { type: number }
+  - id: domain.available
+    title: Check whether a domain name is free
+    about: Says for each name whether it is free or taken.
+    words: [ domain availability, buy a domain, name check ]
+    asks: [ Is mynewshop.com still free? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ domains ]
+      properties:
+        domains:
+          type: array
+          items: { type: string }
+          minItems: 1
+          maxItems: 100
+          examples: [ [ example.com ] ]
+    output:
+      type: object
+      required: [ domain, state ]
+      properties:
+        domain: { type: string }
+        state: { type: string, enum: [ free, taken, unknown ] }

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:hitta",
+  "kind": "directory",
+  "name": "Hitta.se",
+  "url": "https://www.hitta.se",
+  "description": "The Swedish directory and map service.",
+  "topics": [
+    "local business",
+    "maps",
+    "sweden"
+  ],
+  "accepts": [
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.hitta.se/konto"
+  },
+  "signIn": {
+    "required": true
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://www.hitta.se/anvandarvillkor",
+    "checklist": [
+      "Sign in with a business account and verify the company before changing its entry.",
+      "The page read does not say whether the entry is free. Advertising is sold separately.",
+      "The site and its terms are in Swedish."
+    ]
+  },
+  "cost": "unknown",
+  "verifiedAt": "2026-12-22"
+}

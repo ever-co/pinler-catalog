@@ -1,0 +1,181 @@
+{
+  "input": {
+    "app": "com.example.timer",
+    "sort": "newest",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.dataforseo.com/v3/app_data/google/app_reviews/task_post",
+    "body": [
+      {
+        "app_id": "com.example.timer",
+        "location_code": 2840,
+        "language_code": "en",
+        "depth": 2,
+        "sort_by": "newest",
+        "priority": 2
+      }
+    ]
+  },
+  "started": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0,
+    "tasks": [
+      {
+        "id": "12201215-1535-0139-0000-5d2e8f0a1b2c",
+        "status_code": 20100,
+        "status_message": "Task Created.",
+        "time": "0.01 sec.",
+        "cost": 0,
+        "result_count": 0,
+        "path": [
+          "v3",
+          "task_post"
+        ],
+        "data": {},
+        "result": null
+      }
+    ]
+  },
+  "answer": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0,
+    "tasks": [
+      {
+        "id": "12201215-1535-0139-0000-5d2e8f0a1b2c",
+        "status_code": 20000,
+        "status_message": "Ok.",
+        "time": "0.1 sec.",
+        "cost": 0,
+        "result_count": 1,
+        "path": [
+          "v3",
+          "app_data",
+          "google",
+          "app_reviews",
+          "task_get",
+          "advanced",
+          "12201215-1535-0139-0000-5d2e8f0a1b2c"
+        ],
+        "data": {
+          "api": "app_data",
+          "function": "app_reviews",
+          "se": "google_play",
+          "app_id": "com.example.timer",
+          "location_code": 2840,
+          "language_code": "en",
+          "depth": 2,
+          "sort_by": "newest",
+          "priority": 2
+        },
+        "result": [
+          {
+            "app_id": "com.example.timer",
+            "type": "app_reviews",
+            "se_domain": "play.google.com",
+            "location_code": 2840,
+            "language_code": "en",
+            "datetime": "2026-12-20 09:35:00 +00:00",
+            "title": "Example Timer",
+            "rating": {
+              "rating_type": "Max5",
+              "value": 4.7,
+              "votes_count": 12800,
+              "rating_max": 5
+            },
+            "reviews_count": 3100,
+            "items_count": 2,
+            "items": [
+              {
+                "type": "google_play_reviews_search",
+                "rank_group": 1,
+                "rank_absolute": 1,
+                "position": "left",
+                "version": "3.2.0",
+                "rating": {
+                  "rating_type": "Max5",
+                  "value": 5,
+                  "votes_count": null,
+                  "rating_max": 5
+                },
+                "timestamp": "2026-12-19 20:14:00 +00:00",
+                "id": "00000000-0000-0000-0000-000000000001",
+                "helpful_count": 3,
+                "title": null,
+                "review_text": "Does exactly what I need.",
+                "user_profile": {
+                  "profile_name": "Jane Roe",
+                  "profile_image_url": null
+                },
+                "responses": null
+              },
+              {
+                "type": "google_play_reviews_search",
+                "rank_group": 2,
+                "rank_absolute": 2,
+                "position": "left",
+                "version": "3.1.4",
+                "rating": {
+                  "rating_type": "Max5",
+                  "value": 2,
+                  "votes_count": null,
+                  "rating_max": 5
+                },
+                "timestamp": "2026-12-18 07:51:00 +00:00",
+                "id": "00000000-0000-0000-0000-000000000002",
+                "helpful_count": 0,
+                "title": null,
+                "review_text": "Sync stopped after the update.",
+                "user_profile": {
+                  "profile_name": "John Doe",
+                  "profile_image_url": null
+                },
+                "responses": [
+                  {
+                    "author": "Example Corp",
+                    "title": null,
+                    "text": "Fixed in 3.2.0, please update.",
+                    "timestamp": "2026-12-19 09:00:00 +00:00"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "job": [
+    {
+      "rating": 5,
+      "text": "Does exactly what I need.",
+      "postedAt": "2026-12-19T20:14:00Z",
+      "helpful": 3,
+      "id": "00000000-0000-0000-0000-000000000001",
+      "version": "3.2.0",
+      "source": "google"
+    },
+    {
+      "rating": 2,
+      "text": "Sync stopped after the update.",
+      "postedAt": "2026-12-18T07:51:00Z",
+      "reply": "Fixed in 3.2.0, please update.",
+      "helpful": 0,
+      "id": "00000000-0000-0000-0000-000000000002",
+      "version": "3.1.4",
+      "source": "google"
+    }
+  ],
+  "total": 3100
+}

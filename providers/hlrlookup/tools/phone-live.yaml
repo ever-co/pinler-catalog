@@ -1,0 +1,35 @@
+kind: tool
+version: 1
+id: hlrlookup.phone-live
+does: phone.live
+title: Ask whether a phone number is live
+about: Asks the phone networks whether a number is in use now, which network holds it and whether it was moved from the network that first had it. Numbers in the United States and Canada are asked for their live state too, which costs one more credit.
+docs: https://www.hlrlookup.com/hlr-api-v2.openapi.json
+effect: read
+input:
+  type: object
+  required: [phone]
+  properties:
+    phone: { type: string, pattern: "^[0-9]{6,15}$", description: "Digits only, with the country code in front and no plus sign", examples: ["12025550123"] }
+request:
+  method: POST
+  path: /apiv2/hlr
+  atMost: 1m
+  body:
+    telephone_number: "${input.phone}"
+    output_format: PLUS_E164
+    save_to_cache: PRIVATE
+    usa_status: "YES"
+answer:
+  form: json
+  empty: "results[0].error == 'NULL_RESULT'"
+  job:
+    live: "results[0].live_status == 'LIVE'"
+    phone: results[0].formatted_telephone_number
+    network: "results[0].current_network_details.name || results[0].original_network_details.name"
+    kind: { $from: "results[0].telephone_number_type", $as: lower }
+    ported: { $from: "results[0].is_ported", $words: { "YES": true, "NO": false } }
+    country: "results[0].current_network_details.country_iso3 || results[0].original_network_details.country_iso3"
+price: { per: call, amount: 1, unit: credit, usd: 0.0064, plan: "2,500 lookups for 15.97 USD, prepaid", source: https://www.hlrlookup.com/pricing, checked: 2026-12-20, actual: "results[0].credits_spent", note: "One credit for each answered lookup and one more for a number in the United States or Canada; nothing when the network is not covered or the number is not a valid mobile number." }
+example: examples/hlrlookup/phone-live.json
+checked: 2026-12-20

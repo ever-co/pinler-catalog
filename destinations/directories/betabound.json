@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:betabound",
+  "kind": "directory",
+  "name": "Betabound",
+  "url": "https://betabound.com/announce/",
+  "topics": [
+    "software directory",
+    "saas"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "mobile-app",
+    "desktop-app",
+    "ai-agent",
+    "developer-tool",
+    "api"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://betabound.com/announce/"
+  },
+  "eligibility": [
+    {
+      "fact": "profile.inBeta",
+      "equals": true,
+      "reason": "Only products in a public beta test."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free.",
+      "They give a few business days for the check.",
+      "Only products in a public beta test. Your website has to call it a beta and tell testers how to join."
+    ]
+  },
+  "cost": "free",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    }
+  ],
+  "backlink": {
+    "required": "no"
+  },
+  "verifiedAt": "2026-12-20"
+}

@@ -1,0 +1,51 @@
+{
+  "input": {
+    "domain": "example.com",
+    "country": "US",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.seranking.com/v1/domain/keywords?source=us&domain=example.com&type=adv&order_field=volume&order_type=desc&limit=2&cols=keyword%2Cposition%2Curl%2Cvolume%2Ccpc%2Csnippet_title%2Csnippet_description"
+  },
+  "answer": [
+    {
+      "keyword": "desk lamp",
+      "position": 2,
+      "url": "https://example.com/lamps",
+      "volume": 33100,
+      "cpc": 0.71,
+      "snippet_title": "A Lamp For Long Days",
+      "snippet_description": "Warm light that follows your work hours."
+    },
+    {
+      "keyword": "standing desk sale",
+      "position": 1,
+      "url": "https://example.com/desks",
+      "volume": 9900,
+      "cpc": 2.2,
+      "snippet_title": "Oak Standing Desks - Free Delivery",
+      "snippet_description": "Desks that go up in two seconds. Order today."
+    }
+  ],
+  "job": [
+    {
+      "query": "desk lamp",
+      "position": 2,
+      "url": "https://example.com/lamps",
+      "adTitle": "A Lamp For Long Days",
+      "adText": "Warm light that follows your work hours.",
+      "volume": 33100,
+      "clickPriceUsd": 0.71
+    },
+    {
+      "query": "standing desk sale",
+      "position": 1,
+      "url": "https://example.com/desks",
+      "adTitle": "Oak Standing Desks - Free Delivery",
+      "adText": "Desks that go up in two seconds. Order today.",
+      "volume": 9900,
+      "clickPriceUsd": 2.2
+    }
+  ]
+}

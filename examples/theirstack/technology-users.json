@@ -1,0 +1,85 @@
+{
+  "input": {
+    "technology": "example-crm",
+    "countries": [
+      "DE"
+    ],
+    "employeesMin": 50,
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.theirstack.com/v1/companies/search",
+    "body": {
+      "company_technology_slug_or": [
+        "example-crm"
+      ],
+      "expand_technology_slugs": [
+        "example-crm"
+      ],
+      "company_country_code_or": [
+        "DE"
+      ],
+      "min_employee_count": 50,
+      "limit": 2,
+      "page": 0
+    }
+  },
+  "answer": {
+    "metadata": {
+      "total_results": null
+    },
+    "data": [
+      {
+        "id": "c-1",
+        "name": "Example Corp",
+        "domain": "example.com",
+        "industry": "Software Development",
+        "country": "Germany",
+        "country_code": "DE",
+        "employee_count": 120,
+        "technologies_found": [
+          {
+            "technology": {
+              "name": "Example CRM",
+              "slug": "example-crm"
+            },
+            "confidence": "high",
+            "jobs": 4,
+            "jobs_last_7_days": 0,
+            "jobs_last_30_days": 1,
+            "jobs_last_180_days": 3,
+            "first_date_found": "2025-02-03",
+            "last_date_found": "2026-12-14",
+            "rank_within_category": 1,
+            "relative_occurrence_within_category": 1
+          }
+        ]
+      },
+      {
+        "id": "c-2",
+        "name": "Sample GmbH",
+        "domain": "sample.example",
+        "country_code": "DE",
+        "employee_count": 75
+      }
+    ]
+  },
+  "job": [
+    {
+      "name": "Example Corp",
+      "domain": "example.com",
+      "country": "DE",
+      "industry": "Software Development",
+      "employees": 120,
+      "firstSeen": "2025-02-03",
+      "lastSeen": "2026-12-14"
+    },
+    {
+      "name": "Sample GmbH",
+      "domain": "sample.example",
+      "country": "DE",
+      "employees": 75
+    }
+  ]
+}

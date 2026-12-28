@@ -1,0 +1,46 @@
+{
+  "input": {
+    "query": "Example Corp",
+    "country": "US"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/google/adLibrary/advertisers/search?query=Example+Corp&region=US"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24957,
+    "credits_charged": 1,
+    "advertisers": [
+      {
+        "name": "Example Corp",
+        "advertiser_id": "AR00000000000000000001",
+        "region": "US",
+        "number_of_ads_estimate": 40
+      },
+      {
+        "name": "Example Corp Europe Ltd",
+        "advertiser_id": "AR00000000000000000002",
+        "region": "GB",
+        "number_of_ads_estimate": 6
+      }
+    ],
+    "websites": [
+      {
+        "domain": "example.com"
+      }
+    ]
+  },
+  "job": [
+    {
+      "id": "AR00000000000000000001",
+      "name": "Example Corp",
+      "country": "US"
+    },
+    {
+      "id": "AR00000000000000000002",
+      "name": "Example Corp Europe Ltd",
+      "country": "GB"
+    }
+  ]
+}

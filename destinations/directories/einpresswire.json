@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:einpresswire",
+  "kind": "directory",
+  "name": "EIN Presswire",
+  "url": "https://www.einpresswire.com",
+  "description": "A press release service that sends releases to news sites and newsrooms.",
+  "topics": [
+    "press release",
+    "news wire",
+    "worldwide"
+  ],
+  "accepts": [
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.einpresswire.com/pricing"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://www.einpresswire.com/editorial-guidelines",
+    "checklist": [
+      "An editor reads every release before it goes out.",
+      "Write 300 to 800 words in a neutral tone, without you or we, and name the source in the headline.",
+      "At most one link per 100 words. No HTML, tables or text in capitals.",
+      "Give a contact name, phone number and email address.",
+      "The word limit grows with the plan. No free release."
+    ]
+  },
+  "cost": "paid",
+  "plans": [
+    {
+      "name": "Basic, one release",
+      "price": 149,
+      "currency": "USD",
+      "period": "once"
+    },
+    {
+      "name": "Pro+, five releases",
+      "price": 499,
+      "currency": "USD",
+      "period": "once"
+    },
+    {
+      "name": "Corporate, fifteen releases",
+      "price": 999,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "verifiedAt": "2026-12-22"
+}

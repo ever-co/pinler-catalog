@@ -1,0 +1,31 @@
+kind: tool
+version: 1
+id: pypi.package-read
+does: code.package
+title: Read the facts of a Python package
+about: Gives the latest version, short description, licence, project address and source repository of a package on PyPI, and when its latest files were uploaded. PyPI gives no download counts.
+docs: https://docs.pypi.org/api/json/
+effect: read
+input:
+  type: object
+  required: [registry, package]
+  properties:
+    registry: { type: string, enum: [pypi], default: pypi }
+    package: { type: string, examples: [example-package] }
+request:
+  method: GET
+  path: /pypi/${input.package}/json
+answer:
+  form: json
+  emptyStatus: [404]
+  job:
+    name: info.name
+    version: info.version
+    description: info.summary
+    url: info.project_url
+    repository: "info.project_urls.Source || info.project_urls.Repository || info.project_urls.\"Source Code\" || null"
+    license: "info.license_expression || null"
+    updatedAt: "urls[0].upload_time_iso_8601"
+price: { per: free, source: https://docs.pypi.org/api/json/, checked: 2026-12-20 }
+example: examples/pypi/package-read.json
+checked: 2026-12-20

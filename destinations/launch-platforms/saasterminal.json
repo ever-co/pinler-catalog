@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "platform:saasterminal",
+  "kind": "launch-platform",
+  "name": "SaaSTerminal",
+  "url": "https://saasterminal.com/submit",
+  "topics": [
+    "product launch",
+    "startups"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "api",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://saasterminal.com/submit"
+  },
+  "signIn": {
+    "required": true
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Sign in first. The form opens after that.",
+      "Price: free standby place, or $6.99.",
+      "Their badge or a link to them is optional. Add it only if you want what it brings.",
+      "A free entry waits on a standby list unless the badge is on your site."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free standby place",
+      "price": 0
+    },
+    {
+      "name": "$6.99",
+      "price": 6.99,
+      "currency": "USD"
+    }
+  ],
+  "backlink": {
+    "required": "optional",
+    "kind": "either"
+  },
+  "verifiedAt": "2026-12-20"
+}

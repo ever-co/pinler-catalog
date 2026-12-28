@@ -1,0 +1,35 @@
+kind: tool
+version: 1
+id: google-analytics.properties-list
+does: own.sites
+title: List the Analytics properties
+about: >-
+  Lists the Analytics properties the signed-in person can read, across all accounts, with their names. The id has the
+  form properties/123456789; the traffic report takes the number after the slash. Costs nothing and shows that the
+  sign-in works.
+docs: https://developers.google.com/analytics/devguides/config/admin/v1/rest/v1beta/accountSummaries/list
+effect: read
+needs: [https://www.googleapis.com/auth/analytics.readonly]
+input: { type: object, properties: {} }
+request:
+  method: GET
+  origin: https://analyticsadmin.googleapis.com
+  path: /v1beta/accountSummaries
+  # 200 accounts a page is the most the service gives; each account may hold several properties.
+  query: { pageSize: 200 }
+answer:
+  form: json
+  rows: "accountSummaries[].propertySummaries[]"
+  job:
+    id: property
+    name: displayName
+    access: "canEdit && 'edit' || 'read'"
+next: { cursor: nextPageToken, into: query.pageToken }
+price:
+  per: free
+  source: https://developers.google.com/analytics/devguides/reporting/data/v1/quotas
+  checked: 2026-12-20
+  note: No charge.
+example: examples/google-analytics/properties-list.json
+emptyExample: examples/google-analytics/properties-list-empty.json
+checked: 2026-12-20

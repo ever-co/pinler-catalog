@@ -1,0 +1,60 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/instagram/reels/trending"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24981,
+    "credits_charged": 1,
+    "reels": [
+      {
+        "id": "3700000000000000031",
+        "shortcode": "EXAMPLE0031",
+        "url": "https://www.instagram.com/reel/EXAMPLE0031/",
+        "caption": "Five minute desk stretch",
+        "taken_at": "2026-12-19T08:00:00.000Z",
+        "like_count": 42000,
+        "comment_count": 900,
+        "play_count": 1200000,
+        "user": {
+          "username": "janeroe.example",
+          "full_name": "Jane Roe",
+          "is_verified": false
+        }
+      },
+      {
+        "id": "3700000000000000032",
+        "shortcode": "EXAMPLE0032",
+        "url": "https://www.instagram.com/reel/EXAMPLE0032/",
+        "caption": "Office before and after",
+        "taken_at": "2026-12-19T09:00:00.000Z",
+        "like_count": 9000,
+        "comment_count": 120,
+        "play_count": 300000,
+        "user": {
+          "username": "examplecorp",
+          "full_name": "Example Corp",
+          "is_verified": false
+        }
+      }
+    ]
+  },
+  "job": [
+    {
+      "title": "Five minute desk stretch",
+      "url": "https://www.instagram.com/reel/EXAMPLE0031/",
+      "kind": "reel",
+      "views": 1200000,
+      "author": "janeroe.example"
+    },
+    {
+      "title": "Office before and after",
+      "url": "https://www.instagram.com/reel/EXAMPLE0032/",
+      "kind": "reel",
+      "views": 300000,
+      "author": "examplecorp"
+    }
+  ]
+}

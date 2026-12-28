@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:aitoolscoop",
+  "kind": "directory",
+  "name": "AI Tool Scoop",
+  "url": "https://aitoolscoop.com/submit-tool/",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://aitoolscoop.com/submit-tool/"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free with a followed link back, or $29.99 once.",
+      "Decide first whether you want their badge or a link to them on your site. The free route needs it, and taking it down can end the entry.",
+      "They give 3 to 5 business days for the check.",
+      "The directory is for AI tools. Say what the product does with AI.",
+      "Verify the link back on the page first, then send the entry."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free with a followed link back",
+      "price": 0
+    },
+    {
+      "name": "$29.99 once",
+      "price": 29.99,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "backlink": {
+    "required": "free-route",
+    "kind": "either"
+  },
+  "review": {
+    "days": 5,
+    "unit": "business-days",
+    "source": "https://aitoolscoop.com/submit-tool/",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

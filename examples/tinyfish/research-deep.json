@@ -1,0 +1,48 @@
+{
+  "input": {
+    "question": "How do small firms choose a CRM?",
+    "depth": "medium"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://agent.tinyfish.ai/v1/automation/run-research-async",
+    "body": {
+      "query": "How do small firms choose a CRM?",
+      "mode": "deep"
+    }
+  },
+  "started": {
+    "research_run_id": "019a1234-1234-7000-8000-123456789abc",
+    "error": null
+  },
+  "answer": {
+    "research_run_id": "019a1234-1234-7000-8000-123456789abc",
+    "status": "COMPLETED",
+    "query": "How do small firms choose a CRM?",
+    "quick_result": null,
+    "quick_result_summary": null,
+    "deep_result": {
+      "result": "# How small firms choose a CRM\n\nMost small firms start from price per seat and the pipeline view, then check data import and reports.",
+      "citations": [
+        "https://blog.example.com/choosing-a-crm",
+        "https://www.example.org/guides/crm"
+      ],
+      "termination_reason": "planner_done"
+    },
+    "run_ids": [],
+    "error": null,
+    "created_at": "2026-12-21T09:00:00.000Z",
+    "completed_at": "2026-12-21T09:11:40.000Z"
+  },
+  "job": {
+    "report": "# How small firms choose a CRM\n\nMost small firms start from price per seat and the pipeline view, then check data import and reports.",
+    "sources": [
+      {
+        "url": "https://blog.example.com/choosing-a-crm"
+      },
+      {
+        "url": "https://www.example.org/guides/crm"
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:yell",
+  "kind": "directory",
+  "name": "Yell",
+  "url": "https://www.yell.com",
+  "description": "The United Kingdom business directory.",
+  "topics": [
+    "local business",
+    "united kingdom"
+  ],
+  "accepts": [
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.yell.com/free-listing/"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://business.yell.com/legal/",
+    "checklist": [
+      "The business profile is free.",
+      "Yell may share the details with other networks, without a promise that they appear there.",
+      "Paid marketing starts at GBP 299 a month plus VAT, on a 12 month agreement."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free profile",
+      "price": 0
+    },
+    {
+      "name": "Marketing",
+      "price": 299,
+      "currency": "GBP",
+      "period": "month",
+      "from": true
+    }
+  ],
+  "verifiedAt": "2026-12-22"
+}

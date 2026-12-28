@@ -1,0 +1,43 @@
+{
+  "input": {
+    "queries": [
+      "standing desk",
+      "desk lamp"
+    ],
+    "country": "US"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.ahrefs.com/v3/keywords-explorer/overview?keywords=standing+desk%2Cdesk+lamp&country=us&select=keyword%2Cvolume%2Ccpc%2Cdifficulty"
+  },
+  "answer": {
+    "keywords": [
+      {
+        "keyword": "standing desk",
+        "volume": 68000,
+        "cpc": 180,
+        "difficulty": 64
+      },
+      {
+        "keyword": "desk lamp",
+        "volume": 41000,
+        "cpc": 55,
+        "difficulty": 38
+      }
+    ]
+  },
+  "job": [
+    {
+      "query": "standing desk",
+      "volume": 68000,
+      "clickPriceUsd": 1.8,
+      "difficulty": 64
+    },
+    {
+      "query": "desk lamp",
+      "volume": 41000,
+      "clickPriceUsd": 0.55,
+      "difficulty": 38
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "input": {
+    "channel": "1234567890123456789",
+    "text": "Five new leads today."
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://discord.com/api/v10/channels/1234567890123456789/messages",
+    "headers": {
+      "User-Agent": "DiscordBot (https://pinler.com, 1)"
+    },
+    "body": {
+      "content": "Five new leads today.",
+      "allowed_mentions": {
+        "parse": []
+      }
+    }
+  },
+  "answer": {
+    "id": "1334567890123456789",
+    "type": 0,
+    "content": "Five new leads today.",
+    "channel_id": "1234567890123456789",
+    "author": {
+      "id": "1134567890123456789",
+      "username": "Example Corp Bot",
+      "bot": true
+    },
+    "attachments": [],
+    "embeds": [],
+    "mentions": [],
+    "mention_roles": [],
+    "pinned": false,
+    "mention_everyone": false,
+    "tts": false,
+    "timestamp": "2026-12-20T09:00:00.000000+00:00",
+    "edited_timestamp": null
+  },
+  "job": {
+    "id": "1334567890123456789",
+    "state": "sent"
+  }
+}

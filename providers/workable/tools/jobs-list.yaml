@@ -1,0 +1,37 @@
+kind: tool
+version: 1
+id: workable.jobs-list
+does: jobs.company
+title: List the open jobs of a Workable account
+about: Lists the public jobs of one company on Workable, with place, department, kind of contract, the publishing day and the text of each post.
+docs: https://workable.readme.io/reference/jobs-1
+effect: read
+input:
+  type: object
+  required: [board]
+  properties:
+    board:
+      type: string
+      description: The account name, as in apply.workable.com/<name>
+      examples: [example]
+request:
+  method: GET
+  path: /accounts/${input.board}
+  query: { details: "true" }
+answer:
+  form: json
+  rows: jobs
+  job:
+    title: title
+    location: "join(', ', [city, state][?@])"
+    country: country
+    remote: telecommuting
+    kind: employment_type
+    department: department
+    description: description
+    url: url
+    publishedAt: { $from: published_on, $as: date }
+    id: shortcode
+price: { per: free, source: https://workable.readme.io/reference/jobs-1, checked: 2026-12-20 }
+example: examples/workable/jobs-list.json
+checked: 2026-12-20

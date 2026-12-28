@@ -1,0 +1,51 @@
+kind: tool
+version: 1
+id: dataforseo.top-pages
+does: link.pages
+title: List the most linked pages of a site
+about: "Lists the pages of a site with the most links from others, with links, linking sites, page rank and status code."
+docs: https://docs.dataforseo.com/v3/backlinks/domain_pages/live/
+effect: read
+input:
+  type: object
+  required: [ domain ]
+  properties:
+    domain: { type: string, format: hostname, examples: [ example.com ] }
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+request:
+  method: POST
+  path: /backlinks/domain_pages/live
+  body:
+    - target: { $from: input.domain, $as: domain }
+      limit: "${input.limit}"
+      order_by: [ "page_summary.backlinks,desc" ]
+      rank_scale: one_hundred
+answer:
+  form: json
+  rows: "tasks[0].result[0].items"
+  total: "tasks[0].result[0].total_count"
+  job:
+    url: page
+    title: meta.title
+    links: page_summary.backlinks
+    linkingSites: page_summary.referring_domains
+    strength: page_summary.rank
+    status: status_code
+price:
+  - per: call
+    amount: 0.024
+    unit: USD
+    usd: 0.024
+    plan: "Pay as you go from a balance, first payment at least 50 USD"
+    note: "Each request costs this much, and each row it gives costs a little more."
+    source: https://dataforseo.com/pricing/backlinks/backlinks
+    checked: 2026-12-20
+  - per: row
+    amount: 0.000036
+    unit: USD
+    usd: 0.000036
+    most: input.limit
+    source: https://dataforseo.com/pricing/backlinks/backlinks
+    checked: 2026-12-20
+example: examples/dataforseo/top-pages.json
+checked: 2026-12-20

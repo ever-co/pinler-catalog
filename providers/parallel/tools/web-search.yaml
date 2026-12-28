@@ -1,0 +1,44 @@
+kind: tool
+version: 1
+id: parallel.web-search
+does: search.web
+title: Search the web
+about: Searches the web for a question and gives up to 10 pages, each with the passages that answer it, written for an AI model to read.
+docs: https://docs.parallel.ai/search/search-quickstart
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, examples: [how do buyers choose a crm] }
+    limit: { type: integer, minimum: 1, maximum: 10, default: 10 }
+    since: { type: string, format: date, description: Only pages published from this day on }
+    includeDomains: { type: array, items: { type: string }, description: Only results from these sites, examples: [[example.com]] }
+    excludeDomains: { type: array, items: { type: string }, description: No results from these sites }
+    country: { type: string, pattern: "^[A-Za-z]{2}$", description: Two-letter country code for local results, examples: [US] }
+request:
+  method: POST
+  path: /v1/search
+  atMost: 1m
+  body:
+    objective: "${input.query}"
+    search_queries: [ "${input.query}" ]
+    mode: advanced
+    advanced_settings:
+      max_results: "${input.limit}"
+      location: { $from: input.country, $as: lower }
+      source_policy:
+        include_domains: "${input.includeDomains}"
+        exclude_domains: "${input.excludeDomains}"
+        after_date: "${input.since}"
+answer:
+  form: json
+  rows: results
+  job:
+    url: url
+    title: title
+    text: "join('\n\n', excerpts || `[]`)"
+    publishedAt: { $from: publish_date, $as: date }
+price: { per: call, amount: 1, unit: search, usd: 0.005, plan: "Pay as you go, with 5 USD free each month once a card is on file", source: https://docs.parallel.ai/getting-started/pricing, checked: 2026-12-21, note: "5 USD for 1,000 searches in the advanced mode, with up to 10 results each." }
+example: examples/parallel/web-search.json
+checked: 2026-12-21

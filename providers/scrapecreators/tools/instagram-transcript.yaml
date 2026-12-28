@@ -1,0 +1,32 @@
+kind: tool
+version: 1
+id: scrapecreators.instagram-transcript
+does: video.transcript
+title: Turn the speech of an Instagram video into text
+about: Writes down the words spoken in a public Instagram post or reel with a speech model. Videos longer than two minutes give nothing.
+docs: https://docs.scrapecreators.com/v2/instagram/media/transcript
+effect: read
+input:
+  type: object
+  required: [ url ]
+  properties:
+    network: { type: string, enum: [ instagram ], default: instagram }
+    url: { type: string, format: uri, examples: [ https://www.instagram.com/reel/EXAMPLE0001/ ] }
+request: { method: GET, path: /v2/instagram/media/transcript, query: { url: "${input.url}" } }
+answer:
+  form: json
+  emptyStatus: [ 404 ]
+  empty: "!transcripts[0].text"
+  job: { text: "join(' ', transcripts[].text)" }
+price:
+  per: hit
+  amount: 1
+  unit: credit
+  usd: 0.00188
+  actual: credits_charged
+  plan: "Freelance, 25,000 prepaid credits for 47 USD that do not expire"
+  source: https://scrapecreators.com/pricing
+  checked: 2026-12-20
+  note: One credit for a video of up to two minutes when text comes back; an empty answer or a failed call costs nothing. Longer videos would need a paid option this tool does not use.
+example: examples/scrapecreators/instagram-transcript.json
+checked: 2026-12-20

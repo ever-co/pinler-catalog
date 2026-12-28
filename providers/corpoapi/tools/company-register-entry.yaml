@@ -1,0 +1,42 @@
+kind: tool
+version: 1
+id: corpoapi.company-register-entry
+does: company.register
+title: Read the full register entry of a company
+about: Gives the register entry of one company from its number, with legal form, address, dates, main activity and LEI. The street address of a one-person business is left out.
+docs: https://docs.corpoapi.com/endpoints/getcompany
+effect: read
+input:
+  type: object
+  required: [number, country]
+  properties:
+    number: { type: string, description: Number in the register, examples: [EX000001] }
+    country:
+      type: string
+      pattern: "^[A-Za-z]{2}(-[A-Za-z]{2})?$"
+      description: "Two-letter country code, or us- and the state for the United States, such as us-de"
+      examples: [gb]
+request:
+  method: GET
+  path: /v1/companies/${input.country}/${input.number}
+answer:
+  form: json
+  emptyStatus: [404]
+  rows: "[@]"
+  job:
+    name: legal_name
+    number: company_number
+    status: status
+    kind: "legal_form.name_en || legal_form.name_local || legal_form_code"
+    address: "is_natural_person != `true` && address.line1 || `null`"
+    city: address.city
+    postcode: "is_natural_person != `true` && address.postcode || `null`"
+    country: { $from: "address.country || jurisdiction", $as: upper }
+    registeredAt: registration_date
+    closedAt: dissolution_date
+    industry: "activity[?is_primary == `true`].description | [0]"
+    lei: lei.lei
+price: { per: hit, amount: 0.05, unit: USD, usd: 0.05, source: https://corpoapi.com/pricing, checked: 2026-12-20, note: "Prepaid. A company that is not found costs nothing, and the same company again on the same UTC day is free. The first 25 paid calls of an account are free." }
+example: examples/corpoapi/company-register-entry.json
+emptyExample: examples/corpoapi/company-register-entry-empty.json
+checked: 2026-12-20

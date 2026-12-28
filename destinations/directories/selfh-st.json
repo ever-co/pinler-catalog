@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:selfh-st",
+  "kind": "directory",
+  "name": "selfh.st",
+  "url": "https://selfh.st/submit/",
+  "topics": [
+    "self-hosted",
+    "newsletter"
+  ],
+  "accepts": [
+    "web-app"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://selfh.st/submit/"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "The Submit Content form asks for an email and the content."
+    ]
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

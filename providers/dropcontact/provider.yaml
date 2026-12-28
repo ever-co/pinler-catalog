@@ -1,0 +1,22 @@
+kind: provider
+version: 1
+id: dropcontact
+title: Dropcontact
+about: Finds and checks the work address of a person from a name and a company, with its own checks and without a stored database of people. Made for European privacy rules.
+home: https://www.dropcontact.com
+docs: https://developer.dropcontact.com/
+openapi: https://developer.dropcontact.com/openapi.json
+areas: [contacts, companies]
+origin: https://api.dropcontact.com
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Shown in the API part of the Dropcontact app" }
+  send: { header: X-Access-Token, as: "${key}" }
+terms:
+  resale: ownKeyOnly
+  source: https://www.dropcontact.com/terms
+  checked: 2026-12-21
+  note: "Reselling the service or spreading its data to others is not allowed, so it runs only on the customer's own key for the customer's own use."
+probe: { tool: dropcontact.account-read }
+checked: 2026-12-21

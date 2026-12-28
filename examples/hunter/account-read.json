@@ -1,0 +1,49 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.hunter.io/v2/account"
+  },
+  "answer": {
+    "data": {
+      "first_name": "Jane",
+      "last_name": "Roe",
+      "email": "jane.roe@example.com",
+      "plan_name": "Starter",
+      "plan_level": 1,
+      "reset_date": "2027-01-15",
+      "team_id": 1001,
+      "requests": {
+        "credits": {
+          "used": 120,
+          "available": 2000,
+          "remaining": 1880
+        },
+        "searches": {
+          "used": 100,
+          "available": 2000,
+          "remaining": 1880,
+          "credit_cost": 1,
+          "derived_from": "credits"
+        },
+        "verifications": {
+          "used": 40,
+          "available": 4000,
+          "remaining": 3760,
+          "credit_cost": 0.5,
+          "derived_from": "credits"
+        }
+      },
+      "calls": {
+        "_deprecation_notice": "Use requests instead.",
+        "used": 1200,
+        "available": 20000
+      }
+    }
+  },
+  "job": {
+    "plan": "Starter",
+    "credits": 1880,
+    "resetsOn": "2027-01-15"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "input": {
+    "domain": "example.com",
+    "fullName": "John Doe"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.example.com/v1/companies/example.com/email?name=John+Doe",
+    "headers": {
+      "Accept": "application/json"
+    }
+  },
+  "status": 200,
+  "answer": {
+    "message": "No address found"
+  }
+}

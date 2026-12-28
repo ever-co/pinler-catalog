@@ -1,0 +1,177 @@
+{
+  "input": {
+    "query": "time tracking",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.dataforseo.com/v3/app_data/google/app_searches/task_post",
+    "body": [
+      {
+        "keyword": "time tracking",
+        "location_code": 2840,
+        "language_code": "en",
+        "depth": 2,
+        "priority": 2
+      }
+    ]
+  },
+  "started": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0,
+    "tasks": [
+      {
+        "id": "12201215-1535-0139-0000-5d2e8f0a1b2c",
+        "status_code": 20100,
+        "status_message": "Task Created.",
+        "time": "0.01 sec.",
+        "cost": 0,
+        "result_count": 0,
+        "path": [
+          "v3",
+          "task_post"
+        ],
+        "data": {},
+        "result": null
+      }
+    ]
+  },
+  "answer": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0,
+    "tasks": [
+      {
+        "id": "12201215-1535-0139-0000-5d2e8f0a1b2c",
+        "status_code": 20000,
+        "status_message": "Ok.",
+        "time": "0.1 sec.",
+        "cost": 0,
+        "result_count": 1,
+        "path": [
+          "v3",
+          "app_data",
+          "google",
+          "app_searches",
+          "task_get",
+          "advanced",
+          "12201215-1535-0139-0000-5d2e8f0a1b2c"
+        ],
+        "data": {
+          "api": "app_data",
+          "function": "app_searches",
+          "se": "google_play",
+          "keyword": "time tracking",
+          "location_code": 2840,
+          "language_code": "en",
+          "depth": 2,
+          "priority": 2
+        },
+        "result": [
+          {
+            "keyword": "time tracking",
+            "type": "app_searches",
+            "se_domain": "play.google.com",
+            "location_code": 2840,
+            "language_code": "en",
+            "datetime": "2026-12-20 09:33:00 +00:00",
+            "item_types": [
+              "google_play_search_organic"
+            ],
+            "items_count": 2,
+            "items": [
+              {
+                "type": "google_play_search_organic",
+                "rank_group": 1,
+                "rank_absolute": 1,
+                "position": "left",
+                "app_id": "com.example.timer",
+                "title": "Example Timer",
+                "url": "https://play.google.com/store/apps/details?id=com.example.timer",
+                "icon": "https://play-lh.example.com/icon1.png",
+                "reviews_count": 12800,
+                "rating": {
+                  "rating_type": "Max5",
+                  "value": 4.7,
+                  "votes_count": null,
+                  "rating_max": 5
+                },
+                "is_free": true,
+                "price": {
+                  "current": 0,
+                  "regular": null,
+                  "max_value": null,
+                  "currency": null,
+                  "is_price_range": false,
+                  "displayed_price": null
+                },
+                "developer": "Example Corp",
+                "developer_url": "https://play.google.com/store/apps/developer?id=Example+Corp"
+              },
+              {
+                "type": "google_play_search_organic",
+                "rank_group": 2,
+                "rank_absolute": 2,
+                "position": "left",
+                "app_id": "org.example.hours",
+                "title": "Hours Log",
+                "url": "https://play.google.com/store/apps/details?id=org.example.hours",
+                "icon": "https://play-lh.example.com/icon2.png",
+                "reviews_count": 940,
+                "rating": {
+                  "rating_type": "Max5",
+                  "value": 4.2,
+                  "votes_count": null,
+                  "rating_max": 5
+                },
+                "is_free": false,
+                "price": {
+                  "current": 2.99,
+                  "regular": null,
+                  "max_value": null,
+                  "currency": "USD",
+                  "is_price_range": false,
+                  "displayed_price": "$2.99"
+                },
+                "developer": "Example Org",
+                "developer_url": "https://play.google.com/store/apps/developer?id=Example+Org"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "job": [
+    {
+      "name": "Example Timer",
+      "id": "com.example.timer",
+      "url": "https://play.google.com/store/apps/details?id=com.example.timer",
+      "maker": "Example Corp",
+      "rating": 4.7,
+      "ratings": 12800,
+      "price": 0,
+      "icon": "https://play-lh.example.com/icon1.png"
+    },
+    {
+      "name": "Hours Log",
+      "id": "org.example.hours",
+      "url": "https://play.google.com/store/apps/details?id=org.example.hours",
+      "maker": "Example Org",
+      "rating": 4.2,
+      "ratings": 940,
+      "price": 2.99,
+      "currency": "USD",
+      "icon": "https://play-lh.example.com/icon2.png"
+    }
+  ]
+}

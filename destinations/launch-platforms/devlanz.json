@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "platform:devlanz",
+  "kind": "launch-platform",
+  "name": "Dev Lanz",
+  "url": "https://devlanz.com/projects/submit",
+  "topics": [
+    "product launch",
+    "startups"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "mobile-app",
+    "desktop-app",
+    "ai-agent",
+    "developer-tool",
+    "api"
+  ],
+  "operator": {
+    "id": "projects-submit-network",
+    "name": "One operator of more than 40 launch sites on one template"
+  },
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://devlanz.com/projects/submit",
+    "botCheck": true
+  },
+  "signIn": {
+    "required": true
+  },
+  "eligibility": [
+    {
+      "fact": "site.domainRating",
+      "min": 1,
+      "route": "free",
+      "reason": "The free route needs a Domain Rating of 1 or more."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Sign in first. The form opens after that.",
+      "Price: free with their badge, $9.90 or $12.90 once.",
+      "Decide first whether you want their badge or a link to them on your site. The free route needs it, and taking it down can end the entry.",
+      "Their link to your site is followed.",
+      "The free route needs a Domain Rating of 1 or more.",
+      "One operator runs more than 40 launch sites with this same form. Pick one or two, because the same entry on all of them can look like link spam.",
+      "A bot check protects the form, so a person sends it."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free with their badge",
+      "price": 0
+    },
+    {
+      "name": "$9.90 once",
+      "price": 9.9,
+      "currency": "USD",
+      "period": "once"
+    },
+    {
+      "name": "$12.90 once",
+      "price": 12.9,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "linkKind": "followed",
+  "backlink": {
+    "required": "free-route",
+    "kind": "either"
+  },
+  "review": {
+    "days": 30,
+    "source": "https://devlanz.com/pricing",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

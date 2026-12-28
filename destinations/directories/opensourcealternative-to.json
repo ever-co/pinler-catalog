@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:opensourcealternative-to",
+  "kind": "directory",
+  "name": "Open Source Alternative",
+  "url": "https://www.opensourcealternative.to/submit",
+  "topics": [
+    "open source",
+    "self-hosted",
+    "software alternatives"
+  ],
+  "accepts": [
+    "web-app"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.opensourcealternative.to/submit"
+  },
+  "eligibility": [
+    {
+      "fact": "profile.openSource",
+      "equals": true,
+      "reason": "Open Source Alternative accepts open source projects only."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "The project must be open source, self-hosted and maintained.",
+      "The form asks for your email, the project site, name and repository, and the proprietary product it replaces.",
+      "The free waitlist is 6 months or more. A paid 48-hour review is optional."
+    ]
+  },
+  "cost": "freemium",
+  "verifiedAt": "2026-12-07"
+}

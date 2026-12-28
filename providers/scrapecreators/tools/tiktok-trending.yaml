@@ -1,0 +1,37 @@
+kind: tool
+version: 1
+id: scrapecreators.tiktok-trending
+does: social.trending
+title: See what is popular on TikTok now
+about: "Lists the videos and photo posts that TikTok shows in its popular feed for one country right now, with their view counts."
+docs: https://docs.scrapecreators.com/v1/tiktok/get-trending-feed
+effect: read
+input:
+  type: object
+  required: [ country ]
+  properties:
+    network: { type: string, enum: [ tiktok ], default: tiktok }
+    country: { type: string, description: Two-letter country code, default: US, examples: [ US ] }
+request: { method: GET, path: /v1/tiktok/get-trending-feed, query: { region: { $from: input.country, $as: upper } } }
+answer:
+  form: json
+  emptyStatus: [ 404 ]
+  rows: aweme_list
+  job:
+    title: desc
+    url: url
+    kind: "image_post_info && 'photo' || 'video'"
+    views: statistics.play_count
+    author: author.nickname
+price:
+  per: call
+  amount: 1
+  unit: credit
+  usd: 0.00188
+  actual: credits_charged
+  plan: "Freelance, 25,000 prepaid credits for 47 USD that do not expire"
+  source: https://scrapecreators.com/pricing
+  checked: 2026-12-20
+  note: "One credit for each call that succeeds, also when it finds nothing. Failed calls cost nothing."
+example: examples/scrapecreators/tiktok-trending.json
+checked: 2026-12-20

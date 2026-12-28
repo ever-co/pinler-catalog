@@ -1,0 +1,26 @@
+{
+  "input": {
+    "email": "jane.roe@example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.scrubby.io/validate_email",
+    "body": {
+      "email": "jane.roe@example.com"
+    }
+  },
+  "answer": {
+    "email": "jane.roe@example.com",
+    "result": "Valid",
+    "status": "OK",
+    "quick_status": "OK",
+    "credits_used": 1,
+    "remaining_credits": 5999,
+    "retry_after_seconds": 0
+  },
+  "job": {
+    "status": "valid",
+    "email": "jane.roe@example.com",
+    "reason": "OK"
+  }
+}

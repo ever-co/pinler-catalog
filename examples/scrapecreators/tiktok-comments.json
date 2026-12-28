@@ -1,0 +1,58 @@
+{
+  "input": {
+    "url": "https://www.tiktok.com/@examplecorp/video/7400000000000000001"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/tiktok/video/comments?url=https%3A%2F%2Fwww.tiktok.com%2F%40examplecorp%2Fvideo%2F7400000000000000001"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24995,
+    "comments": [
+      {
+        "aweme_id": "7400000000000000001",
+        "text": "Does it come in white?",
+        "user": {
+          "uid": "7000000000000000101",
+          "unique_id": "jane.roe.example",
+          "nickname": "Jane Roe"
+        },
+        "create_time": 1765810000,
+        "reply_comment_total": 1,
+        "digg_count": 14,
+        "comment_language": "en"
+      },
+      {
+        "aweme_id": "7400000000000000001",
+        "text": "Mine arrived last week, very solid.",
+        "user": {
+          "uid": "7000000000000000102",
+          "unique_id": "john.doe.example",
+          "nickname": "John Doe"
+        },
+        "create_time": 1765820000,
+        "reply_comment_total": 0,
+        "digg_count": 3,
+        "comment_language": "en"
+      }
+    ],
+    "cursor": 20,
+    "total": 8
+  },
+  "job": [
+    {
+      "text": "Does it come in white?",
+      "postedAt": "2025-12-15T14:46:40Z",
+      "likes": 14,
+      "replies": 1
+    },
+    {
+      "text": "Mine arrived last week, very solid.",
+      "postedAt": "2025-12-15T17:33:20Z",
+      "likes": 3,
+      "replies": 0
+    }
+  ],
+  "total": 8
+}

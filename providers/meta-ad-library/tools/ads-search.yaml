@@ -1,0 +1,64 @@
+kind: tool
+version: 1
+id: meta-ad-library.ads-search
+does: adlibrary.meta
+title: Search Meta's ad archive
+about: >-
+  Lists ads from Meta's own archive that reached a country, found by words or by up to ten Facebook page numbers, with
+  the page, text, dates, the apps they ran on and the estimated reach in the European Union. Outside the Union the
+  archive holds only ads about politics and social issues; for those it also gives a spending range.
+docs: https://developers.facebook.com/docs/graph-api/reference/ads_archive/
+effect: read
+input:
+  type: object
+  required: [ country ]
+  properties:
+    search:
+      type: string
+      description: Words in the ads, at most 100 characters. Meta does not translate them.
+      maxLength: 100
+      examples: [ standing desk ]
+    pageIds:
+      type: array
+      description: Numbers of Facebook pages whose ads are wanted
+      items: { type: string }
+      maxItems: 10
+      examples: [ [ "100000000000001" ] ]
+    country:
+      type: string
+      description: Two-letter country code the ads reached
+      examples: [ DE ]
+    active: { type: boolean, description: Only ads that run now }
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 25 }
+request:
+  method: GET
+  path: /ads_archive
+  query:
+    ad_type: ALL
+    search_terms: "${input.search}"
+    search_page_ids: { $from: "input.pageIds && join(',', input.pageIds)" }
+    ad_reached_countries: "['${input.country}']"
+    ad_active_status: { $from: input.active, $words: { "true": ACTIVE, "false": ALL } }
+    limit: "${input.limit}"
+    fields: "id,page_id,page_name,ad_creative_bodies,ad_creative_link_titles,ad_delivery_start_time,ad_delivery_stop_time,publisher_platforms,languages,eu_total_reach,spend,currency"
+answer:
+  form: json
+  rows: data
+  job:
+    id: id
+    advertiser: page_name
+    title: "ad_creative_link_titles[0]"
+    text: "ad_creative_bodies[0]"
+    startedAt: { $from: ad_delivery_start_time, $as: date }
+    endedAt: { $from: ad_delivery_stop_time, $as: date }
+    platforms: publisher_platforms
+    reach: { $from: eu_total_reach, $as: text }
+    spend: "spend.lower_bound && spend.upper_bound && join('', [spend.lower_bound, ' to ', spend.upper_bound, ' ', currency || ''])"
+price:
+  per: free
+  source: https://developers.facebook.com/docs/graph-api/reference/ads_archive/
+  checked: 2026-12-20
+  note: Meta charges nothing for the archive. Too many calls in a short time are refused for a while.
+next: { url: paging.next }
+example: examples/meta-ad-library/ads-search.json
+checked: 2026-12-20

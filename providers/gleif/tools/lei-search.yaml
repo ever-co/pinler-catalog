@@ -1,0 +1,42 @@
+kind: tool
+version: 1
+id: gleif.lei-search
+does: company.register
+title: Look up a legal entity by LEI or name
+about: Finds legal entities in the LEI register by their LEI or by legal name, with register number, legal form code, state and legal address.
+docs: https://documenter.getpostman.com/view/7679680/SVYrrxuU
+effect: read
+input:
+  type: object
+  anyOf: [{ required: [company] }, { required: [number] }]
+  properties:
+    company: { type: string, description: The legal name or a part of it, examples: [Example] }
+    number: { type: string, description: "The LEI, 20 letters and digits", pattern: "^[A-Z0-9]{20}$", examples: [5299000EXAMPLE000001] }
+    country: { type: string, description: Two-letter country code of the legal address, examples: [DE] }
+    limit: { type: integer, minimum: 1, maximum: 100, default: 10 }
+request:
+  method: GET
+  path: /lei-records
+  query:
+    "filter[lei]": "${input.number}"
+    "filter[entity.legalName]": "${input.company}"
+    "filter[entity.legalAddress.country]": "${input.country}"
+    "page[size]": "${input.limit}"
+answer:
+  form: json
+  rows: data
+  total: meta.pagination.total
+  job:
+    name: attributes.entity.legalName.name
+    number: attributes.entity.registeredAs
+    status: { $from: attributes.entity.status, $as: lower }
+    kind: attributes.entity.legalForm.id
+    address: "join(', ', attributes.entity.legalAddress.addressLines)"
+    city: attributes.entity.legalAddress.city
+    postcode: attributes.entity.legalAddress.postalCode
+    country: attributes.entity.legalAddress.country
+    lei: attributes.lei
+next: { page: "query.page[number]", first: 1 }
+price: { per: free, source: https://www.gleif.org/en/lei-data/gleif-api, checked: 2026-12-20 }
+example: examples/gleif/lei-search.json
+checked: 2026-12-20

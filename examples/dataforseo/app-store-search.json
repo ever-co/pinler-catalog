@@ -1,0 +1,172 @@
+{
+  "input": {
+    "query": "time tracking",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.dataforseo.com/v3/app_data/apple/app_searches/task_post",
+    "body": [
+      {
+        "keyword": "time tracking",
+        "location_code": 2840,
+        "language_code": "en",
+        "depth": 2,
+        "priority": 2
+      }
+    ]
+  },
+  "started": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0,
+    "tasks": [
+      {
+        "id": "12201215-1535-0139-0000-5d2e8f0a1b2c",
+        "status_code": 20100,
+        "status_message": "Task Created.",
+        "time": "0.01 sec.",
+        "cost": 0,
+        "result_count": 0,
+        "path": [
+          "v3",
+          "task_post"
+        ],
+        "data": {},
+        "result": null
+      }
+    ]
+  },
+  "answer": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0,
+    "tasks": [
+      {
+        "id": "12201215-1535-0139-0000-5d2e8f0a1b2c",
+        "status_code": 20000,
+        "status_message": "Ok.",
+        "time": "0.1 sec.",
+        "cost": 0,
+        "result_count": 1,
+        "path": [
+          "v3",
+          "app_data",
+          "apple",
+          "app_searches",
+          "task_get",
+          "advanced",
+          "12201215-1535-0139-0000-5d2e8f0a1b2c"
+        ],
+        "data": {
+          "api": "app_data",
+          "function": "app_searches",
+          "se": "apple",
+          "keyword": "time tracking",
+          "location_code": 2840,
+          "language_code": "en",
+          "depth": 2,
+          "priority": 2
+        },
+        "result": [
+          {
+            "keyword": "time tracking",
+            "type": "app_searches",
+            "se_domain": "apps.apple.com",
+            "location_code": 2840,
+            "language_code": "en",
+            "datetime": "2026-12-20 09:34:00 +00:00",
+            "item_types": [
+              "app_store_search_organic"
+            ],
+            "items_count": 2,
+            "items": [
+              {
+                "type": "app_store_search_organic",
+                "rank_group": 1,
+                "rank_absolute": 1,
+                "position": "left",
+                "app_id": "1000000001",
+                "title": "Example Timer",
+                "url": "https://apps.apple.com/us/app/example-timer/id1000000001",
+                "icon": "https://apps.example.com/icon1.png",
+                "reviews_count": 5300,
+                "rating": {
+                  "rating_type": "Max5",
+                  "value": 4.8,
+                  "votes_count": 5300,
+                  "rating_max": 5
+                },
+                "is_free": true,
+                "price": {
+                  "current": 0,
+                  "regular": null,
+                  "max_value": null,
+                  "currency": "USD",
+                  "is_price_range": false,
+                  "displayed_price": null
+                }
+              },
+              {
+                "type": "app_store_search_organic",
+                "rank_group": 2,
+                "rank_absolute": 2,
+                "position": "left",
+                "app_id": "1000000002",
+                "title": "Hours Log",
+                "url": "https://apps.apple.com/us/app/hours-log/id1000000002",
+                "icon": "https://apps.example.com/icon2.png",
+                "reviews_count": 410,
+                "rating": {
+                  "rating_type": "Max5",
+                  "value": 4.4,
+                  "votes_count": 410,
+                  "rating_max": 5
+                },
+                "is_free": false,
+                "price": {
+                  "current": 3.99,
+                  "regular": null,
+                  "max_value": null,
+                  "currency": "USD",
+                  "is_price_range": false,
+                  "displayed_price": "$3.99"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "job": [
+    {
+      "name": "Example Timer",
+      "id": "1000000001",
+      "url": "https://apps.apple.com/us/app/example-timer/id1000000001",
+      "rating": 4.8,
+      "ratings": 5300,
+      "price": 0,
+      "currency": "USD",
+      "icon": "https://apps.example.com/icon1.png"
+    },
+    {
+      "name": "Hours Log",
+      "id": "1000000002",
+      "url": "https://apps.apple.com/us/app/hours-log/id1000000002",
+      "rating": 4.4,
+      "ratings": 410,
+      "price": 3.99,
+      "currency": "USD",
+      "icon": "https://apps.example.com/icon2.png"
+    }
+  ]
+}

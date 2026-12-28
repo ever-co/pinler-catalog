@@ -1,0 +1,101 @@
+{
+  "input": {
+    "handle": "examplecorp"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v3/tiktok/profile/videos?sort_by=latest&handle=examplecorp"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24998,
+    "credits_charged": 1,
+    "aweme_list": [
+      {
+        "aweme_id": "7400000000000000001",
+        "desc": "Our new standing desk in two minutes #office",
+        "create_time": 1765800000,
+        "url": "https://www.tiktok.com/@examplecorp/video/7400000000000000001",
+        "statistics": {
+          "aweme_id": "7400000000000000001",
+          "collect_count": 12,
+          "comment_count": 8,
+          "digg_count": 240,
+          "play_count": 5100,
+          "share_count": 6
+        },
+        "video": {
+          "duration": 120000,
+          "cover": {
+            "url_list": [
+              "https://p16-sign.tiktokcdn-us.com/tos-useast5-p-0068-tx/example-cover-1"
+            ]
+          }
+        },
+        "author": {
+          "uid": "7000000000000000001",
+          "unique_id": "examplecorp",
+          "nickname": "Example Corp"
+        }
+      },
+      {
+        "aweme_id": "7400000000000000002",
+        "desc": "A tour of the workshop",
+        "create_time": 1765200000,
+        "url": "https://www.tiktok.com/@examplecorp/video/7400000000000000002",
+        "statistics": {
+          "aweme_id": "7400000000000000002",
+          "collect_count": 3,
+          "comment_count": 2,
+          "digg_count": 95,
+          "play_count": 1800,
+          "share_count": 1
+        },
+        "video": {
+          "duration": 45000,
+          "cover": {
+            "url_list": [
+              "https://p16-sign.tiktokcdn-us.com/tos-useast5-p-0068-tx/example-cover-2"
+            ]
+          }
+        },
+        "author": {
+          "uid": "7000000000000000001",
+          "unique_id": "examplecorp",
+          "nickname": "Example Corp"
+        }
+      }
+    ],
+    "max_cursor": 1765100000000
+  },
+  "job": [
+    {
+      "url": "https://www.tiktok.com/@examplecorp/video/7400000000000000001",
+      "text": "Our new standing desk in two minutes #office",
+      "author": "examplecorp",
+      "postedAt": "2025-12-15T12:00:00Z",
+      "likes": 240,
+      "comments": 8,
+      "shares": 6,
+      "views": 5100,
+      "media": [
+        "https://p16-sign.tiktokcdn-us.com/tos-useast5-p-0068-tx/example-cover-1"
+      ],
+      "id": "7400000000000000001"
+    },
+    {
+      "url": "https://www.tiktok.com/@examplecorp/video/7400000000000000002",
+      "text": "A tour of the workshop",
+      "author": "examplecorp",
+      "postedAt": "2025-12-08T13:20:00Z",
+      "likes": 95,
+      "comments": 2,
+      "shares": 1,
+      "views": 1800,
+      "media": [
+        "https://p16-sign.tiktokcdn-us.com/tos-useast5-p-0068-tx/example-cover-2"
+      ],
+      "id": "7400000000000000002"
+    }
+  ]
+}

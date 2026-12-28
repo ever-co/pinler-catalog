@@ -1,0 +1,36 @@
+kind: provider
+version: 1
+id: jobspipe
+title: JobsPipe
+about: >-
+  A paid jobs data service. It gathers open job posts from many job boards and applicant tracking systems into one form,
+  tells which technologies a company names in its posts or runs on its site, and gives pay figures by role.
+home: https://jobspipe.dev/
+docs: https://docs.jobspipe.dev
+openapi: https://jobspipe.dev/openapi.json
+areas: [hiring, pages, companies]
+origin: https://api.jobspipe.dev
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Starts with jp_live_; made in the JobsPipe dashboard after a free sign-up" }
+  send: { header: Authorization, as: "Bearer ${key}" }
+# Every refusal carries the service's own sentence under error.
+errors:
+  - { status: [401, 403], is: keyRefused, say: error }
+  - { status: 402, is: outOfCredit, say: "message || error" }
+  - { status: [400, 422], is: inputRefused, say: error }
+  - { status: 429, is: tooManyRequests, say: error }
+  - { status: [502, 504], is: busy, say: error }
+pace: { perSecond: 2, note: "On the free and Seeker plans; 10 a second on Builder and Growth, 50 on Scale and Business." }
+terms:
+  resale: allowed
+  source: https://jobspipe.dev/terms
+  checked: 2026-12-20
+  note: >-
+    The terms, last changed on 9 December 2026, forbid reselling or passing the data on in bulk and building a dataset,
+    feed or API that competes with the service; showing posts inside a product is not forbidden. A shown post keeps the
+    link to the original posting.
+  credit: Keep the link to the original job post beside it.
+probe: { tool: jobspipe.account-read }
+checked: 2026-12-20

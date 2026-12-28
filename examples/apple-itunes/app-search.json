@@ -1,0 +1,80 @@
+{
+  "input": {
+    "query": "time tracking",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://itunes.apple.com/search?term=time+tracking&country=US&media=software&entity=software&limit=2"
+  },
+  "answer": {
+    "resultCount": 2,
+    "results": [
+      {
+        "kind": "software",
+        "trackId": 1000000001,
+        "trackName": "Example Timer",
+        "trackViewUrl": "https://apps.apple.com/us/app/example-timer/id1000000001?uo=4",
+        "artistName": "Example Corp",
+        "sellerName": "Example Corp",
+        "averageUserRating": 4.6,
+        "userRatingCount": 1832,
+        "price": 0,
+        "formattedPrice": "Free",
+        "currency": "USD",
+        "primaryGenreName": "Productivity",
+        "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/example/100x100bb.jpg",
+        "description": "Track your hours with one tap.",
+        "version": "3.2.1",
+        "currentVersionReleaseDate": "2026-11-30T08:00:00Z"
+      },
+      {
+        "kind": "software",
+        "trackId": 1000000002,
+        "trackName": "Hours Example",
+        "trackViewUrl": "https://apps.apple.com/us/app/hours-example/id1000000002?uo=4",
+        "artistName": "John Doe",
+        "averageUserRating": 4.1,
+        "userRatingCount": 97,
+        "price": 2.99,
+        "formattedPrice": "$2.99",
+        "currency": "USD",
+        "primaryGenreName": "Business",
+        "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/example2/100x100bb.jpg",
+        "description": "Simple time sheets.",
+        "version": "1.0"
+      }
+    ]
+  },
+  "job": [
+    {
+      "name": "Example Timer",
+      "id": "1000000001",
+      "url": "https://apps.apple.com/us/app/example-timer/id1000000001?uo=4",
+      "maker": "Example Corp",
+      "rating": 4.6,
+      "ratings": 1832,
+      "price": 0,
+      "currency": "USD",
+      "category": "Productivity",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/example/100x100bb.jpg",
+      "description": "Track your hours with one tap.",
+      "version": "3.2.1"
+    },
+    {
+      "name": "Hours Example",
+      "id": "1000000002",
+      "url": "https://apps.apple.com/us/app/hours-example/id1000000002?uo=4",
+      "maker": "John Doe",
+      "rating": 4.1,
+      "ratings": 97,
+      "price": 2.99,
+      "currency": "USD",
+      "category": "Business",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/example2/100x100bb.jpg",
+      "description": "Simple time sheets.",
+      "version": "1.0"
+    }
+  ],
+  "total": 2
+}

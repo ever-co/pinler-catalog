@@ -1,0 +1,39 @@
+kind: tool
+version: 1
+id: bluesky.posts-list
+does: social.posts
+title: List the posts of a Bluesky account
+about: Lists the newest posts of one Bluesky account without its replies and reposts, with text, time, pictures and counts of likes, replies and reposts.
+docs: https://endpoints.bsky.app/
+effect: read
+personal: true
+input:
+  type: object
+  required: [handle]
+  properties:
+    network: { type: string, enum: [bluesky], default: bluesky }
+    handle: { type: string, description: "The handle without @, such as name.bsky.social", examples: [example.bsky.social] }
+    limit: { type: integer, minimum: 1, maximum: 100, default: 20 }
+request:
+  method: GET
+  path: /app.bsky.feed.getAuthorFeed
+  query:
+    actor: "${input.handle}"
+    filter: posts_no_replies
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: feed[?!reason].post
+  job:
+    text: record.text
+    author: author.handle
+    postedAt: { $from: record.createdAt, $as: date }
+    likes: likeCount
+    comments: replyCount
+    shares: repostCount
+    media: embed.images[].fullsize
+    id: uri
+next: { cursor: cursor, into: query.cursor }
+price: { per: free, source: https://endpoints.bsky.app/, checked: 2026-12-20 }
+example: examples/bluesky/posts-list.json
+checked: 2026-12-20

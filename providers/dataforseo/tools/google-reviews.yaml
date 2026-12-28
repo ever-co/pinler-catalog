@@ -1,0 +1,73 @@
+kind: tool
+version: 1
+id: dataforseo.google-reviews
+does: review.list
+title: Collect the Google reviews of a business
+about: "Collects the reviews of a business on Google Maps, newest or best first, with stars, text, date and the answer of the owner."
+docs: https://docs.dataforseo.com/v3/business_data/google/reviews/task_post/
+effect: read
+input:
+  type: object
+  required: [ site, business ]
+  properties:
+    site: { type: string, enum: [ google ], default: google }
+    business:
+      type: string
+      description: The name of the business with its town
+      examples: [ Example Bakery Berlin ]
+    country: { type: string, description: Two-letter country code, default: US, examples: [ US ] }
+    language:
+      type: string
+      description: Two-letter language code
+      default: en
+      examples: [ en ]
+    sort: { type: string, enum: [ newest, best, worst ] }
+    limit:
+      type: integer
+      description: Billed in blocks of ten reviews
+      enum: [ 10, 20, 50, 100, 200, 500, 1000 ]
+      default: 50
+request:
+  method: POST
+  path: /business_data/google/reviews/task_post
+  body:
+    - keyword: "${input.business}"
+      location_code: { $from: input.country, $words: countries }
+      language_code: "${input.language}"
+      depth: "${input.limit}"
+      sort_by:
+        $from: input.sort
+        $words: { newest: newest, best: highest_rating, worst: lowest_rating }
+      priority: 2
+wait:
+  id: "tasks[0].id"
+  every: 5s
+  until: "contains([`20000`, `40102`], tasks[0].status_code)"
+  failed: "!contains([`20000`, `40102`, `40601`, `40602`], tasks[0].status_code)"
+  atMost: 5m
+  poll: "/business_data/google/reviews/task_get/${id}"
+answer:
+  form: json
+  rows: "tasks[0].result[0].items"
+  total: "tasks[0].result[0].reviews_count"
+  job:
+    rating: rating.value
+    text: review_text
+    postedAt: { $from: timestamp, $as: date }
+    url: review_url
+    reply: owner_answer
+    language: original_language
+    id: review_id
+    source: "'google'"
+price:
+  per: row
+  amount: 0.00015
+  unit: USD
+  usd: 0.00015
+  most: input.limit
+  plan: "Pay as you go from a balance, first payment at least 50 USD"
+  note: "High priority, so it is ready within about a minute. Billed per block of ten reviews returned, 0.0015 USD a block."
+  source: https://dataforseo.com/pricing/business-data/google-reviews-api
+  checked: 2026-12-20
+example: examples/dataforseo/google-reviews.json
+checked: 2026-12-20

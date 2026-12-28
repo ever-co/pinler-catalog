@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:alternativeto",
+  "kind": "directory",
+  "name": "AlternativeTo",
+  "url": "https://alternativeto.net",
+  "topics": [
+    "software alternatives"
+  ],
+  "accepts": [
+    "desktop-app",
+    "web-app",
+    "mobile-app",
+    "saas",
+    "cli"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://alternativeto.net"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://alternativeto.net/faq",
+    "checklist": [
+      "Sign in with a verified email and use Suggest new application.",
+      "Prepare the platforms, license, descriptions and tags.",
+      "The free queue usually takes months. A paid priority review takes 1 to 2 business days and does not guarantee approval."
+    ]
+  },
+  "cost": "freemium",
+  "verifiedAt": "2026-12-07"
+}

@@ -1,0 +1,60 @@
+{
+  "input": {
+    "query": "standing desk"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/threads/search?query=standing+desk"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24942,
+    "credits_charged": 1,
+    "posts": [
+      {
+        "id": "3700000000000000111_60000000101",
+        "pk": "3700000000000000111",
+        "code": "EXAMPLEt111",
+        "caption": {
+          "text": "Six months with a standing desk."
+        },
+        "like_count": 540,
+        "taken_at": 1765900000,
+        "user": {
+          "username": "janeroe.example"
+        }
+      },
+      {
+        "id": "3700000000000000101_60000000001",
+        "pk": "3700000000000000101",
+        "code": "EXAMPLEt101",
+        "caption": {
+          "text": "Our new standing desk is out."
+        },
+        "like_count": 64,
+        "taken_at": 1765800000,
+        "user": {
+          "username": "examplecorp"
+        }
+      }
+    ]
+  },
+  "job": [
+    {
+      "url": "https://www.threads.com/@janeroe.example/post/EXAMPLEt111",
+      "text": "Six months with a standing desk.",
+      "author": "janeroe.example",
+      "postedAt": "2025-12-16T15:46:40Z",
+      "likes": 540,
+      "id": "3700000000000000111_60000000101"
+    },
+    {
+      "url": "https://www.threads.com/@examplecorp/post/EXAMPLEt101",
+      "text": "Our new standing desk is out.",
+      "author": "examplecorp",
+      "postedAt": "2025-12-15T12:00:00Z",
+      "likes": 64,
+      "id": "3700000000000000101_60000000001"
+    }
+  ]
+}

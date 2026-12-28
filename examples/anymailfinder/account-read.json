@@ -1,0 +1,14 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.anymailfinder.com/v5.1/account"
+  },
+  "answer": {
+    "credits_left": 380,
+    "email": "jane.roe@example.com"
+  },
+  "job": {
+    "credits": 380
+  }
+}

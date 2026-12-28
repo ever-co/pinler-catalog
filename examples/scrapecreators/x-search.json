@@ -1,0 +1,66 @@
+{
+  "input": {
+    "query": "standing desk"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/twitter/search/posts?query=standing+desk"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24951,
+    "credits_charged": 1,
+    "query": "standing desk",
+    "posts": [
+      {
+        "rest_id": "1900000000000000011",
+        "url": "https://x.com/janeroe_example/status/1900000000000000011",
+        "views": {
+          "count": "780",
+          "state": "EnabledWithCount"
+        },
+        "legacy": {
+          "created_at": "Wed Dec 10 08:00:00 +0000 2026",
+          "full_text": "Six months with a standing desk.",
+          "favorite_count": 11,
+          "reply_count": 4,
+          "bookmark_count": 2
+        }
+      },
+      {
+        "rest_id": "1900000000000000001",
+        "url": "https://x.com/examplecorp/status/1900000000000000001",
+        "views": {
+          "count": "8800",
+          "state": "EnabledWithCount"
+        },
+        "legacy": {
+          "created_at": "Mon Dec 15 10:00:00 +0000 2026",
+          "full_text": "Our new standing desk is out.",
+          "favorite_count": 120,
+          "reply_count": 9,
+          "bookmark_count": 6
+        }
+      }
+    ],
+    "cursor": "2"
+  },
+  "job": [
+    {
+      "url": "https://x.com/janeroe_example/status/1900000000000000011",
+      "text": "Six months with a standing desk.",
+      "likes": 11,
+      "comments": 4,
+      "views": 780,
+      "id": "1900000000000000011"
+    },
+    {
+      "url": "https://x.com/examplecorp/status/1900000000000000001",
+      "text": "Our new standing desk is out.",
+      "likes": 120,
+      "comments": 9,
+      "views": 8800,
+      "id": "1900000000000000001"
+    }
+  ]
+}

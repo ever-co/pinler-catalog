@@ -1,0 +1,74 @@
+{
+  "input": {
+    "query": "how do buyers choose a crm",
+    "limit": 2,
+    "since": "2026-01-01",
+    "country": "us"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.exa.ai/search",
+    "body": {
+      "query": "how do buyers choose a crm",
+      "type": "auto",
+      "numResults": 2,
+      "startPublishedDate": "2026-01-01T00:00:00Z",
+      "userLocation": "US",
+      "contents": {
+        "highlights": true
+      }
+    }
+  },
+  "answer": {
+    "requestId": "b5947044c4b78efa9552a7c89b306d95",
+    "results": [
+      {
+        "title": "Choosing a CRM for a small sales team",
+        "url": "https://blog.example.com/choosing-a-crm",
+        "publishedDate": "2026-03-02T00:00:00.000Z",
+        "author": "Jane Roe",
+        "id": "https://blog.example.com/choosing-a-crm",
+        "image": "https://blog.example.com/cover.png",
+        "favicon": "https://blog.example.com/favicon.ico",
+        "highlights": [
+          "Most small teams start from the pipeline view and the price per seat, then check the mail integration."
+        ]
+      },
+      {
+        "title": "CRM buying guide",
+        "url": "https://www.example.org/guides/crm",
+        "publishedDate": "2026-02-11T00:00:00.000Z",
+        "author": null,
+        "id": "https://www.example.org/guides/crm",
+        "highlights": [
+          "Buyers compare data import, reports and how long the setup takes."
+        ]
+      }
+    ],
+    "searchTime": 812,
+    "costDollars": {
+      "total": 0.009,
+      "search": {
+        "neural": 0.007
+      },
+      "contents": {
+        "highlights": 0.002
+      }
+    }
+  },
+  "job": [
+    {
+      "url": "https://blog.example.com/choosing-a-crm",
+      "title": "Choosing a CRM for a small sales team",
+      "text": "Most small teams start from the pipeline view and the price per seat, then check the mail integration.",
+      "publishedAt": "2026-03-02T00:00:00.000Z",
+      "author": "Jane Roe"
+    },
+    {
+      "url": "https://www.example.org/guides/crm",
+      "title": "CRM buying guide",
+      "text": "Buyers compare data import, reports and how long the setup takes.",
+      "publishedAt": "2026-02-11T00:00:00.000Z"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "input": {
+    "query": "sales manager",
+    "location": "Berlin, Germany"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.fetchin.io/api/v1/jobs/search?search=sales+manager&location=Berlin%2C+Germany&sortBy=date"
+  },
+  "answer": {
+    "elements": [
+      {
+        "id": "4000000001",
+        "url": "https://www.linkedin.com/jobs/view/4000000001",
+        "title": "Sales Manager DACH",
+        "postedDate": "2026-12-19",
+        "company": {
+          "name": "Example Corp",
+          "companyId": "1"
+        },
+        "location": {
+          "text": "Berlin, Germany"
+        },
+        "workplaceType": "hybrid",
+        "easyApply": false,
+        "salary": null
+      }
+    ],
+    "pagination": {
+      "totalPages": 3,
+      "totalElements": 61,
+      "pageNumber": 1,
+      "pageSize": 25
+    }
+  },
+  "job": [
+    {
+      "id": "4000000001",
+      "title": "Sales Manager DACH",
+      "company": "Example Corp",
+      "location": "Berlin, Germany",
+      "remote": false,
+      "url": "https://www.linkedin.com/jobs/view/4000000001",
+      "publishedAt": "2026-12-19T00:00:00Z"
+    }
+  ],
+  "total": 61
+}

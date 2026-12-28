@@ -1,0 +1,136 @@
+{
+  "input": {
+    "query": "standing desk",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.dataforseo.com/v3/merchant/amazon/products/live/advanced",
+    "body": [
+      {
+        "keyword": "standing desk",
+        "location_code": 2840,
+        "language_code": "en",
+        "depth": 2
+      }
+    ]
+  },
+  "answer": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0.0033,
+    "tasks": [
+      {
+        "id": "12201230-1535-0139-0000-d6e7f8091a2b",
+        "status_code": 20000,
+        "status_message": "Ok.",
+        "time": "9.8 sec.",
+        "cost": 0.0033,
+        "result_count": 1,
+        "path": [
+          "v3",
+          "merchant",
+          "amazon",
+          "products",
+          "live",
+          "advanced"
+        ],
+        "data": {
+          "api": "merchant",
+          "function": "products",
+          "se": "amazon",
+          "keyword": "standing desk",
+          "location_code": 2840,
+          "language_code": "en",
+          "depth": 2
+        },
+        "result": [
+          {
+            "keyword": "standing desk",
+            "type": "shopping",
+            "se_domain": "amazon.com",
+            "location_code": 2840,
+            "language_code": "en",
+            "datetime": "2026-12-20 09:37:00 +00:00",
+            "item_types": [
+              "amazon_serp"
+            ],
+            "items_count": 2,
+            "items": [
+              {
+                "type": "amazon_serp",
+                "rank_group": 1,
+                "rank_absolute": 1,
+                "position": "left",
+                "title": "Example Electric Standing Desk, 48 x 24 in",
+                "url": "https://www.amazon.com/dp/B000000001",
+                "image_url": "https://images.example.com/desk1.jpg",
+                "price_from": 189.99,
+                "price_to": null,
+                "currency": "USD",
+                "special_offers": null,
+                "data_asin": "B000000001",
+                "rating": {
+                  "rating_type": "Max5",
+                  "value": 4.5,
+                  "votes_count": 3120,
+                  "rating_max": 5
+                },
+                "is_amazon_choice": true,
+                "is_best_seller": false
+              },
+              {
+                "type": "amazon_serp",
+                "rank_group": 2,
+                "rank_absolute": 2,
+                "position": "left",
+                "title": "Example Desk Converter",
+                "url": "https://www.amazon.com/dp/B000000002",
+                "image_url": "https://images.example.com/desk2.jpg",
+                "price_from": 79.5,
+                "price_to": null,
+                "currency": "USD",
+                "special_offers": null,
+                "data_asin": "B000000002",
+                "rating": {
+                  "rating_type": "Max5",
+                  "value": 4.2,
+                  "votes_count": 640,
+                  "rating_max": 5
+                },
+                "is_amazon_choice": false,
+                "is_best_seller": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "job": [
+    {
+      "title": "Example Electric Standing Desk, 48 x 24 in",
+      "price": 189.99,
+      "currency": "USD",
+      "url": "https://www.amazon.com/dp/B000000001",
+      "rating": 4.5,
+      "reviews": 3120,
+      "image": "https://images.example.com/desk1.jpg",
+      "id": "B000000001"
+    },
+    {
+      "title": "Example Desk Converter",
+      "price": 79.5,
+      "currency": "USD",
+      "url": "https://www.amazon.com/dp/B000000002",
+      "rating": 4.2,
+      "reviews": 640,
+      "image": "https://images.example.com/desk2.jpg",
+      "id": "B000000002"
+    }
+  ]
+}

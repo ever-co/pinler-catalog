@@ -1,0 +1,21 @@
+{
+  "input": {
+    "url": "https://www.example.com/pricing"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.linkup.so/v1/fetch",
+    "body": {
+      "url": "https://www.example.com/pricing",
+      "mode": "standard",
+      "renderJs": true
+    }
+  },
+  "answer": {
+    "favicon": "https://www.example.com/favicon.ico",
+    "markdown": "# Pricing\n\nStarter: 10 USD a month for one seat.\n\nTeam: 25 USD a month per seat."
+  },
+  "job": {
+    "text": "# Pricing\n\nStarter: 10 USD a month for one seat.\n\nTeam: 25 USD a month per seat."
+  }
+}

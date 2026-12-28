@@ -1,0 +1,40 @@
+{
+  "input": {
+    "domain": "example.com",
+    "country": "US",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.spyfu.com/apis/competitors_api/v2/seo/getTopCompetitors?domain=example.com&countryCode=US&sortBy=Rank&sortOrder=Descending&pageSize=2"
+  },
+  "answer": {
+    "resultCount": 2,
+    "totalMatchingResults": 550,
+    "results": [
+      {
+        "domain": "example.org",
+        "commonTerms": 1840,
+        "rank": 0.61
+      },
+      {
+        "domain": "example.net",
+        "commonTerms": 960,
+        "rank": 0.38
+      }
+    ]
+  },
+  "job": [
+    {
+      "domain": "example.org",
+      "sharedKeywords": 1840,
+      "overlap": 0.61
+    },
+    {
+      "domain": "example.net",
+      "sharedKeywords": 960,
+      "overlap": 0.38
+    }
+  ],
+  "total": 550
+}

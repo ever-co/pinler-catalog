@@ -1,0 +1,40 @@
+{
+  "input": {
+    "query": "data engineer",
+    "country": "US",
+    "location": "Austin"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.jobspipe.dev/v1/insights/salary/benchmark",
+    "body": {
+      "title": "data engineer",
+      "country": "US",
+      "city": "Austin"
+    }
+  },
+  "answer": {
+    "occupation_label": "data engineer",
+    "window_days": 90,
+    "country": "US",
+    "city": "Austin",
+    "count": 214,
+    "currency": "USD",
+    "percentiles": {
+      "p10": 98000,
+      "p25": 115000,
+      "p50": 135000,
+      "p75": 158000,
+      "p90": 182000
+    },
+    "confidence": "high",
+    "suppressed": false
+  },
+  "job": {
+    "median": 135000,
+    "low": 115000,
+    "high": 158000,
+    "currency": "USD",
+    "count": 214
+  }
+}

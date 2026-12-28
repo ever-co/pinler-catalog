@@ -1,0 +1,82 @@
+{
+  "input": {
+    "target": "example.com"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.majestic.com/api/json?cmd=GetIndexItemInfo&datasource=fresh&items=1&item0=example.com"
+  },
+  "answer": {
+    "Code": "OK",
+    "ErrorMessage": "",
+    "FullError": "",
+    "FirstBackLinkDate": "2026-09-20",
+    "IndexBuildDate": "2026-12-20 06:10:00",
+    "IndexType": 1,
+    "MostRecentBackLinkDate": "2026-12-19",
+    "QueriedRootDomains": 1,
+    "QueriedSubDomains": 0,
+    "QueriedURLs": 0,
+    "QueriedURLsMayExist": 0,
+    "ServerBuild": "2026-12-18 09:00:00",
+    "ServerName": "EXAMPLE1",
+    "ServerVersion": "1.0.0.0",
+    "UniqueIndexID": "20261220061000-FRESH",
+    "DataTables": {
+      "Results": {
+        "Headers": {
+          "MaxTopicsRootDomain": 30,
+          "MaxTopicsSubDomain": 20,
+          "MaxTopicsURL": 10,
+          "TopicsCount": 3
+        },
+        "Data": [
+          {
+            "ItemNum": 0,
+            "Item": "example.com",
+            "ResultCode": "OK",
+            "Status": "Found",
+            "ExtBackLinks": 18420,
+            "RefDomains": 1210,
+            "AnalysisResUnitsCost": 18420,
+            "ACRank": -1,
+            "ItemType": 1,
+            "IndexedURLs": 3400,
+            "GetTopBackLinksAnalysisResUnitsCost": 5000,
+            "DownloadBacklinksAnalysisResUnitsCost": 18421,
+            "DownloadRefDomainBacklinksAnalysisResUnitsCost": 1210,
+            "RefIPs": 1020,
+            "RefSubNets": 840,
+            "RefDomainsEDU": 3,
+            "ExtBackLinksEDU": 12,
+            "RefDomainsGOV": 0,
+            "ExtBackLinksGOV": 0,
+            "CrawledFlag": "True",
+            "LastCrawlDate": "2026-12-18",
+            "LastCrawlResult": "DownloadedSuccessfully",
+            "RedirectFlag": "False",
+            "FinalRedirectResult": "",
+            "Title": "Example Corp desks and lamps",
+            "RedirectTo": "",
+            "CitationFlow": 38,
+            "TrustFlow": 29,
+            "TrustMetric": 29,
+            "TopicalTrustFlow_Topic_0": "Shopping/Home and Garden",
+            "TopicalTrustFlow_Value_0": 24,
+            "TopicalTrustFlow_Topic_1": "Business",
+            "TopicalTrustFlow_Value_1": 19,
+            "TopicalTrustFlow_Topic_2": "Home",
+            "TopicalTrustFlow_Value_2": 15
+          }
+        ]
+      }
+    }
+  },
+  "job": {
+    "target": "example.com",
+    "links": 18420,
+    "linkingSites": 1210,
+    "strength": 29,
+    "strengthName": "Trust Flow"
+  }
+}

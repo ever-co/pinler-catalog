@@ -1,0 +1,33 @@
+kind: tool
+version: 1
+id: loops.contact-sync
+does: list.sync
+title: Add or update a contact in Loops
+about: Adds a person to the customer's audience in Loops, or updates the name when the address is already there. It never subscribes again somebody who unsubscribed.
+docs: https://loops.so/docs/api-reference/update-contact
+effect: write
+personal: true
+input:
+  type: object
+  required: [email]
+  properties:
+    email: { type: string, format: email, examples: [jane.roe@example.com] }
+    firstName: { type: string, examples: [Jane] }
+    lastName: { type: string, examples: [Roe] }
+request:
+  method: PUT
+  path: /v1/contacts/update
+  body:
+    email: "${input.email}"
+    firstName: "${input.firstName}"
+    lastName: "${input.lastName}"
+    source: Pinler
+answer:
+  form: json
+  error: "success == `false` && message"
+  job:
+    id: id
+    state: "'saved'"
+price: { per: plan, plan: "Free up to 1,000 contacts; Growth, up to 5,000 contacts for 49 USD a month", source: https://loops.so/pricing, checked: 2026-12-21 }
+example: examples/loops/contact-sync.json
+checked: 2026-12-21

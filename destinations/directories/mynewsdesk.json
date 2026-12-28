@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:mynewsdesk",
+  "kind": "directory",
+  "name": "Mynewsdesk",
+  "url": "https://www.mynewsdesk.com",
+  "description": "A newsroom and press release service used across Europe.",
+  "topics": [
+    "press release",
+    "newsroom",
+    "europe"
+  ],
+  "accepts": [
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.mynewsdesk.com/en/pr-distribution/send-a-press-release/"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "A single release costs EUR 619 before VAT. Monthly plans have no price on the page read.",
+      "The free trial does not include sending a release."
+    ]
+  },
+  "cost": "paid",
+  "plans": [
+    {
+      "name": "Single press release",
+      "price": 619,
+      "currency": "EUR",
+      "period": "once"
+    }
+  ],
+  "verifiedAt": "2026-12-22"
+}

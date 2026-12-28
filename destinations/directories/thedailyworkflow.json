@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:thedailyworkflow",
+  "kind": "directory",
+  "name": "The Daily Workflow",
+  "url": "https://thedailyworkflow.com/submit/tool",
+  "topics": [
+    "ai tools",
+    "mcp servers"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool",
+    "mcp-server"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://thedailyworkflow.com/submit/tool",
+    "botCheck": true,
+    "fields": [
+      {
+        "name": "name",
+        "max": 200
+      },
+      {
+        "name": "description",
+        "max": 4000
+      }
+    ]
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free with their badge on the homepage, or $9.29 once.",
+      "Decide first whether you want their badge or a link to them on your site. The free route needs it, and taking it down can end the entry.",
+      "The directory is for AI tools. Say what the product does with AI.",
+      "The form takes a name up to 200 characters and a description up to 4,000.",
+      "MCP servers with a GitHub repository go in through an issue, not through this form.",
+      "A bot check protects the form, so a person sends it."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free with their badge on the homepage",
+      "price": 0
+    },
+    {
+      "name": "$9.29 once",
+      "price": 9.29,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "backlink": {
+    "required": "free-route",
+    "kind": "either",
+    "where": "homepage"
+  },
+  "verifiedAt": "2026-12-20"
+}

@@ -1,0 +1,45 @@
+{
+  "input": {
+    "number": "01234567"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.company-information.service.gov.uk/company/01234567"
+  },
+  "answer": {
+    "company_name": "EXAMPLE CORP LIMITED",
+    "company_number": "01234567",
+    "company_status": "active",
+    "type": "ltd",
+    "jurisdiction": "england-wales",
+    "date_of_creation": "2015-03-02",
+    "registered_office_address": {
+      "premises": "Unit 4",
+      "address_line_1": "1 Example Street",
+      "locality": "Leeds",
+      "postal_code": "LS1 1AA",
+      "country": "England"
+    },
+    "sic_codes": [
+      "62012",
+      "62020"
+    ],
+    "links": {
+      "self": "/company/01234567"
+    }
+  },
+  "job": [
+    {
+      "name": "EXAMPLE CORP LIMITED",
+      "number": "01234567",
+      "status": "active",
+      "kind": "ltd",
+      "address": "Unit 4, 1 Example Street, Leeds, LS1 1AA",
+      "city": "Leeds",
+      "postcode": "LS1 1AA",
+      "country": "GB",
+      "registeredAt": "2015-03-02",
+      "industry": "62012, 62020"
+    }
+  ]
+}

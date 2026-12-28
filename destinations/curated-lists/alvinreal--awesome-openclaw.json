@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:alvinreal/awesome-openclaw",
+  "kind": "curated-list",
+  "name": "Awesome OpenClaw",
+  "url": "https://github.com/alvinreal/awesome-openclaw",
+  "topics": [
+    "openclaw",
+    "ai agents"
+  ],
+  "accepts": [
+    "plugin",
+    "developer-tool",
+    "cli",
+    "ai-agent"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "alvinreal/awesome-openclaw",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "append"
+  },
+  "entry": {
+    "template": "[{{fullName}}]({{repositoryUrl}}) ![GitHub Repo stars](https://img.shields.io/github/stars/{{fullName}}?style=social) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{fullName}}"
+  },
+  "eligibility": [
+    {
+      "fact": "repository.lastPushDays",
+      "max": 30,
+      "reason": "The list accepts projects with a commit in the last 30 days."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/alvinreal/awesome-openclaw/blob/main/CONTRIBUTING.md",
+    "checklist": [
+      "Individual skills are not listed.",
+      "Put the project in its strongest single category.",
+      "Community pull requests are never merged automatically. Expect a human review."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 8,
+    "openPullRequests": 32,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

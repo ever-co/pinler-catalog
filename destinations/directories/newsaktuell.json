@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:newsaktuell",
+  "kind": "directory",
+  "name": "news aktuell (ots and Presseportal)",
+  "url": "https://www.newsaktuell.de",
+  "description": "The German service that sends releases through news agencies to newsrooms and publishes them on its portal.",
+  "topics": [
+    "press release",
+    "news wire",
+    "germany"
+  ],
+  "accepts": [
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.newsaktuell.de/anmelden"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://www.newsaktuell.de/agb/",
+    "checklist": [
+      "Sign up first. Releases go to newsrooms through news agencies and to readers on the portal.",
+      "No prices are published. Ask for an offer.",
+      "The site and its terms are in German."
+    ]
+  },
+  "cost": "unknown",
+  "verifiedAt": "2026-12-22"
+}

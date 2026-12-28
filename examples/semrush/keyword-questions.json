@@ -1,0 +1,97 @@
+{
+  "input": {
+    "query": "heat pump",
+    "country": "US",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.semrush.com/apis/v4/keywords/v1/ideas/broad-match?keyword=heat+pump&country=US&limit=2&is_question=true"
+  },
+  "answer": {
+    "meta": {
+      "country": "US",
+      "filter": "",
+      "is_question": true,
+      "keyword": "heat pump",
+      "limit": 2,
+      "offset": 0,
+      "request_id": "3a2b3c4d5e6f70818293a4b5c6d7e8f9",
+      "status_code": 200,
+      "success": true
+    },
+    "data": [
+      {
+        "keyword": "how does a heat pump work",
+        "metrics": {
+          "search_volume": 22200,
+          "cpc": 95,
+          "keyword_difficulty": 62,
+          "competitive_density": 12,
+          "number_of_results": 61000000,
+          "intents": [
+            "INFORMATIONAL"
+          ],
+          "trends": [
+            100,
+            92,
+            80,
+            70,
+            64,
+            60,
+            62,
+            66,
+            74,
+            82,
+            90,
+            96
+          ],
+          "serp_features": [
+            "FEATURED_SNIPPET",
+            "PEOPLE_ALSO_ASK"
+          ]
+        }
+      },
+      {
+        "keyword": "what is a heat pump",
+        "metrics": {
+          "search_volume": 12100,
+          "cpc": 120,
+          "keyword_difficulty": 58,
+          "competitive_density": 9,
+          "number_of_results": 74000000,
+          "intents": [
+            "INFORMATIONAL"
+          ],
+          "trends": [
+            95,
+            90,
+            84,
+            75,
+            70,
+            68,
+            70,
+            72,
+            80,
+            88,
+            94,
+            100
+          ],
+          "serp_features": [
+            "KNOWLEDGE_PANEL"
+          ]
+        }
+      }
+    ]
+  },
+  "job": [
+    {
+      "question": "how does a heat pump work",
+      "volume": 22200
+    },
+    {
+      "question": "what is a heat pump",
+      "volume": 12100
+    }
+  ]
+}

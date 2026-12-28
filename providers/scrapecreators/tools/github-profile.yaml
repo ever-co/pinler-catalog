@@ -1,0 +1,41 @@
+kind: tool
+version: 1
+id: scrapecreators.github-profile
+does: social.profile
+title: Show a GitHub profile
+about: "Gives the public facts of one GitHub account: name, text, picture, website and counts of followers and follows."
+docs: https://docs.scrapecreators.com/v1/github/user
+effect: read
+personal: true
+input:
+  type: object
+  required: [ handle ]
+  properties:
+    network: { type: string, enum: [ github ], default: github }
+    handle: { type: string, examples: [ examplecorp ] }
+request: { method: GET, path: /v1/github/user, query: { handle: "${input.handle}" } }
+answer:
+  form: json
+  emptyStatus: [ 404 ]
+  job:
+    handle: login
+    name: name
+    url: url
+    bio: bio
+    followers: followers
+    following: following
+    image: avatar_url
+    website: blog
+    id: { $from: id, $as: text }
+price:
+  per: call
+  amount: 1
+  unit: credit
+  usd: 0.00188
+  actual: credits_charged
+  plan: "Freelance, 25,000 prepaid credits for 47 USD that do not expire"
+  source: https://scrapecreators.com/pricing
+  checked: 2026-12-20
+  note: "One credit for each call that succeeds, also when it finds nothing. Failed calls cost nothing."
+example: examples/scrapecreators/github-profile.json
+checked: 2026-12-20

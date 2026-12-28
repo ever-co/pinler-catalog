@@ -1,0 +1,66 @@
+kind: tool
+version: 1
+id: adyntel.linkedin-ads
+does: adlibrary.linkedin
+title: See the LinkedIn ads of a company
+about: >-
+  Lists the ads a company runs on LinkedIn, read from LinkedIn's public ad library by the company's own domain, its
+  LinkedIn page or the page number, with text, headline, picture and a link to each ad. Can be narrowed to one country.
+docs: https://docs.adyntel.com/ad-libraries/linkedin
+effect: read
+warning: LinkedIn does not allow its pages to be read by script. This runs at the provider with your own key, and you answer for how it is used.
+input:
+  type: object
+  anyOf:
+    - required: [ domain ]
+    - required: [ pageUrl ]
+    - required: [ pageId ]
+  properties:
+    domain:
+      type: string
+      format: hostname
+      description: "The company's own website domain, not a LinkedIn address"
+      examples: [ example.com ]
+    pageUrl:
+      type: string
+      format: uri
+      description: Address of the company page on LinkedIn
+      examples: [ https://www.linkedin.com/company/examplecorp ]
+    pageId:
+      type: integer
+      description: Number of the company page on LinkedIn
+      examples: [ 10000001 ]
+    country: { type: string, description: Two-letter country code, examples: [ US ] }
+request:
+  method: POST
+  path: /linkedin
+  body:
+    company_domain: "${input.domain}"
+    linkedin_url: "${input.pageUrl}"
+    linkedin_page_id: "${input.pageId}"
+    country: "${input.country}"
+answer:
+  form: json
+  emptyStatus: [ 204 ]
+  rows: ads
+  total: total_ads
+  job:
+    id: ad_id
+    url: view_details_link
+    advertiser: advertiser.name
+    title: headline.title
+    text: commentary.text
+    media: "[image.url][]"
+    format: type
+price:
+  per: hit
+  amount: 1
+  unit: credit
+  usd: 0.0088
+  plan: "5,000 credits a month for 44 USD"
+  source: https://www.adyntel.com/
+  checked: 2026-12-20
+  note: One credit for each call that finds ads. A call that finds nothing or fails costs nothing.
+next: { cursor: continuation_token, into: body.continuation_token, more: "!is_last_page" }
+example: examples/adyntel/linkedin-ads.json
+checked: 2026-12-20

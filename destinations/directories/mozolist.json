@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:mozolist",
+  "kind": "directory",
+  "name": "mozolist",
+  "url": "https://mozolist.com/submit",
+  "topics": [
+    "developer tools",
+    "software directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "mobile-app",
+    "desktop-app",
+    "ai-agent",
+    "developer-tool",
+    "api",
+    "library",
+    "cli",
+    "plugin"
+  ],
+  "method": "agent-api",
+  "automation": "prepared",
+  "form": {
+    "url": "https://mozolist.com/submit"
+  },
+  "agents": [
+    {
+      "kind": "mcp",
+      "docs": "https://mozolist.com/account/api"
+    }
+  ],
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free with their badge, or $5 once.",
+      "Decide first whether you want their badge or a link to them on your site. The free route needs it, and taking it down can end the entry.",
+      "Their link to your site is followed while the badge stays.",
+      "An agent can send and manage entries over MCP.",
+      "The route for agents is described at https://mozolist.com/account/api"
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free with their badge",
+      "price": 0
+    },
+    {
+      "name": "$5 once",
+      "price": 5,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "linkKind": "followed-if",
+  "backlink": {
+    "required": "free-route",
+    "kind": "either"
+  },
+  "verifiedAt": "2026-12-20"
+}

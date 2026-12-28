@@ -1,0 +1,35 @@
+kind: provider
+version: 1
+id: parallel
+title: Parallel
+about: >-
+  A paid service built for AI agents that searches the web and gives the passages that fit a question, reads whole
+  pages, and finds pictures, local places and products in shops. Each call is priced per thousand, with 5 USD free
+  each month once a card is on file.
+home: https://parallel.ai/
+docs: https://docs.parallel.ai/getting-started/overview
+openapi: https://docs.parallel.ai/public-openapi.json
+areas: [search, pages, local, shops]
+origin: https://api.parallel.ai
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Made in the Parallel platform settings after a free sign-up" }
+  send: { header: x-api-key, as: "${key}" }
+# A refused key gives code and message; a refused request gives error.message.
+errors:
+  - { status: 401, is: keyRefused, say: "message || error.message" }
+  - { status: 422, is: inputRefused, say: "error.message || message" }
+pace:
+  perMinute: 120
+  note: >-
+    The default limits are 600 calls a minute for search, page reading and pictures, 300 for places and 120 for shops.
+terms:
+  resale: ownKeyOnly
+  source: https://parallel.ai/customer-terms
+  checked: 2026-12-21
+  note: >-
+    The customer terms allow use for the customer's own business and forbid selling the data on. Use it on the
+    customer's own key.
+probe: { tool: parallel.page-read, input: { url: "https://example.com" } }
+checked: 2026-12-21

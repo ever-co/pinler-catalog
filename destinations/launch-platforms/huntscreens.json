@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "platform:huntscreens",
+  "kind": "launch-platform",
+  "name": "HuntScreens",
+  "url": "https://huntscreens.com/submit",
+  "topics": [
+    "product launch",
+    "ai tools"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "agent-api",
+  "automation": "prepared",
+  "form": {
+    "url": "https://huntscreens.com/submit"
+  },
+  "agents": [
+    {
+      "kind": "rest",
+      "docs": "https://huntscreens.com/agents",
+      "auth": "token"
+    }
+  ],
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free, or $10 for a review within 24 hours.",
+      "An agent can send a product with a token from the account.",
+      "A rejected paid entry is refunded.",
+      "The route for agents is described at https://huntscreens.com/agents"
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    },
+    {
+      "name": "$10 for a review within 24 hours",
+      "price": 10,
+      "currency": "USD"
+    }
+  ],
+  "backlink": {
+    "required": "no"
+  },
+  "review": {
+    "days": 30,
+    "source": "https://huntscreens.com/submit",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

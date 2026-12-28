@@ -1,0 +1,130 @@
+{
+  "input": {
+    "query": "project management software"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.dataforseo.com/v3/serp/google/organic/live/advanced",
+    "body": [
+      {
+        "keyword": "project management software",
+        "location_code": 2840,
+        "language_code": "en",
+        "device": "desktop",
+        "depth": 10
+      }
+    ]
+  },
+  "answer": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0.002,
+    "tasks": [
+      {
+        "id": "12201201-1535-0139-0000-0f1e2d3c4b5a",
+        "status_code": 20000,
+        "status_message": "Ok.",
+        "time": "2.3 sec.",
+        "cost": 0.002,
+        "result_count": 1,
+        "path": [
+          "v3",
+          "serp",
+          "google",
+          "organic",
+          "live",
+          "advanced"
+        ],
+        "data": {
+          "api": "serp",
+          "function": "live",
+          "se": "google",
+          "se_type": "organic",
+          "keyword": "project management software",
+          "location_code": 2840,
+          "language_code": "en",
+          "device": "desktop",
+          "os": "windows",
+          "depth": 10
+        },
+        "result": [
+          {
+            "keyword": "project management software",
+            "type": "organic",
+            "se_domain": "google.com",
+            "location_code": 2840,
+            "language_code": "en",
+            "check_url": "https://www.google.com/search?q=project%20management%20software&num=10&hl=en&gl=US",
+            "datetime": "2026-12-20 09:15:00 +00:00",
+            "item_types": [
+              "paid",
+              "organic",
+              "people_also_ask"
+            ],
+            "se_results_count": 1230000000,
+            "items_count": 3,
+            "items": [
+              {
+                "type": "paid",
+                "rank_group": 1,
+                "rank_absolute": 1,
+                "page": 1,
+                "position": "left",
+                "domain": "www.example.org",
+                "title": "Plan Every Project - Example Org",
+                "url": "https://www.example.org/plan",
+                "breadcrumb": "https://www.example.org",
+                "extra": {
+                  "description": "Boards, timelines and reports for every team."
+                }
+              },
+              {
+                "type": "organic",
+                "rank_group": 1,
+                "rank_absolute": 2,
+                "page": 1,
+                "position": "left",
+                "domain": "www.example.com",
+                "title": "The 10 Best Project Tools - Example Corp",
+                "url": "https://www.example.com/best-project-tools",
+                "description": "We compared ten tools for planning work in teams.",
+                "timestamp": "2026-11-02 08:00:00 +00:00"
+              },
+              {
+                "type": "people_also_ask",
+                "rank_group": 1,
+                "rank_absolute": 3,
+                "page": 1,
+                "position": "left",
+                "items": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "job": [
+    {
+      "url": "https://www.example.org/plan",
+      "position": 1,
+      "title": "Plan Every Project - Example Org",
+      "domain": "www.example.org",
+      "snippet": "Boards, timelines and reports for every team.",
+      "kind": "ad"
+    },
+    {
+      "url": "https://www.example.com/best-project-tools",
+      "position": 1,
+      "title": "The 10 Best Project Tools - Example Corp",
+      "domain": "www.example.com",
+      "snippet": "We compared ten tools for planning work in teams.",
+      "publishedAt": "2026-11-02T08:00:00Z",
+      "kind": "organic"
+    }
+  ]
+}

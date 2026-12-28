@@ -1,0 +1,21 @@
+kind: tool
+version: 1
+id: cloro.account-read
+title: Read the credits
+about: Shows the credits left, the credits of each month and when they start again. It costs nothing and proves that a key works.
+docs: https://cloro.com/docs/api-reference/endpoint/get-credits
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [credits]
+  properties:
+    credits: { type: number, description: Credits left in this month }
+    perMonth: { type: integer, description: Credits that come with the plan each month }
+    resetsAt: { type: string, format: date-time }
+request: { method: GET, path: /credits }
+answer: { form: json, job: { credits: remaining, perMonth: perCycle, resetsAt: cycleResetsAt } }
+price: { per: free, source: https://cloro.com/docs/api-reference/endpoint/get-credits, checked: 2026-12-20 }
+example: examples/cloro/account-read.json
+checked: 2026-12-20

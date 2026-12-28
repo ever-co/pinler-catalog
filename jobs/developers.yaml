@@ -1,0 +1,160 @@
+kind: jobs
+version: 1
+area: developers
+title: Developers
+about: "Open projects, packages and talk among developers."
+jobs:
+  - id: code.repository
+    title: Show how an open project is doing
+    about: "Gives stars, forks, languages and dates of a public repository."
+    words: [ github stars, repo stats ]
+    asks: [ How many stars does this project have? ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ repository ]
+      properties:
+        repository:
+          type: string
+          description: Owner and name
+          examples: [ example/project ]
+    output:
+      type: object
+      required: [ name ]
+      properties:
+        name: { type: string }
+        description: { type: string }
+        url: { type: string }
+        stars: { type: integer }
+        forks: { type: integer }
+        issues: { type: integer }
+        watchers: { type: integer }
+        language: { type: string }
+        license: { type: string }
+        topics: { type: array, items: { type: string } }
+        createdAt: { type: string, format: date-time }
+        pushedAt: { type: string, format: date-time }
+        archived: { type: boolean }
+        homepage: { type: string }
+  - id: code.find
+    title: Find open projects
+    about: "Finds public repositories by words, language and stars."
+    words: [ github search, open source alternatives ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ query ]
+      properties:
+        query: { type: string, examples: [ crm language:python ] }
+        sort: { type: string, enum: [ stars, updated, best ] }
+        limit: { type: integer, minimum: 1, maximum: 100, default: 20 }
+    output:
+      type: object
+      required: [ name ]
+      properties:
+        name: { type: string }
+        description: { type: string }
+        url: { type: string }
+        stars: { type: integer }
+        forks: { type: integer }
+        language: { type: string }
+        license: { type: string }
+        pushedAt: { type: string, format: date-time }
+  - id: code.releases
+    title: List the releases of a project
+    about: Lists releases with dates and notes.
+    words: [ changelog, versions ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ repository ]
+      properties:
+        repository: { type: string, examples: [ example/project ] }
+        limit: { type: integer, minimum: 1, maximum: 100, default: 20 }
+    output:
+      type: object
+      required: [ name ]
+      properties:
+        name: { type: string }
+        version: { type: string }
+        url: { type: string }
+        publishedAt: { type: string, format: date-time }
+        notes: { type: string }
+  - id: code.package
+    title: Show the downloads of a package
+    about: Gives downloads and versions of a package in a public registry.
+    words: [ npm downloads, pypi stats ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ registry, package ]
+      properties:
+        registry:
+          type: string
+          enum: [ npm, pypi, crates, docker, rubygems, packagist, nuget ]
+        package: { type: string, examples: [ example-package ] }
+    output:
+      type: object
+      required: [ name ]
+      properties:
+        name: { type: string }
+        downloads: { type: integer }
+        period: { type: string }
+        version: { type: string }
+        description: { type: string }
+        url: { type: string }
+        repository: { type: string }
+        license: { type: string }
+        updatedAt: { type: string }
+  - id: code.interest
+    title: Show companies that take an interest in a project
+    about: Counts the companies named on the public profiles of people who star or follow a project. Companies only.
+    words: [ stargazers by company, open source leads ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ repository ]
+      properties:
+        repository: { type: string, examples: [ example/project ] }
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 100 }
+    output:
+      type: object
+      required: [ company ]
+      properties:
+        company: { type: string }
+        domain: { type: string }
+        people:
+          type: integer
+          description: How many people of this company show interest
+  - id: code.mentions
+    title: Find talk on developer sites
+    about: Finds posts and questions about a product on sites for developers.
+    words: [ hacker news, stack overflow ]
+    asks: [ What do developers say about our API? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ query ]
+      properties:
+        query: { type: string, examples: [ example api ] }
+        since: { type: string, format: date }
+        sort: { type: string, enum: [ newest, best ] }
+        limit: { type: integer, minimum: 1, maximum: 100, default: 20 }
+    output:
+      type: object
+      required: [ title ]
+      properties:
+        title: { type: string }
+        url: { type: string }
+        source: { type: string }
+        text: { type: string }
+        postedAt: { type: string }
+        score: { type: integer }
+        comments: { type: integer }
+        tags: { type: array, items: { type: string } }

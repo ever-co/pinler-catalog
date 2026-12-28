@@ -1,0 +1,27 @@
+{
+  "input": {
+    "url": "https://example.com/gone"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.tavily.com/extract",
+    "body": {
+      "urls": "https://example.com/gone",
+      "extract_depth": "basic",
+      "format": "markdown",
+      "include_published_date": true
+    }
+  },
+  "status": 200,
+  "answer": {
+    "results": [],
+    "failed_results": [
+      {
+        "url": "https://example.com/gone",
+        "error": "Failed to retrieve content"
+      }
+    ],
+    "response_time": 0.4,
+    "request_id": "123e4567-e89b-12d3-a456-000000000006"
+  }
+}

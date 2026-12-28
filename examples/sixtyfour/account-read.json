@@ -1,0 +1,13 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.sixtyfour.ai/v1/balance"
+  },
+  "answer": {
+    "credits": 42.5
+  },
+  "job": {
+    "credits": 42.5
+  }
+}

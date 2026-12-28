@@ -1,0 +1,30 @@
+kind: tool
+version: 1
+id: trestleiq.phone-live
+does: phone.live
+title: Tell whether a phone number is in use
+about: Reads the activity score of a phone number and gives live for a score of 70 or more and not live for 30 or less, the bounds the docs name; a score in between gives no answer.
+docs: https://docs.trestleiq.com/api-reference/phone-validation-api
+effect: read
+input:
+  type: object
+  required: [phone]
+  properties:
+    phone: { type: string, description: With the country code in front, examples: ["+12025550123"] }
+request:
+  method: GET
+  path: /3.0/phone_intel
+  query:
+    phone: "${input.phone}"
+answer:
+  form: json
+  empty: "activity_score == null || (activity_score > `30` && activity_score < `70`)"
+  job:
+    live: "activity_score >= `70`"
+    phone: phone_number
+    network: carrier
+    kind: { $from: line_type, $as: lower }
+    country: country_code
+price: { per: call, amount: 0.015, unit: USD, usd: 0.015, plan: "Self-serve, paid per call", source: https://trestleiq.com/pricing/, checked: 2026-12-20, note: "0.015 USD for each phone check." }
+example: examples/trestleiq/phone-live.json
+checked: 2026-12-20

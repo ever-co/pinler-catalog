@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:modelcontextprotocol/servers",
+  "kind": "curated-list",
+  "name": "MCP reference servers",
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "description": "The reference servers repository retired its list of third-party servers in favor of the official MCP Registry.",
+  "topics": [
+    "mcp",
+    "model context protocol"
+  ],
+  "accepts": [
+    "mcp-server"
+  ],
+  "method": "none",
+  "automation": "closed",
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/modelcontextprotocol/servers/blob/main/CONTRIBUTING.md",
+    "checklist": [
+      "This repository takes no server listings. Publish the server to the official MCP Registry instead."
+    ]
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

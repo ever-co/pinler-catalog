@@ -1,0 +1,17 @@
+kind: provider
+version: 1
+id: greenhouse
+title: Greenhouse job boards
+about: Hiring software whose customers publish their open jobs on public boards. Those boards can be read without a key.
+home: https://www.greenhouse.com
+docs: https://docs.greenhouse.io/job-board.html
+areas: [hiring]
+origin: https://boards-api.greenhouse.io/v1
+access: { way: none }
+terms:
+  resale: unclear
+  source: https://www.greenhouse.com/legal
+  checked: 2026-12-20
+  note: The boards are public and meant to be read, but no text gives a licence for the data. Keep links and short facts only.
+probe: { tool: greenhouse.jobs-list, input: { board: greenhouse } }
+checked: 2026-12-20

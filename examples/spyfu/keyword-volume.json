@@ -1,0 +1,92 @@
+{
+  "input": {
+    "queries": [
+      "standing desk",
+      "desk lamp"
+    ],
+    "country": "US"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.spyfu.com/apis/keyword_api/v2/related/getKeywordInformation?keywords=standing+desk%2Cdesk+lamp&countryCode=US"
+  },
+  "answer": {
+    "resultCount": 2,
+    "totalMatchingResults": 2,
+    "results": [
+      {
+        "keyword": "standing desk",
+        "searchVolume": 74000,
+        "liveSearchVolume": 81000,
+        "rankingDifficulty": 68,
+        "totalMonthlyClicks": 52000,
+        "percentMobileSearches": 0.55,
+        "percentDesktopSearches": 0.45,
+        "percentSearchesNotClicked": 0.31,
+        "percentPaidClicks": 0.12,
+        "percentOrganicClicks": 0.57,
+        "broadCostPerClick": 1.92,
+        "phraseCostPerClick": 1.71,
+        "exactCostPerClick": 1.55,
+        "broadMonthlyClicks": 6100,
+        "phraseMonthlyClicks": 4300,
+        "exactMonthlyClicks": 2900,
+        "broadMonthlyCost": 11700,
+        "phraseMonthlyCost": 7350,
+        "exactMonthlyCost": 4500,
+        "paidCompetitors": 38,
+        "distinctCompetitors": [
+          "example.com",
+          "example.org"
+        ],
+        "rankingHomepages": 2,
+        "serpFeaturesCsv": "shopping,images",
+        "serpFirstResult": "example.org",
+        "isQuestion": false,
+        "isNotSafeForWork": false
+      },
+      {
+        "keyword": "desk lamp",
+        "searchVolume": 33100,
+        "liveSearchVolume": 35000,
+        "rankingDifficulty": 41,
+        "totalMonthlyClicks": 24800,
+        "percentMobileSearches": 0.6,
+        "percentDesktopSearches": 0.4,
+        "percentSearchesNotClicked": 0.28,
+        "percentPaidClicks": 0.15,
+        "percentOrganicClicks": 0.57,
+        "broadCostPerClick": 0.71,
+        "phraseCostPerClick": 0.66,
+        "exactCostPerClick": 0.6,
+        "broadMonthlyClicks": 3700,
+        "phraseMonthlyClicks": 2500,
+        "exactMonthlyClicks": 1800,
+        "broadMonthlyCost": 2600,
+        "phraseMonthlyCost": 1650,
+        "exactMonthlyCost": 1080,
+        "paidCompetitors": 24,
+        "distinctCompetitors": [
+          "example.net"
+        ],
+        "rankingHomepages": 1,
+        "serpFeaturesCsv": "shopping",
+        "serpFirstResult": "example.net",
+        "isQuestion": false,
+        "isNotSafeForWork": false
+      }
+    ]
+  },
+  "job": [
+    {
+      "query": "standing desk",
+      "volume": 74000,
+      "difficulty": 68
+    },
+    {
+      "query": "desk lamp",
+      "volume": 33100,
+      "difficulty": 41
+    }
+  ]
+}

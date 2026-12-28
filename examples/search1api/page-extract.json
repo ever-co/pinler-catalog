@@ -1,0 +1,88 @@
+{
+  "input": {
+    "url": "https://example.com/pricing",
+    "wanted": "Name and monthly price of each plan",
+    "shape": {
+      "type": "object",
+      "properties": {
+        "plans": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "monthly": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.search1api.com/extract",
+    "body": {
+      "url": "https://example.com/pricing",
+      "prompt": "Name and monthly price of each plan",
+      "response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "plans": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "monthly": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "answer": {
+    "success": true,
+    "extractParameters": {
+      "url": "https://example.com/pricing"
+    },
+    "results": {
+      "plans": [
+        {
+          "name": "Starter",
+          "monthly": 9
+        },
+        {
+          "name": "Team",
+          "monthly": 29
+        }
+      ]
+    }
+  },
+  "job": {
+    "facts": {
+      "plans": [
+        {
+          "name": "Starter",
+          "monthly": 9
+        },
+        {
+          "name": "Team",
+          "monthly": 29
+        }
+      ]
+    },
+    "url": "https://example.com/pricing"
+  }
+}

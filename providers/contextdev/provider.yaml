@@ -1,0 +1,34 @@
+kind: provider
+version: 1
+id: contextdev
+title: Context.dev
+about: >-
+  A paid service that reads public pages as Markdown, HTML or pictures, maps and crawls sites, searches the web, news and
+  research papers, and gathers the logo, colours, fonts and company facts of a domain. Calls cost credits.
+home: https://www.context.dev/
+docs: https://docs.context.dev
+openapi: https://docs.context.dev/openapi.json
+areas: [pages, search, companies]
+origin: https://api.context.dev/v1
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Made on the API keys page of the Context.dev dashboard after a free sign-up" }
+  send: { header: Authorization, as: "Bearer ${key}" }
+# A refusal names its cause under error_code and explains it under message.
+errors:
+  - { status: [401, 403], is: keyRefused, say: message }
+  - { status: 402, is: outOfCredit, say: message }
+  - { status: [400, 404, 422], is: inputRefused, say: message }
+  - { status: 429, is: tooManyRequests, say: message }
+pace: { atOnce: 2, note: "Requests at once on the free plan; 20 with pay as you go and more on the larger plans. Above that, burst mode costs double." }
+terms:
+  resale: allowed
+  source: https://www.context.dev/term
+  checked: 2026-12-20
+  note: >-
+    The terms, last changed on 26 October 2026, allow products that use the service and give its output to their own
+    users, and the output may be used and passed on for any lawful purpose. A bare pass-through API, a white label
+    scraping service or reselling direct access needs a written agreement.
+probe: { tool: contextdev.account-read }
+checked: 2026-12-20

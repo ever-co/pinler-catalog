@@ -1,0 +1,124 @@
+{
+  "input": {
+    "query": "how to choose a crm"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.dataforseo.com/v3/serp/google/organic/live/advanced",
+    "body": [
+      {
+        "keyword": "how to choose a crm",
+        "location_code": 2840,
+        "language_code": "en",
+        "device": "desktop",
+        "load_async_ai_overview": true
+      }
+    ]
+  },
+  "answer": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0.004,
+    "tasks": [
+      {
+        "id": "12201225-1535-0139-0000-8192a3b4c5d6",
+        "status_code": 20000,
+        "status_message": "Ok.",
+        "time": "6.1 sec.",
+        "cost": 0.004,
+        "result_count": 1,
+        "path": [
+          "v3",
+          "serp",
+          "google",
+          "organic",
+          "live",
+          "advanced"
+        ],
+        "data": {
+          "api": "serp",
+          "function": "live",
+          "se": "google",
+          "se_type": "organic",
+          "keyword": "how to choose a crm",
+          "location_code": 2840,
+          "language_code": "en",
+          "device": "desktop",
+          "os": "windows",
+          "load_async_ai_overview": true
+        },
+        "result": [
+          {
+            "keyword": "how to choose a crm",
+            "type": "organic",
+            "se_domain": "google.com",
+            "location_code": 2840,
+            "language_code": "en",
+            "datetime": "2026-12-20 09:27:00 +00:00",
+            "item_types": [
+              "ai_overview",
+              "organic"
+            ],
+            "items_count": 2,
+            "items": [
+              {
+                "type": "ai_overview",
+                "rank_group": 1,
+                "rank_absolute": 1,
+                "position": "left",
+                "asynchronous_ai_overview": true,
+                "markdown": "Start from how your team sells, then compare price per seat and how easy it is to bring data in.",
+                "references": [
+                  {
+                    "type": "ai_overview_reference",
+                    "source": "Example Corp",
+                    "domain": "www.example.com",
+                    "url": "https://www.example.com/blog/choose-crm",
+                    "title": "How to choose a CRM",
+                    "text": "List how your team sells before you compare tools."
+                  },
+                  {
+                    "type": "ai_overview_reference",
+                    "source": "Example Org",
+                    "domain": "example.org",
+                    "url": "https://example.org/crm-checklist",
+                    "title": "CRM checklist",
+                    "text": "Check the price per seat and the import tools."
+                  }
+                ]
+              },
+              {
+                "type": "organic",
+                "rank_group": 1,
+                "rank_absolute": 2,
+                "domain": "www.example.com",
+                "title": "How to choose a CRM - Example Corp",
+                "url": "https://www.example.com/blog/choose-crm",
+                "description": "Six steps for small teams."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "job": {
+    "answer": "Start from how your team sells, then compare price per seat and how easy it is to bring data in.",
+    "sources": [
+      {
+        "url": "https://www.example.com/blog/choose-crm",
+        "title": "How to choose a CRM",
+        "text": "List how your team sells before you compare tools."
+      },
+      {
+        "url": "https://example.org/crm-checklist",
+        "title": "CRM checklist",
+        "text": "Check the price per seat and the import tools."
+      }
+    ]
+  }
+}

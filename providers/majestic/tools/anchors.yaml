@@ -1,0 +1,41 @@
+kind: tool
+version: 1
+id: majestic.anchors
+does: link.texts
+title: List the link texts pointing to a site or page
+about: >-
+  Lists the texts of the links to a domain, subdomain or page in Majestic's fresh index, in lower case, with how many
+  links and linking sites use each text.
+docs: https://developer-support.majestic.com/api/commands/get-anchor-text.shtml
+effect: read
+input:
+  type: object
+  required: [ target ]
+  properties:
+    target: { type: string, description: "A domain, a subdomain or a page address", examples: [ example.com ] }
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+request:
+  method: GET
+  path: /api/json
+  query:
+    cmd: GetAnchorText
+    datasource: fresh
+    item: "${input.target}"
+    Count: "${input.limit}"
+answer:
+  form: json
+  rows: DataTables.AnchorText.Data
+  total: DataTables.AnchorText.Headers.TotalResults
+  job:
+    text: AnchorText
+    links: TotalLinks
+    linkingSites: RefDomains
+price:
+  per: plan
+  source: https://majestic.com/plans-pricing
+  checked: 2026-12-21
+  note: >-
+    1,000 analysis units a call and one retrieval unit for each text given, from the 100 million analysis and 20 million
+    retrieval units a month of the API plan, which the developer site gives as 399.99 USD a month.
+example: examples/majestic/anchors.json
+checked: 2026-12-21

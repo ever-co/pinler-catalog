@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "revision": 2,
+  "id": "directory:example-directory",
+  "kind": "directory",
+  "name": "Example Directory",
+  "url": "https://directory.example.com",
+  "topics": ["software"],
+  "accepts": ["saas", "web-app"],
+  "method": "agent-api",
+  "automation": "prepared",
+  "form": {
+    "url": "https://directory.example.com/submit",
+    "botCheck": true,
+    "fields": [{ "name": "tagline", "max": 80 }, { "name": "description", "min": 100, "max": 300 }]
+  },
+  "agents": [{ "kind": "rest", "docs": "https://directory.example.com/agents", "auth": "api-key", "draftOnly": true }],
+  "search": { "url": "https://directory.example.com/search?q={{name|url}}" },
+  "signIn": { "required": true, "providers": ["google", "email"] },
+  "eligibility": [{ "fact": "site.domainAgeDays", "min": 30, "reason": "The domain must be older than 30 days." }],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://directory.example.com/rules",
+    "checklist": ["Sign in before you open the form.", "Keep the description under 300 characters."]
+  },
+  "cost": "freemium",
+  "plans": [
+    { "name": "Free with their badge", "price": 0 },
+    { "name": "Paid entry", "price": 19, "currency": "USD", "period": "once", "linkKind": "followed" }
+  ],
+  "linkKind": "followed-if",
+  "backlink": { "required": "free-route", "kind": "badge", "where": "homepage", "checkAfterDays": 7 },
+  "review": { "days": 5, "unit": "business-days", "source": "https://directory.example.com/rules", "readAt": "2026-12-20" },
+  "verifiedAt": "2026-12-20"
+}

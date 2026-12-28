@@ -1,0 +1,33 @@
+kind: provider
+version: 1
+id: predictleads
+title: PredictLeads
+about: Company facts and signs of change read from company websites and the news, such as open jobs, funding rounds, news events and software in use. It holds company data only, no people.
+home: https://predictleads.com
+docs: https://docs.predictleads.com/v3/api_endpoints
+openapi: https://docs.predictleads.com/schemas/open_api_schema.json
+areas: [companies, hiring, signals]
+origin: https://predictleads.com
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Shown on the Your Subscriptions page of PredictLeads" }
+    - { id: apiToken, label: API token, secret: true, help: "Shown next to the API key" }
+  send:
+    - { header: X-Api-Key, as: "${key}" }
+    - { header: X-Api-Token, as: "${apiToken}" }
+# Every error comes as { error: { type, message } }. The docs list 403 as a too high request rate.
+errors:
+  - { status: 401, is: keyRefused, say: error.message }
+  - { status: 402, is: outOfCredit, say: error.message }
+  - { status: [403, 429], is: tooManyRequests, say: error.message }
+  - { status: [400, 422], is: inputRefused, say: error.message }
+  - { status: 503, is: busy, say: error.message }
+  - { status: 500, is: failed, say: error.message }
+terms:
+  resale: ownKeyOnly
+  source: https://predictleads.com/terms_and_conditions
+  checked: 2026-12-21
+  note: "The data may be used inside our own product, but not handed on as it is through an API; a separate licence is sold for that, so it runs on the customer's own key."
+probe: { tool: predictleads.account-read }
+checked: 2026-12-21

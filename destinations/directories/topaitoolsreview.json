@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:topaitoolsreview",
+  "kind": "directory",
+  "name": "TopAITools",
+  "url": "https://topaitoolsreview.com/submit",
+  "description": "An AI tools directory in more than ten languages, with about 4,000 tools.",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "developer-tool",
+    "mobile-app",
+    "desktop-app"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://topaitoolsreview.com/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free, or $26.90 once to skip the queue.",
+      "The free queue is about 60 days, and the free route needs a link to them on your home page or footer.",
+      "Only the paid route gives followed links, and it needs no link to them.",
+      "The paid route is reviewed and listed within 24 hours.",
+      "The directory is for AI tools. Say what the product does with AI."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free with a link to them",
+      "price": 0,
+      "linkKind": "not-followed"
+    },
+    {
+      "name": "Pro",
+      "price": 26.9,
+      "currency": "USD",
+      "period": "once",
+      "linkKind": "followed"
+    }
+  ],
+  "backlink": {
+    "required": "free-route",
+    "kind": "link",
+    "where": "homepage"
+  },
+  "review": {
+    "days": 60,
+    "source": "https://topaitoolsreview.com/submit",
+    "readAt": "2026-12-22"
+  },
+  "verifiedAt": "2026-12-22"
+}

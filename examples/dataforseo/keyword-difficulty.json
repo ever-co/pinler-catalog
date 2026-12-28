@@ -1,0 +1,88 @@
+{
+  "input": {
+    "queries": [
+      "standing desk",
+      "desk lamp"
+    ]
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.dataforseo.com/v3/dataforseo_labs/google/bulk_keyword_difficulty/live",
+    "body": [
+      {
+        "keywords": [
+          "standing desk",
+          "desk lamp"
+        ],
+        "location_code": 2840
+      }
+    ]
+  },
+  "answer": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0.01224,
+    "tasks": [
+      {
+        "id": "12201208-1535-0139-0000-708192a3b4c5",
+        "status_code": 20000,
+        "status_message": "Ok.",
+        "time": "0.6 sec.",
+        "cost": 0.01224,
+        "result_count": 1,
+        "path": [
+          "v3",
+          "dataforseo_labs",
+          "google",
+          "bulk_keyword_difficulty",
+          "live"
+        ],
+        "data": {
+          "api": "dataforseo_labs",
+          "function": "bulk_keyword_difficulty",
+          "se_type": "google",
+          "keywords": [
+            "standing desk",
+            "desk lamp"
+          ],
+          "location_code": 2840
+        },
+        "result": [
+          {
+            "se_type": "google",
+            "location_code": 2840,
+            "language_code": "en",
+            "total_count": 2,
+            "items_count": 2,
+            "items": [
+              {
+                "se_type": "google",
+                "keyword": "standing desk",
+                "keyword_difficulty": 72
+              },
+              {
+                "se_type": "google",
+                "keyword": "desk lamp",
+                "keyword_difficulty": 55
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "job": [
+    {
+      "query": "standing desk",
+      "difficulty": 72
+    },
+    {
+      "query": "desk lamp",
+      "difficulty": 55
+    }
+  ]
+}

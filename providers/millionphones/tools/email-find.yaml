@@ -1,0 +1,31 @@
+kind: tool
+version: 1
+id: millionphones.email-find
+does: email.find
+title: Find the work address from a profile
+about: Finds the work address of a person from the address of the person's LinkedIn profile. One credit when found, nothing otherwise.
+docs: https://millionphones.com/docs
+effect: read
+personal: true
+warning: "LinkedIn does not allow its pages to be read by script. This runs at the provider with your own key, and you answer for how it is used."
+input:
+  type: object
+  required: [profileUrl]
+  properties:
+    profileUrl: { type: string, format: uri, examples: ["https://www.linkedin.com/in/jane-roe-example"] }
+request:
+  method: GET
+  path: /email
+  query:
+    social_url: "${input.profileUrl}"
+answer:
+  form: json
+  empty: "found == `false` || !(email)"
+  job:
+    email: email
+    status: { $from: status, $words: { verified: valid, risky: risky, "*": unknown } }
+    confidence: match_confidence
+price: { per: hit, amount: 1, unit: credit, usd: 0.02, plan: "Pro, from 60 USD a month billed yearly, from 3,000 credits a month", source: https://millionphones.com/v1/openapi.json, checked: 2026-12-21, note: "A request that finds no address costs nothing." }
+example: examples/millionphones/email-find.json
+emptyExample: examples/millionphones/email-find-empty.json
+checked: 2026-12-21

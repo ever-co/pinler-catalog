@@ -1,0 +1,60 @@
+{
+  "input": {
+    "location": "4561",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://businessprofilereviews.googleapis.com/v1alpha/locations/4561/reviews?pageSize=2"
+  },
+  "answer": {
+    "reviews": [
+      {
+        "name": "locations/4561/reviews/review-a1",
+        "reviewId": "review-a1",
+        "reviewer": {
+          "displayName": "Jane Roe",
+          "profilePhotoUri": "https://example.com/photo-a.png"
+        },
+        "starRating": 5,
+        "comment": "Friendly staff and good coffee.",
+        "createTime": "2026-12-10T14:02:11Z",
+        "updateTime": "2026-12-10T14:02:11Z",
+        "reviewReply": {
+          "name": "locations/4561/reviews/review-a1/reply",
+          "comment": "Thank you, see you soon.",
+          "updateTime": "2026-12-11T09:00:00Z"
+        }
+      },
+      {
+        "name": "locations/4561/reviews/review-b2",
+        "reviewId": "review-b2",
+        "reviewer": {
+          "displayName": "John Doe"
+        },
+        "starRating": 2,
+        "comment": "Long wait at noon.",
+        "createTime": "2026-12-08T12:30:00Z",
+        "updateTime": "2026-12-08T12:30:00Z"
+      }
+    ],
+    "totalSize": 37,
+    "nextPageToken": "page-2"
+  },
+  "job": [
+    {
+      "id": "locations/4561/reviews/review-a1",
+      "rating": 5,
+      "text": "Friendly staff and good coffee.",
+      "postedAt": "2026-12-10T14:02:11Z",
+      "reply": "Thank you, see you soon."
+    },
+    {
+      "id": "locations/4561/reviews/review-b2",
+      "rating": 2,
+      "text": "Long wait at noon.",
+      "postedAt": "2026-12-08T12:30:00Z"
+    }
+  ],
+  "total": 37
+}

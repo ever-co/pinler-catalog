@@ -1,0 +1,62 @@
+{
+  "input": {
+    "domain": "example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.adyntel.com/google",
+    "body": {
+      "company_domain": "example.com"
+    }
+  },
+  "answer": {
+    "continuation_token": "CgoAexamplenextpage03",
+    "country_code": "anywhere",
+    "total_ad_count": 200,
+    "ads": [
+      {
+        "advertiser_id": "AR00000000000000000001",
+        "creative_id": "CR00000000000000000001",
+        "original_url": "https://adstransparency.google.com/advertiser/AR00000000000000000001/creative/CR00000000000000000001",
+        "variants": [
+          {
+            "content": "<img src=\"https://cdn.example.com/ads/text-1.png\" height=\"133\" width=\"348\">",
+            "height": 133,
+            "width": 348
+          }
+        ],
+        "start": "2026-11-06",
+        "last_seen": "2026-12-11",
+        "advertiser_name": "Example Corp",
+        "format": "Text"
+      },
+      {
+        "advertiser_id": "AR00000000000000000001",
+        "creative_id": "CR00000000000000000002",
+        "original_url": "https://adstransparency.google.com/advertiser/AR00000000000000000001/creative/CR00000000000000000002",
+        "variants": [],
+        "start": "2026-10-20",
+        "last_seen": "2026-12-18",
+        "advertiser_name": "Example Corp",
+        "format": "Image"
+      }
+    ]
+  },
+  "job": [
+    {
+      "id": "CR00000000000000000001",
+      "url": "https://adstransparency.google.com/advertiser/AR00000000000000000001/creative/CR00000000000000000001",
+      "advertiser": "Example Corp",
+      "format": "Text",
+      "startedAt": "2026-11-06"
+    },
+    {
+      "id": "CR00000000000000000002",
+      "url": "https://adstransparency.google.com/advertiser/AR00000000000000000001/creative/CR00000000000000000002",
+      "advertiser": "Example Corp",
+      "format": "Image",
+      "startedAt": "2026-10-20"
+    }
+  ],
+  "total": 200
+}

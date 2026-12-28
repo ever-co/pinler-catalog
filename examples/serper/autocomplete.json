@@ -1,0 +1,44 @@
+{
+  "input": {
+    "query": "how to choose a",
+    "country": "US",
+    "language": "en"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://google.serper.dev/autocomplete",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "q": "how to choose a",
+      "gl": "us",
+      "hl": "en"
+    }
+  },
+  "answer": {
+    "searchParameters": {
+      "q": "how to choose a",
+      "gl": "us",
+      "hl": "en",
+      "type": "autocomplete",
+      "engine": "google"
+    },
+    "suggestions": [
+      {
+        "value": "how to choose a crm"
+      },
+      {
+        "value": "how to choose a laptop"
+      }
+    ]
+  },
+  "job": [
+    {
+      "query": "how to choose a crm"
+    },
+    {
+      "query": "how to choose a laptop"
+    }
+  ]
+}

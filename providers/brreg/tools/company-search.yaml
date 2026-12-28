@@ -1,0 +1,44 @@
+kind: tool
+version: 1
+id: brreg.company-search
+does: company.register
+title: Search Norwegian companies by name or number
+about: Finds companies and other bodies registered in Norway by name or by their organisation number of nine digits, with legal form, business address, industry, founding day and whether they are bankrupt or being wound up.
+docs: https://data.brreg.no/enhetsregisteret/api/dokumentasjon/en/index.html
+effect: read
+input:
+  type: object
+  anyOf: [{ required: [company] }, { required: [number] }]
+  properties:
+    company: { type: string, description: Name or a part of it, examples: [Example] }
+    number: { type: string, pattern: "^[0-9]{9}$", description: The organisation number of nine digits, examples: ["123456789"] }
+    country: { type: string, enum: [NO], default: NO }
+    limit: { type: integer, minimum: 1, maximum: 100, default: 10 }
+request:
+  method: GET
+  path: /enhetsregisteret/api/enheter
+  query:
+    navn: { $from: "input.number == null && input.company || `null`" }
+    organisasjonsnummer: "${input.number}"
+    size: "${input.limit}"
+    page: 0
+answer:
+  form: json
+  rows: _embedded.enheter
+  total: page.totalElements
+  empty: "_embedded == null"
+  job:
+    name: navn
+    number: organisasjonsnummer
+    status: "konkurs && 'bankrupt' || (underAvvikling && 'being wound up' || (underTvangsavviklingEllerTvangsopplosning && 'being dissolved by force' || 'registered'))"
+    kind: organisasjonsform.beskrivelse
+    address: "forretningsadresse.adresse && join(', ', forretningsadresse.adresse) || null"
+    city: forretningsadresse.poststed
+    postcode: forretningsadresse.postnummer
+    country: forretningsadresse.landkode
+    registeredAt: stiftelsesdato
+    industry: naeringskode1.beskrivelse
+next: { page: query.page, first: 0, more: "_links.next != null" }
+price: { per: free, source: https://data.brreg.no/enhetsregisteret/api/dokumentasjon/en/index.html, checked: 2026-12-20 }
+example: examples/brreg/company-search.json
+checked: 2026-12-20

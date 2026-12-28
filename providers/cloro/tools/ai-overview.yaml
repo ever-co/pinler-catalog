@@ -1,0 +1,38 @@
+kind: tool
+version: 1
+id: cloro.ai-overview
+does: answer.overview
+title: Show the AI summary above the Google results
+about: Runs a Google search from the chosen country and gives the AI summary at the top, with the pages it cites. Google shows no summary for many searches and in some countries.
+docs: https://cloro.com/docs/api-reference/endpoint/google/ai-overview
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, maxLength: 10000, examples: [how to choose a crm] }
+    country: { type: string, pattern: "^[A-Za-z]{2}$", default: US, description: Two-letter country code, examples: [US] }
+    location: { type: string, description: "A place in the form City,Region,Country", examples: ["Berlin,Berlin,Germany"] }
+    language: { type: string, description: "Language of the page, such as en or pt-BR", examples: [en] }
+    device: { type: string, enum: [desktop, mobile], default: desktop }
+request:
+  method: POST
+  path: /monitor/google
+  atMost: 1m
+  body:
+    query: "${input.query}"
+    country: { $from: input.country, $as: upper }
+    location: "${input.location}"
+    hl: "${input.language}"
+    device: "${input.device}"
+    include: { aioverview: { markdown: false } }
+answer:
+  form: json
+  empty: "result.aioverview == null || result.aioverview.text == null"
+  job:
+    answer: result.aioverview.text
+    sources: "result.aioverview.sources[].merge({url: url, title: label}, description && {text: description} || `{}`)"
+price: { per: call, amount: 5, unit: credit, usd: 0.004, plan: "Lite, 37,500 credits a month for 30 USD", actualHeader: X-Credits-Charged, source: https://cloro.com/docs/guides/providers, checked: 2026-12-20, note: "3 credits for the search and 2 for the summary, also when Google shows none." }
+example: examples/cloro/ai-overview.json
+emptyExample: examples/cloro/ai-overview-empty.json
+checked: 2026-12-20

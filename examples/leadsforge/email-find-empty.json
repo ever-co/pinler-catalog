@@ -1,0 +1,20 @@
+{
+  "input": {
+    "firstName": "John",
+    "lastName": "Doe",
+    "domain": "example.org"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.leadsforge.ai/public/v1/enrichment/email",
+    "body": {
+      "firstName": "John",
+      "lastName": "Doe",
+      "companyDomain": "example.org"
+    }
+  },
+  "answer": {
+    "channel": "email",
+    "status": "not_found"
+  }
+}

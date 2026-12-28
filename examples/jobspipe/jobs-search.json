@@ -1,0 +1,137 @@
+{
+  "input": {
+    "query": "sales manager",
+    "countries": [
+      "DE"
+    ],
+    "since": "2026-12-01",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.jobspipe.dev/v1/jobs/search",
+    "body": {
+      "job_title_or": [
+        "sales manager"
+      ],
+      "job_country_code_or": [
+        "DE"
+      ],
+      "posted_at_gte": "2026-12-01",
+      "limit": 2
+    }
+  },
+  "answer": {
+    "metadata": {
+      "total_results": 412,
+      "truncated_results": 0,
+      "total_companies": null,
+      "truncated_companies": 0,
+      "next_cursor": "cursor-page-2",
+      "next_delta_cursor": null,
+      "credits_charged": 2,
+      "jobs_already_paid": 0,
+      "credits_remaining": 858,
+      "credits_allowance": 1000
+    },
+    "data": [
+      {
+        "id": 4100000001,
+        "job_title": "Sales Manager DACH",
+        "normalized_title": "sales manager",
+        "company": "Example Corp",
+        "company_domain": "example.com",
+        "company_object": {
+          "name": "Example Corp",
+          "domain": "example.com",
+          "url": "https://example.com",
+          "employee_count": 120
+        },
+        "employer_type": "employer",
+        "location": "Berlin, Germany",
+        "country_code": "DE",
+        "country": "Germany",
+        "cities": [
+          "Berlin"
+        ],
+        "remote": false,
+        "hybrid": true,
+        "seniority": "mid_level",
+        "employment_statuses": [
+          "full_time"
+        ],
+        "date_posted": "2026-12-15T00:00:00Z",
+        "discovered_at": "2026-12-15T06:12:00Z",
+        "status": "active",
+        "url": "https://jobs.example.com/postings/4100000001",
+        "salary_string": "60.000 - 75.000 EUR a year",
+        "salary_currency": "EUR",
+        "min_annual_salary": 60000,
+        "max_annual_salary": 75000,
+        "technology_slugs": [
+          "example-crm",
+          "sample-mail"
+        ],
+        "job_function": "Sales",
+        "description": "You will win new customers in Germany, Austria and Switzerland.",
+        "hiring_team": [],
+        "recruiter_emails": []
+      },
+      {
+        "id": "c3f0a9e2-0000-4000-8000-000000000002",
+        "job_title": "Inside Sales Manager",
+        "company": "Sample Systems GmbH",
+        "company_domain": null,
+        "company_object": null,
+        "employer_type": "agency",
+        "location": "Hamburg",
+        "country_code": "DE",
+        "remote": null,
+        "employment_statuses": [],
+        "date_posted": "2026-12-14T00:00:00Z",
+        "status": "active",
+        "url": "https://board.example.org/jobs/2",
+        "salary_string": null,
+        "technology_slugs": [],
+        "job_function": "Sales",
+        "description": "Inside sales for a software reseller.",
+        "hiring_team": [],
+        "recruiter_emails": []
+      }
+    ]
+  },
+  "job": [
+    {
+      "title": "Sales Manager DACH",
+      "company": "Example Corp",
+      "domain": "example.com",
+      "location": "Berlin, Germany",
+      "country": "DE",
+      "remote": false,
+      "kind": "full_time",
+      "department": "Sales",
+      "salary": "60.000 - 75.000 EUR a year",
+      "description": "You will win new customers in Germany, Austria and Switzerland.",
+      "url": "https://jobs.example.com/postings/4100000001",
+      "publishedAt": "2026-12-15T00:00:00Z",
+      "technologies": [
+        "example-crm",
+        "sample-mail"
+      ],
+      "id": "4100000001"
+    },
+    {
+      "title": "Inside Sales Manager",
+      "company": "Sample Systems GmbH",
+      "location": "Hamburg",
+      "country": "DE",
+      "department": "Sales",
+      "description": "Inside sales for a software reseller.",
+      "url": "https://board.example.org/jobs/2",
+      "publishedAt": "2026-12-14T00:00:00Z",
+      "technologies": [],
+      "id": "c3f0a9e2-0000-4000-8000-000000000002"
+    }
+  ],
+  "total": 412
+}

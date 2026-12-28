@@ -1,0 +1,103 @@
+{
+  "input": {
+    "domain": "example.com",
+    "limit": 20
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://predictleads.com/api/v3/companies/example.com/financing_events?limit=20"
+  },
+  "answer": {
+    "data": [
+      {
+        "id": "00000000-0000-4000-8000-000000000011",
+        "type": "financing_event",
+        "attributes": {
+          "effective_date": "2026-03-01",
+          "found_at": "2026-03-02T10:00:00Z",
+          "categories": [
+            "series_a",
+            "venture"
+          ],
+          "financing_type": "Series A",
+          "financing_type_normalized": "series_a",
+          "amount": "$12,000,000",
+          "amount_normalized": 12000000,
+          "source_urls": [
+            "https://news.example.org/example-corp-series-a"
+          ]
+        },
+        "relationships": {
+          "company": {
+            "data": {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "type": "company"
+            }
+          },
+          "investors": {
+            "data": []
+          }
+        }
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000012",
+        "type": "financing_event",
+        "attributes": {
+          "effective_date": "2024-06-01",
+          "found_at": "2024-06-03T10:00:00Z",
+          "categories": [
+            "seed",
+            "venture"
+          ],
+          "financing_type": "Seed",
+          "financing_type_normalized": "seed",
+          "amount": "$2,000,000",
+          "amount_normalized": 2000000,
+          "source_urls": [
+            "https://news.example.org/example-corp-seed"
+          ]
+        },
+        "relationships": {
+          "company": {
+            "data": {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "type": "company"
+            }
+          },
+          "investors": {
+            "data": []
+          }
+        }
+      }
+    ],
+    "included": [
+      {
+        "id": "00000000-0000-4000-8000-000000000002",
+        "type": "company",
+        "attributes": {
+          "domain": "example.com",
+          "company_name": "Example Corp",
+          "ticker": null
+        }
+      }
+    ],
+    "meta": {
+      "schema_version": "3.0",
+      "record_state": "active"
+    }
+  },
+  "job": [
+    {
+      "round": "Series A",
+      "amount": 12000000,
+      "announcedAt": "2026-03-01",
+      "source": "https://news.example.org/example-corp-series-a"
+    },
+    {
+      "round": "Seed",
+      "amount": 2000000,
+      "announcedAt": "2024-06-01",
+      "source": "https://news.example.org/example-corp-seed"
+    }
+  ]
+}

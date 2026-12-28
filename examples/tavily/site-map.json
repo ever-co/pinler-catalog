@@ -1,0 +1,33 @@
+{
+  "input": {
+    "domain": "example.com",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.tavily.com/map",
+    "body": {
+      "url": "https://example.com",
+      "max_depth": 3,
+      "limit": 2,
+      "allow_external": false
+    }
+  },
+  "answer": {
+    "base_url": "https://example.com",
+    "results": [
+      "https://example.com/pricing",
+      "https://example.com/about"
+    ],
+    "response_time": 2.4,
+    "request_id": "123e4567-e89b-12d3-a456-000000000007"
+  },
+  "job": [
+    {
+      "url": "https://example.com/pricing"
+    },
+    {
+      "url": "https://example.com/about"
+    }
+  ]
+}

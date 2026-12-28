@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:mcp-directory",
+  "kind": "directory",
+  "name": "mcp.directory",
+  "url": "https://mcp.directory/submit",
+  "topics": [
+    "mcp",
+    "mcp servers"
+  ],
+  "accepts": [
+    "mcp-server"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://mcp.directory/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Give the GitHub repository URL. The details are read from it.",
+      "Add the npm or PyPI package, a short description and an email if you have them.",
+      "Servers in the official MCP Registry are added by themselves and can be claimed by email."
+    ]
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

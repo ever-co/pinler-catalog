@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:rust-unofficial/awesome-rust",
+  "kind": "curated-list",
+  "name": "Awesome Rust",
+  "url": "https://github.com/rust-unofficial/awesome-rust",
+  "topics": [
+    "rust",
+    "crates",
+    "libraries"
+  ],
+  "accepts": [
+    "library",
+    "cli",
+    "desktop-app",
+    "developer-tool"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "rust-unofficial/awesome-rust",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "alphabetical"
+  },
+  "entry": {
+    "template": "[{{fullName}}]({{repositoryUrl}}) [[{{repo}}](https://crates.io/crates/{{repo}})] - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{fullName}}"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/rust-unofficial/awesome-rust/blob/main/CONTRIBUTING.md",
+    "checklist": [
+      "The project needs more than 50 stars or more than 2,000 downloads.",
+      "The crate link uses the repository name. Change it if the crate has another name.",
+      "Entries are sorted by ACCOUNT/REPO. Check the position before sending.",
+      "Issues that ask to add a project are closed. Use a pull request."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 315,
+    "openPullRequests": 4,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

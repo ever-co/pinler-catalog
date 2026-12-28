@@ -1,0 +1,61 @@
+{
+  "input": {
+    "email": "jane.roe@example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://app.icypeas.com/api/email-verification",
+    "body": {
+      "email": "jane.roe@example.com"
+    }
+  },
+  "started": {
+    "success": true,
+    "item": {
+      "_id": "search-1",
+      "status": "NONE"
+    }
+  },
+  "answer": {
+    "success": true,
+    "items": [
+      {
+        "name": "__icypeas__individual",
+        "user": "user-1",
+        "results": {
+          "emails": [
+            {
+              "email": "jane.roe@example.com",
+              "certainty": "very_sure",
+              "mxProvider": "google",
+              "mxRecords": [
+                "mx1.example.net"
+              ]
+            }
+          ],
+          "phones": []
+        },
+        "order": 0,
+        "status": "DEBITED",
+        "system": {
+          "createdAt": "2026-12-20T09:00:00.000Z",
+          "modifiedAt": "2026-12-20T09:00:04.000Z"
+        },
+        "userData": {},
+        "_id": "search-1"
+      }
+    ],
+    "total": 1,
+    "sorts": [
+      [
+        1797757200000,
+        "search-1"
+      ]
+    ]
+  },
+  "job": {
+    "status": "valid",
+    "email": "jane.roe@example.com",
+    "mailServer": "mx1.example.net"
+  }
+}

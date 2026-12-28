@@ -1,0 +1,46 @@
+kind: tool
+version: 1
+id: apollo.people-find
+does: people.find
+title: Find people by role
+about: Lists people by job title, level, company domain and the place of their employer's head office. The answer gives the first name, a shortened last name, the title and the company, without addresses or phone numbers; use the person tools to learn more. It costs no credits.
+docs: https://docs.apollo.io/reference/people-api-search
+effect: read
+personal: true
+input:
+  type: object
+  properties:
+    search: { type: string, description: "Words to look for", examples: [marketing software] }
+    titles: { type: array, items: { type: string }, examples: [[Head of Marketing]] }
+    levels:
+      type: array
+      items: { type: string, enum: [owner, founder, c_suite, partner, vp, head, director, manager, senior, entry, intern] }
+      examples: [[director]]
+    locations: { type: array, description: Cities or regions of the employer's head office, items: { type: string }, examples: [[Berlin]] }
+    domains: { type: array, items: { type: string }, examples: [[example.com]] }
+    limit: { type: integer, minimum: 1, maximum: 100, default: 25 }
+request:
+  method: POST
+  path: /api/v1/mixed_people/api_search
+  query:
+    q_keywords: "${input.search}"
+    "person_titles[]": "${input.titles}"
+    "person_seniorities[]": "${input.levels}"
+    "organization_locations[]": "${input.locations}"
+    "q_organization_domains_list[]": "${input.domains}"
+    page: "1"
+    per_page: "${input.limit}"
+answer:
+  form: json
+  rows: people
+  total: total_entries
+  job:
+    fullName: "join(' ', [first_name, last_name_obfuscated || ''])"
+    firstName: first_name
+    title: title
+    company: organization.name
+    id: id
+next: { page: query.page, first: 1, more: "length(people) > `0`" }
+price: { per: free, plan: "Basic, 2,500 credits a month for 65 USD a seat; this search uses none", source: https://www.apollo.io/pricing, checked: 2026-12-21 }
+example: examples/apollo/people-find.json
+checked: 2026-12-21

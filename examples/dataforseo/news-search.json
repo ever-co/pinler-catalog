@@ -1,0 +1,112 @@
+{
+  "input": {
+    "query": "electric delivery vans"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.dataforseo.com/v3/serp/google/news/live/advanced",
+    "body": [
+      {
+        "keyword": "electric delivery vans",
+        "location_code": 2840,
+        "language_code": "en",
+        "depth": 10
+      }
+    ]
+  },
+  "answer": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0.002,
+    "tasks": [
+      {
+        "id": "12201203-1535-0139-0000-2b3c4d5e6f70",
+        "status_code": 20000,
+        "status_message": "Ok.",
+        "time": "2.8 sec.",
+        "cost": 0.002,
+        "result_count": 1,
+        "path": [
+          "v3",
+          "serp",
+          "google",
+          "news",
+          "live",
+          "advanced"
+        ],
+        "data": {
+          "api": "serp",
+          "function": "live",
+          "se": "google",
+          "se_type": "news",
+          "keyword": "electric delivery vans",
+          "location_code": 2840,
+          "language_code": "en",
+          "depth": 10
+        },
+        "result": [
+          {
+            "keyword": "electric delivery vans",
+            "type": "news",
+            "se_domain": "google.com",
+            "location_code": 2840,
+            "language_code": "en",
+            "datetime": "2026-12-20 09:17:00 +00:00",
+            "item_types": [
+              "news_search"
+            ],
+            "se_results_count": 48000,
+            "items_count": 2,
+            "items": [
+              {
+                "type": "news_search",
+                "rank_group": 1,
+                "rank_absolute": 1,
+                "domain": "news.example.com",
+                "title": "Example Corp adds 500 electric vans",
+                "url": "https://news.example.com/example-corp-vans",
+                "image_url": "https://news.example.com/img/vans.jpg",
+                "snippet": "The fleet will serve three cities from spring.",
+                "time_published": "2 hours ago",
+                "timestamp": "2026-12-20 07:10:00 +00:00"
+              },
+              {
+                "type": "news_search",
+                "rank_group": 2,
+                "rank_absolute": 2,
+                "domain": "example.org",
+                "title": "Charging depots are the bottleneck",
+                "url": "https://example.org/charging-depots",
+                "image_url": null,
+                "snippet": "Operators wait months for grid connections.",
+                "time_published": "1 day ago",
+                "timestamp": "2026-12-19 10:00:00 +00:00"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "job": [
+    {
+      "title": "Example Corp adds 500 electric vans",
+      "url": "https://news.example.com/example-corp-vans",
+      "source": "news.example.com",
+      "publishedAt": "2026-12-20T07:10:00Z",
+      "snippet": "The fleet will serve three cities from spring.",
+      "image": "https://news.example.com/img/vans.jpg"
+    },
+    {
+      "title": "Charging depots are the bottleneck",
+      "url": "https://example.org/charging-depots",
+      "source": "example.org",
+      "publishedAt": "2026-12-19T10:00:00Z",
+      "snippet": "Operators wait months for grid connections."
+    }
+  ]
+}

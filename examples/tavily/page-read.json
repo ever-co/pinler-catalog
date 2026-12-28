@@ -1,0 +1,33 @@
+{
+  "input": {
+    "url": "https://example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.tavily.com/extract",
+    "body": {
+      "urls": "https://example.com",
+      "extract_depth": "basic",
+      "format": "markdown",
+      "include_published_date": true
+    }
+  },
+  "answer": {
+    "results": [
+      {
+        "url": "https://example.com",
+        "raw_content": "# Plans and prices\n\nStarter costs 9 USD a month for one person. Team costs 29 USD a month for up to ten people.",
+        "images": [],
+        "published_date": "2026-10-01"
+      }
+    ],
+    "failed_results": [],
+    "response_time": 0.5,
+    "request_id": "123e4567-e89b-12d3-a456-000000000005"
+  },
+  "job": {
+    "text": "# Plans and prices\n\nStarter costs 9 USD a month for one person. Team costs 29 USD a month for up to ten people.",
+    "url": "https://example.com",
+    "publishedAt": "2026-10-01T00:00:00Z"
+  }
+}

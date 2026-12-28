@@ -1,0 +1,33 @@
+kind: tool
+version: 1
+id: keenable.page-read
+does: page.read
+title: Read the text of a page
+about: Reads one public page and gives its main text, title, author and day of publishing, from a recent copy or, when asked, from the live page. One request.
+docs: https://docs.keenable.ai/api-reference
+effect: read
+input:
+  type: object
+  required: [url]
+  properties:
+    url: { type: string, format: uri, examples: ["https://example.com/blog/launch"] }
+    live: { type: boolean, description: Read the live page instead of a recent copy }
+request:
+  method: GET
+  path: /v1/fetch
+  query:
+    url: "${input.url}"
+    live: "${input.live}"
+answer:
+  form: json
+  empty: "!(content)"
+  job:
+    text: content
+    url: url
+    title: title
+    description: description
+    author: author
+    publishedAt: { $from: published_at, $as: date }
+price: { per: call, amount: 1, unit: request, usd: 0.004, plan: "Pay as you go, 100,000 requests free each month, then 4 USD for 1,000", actual: usage.amount, source: https://keenable.ai/pricing, checked: 2026-12-21, note: "Free within the monthly 100,000; the answer names its own cost in dollars too." }
+example: examples/keenable/page-read.json
+checked: 2026-12-21

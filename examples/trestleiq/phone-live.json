@@ -1,0 +1,31 @@
+{
+  "input": {
+    "phone": "+12025550123"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.trestleiq.com/3.0/phone_intel?phone=%2B12025550123"
+  },
+  "answer": {
+    "id": "Phone.00000000-0000-4000-8000-000000000001",
+    "phone_number": "+12025550123",
+    "is_valid": true,
+    "activity_score": 85,
+    "country_calling_code": "1",
+    "country_code": "US",
+    "country_name": "United States",
+    "line_type": "Mobile",
+    "carrier": "Example Wireless",
+    "is_prepaid": false,
+    "add_ons": null,
+    "error": null,
+    "warnings": []
+  },
+  "job": {
+    "live": true,
+    "phone": "+12025550123",
+    "network": "Example Wireless",
+    "kind": "mobile",
+    "country": "US"
+  }
+}

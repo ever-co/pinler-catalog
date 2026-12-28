@@ -1,0 +1,23 @@
+{
+  "input": {
+    "url": "https://www.instagram.com/reel/EXAMPLE0001/"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v2/instagram/media/transcript?url=https%3A%2F%2Fwww.instagram.com%2Freel%2FEXAMPLE0001%2F"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24985,
+    "transcripts": [
+      {
+        "id": "3700000000000000001",
+        "shortcode": "EXAMPLE0001",
+        "text": "Here is our new desk. It goes up in two seconds and comes in oak."
+      }
+    ]
+  },
+  "job": {
+    "text": "Here is our new desk. It goes up in two seconds and comes in oak."
+  }
+}

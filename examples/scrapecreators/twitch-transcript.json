@@ -1,0 +1,21 @@
+{
+  "input": {
+    "url": "https://www.twitch.tv/examplecorp/clip/ExampleClipSlug"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/twitch/clip/transcript?url=https%3A%2F%2Fwww.twitch.tv%2Fexamplecorp%2Fclip%2FExampleClipSlug"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24932,
+    "credits_charged": 1,
+    "id": "300000001",
+    "url": "https://www.twitch.tv/examplecorp/clip/ExampleClipSlug",
+    "transcript": "And now the desk goes up. Two seconds.",
+    "transcript_source": "native"
+  },
+  "job": {
+    "text": "And now the desk goes up. Two seconds."
+  }
+}

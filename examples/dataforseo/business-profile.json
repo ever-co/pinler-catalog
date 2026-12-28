@@ -1,0 +1,118 @@
+{
+  "input": {
+    "id": "ChIJexample0001"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.dataforseo.com/v3/business_data/google/my_business_info/live",
+    "body": [
+      {
+        "keyword": "place_id:ChIJexample0001",
+        "location_code": 2840,
+        "language_code": "en"
+      }
+    ]
+  },
+  "answer": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0.0054,
+    "tasks": [
+      {
+        "id": "12201227-1535-0139-0000-a3b4c5d6e7f8",
+        "status_code": 20000,
+        "status_message": "Ok.",
+        "time": "3.9 sec.",
+        "cost": 0.0054,
+        "result_count": 1,
+        "path": [
+          "v3",
+          "business_data",
+          "google",
+          "my_business_info",
+          "live"
+        ],
+        "data": {
+          "api": "business_data",
+          "function": "my_business_info",
+          "se": "google",
+          "keyword": "place_id:ChIJexample0001",
+          "location_code": 2840,
+          "language_code": "en"
+        },
+        "result": [
+          {
+            "keyword": "place_id:ChIJexample0001",
+            "type": "business_info",
+            "se_domain": "google.com",
+            "location_code": 2840,
+            "language_code": "en",
+            "datetime": "2026-12-20 09:29:00 +00:00",
+            "items_count": 1,
+            "items": [
+              {
+                "type": "google_business_info",
+                "title": "Example Family Dental",
+                "description": "A family practice with evening hours.",
+                "category": "Dentist",
+                "address": "100 Example St, Springfield, IL 62701",
+                "address_info": {
+                  "borough": null,
+                  "address": "100 Example St",
+                  "city": "Springfield",
+                  "zip": "62701",
+                  "region": "Illinois",
+                  "country_code": "US"
+                },
+                "place_id": "ChIJexample0001",
+                "phone": "+1 202-555-0142",
+                "url": "https://smile.example.com/",
+                "domain": "smile.example.com",
+                "total_photos": 48,
+                "cid": "1000000000000000001",
+                "latitude": 39.8017,
+                "longitude": -89.6436,
+                "is_claimed": true,
+                "rating": {
+                  "rating_type": "Max5",
+                  "value": 4.8,
+                  "votes_count": 212,
+                  "rating_max": null
+                },
+                "rating_distribution": {
+                  "1": 4,
+                  "2": 2,
+                  "3": 5,
+                  "4": 21,
+                  "5": 180
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "job": {
+    "name": "Example Family Dental",
+    "address": "100 Example St, Springfield, IL 62701",
+    "city": "Springfield",
+    "region": "Illinois",
+    "postcode": "62701",
+    "country": "US",
+    "phone": "+1 202-555-0142",
+    "website": "https://smile.example.com/",
+    "category": "Dentist",
+    "rating": 4.8,
+    "reviews": 212,
+    "latitude": 39.8017,
+    "longitude": -89.6436,
+    "id": "ChIJexample0001",
+    "description": "A family practice with evening hours.",
+    "photos": 48
+  }
+}

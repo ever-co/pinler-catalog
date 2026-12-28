@@ -1,0 +1,22 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.prospeo.io/account-information"
+  },
+  "answer": {
+    "error": false,
+    "response": {
+      "current_plan": "STARTER",
+      "current_team_members": 1,
+      "remaining_credits": 1999,
+      "used_credits": 1,
+      "next_quota_renewal_days": 25,
+      "next_quota_renewal_date": "2027-01-14 09:00:00+00:00"
+    }
+  },
+  "job": {
+    "credits": 1999,
+    "plan": "STARTER"
+  }
+}

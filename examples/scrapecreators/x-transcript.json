@@ -1,0 +1,17 @@
+{
+  "input": {
+    "url": "https://x.com/examplecorp/status/1900000000000000001"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/twitter/tweet/transcript?url=https%3A%2F%2Fx.com%2Fexamplecorp%2Fstatus%2F1900000000000000001"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24952,
+    "transcript": "Here is our new desk. It goes up in two seconds."
+  },
+  "job": {
+    "text": "Here is our new desk. It goes up in two seconds."
+  }
+}

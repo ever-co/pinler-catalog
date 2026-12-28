@@ -1,0 +1,61 @@
+{
+  "input": {
+    "url": "https://www.youtube.com/watch?v=EXAMPLEv001"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/youtube/video/comments?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DEXAMPLEv001"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24974,
+    "credits_charged": 1,
+    "comments": [
+      {
+        "id": "UgxExampleComment0001",
+        "content": "Does it come in white?",
+        "publishedTimeText": "4 days ago",
+        "publishedTime": "2026-12-16T10:00:00.000Z",
+        "author": {
+          "name": "@janeroe",
+          "channelId": "UCexample000000000000101"
+        },
+        "engagement": {
+          "likes": 14,
+          "replies": 1
+        }
+      },
+      {
+        "id": "UgxExampleComment0002",
+        "content": "Mine arrived last week, very solid.",
+        "publishedTimeText": "3 days ago",
+        "publishedTime": "2026-12-17T10:00:00.000Z",
+        "author": {
+          "name": "@johndoe",
+          "channelId": "UCexample000000000000102"
+        },
+        "engagement": {
+          "likes": 3,
+          "replies": 0
+        }
+      }
+    ],
+    "continuationToken": "example-token-2"
+  },
+  "job": [
+    {
+      "text": "Does it come in white?",
+      "postedAt": "2026-12-16T10:00:00Z",
+      "likes": 14,
+      "replies": 1,
+      "id": "UgxExampleComment0001"
+    },
+    {
+      "text": "Mine arrived last week, very solid.",
+      "postedAt": "2026-12-17T10:00:00Z",
+      "likes": 3,
+      "replies": 0,
+      "id": "UgxExampleComment0002"
+    }
+  ]
+}

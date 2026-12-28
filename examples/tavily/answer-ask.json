@@ -1,0 +1,54 @@
+{
+  "input": {
+    "question": "What is the best CRM for a small team?",
+    "country": "US"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.tavily.com/search",
+    "body": {
+      "query": "What is the best CRM for a small team?",
+      "search_depth": "basic",
+      "include_answer": true,
+      "country": "united states"
+    }
+  },
+  "answer": {
+    "query": "What is the best CRM for a small team?",
+    "answer": "Small teams mostly pick a CRM with a simple pipeline, a low price per seat and a good mail integration.",
+    "images": [],
+    "results": [
+      {
+        "title": "Choosing a CRM for a small sales team",
+        "url": "https://blog.example.com/choosing-a-crm",
+        "content": "Most small teams start from the pipeline view and the price per seat.",
+        "score": 0.83,
+        "raw_content": null
+      },
+      {
+        "title": "CRM buying guide",
+        "url": "https://www.example.org/guides/crm",
+        "content": "Buyers compare data import, reports and how long the setup takes.",
+        "score": 0.61,
+        "raw_content": null
+      }
+    ],
+    "response_time": 1.67,
+    "request_id": "123e4567-e89b-12d3-a456-000000000004"
+  },
+  "job": {
+    "answer": "Small teams mostly pick a CRM with a simple pipeline, a low price per seat and a good mail integration.",
+    "sources": [
+      {
+        "url": "https://blog.example.com/choosing-a-crm",
+        "title": "Choosing a CRM for a small sales team",
+        "text": "Most small teams start from the pipeline view and the price per seat."
+      },
+      {
+        "url": "https://www.example.org/guides/crm",
+        "title": "CRM buying guide",
+        "text": "Buyers compare data import, reports and how long the setup takes."
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+kind: tool
+version: 1
+id: discord.account-read
+title: Read the bot behind the token
+about: Shows the id and name of the bot the token belongs to. It costs nothing and proves that the token works.
+docs: https://docs.discord.com/developers/resources/user
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [id]
+  properties:
+    id: { type: string, description: Id of the bot user }
+    name: { type: string, description: Name of the bot }
+    bot: { type: boolean }
+request: { method: GET, path: /users/@me }
+answer: { form: json, job: { id: id, name: username, bot: bot } }
+price: { per: free, source: https://docs.discord.com/developers/topics/rate-limits, checked: 2026-12-20 }
+example: examples/discord/account-read.json
+checked: 2026-12-20

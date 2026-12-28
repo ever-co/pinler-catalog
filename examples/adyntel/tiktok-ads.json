@@ -1,0 +1,91 @@
+{
+  "input": {
+    "domain": "example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.adyntel.com/tiktok",
+    "body": {
+      "company_domain": "example.com"
+    }
+  },
+  "answer": {
+    "handle": "examplecorp",
+    "brand_ads": [
+      {
+        "aweme_id": "7600000000000000001",
+        "url": "https://www.tiktok.com/@examplecorp/video/7600000000000000001",
+        "posted_at": 1765497600,
+        "desc": "From sitting to standing in two seconds #desk",
+        "is_ad": true,
+        "ad_source": 1,
+        "bc_type": 0,
+        "stats": {
+          "play_count": 120400,
+          "digg_count": 5100,
+          "comment_count": 88,
+          "share_count": 140,
+          "collect_count": 610,
+          "download_count": 12
+        },
+        "music": {
+          "title": "original sound - examplecorp",
+          "is_commerce_music": true,
+          "is_original_sound": true
+        },
+        "anchors": [],
+        "shop_product_url": null,
+        "region": "US",
+        "duration": null
+      },
+      {
+        "aweme_id": "7600000000000000002",
+        "url": "https://www.tiktok.com/@examplecorp/video/7600000000000000002",
+        "posted_at": 1764892800,
+        "desc": "The oak desk, now in Europe",
+        "is_ad": true,
+        "ad_source": 1,
+        "bc_type": 0,
+        "stats": {
+          "play_count": 48000,
+          "digg_count": 1900,
+          "comment_count": 31,
+          "share_count": 52,
+          "collect_count": 230,
+          "download_count": 4
+        },
+        "anchors": [],
+        "shop_product_url": null,
+        "region": "GB",
+        "duration": null
+      }
+    ],
+    "continuation_tokens": {
+      "brand_ads": "1764800000001"
+    },
+    "cache": {
+      "hit": false,
+      "age_s": 0
+    }
+  },
+  "job": [
+    {
+      "id": "7600000000000000001",
+      "url": "https://www.tiktok.com/@examplecorp/video/7600000000000000001",
+      "text": "From sitting to standing in two seconds #desk",
+      "startedAt": "2025-12-12T00:00:00Z",
+      "countries": [
+        "US"
+      ]
+    },
+    {
+      "id": "7600000000000000002",
+      "url": "https://www.tiktok.com/@examplecorp/video/7600000000000000002",
+      "text": "The oak desk, now in Europe",
+      "startedAt": "2025-12-05T00:00:00Z",
+      "countries": [
+        "GB"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://serpapi.com/account.json"
+  },
+  "answer": {
+    "account_id": "6765a1b2c3d4e5f601234500",
+    "account_status": "Active",
+    "plan_id": "starter",
+    "plan_name": "Starter Plan",
+    "plan_monthly_price": 25,
+    "plan_renewal_date": "2027-01-20",
+    "searches_per_month": 1000,
+    "plan_searches_left": 640,
+    "extra_credits": 0,
+    "total_searches_left": 640,
+    "this_month_usage": 360,
+    "this_hour_searches": 12,
+    "last_hour_searches": 30,
+    "account_rate_limit_per_hour": 200
+  },
+  "job": {
+    "plan": "Starter Plan",
+    "searchesLeft": 640,
+    "perMonth": 1000,
+    "usedThisMonth": 360,
+    "usedThisHour": 12,
+    "perHour": 200,
+    "renews": "2027-01-20"
+  }
+}

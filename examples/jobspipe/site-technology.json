@@ -1,0 +1,71 @@
+{
+  "input": {
+    "domain": "example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.jobspipe.dev/v1/stack/scan",
+    "body": {
+      "domain": "example.com"
+    }
+  },
+  "answer": {
+    "domain": "example.com",
+    "scanned_at": "2026-12-20T09:30:00Z",
+    "http_status": 200,
+    "detected": [
+      {
+        "slug": "example-framework",
+        "name": "Example Framework",
+        "categories": [
+          "Web frameworks"
+        ],
+        "confidence": 100,
+        "version": "15.1",
+        "signals": [
+          {
+            "kind": "header",
+            "match": "x-powered-by: Example Framework"
+          },
+          {
+            "kind": "script",
+            "match": "/_example/static/"
+          }
+        ],
+        "saas": false,
+        "oss": true
+      },
+      {
+        "slug": "sample-cdn",
+        "name": "Sample CDN",
+        "categories": [
+          "CDN"
+        ],
+        "confidence": 80,
+        "signals": [
+          {
+            "kind": "header",
+            "match": "server: sample-cdn"
+          }
+        ],
+        "saas": true,
+        "oss": false
+      }
+    ]
+  },
+  "job": [
+    {
+      "name": "Example Framework",
+      "category": "Web frameworks",
+      "version": "15.1",
+      "certainty": 1,
+      "proof": "header: x-powered-by: Example Framework, script: /_example/static/"
+    },
+    {
+      "name": "Sample CDN",
+      "category": "CDN",
+      "certainty": 0.8,
+      "proof": "header: server: sample-cdn"
+    }
+  ]
+}

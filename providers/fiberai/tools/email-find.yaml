@@ -1,0 +1,33 @@
+kind: tool
+version: 1
+id: fiberai.email-find
+does: email.find
+title: Find the work address of a person
+about: Finds a person's work address from the full name and the company domain, with a check of whether mail can be delivered. Only a work address is kept. One credit a search.
+docs: https://api.fiber.ai/openapi.json
+effect: read
+personal: true
+input:
+  type: object
+  required: [fullName, domain]
+  properties:
+    fullName: { type: string, examples: [Jane Roe] }
+    domain: { type: string, format: hostname, examples: [example.com] }
+request:
+  method: POST
+  path: /v1/contact-details/basic-work-email
+  body:
+    name: { mode: fullName, fullName: "${input.fullName}" }
+    company: { mode: domain, domain: "${input.domain}" }
+  atMost: 4m
+answer:
+  form: json
+  emptyStatus: [404]
+  empty: "!(output.emails[?type=='work'].emailAddress | [0])"
+  job:
+    email: "output.emails[?type=='work'].emailAddress | [0]"
+    status: { $from: "(output.emails[?type=='work'].isCatchAll | [0]) && 'risky' || (output.emails[?type=='work'].validationStatus | [0])", $words: { valid: valid, risky: risky, invalid: invalid, "*": unknown } }
+price: { per: call, amount: 1, unit: credit, usd: 0.02, plan: "Prospector, 15,000 credits a month for 300 USD", actual: chargeInfo.creditsCharged, source: https://www.fiber.ai/pricing, checked: 2026-12-21 }
+example: examples/fiberai/email-find.json
+emptyExample: examples/fiberai/email-find-empty.json
+checked: 2026-12-21

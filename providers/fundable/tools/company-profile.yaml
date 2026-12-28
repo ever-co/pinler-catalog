@@ -1,0 +1,36 @@
+kind: tool
+version: 1
+id: fundable.company-profile
+does: company.profile
+title: Tell what a company is and does
+about: Gives what a startup does, its industry, size, place, links and how much it raised in all, from its domain. One credit when the company is found.
+docs: https://docs.tryfundable.ai/api-reference/companies/get
+effect: read
+input:
+  type: object
+  required: [domain]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+request:
+  method: GET
+  path: /api/v1/company
+  query:
+    domain: "${input.domain}"
+answer:
+  form: json
+  emptyStatus: [404]
+  job:
+    name: data.company.name
+    domain: data.company.domain
+    website: "data.company.domain && join('', ['https://', data.company.domain])"
+    description: data.company.short_description
+    industry: "data.company.industries[0].name"
+    employeesRange: data.company.num_employees
+    city: data.company.location.city.name
+    region: data.company.location.state.name
+    country: data.company.location.country.name
+    linkedin: data.company.linkedin
+    id: data.company.id
+price: { per: hit, amount: 1, unit: credit, usd: 0.06, plan: "Credits bought without a plan, 0.06 USD each", source: https://docs.tryfundable.ai/usage, checked: 2026-12-21, note: "New accounts get 250 credits once. The Pro plan gives 2,500 credits a month for 100 USD." }
+example: examples/fundable/company-profile.json
+checked: 2026-12-21

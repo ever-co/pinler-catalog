@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:victrays",
+  "kind": "directory",
+  "name": "Victrays",
+  "url": "https://victrays.com/submit-ai-tool/",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://victrays.com/submit-ai-tool/"
+  },
+  "signIn": {
+    "required": true
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Sign in first. The form opens after that.",
+      "Price: $9.99 once, or $29 for a faster review.",
+      "The directory is for AI tools. Say what the product does with AI."
+    ]
+  },
+  "cost": "paid",
+  "plans": [
+    {
+      "name": "$9.99 once",
+      "price": 9.99,
+      "currency": "USD",
+      "period": "once"
+    },
+    {
+      "name": "$29 for a faster review",
+      "price": 29,
+      "currency": "USD"
+    }
+  ],
+  "backlink": {
+    "required": "no"
+  },
+  "review": {
+    "days": 3,
+    "source": "https://victrays.com/submit-ai-tool/",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

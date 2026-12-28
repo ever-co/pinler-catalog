@@ -1,0 +1,61 @@
+{
+  "input": {
+    "question": "What is the best CRM for a small team?",
+    "country": "us"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.cloro.dev/v1/monitor/chatgpt",
+    "body": {
+      "prompt": "What is the best CRM for a small team?",
+      "country": "US",
+      "include": {
+        "searchQueries": true
+      }
+    }
+  },
+  "answer": {
+    "success": true,
+    "result": {
+      "text": "For a small team, Example CRM and Sample Desk are good starting points: both are cheap per seat and quick to set up.",
+      "sources": [
+        {
+          "position": 1,
+          "url": "https://blog.example.com/crm-for-small-teams?utm_source=chatgpt.com",
+          "label": "CRM for small teams",
+          "description": "A comparison of simple CRM tools for teams of up to ten people.",
+          "footnote": false
+        },
+        {
+          "position": 2,
+          "url": "https://www.example.org/reviews/sample-desk",
+          "label": "Sample Desk review",
+          "footnote": true,
+          "datePublished": "May 22, 2026"
+        }
+      ],
+      "searchQueries": [
+        "best crm small team 2026"
+      ],
+      "model": "gpt-example"
+    }
+  },
+  "job": {
+    "answer": "For a small team, Example CRM and Sample Desk are good starting points: both are cheap per seat and quick to set up.",
+    "sources": [
+      {
+        "url": "https://blog.example.com/crm-for-small-teams?utm_source=chatgpt.com",
+        "title": "CRM for small teams",
+        "text": "A comparison of simple CRM tools for teams of up to ten people."
+      },
+      {
+        "url": "https://www.example.org/reviews/sample-desk",
+        "title": "Sample Desk review"
+      }
+    ],
+    "queries": [
+      "best crm small team 2026"
+    ],
+    "model": "gpt-example"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:pr-com",
+  "kind": "directory",
+  "name": "PR.com",
+  "url": "https://www.pr.com",
+  "description": "A business directory and press release site with a free release and paid wider distribution.",
+  "topics": [
+    "press release",
+    "united states"
+  ],
+  "accepts": [
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://admin.pr.com/create-account"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://www.pr.com/press-release-pricing",
+    "checklist": [
+      "Create an account first.",
+      "The free release reaches fewer places than the paid ones."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free, smaller reach",
+      "price": 0
+    },
+    {
+      "name": "Paid release",
+      "price": 60,
+      "currency": "USD",
+      "period": "once",
+      "from": true
+    }
+  ],
+  "verifiedAt": "2026-12-22"
+}

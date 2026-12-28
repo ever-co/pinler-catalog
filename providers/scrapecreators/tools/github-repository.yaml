@@ -1,0 +1,50 @@
+kind: tool
+version: 1
+id: scrapecreators.github-repository
+does: code.repository
+title: Show how a GitHub project is doing
+about: "Gives stars, forks, open issues, language, licence and dates of one public GitHub repository."
+docs: https://docs.scrapecreators.com/v1/github/repository
+effect: read
+input:
+  type: object
+  required: [ repository ]
+  properties:
+    repository:
+      type: string
+      description: Owner and name
+      examples: [ examplecorp/desk-planner ]
+request:
+  method: GET
+  path: /v1/github/repository
+  query: { url: { $from: "join('', ['https://github.com/', input.repository])" } }
+answer:
+  form: json
+  emptyStatus: [ 404 ]
+  job:
+    name: repository.full_name
+    description: repository.description
+    url: repository.url
+    stars: repository.stars_count
+    forks: repository.forks_count
+    issues: repository.open_issues_count
+    watchers: repository.watchers_count
+    language: repository.language
+    license: repository.license.spdx_id
+    topics: repository.topics
+    createdAt: { $from: repository.created_at, $as: date }
+    pushedAt: { $from: repository.pushed_at, $as: date }
+    archived: repository.archived
+    homepage: repository.homepage
+price:
+  per: call
+  amount: 1
+  unit: credit
+  usd: 0.00188
+  actual: credits_charged
+  plan: "Freelance, 25,000 prepaid credits for 47 USD that do not expire"
+  source: https://scrapecreators.com/pricing
+  checked: 2026-12-20
+  note: "One credit for each call that succeeds, also when it finds nothing. Failed calls cost nothing."
+example: examples/scrapecreators/github-repository.json
+checked: 2026-12-20

@@ -1,0 +1,38 @@
+{
+  "input": {
+    "domain": "example.com",
+    "search": "blog"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.olostep.com/v1/maps",
+    "body": {
+      "url": "https://example.com",
+      "search_query": "blog"
+    }
+  },
+  "answer": {
+    "storage": {
+      "expires_in": "7d"
+    },
+    "id": "map_abc123",
+    "created": 1797840000,
+    "urls_count": 2,
+    "urls": [
+      "https://example.com/blog",
+      "https://example.com/blog/choosing-a-crm"
+    ],
+    "cursor": "abc123_xyz456",
+    "credits_consumed": 1,
+    "cost_usd": 0.0016,
+    "metadata": {}
+  },
+  "job": [
+    {
+      "url": "https://example.com/blog"
+    },
+    {
+      "url": "https://example.com/blog/choosing-a-crm"
+    }
+  ]
+}

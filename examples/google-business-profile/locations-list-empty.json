@@ -1,0 +1,10 @@
+{
+  "input": {
+    "account": "1000"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://mybusinessbusinessinformation.googleapis.com/v1/accounts/1000/locations?readMask=name%2Ctitle%2CstorefrontAddress%2CphoneNumbers%2CwebsiteUri%2Ccategories%2CopenInfo&pageSize=100"
+  },
+  "answer": {}
+}

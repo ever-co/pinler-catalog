@@ -1,0 +1,62 @@
+{
+  "input": {
+    "handle": "examplecorp"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/threads/user/posts?handle=examplecorp"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24944,
+    "credits_charged": 1,
+    "posts": [
+      {
+        "id": "3700000000000000101_60000000001",
+        "pk": "3700000000000000101",
+        "code": "EXAMPLEt101",
+        "caption": {
+          "text": "Our new standing desk is out."
+        },
+        "like_count": 64,
+        "taken_at": 1765800000,
+        "user": {
+          "username": "examplecorp"
+        },
+        "url": "https://www.threads.com/@examplecorp/post/EXAMPLEt101"
+      },
+      {
+        "id": "3700000000000000102_60000000001",
+        "pk": "3700000000000000102",
+        "code": "EXAMPLEt102",
+        "caption": {
+          "text": "We are open on Saturday."
+        },
+        "like_count": 12,
+        "taken_at": 1765200000,
+        "user": {
+          "username": "examplecorp"
+        },
+        "url": "https://www.threads.com/@examplecorp/post/EXAMPLEt102"
+      }
+    ]
+  },
+  "job": [
+    {
+      "url": "https://www.threads.com/@examplecorp/post/EXAMPLEt101",
+      "text": "Our new standing desk is out.",
+      "author": "examplecorp",
+      "postedAt": "2025-12-15T12:00:00Z",
+      "likes": 64,
+      "id": "3700000000000000101_60000000001"
+    },
+    {
+      "url": "https://www.threads.com/@examplecorp/post/EXAMPLEt102",
+      "text": "We are open on Saturday.",
+      "author": "examplecorp",
+      "postedAt": "2025-12-08T13:20:00Z",
+      "likes": 12,
+      "id": "3700000000000000102_60000000001"
+    }
+  ]
+}

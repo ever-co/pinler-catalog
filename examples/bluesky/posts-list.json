@@ -1,0 +1,117 @@
+{
+  "input": {
+    "handle": "example.bsky.social",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=example.bsky.social&filter=posts_no_replies&limit=2"
+  },
+  "answer": {
+    "cursor": "2026-12-10T08:00:00.000Z",
+    "feed": [
+      {
+        "post": {
+          "uri": "at://did:plc:example000000000000000001/app.bsky.feed.post/3lexample0001",
+          "cid": "bafyreiexample0001",
+          "author": {
+            "did": "did:plc:example000000000000000001",
+            "handle": "example.bsky.social",
+            "displayName": "Example Corp"
+          },
+          "record": {
+            "$type": "app.bsky.feed.post",
+            "text": "Our new release is out today.",
+            "createdAt": "2026-12-18T09:30:00.000Z",
+            "langs": [
+              "en"
+            ]
+          },
+          "embed": {
+            "$type": "app.bsky.embed.images#view",
+            "images": [
+              {
+                "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/example/one@jpeg",
+                "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/example/one@jpeg",
+                "alt": "Screenshot"
+              }
+            ]
+          },
+          "replyCount": 4,
+          "repostCount": 7,
+          "likeCount": 31,
+          "quoteCount": 1,
+          "indexedAt": "2026-12-18T09:30:01.000Z"
+        }
+      },
+      {
+        "post": {
+          "uri": "at://did:plc:example000000000000000002/app.bsky.feed.post/3lexample0002",
+          "cid": "bafyreiexample0002",
+          "author": {
+            "did": "did:plc:example000000000000000002",
+            "handle": "jane.example.test",
+            "displayName": "Jane Roe"
+          },
+          "record": {
+            "$type": "app.bsky.feed.post",
+            "text": "Shared by the account above.",
+            "createdAt": "2026-12-15T12:00:00.000Z"
+          },
+          "replyCount": 0,
+          "repostCount": 1,
+          "likeCount": 2,
+          "indexedAt": "2026-12-15T12:00:01.000Z"
+        },
+        "reason": {
+          "$type": "app.bsky.feed.defs#reasonRepost",
+          "indexedAt": "2026-12-16T08:00:00.000Z"
+        }
+      },
+      {
+        "post": {
+          "uri": "at://did:plc:example000000000000000001/app.bsky.feed.post/3lexample0003",
+          "cid": "bafyreiexample0003",
+          "author": {
+            "did": "did:plc:example000000000000000001",
+            "handle": "example.bsky.social",
+            "displayName": "Example Corp"
+          },
+          "record": {
+            "$type": "app.bsky.feed.post",
+            "text": "Join us at the fair next week.",
+            "createdAt": "2026-12-10T08:00:00.000Z"
+          },
+          "replyCount": 1,
+          "repostCount": 2,
+          "likeCount": 12,
+          "quoteCount": 0,
+          "indexedAt": "2026-12-10T08:00:01.000Z"
+        }
+      }
+    ]
+  },
+  "job": [
+    {
+      "text": "Our new release is out today.",
+      "author": "example.bsky.social",
+      "postedAt": "2026-12-18T09:30:00Z",
+      "likes": 31,
+      "comments": 4,
+      "shares": 7,
+      "media": [
+        "https://cdn.bsky.app/img/feed_fullsize/plain/example/one@jpeg"
+      ],
+      "id": "at://did:plc:example000000000000000001/app.bsky.feed.post/3lexample0001"
+    },
+    {
+      "text": "Join us at the fair next week.",
+      "author": "example.bsky.social",
+      "postedAt": "2026-12-10T08:00:00Z",
+      "likes": 12,
+      "comments": 1,
+      "shares": 2,
+      "id": "at://did:plc:example000000000000000001/app.bsky.feed.post/3lexample0003"
+    }
+  ]
+}

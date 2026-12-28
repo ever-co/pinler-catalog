@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:kelvins/awesome-mlops",
+  "kind": "curated-list",
+  "name": "Awesome MLOps",
+  "url": "https://github.com/kelvins/awesome-mlops",
+  "topics": [
+    "mlops",
+    "machine learning",
+    "ml tools"
+  ],
+  "accepts": [
+    "library",
+    "developer-tool",
+    "cli"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "kelvins/awesome-mlops",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "alphabetical"
+  },
+  "entry": {
+    "template": "[{{name}}]({{url}}) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/kelvins/awesome-mlops/blob/main/CONTRIBUTING.md",
+    "checklist": [
+      "Add one link per pull request.",
+      "End the description with a period.",
+      "Keep alphabetical order inside the section. A script checks it."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 15,
+    "openPullRequests": 142,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

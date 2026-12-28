@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:send2press",
+  "kind": "directory",
+  "name": "Send2Press Newswire",
+  "url": "https://www.send2press.com",
+  "description": "A press release service with state and national distribution in the United States.",
+  "topics": [
+    "press release",
+    "news wire",
+    "united states"
+  ],
+  "accepts": [
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.send2press.com/store/"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://www.send2press.com/pricing.shtml",
+    "checklist": [
+      "Send news of your own company only.",
+      "Write in news agency style and follow the acceptable content policy."
+    ]
+  },
+  "cost": "paid",
+  "plans": [
+    {
+      "name": "State",
+      "price": 99,
+      "currency": "USD",
+      "period": "once"
+    },
+    {
+      "name": "National",
+      "price": 199,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "verifiedAt": "2026-12-22"
+}

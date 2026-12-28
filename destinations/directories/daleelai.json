@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:daleelai",
+  "kind": "directory",
+  "name": "DaleelAI",
+  "url": "https://daleelai.com/en/submit-a-tool/",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://daleelai.com/en/submit-a-tool/",
+    "fields": [
+      {
+        "name": "name",
+        "max": 120
+      },
+      {
+        "name": "message",
+        "max": 4000
+      }
+    ]
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free with their badge on the homepage, or from $10.",
+      "Decide first whether you want their badge or a link to them on your site. The free route needs it, and taking it down can end the entry.",
+      "The directory is for AI tools. Say what the product does with AI.",
+      "The directory is in Arabic and English. The form takes a name up to 120 characters and a message up to 4,000."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free with their badge on the homepage",
+      "price": 0
+    },
+    {
+      "name": "From $10",
+      "price": 10,
+      "currency": "USD",
+      "from": true
+    }
+  ],
+  "backlink": {
+    "required": "free-route",
+    "kind": "either",
+    "where": "homepage"
+  },
+  "verifiedAt": "2026-12-20"
+}

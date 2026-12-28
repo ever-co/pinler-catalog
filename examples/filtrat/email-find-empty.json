@@ -1,0 +1,30 @@
+{
+  "input": {
+    "fullName": "John Doe",
+    "domain": "example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.filtrat.io/v1/finder/search",
+    "body": {
+      "domain": "example.com",
+      "full_name": "John Doe"
+    }
+  },
+  "answer": {
+    "found_email": null,
+    "email": null,
+    "status": "not_found",
+    "confidence": 0,
+    "pattern_used": null,
+    "domain": "example.com",
+    "verification": null,
+    "message": "No confirmed address.",
+    "candidates": [],
+    "diagnosis": null,
+    "credits_used": 0,
+    "credits_list": 0,
+    "credits_remaining": 24999,
+    "catchall_unverified": false
+  }
+}

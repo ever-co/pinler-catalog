@@ -1,0 +1,51 @@
+{
+  "input": {
+    "query": "example corp funding",
+    "limit": 1
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.octen.ai/news-search",
+    "body": {
+      "query": "example corp funding",
+      "count": 1,
+      "subjects": {
+        "enable": false
+      }
+    }
+  },
+  "answer": {
+    "code": 0,
+    "msg": "success",
+    "request_id": "r-2",
+    "data": {
+      "query": "example corp funding",
+      "results": [
+        {
+          "title": "Example Corp raises a seed round",
+          "url": "https://news.example.com/2026/12/example-corp-seed",
+          "highlight": "The Lisbon accounting start-up will hire ten people.",
+          "time_published": "2026-12-15T07:30:00Z",
+          "cover_image": {
+            "url": "https://news.example.com/img/example.jpg"
+          }
+        }
+      ]
+    },
+    "meta": {
+      "usage": {
+        "num_search_queries": 1
+      }
+    }
+  },
+  "job": [
+    {
+      "title": "Example Corp raises a seed round",
+      "url": "https://news.example.com/2026/12/example-corp-seed",
+      "source": "news.example.com",
+      "publishedAt": "2026-12-15T07:30:00Z",
+      "snippet": "The Lisbon accounting start-up will hire ten people.",
+      "image": "https://news.example.com/img/example.jpg"
+    }
+  ]
+}

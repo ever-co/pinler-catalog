@@ -1,0 +1,69 @@
+{
+  "input": {
+    "keywords": [
+      "accounting"
+    ],
+    "employeesMin": 10,
+    "employeesMax": 200,
+    "limit": 25
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.apollo.io/api/v1/mixed_companies/search?q_organization_keyword_tags%5B%5D=accounting&organization_num_employees_ranges%5B%5D=10%2C200&page=1&per_page=25"
+  },
+  "answer": {
+    "breadcrumbs": [],
+    "partial_results_only": false,
+    "pagination": {
+      "page": 1,
+      "per_page": 25,
+      "total_entries": 2,
+      "total_pages": 1
+    },
+    "accounts": [],
+    "organizations": [
+      {
+        "id": "0000000000000000000000a1",
+        "name": "Example Corp",
+        "website_url": "http://www.example.com",
+        "linkedin_url": "http://www.linkedin.com/company/example-corp",
+        "founded_year": 2012,
+        "logo_url": "https://logos.example.net/example-corp.png",
+        "primary_domain": "example.com",
+        "sanitized_phone": "+12025550100"
+      },
+      {
+        "id": "0000000000000000000000a2",
+        "name": "Sample Labs",
+        "website_url": "http://www.sample.test",
+        "linkedin_url": "http://www.linkedin.com/company/sample-labs",
+        "founded_year": 2018,
+        "logo_url": null,
+        "primary_domain": "sample.test",
+        "sanitized_phone": "+12025550101"
+      }
+    ]
+  },
+  "job": [
+    {
+      "name": "Example Corp",
+      "domain": "example.com",
+      "website": "http://www.example.com",
+      "founded": 2012,
+      "phone": "+12025550100",
+      "linkedin": "http://www.linkedin.com/company/example-corp",
+      "logo": "https://logos.example.net/example-corp.png",
+      "id": "0000000000000000000000a1"
+    },
+    {
+      "name": "Sample Labs",
+      "domain": "sample.test",
+      "website": "http://www.sample.test",
+      "founded": 2018,
+      "phone": "+12025550101",
+      "linkedin": "http://www.linkedin.com/company/sample-labs",
+      "id": "0000000000000000000000a2"
+    }
+  ],
+  "total": 2
+}

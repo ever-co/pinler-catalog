@@ -1,0 +1,166 @@
+{
+  "input": {
+    "query": "dentist",
+    "location": "Austin",
+    "country": "US",
+    "limit": 20
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.openmart.ai/api/v1/search",
+    "body": {
+      "query": "dentist",
+      "city": "Austin",
+      "country": "US",
+      "limit": 20
+    }
+  },
+  "answer": [
+    {
+      "id": "00000000-0000-4000-8000-000000000301",
+      "content": {
+        "business_keywords": [
+          "dentist"
+        ],
+        "store_phones": [
+          "+12025550110"
+        ],
+        "tags": [
+          "dentist",
+          "dental clinic"
+        ],
+        "website_url": "https://dental.example.com/",
+        "google_reviews_count": 210,
+        "street_address": "100 Example St",
+        "business_emails": null,
+        "staffs": [
+          {
+            "name": "Jane Roe",
+            "role": "Dentist",
+            "source_urls": [
+              "https://dental.example.com/team"
+            ]
+          }
+        ],
+        "google_rating": 4.8,
+        "city": "Austin",
+        "num_stores": 1,
+        "state": "Texas",
+        "business_phones": null,
+        "root_domain": "example.com",
+        "store_id": "00000000-0000-4000-8000-000000000301",
+        "zipcode": "78701",
+        "business_type": "Dentist",
+        "from_sources": {
+          "GOOGLE_MAP": {
+            "id": "place-1",
+            "ref_url": "https://maps.example.net/place/1",
+            "name": "Example Dental"
+          }
+        },
+        "country": "US",
+        "business_name": "Example Dental",
+        "store_name": "Example Dental",
+        "store_emails": null,
+        "latitude": 30.2672,
+        "longitude": -97.7431,
+        "info_refreshed_at": "2026-12-01T10:00:00Z"
+      },
+      "match_score": 19.5,
+      "match_highlights": [
+        "dentist"
+      ],
+      "cursor": [
+        19.5,
+        "00000000-0000-4000-8000-000000000301"
+      ]
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000302",
+      "content": {
+        "business_keywords": [
+          "dentist"
+        ],
+        "store_phones": [
+          "+12025550111"
+        ],
+        "tags": [
+          "dentist",
+          "dental clinic"
+        ],
+        "website_url": "https://sample.test/",
+        "google_reviews_count": 95,
+        "street_address": "200 Sample Ave",
+        "business_emails": null,
+        "staffs": null,
+        "google_rating": 4.5,
+        "city": "Austin",
+        "num_stores": 1,
+        "state": "Texas",
+        "business_phones": null,
+        "root_domain": "sample.test",
+        "store_id": "00000000-0000-4000-8000-000000000302",
+        "zipcode": "78702",
+        "business_type": "Dentist",
+        "from_sources": {
+          "GOOGLE_MAP": {
+            "id": "place-2",
+            "ref_url": "https://maps.example.net/place/2",
+            "name": "Sample Smiles"
+          }
+        },
+        "country": "US",
+        "business_name": "Sample Smiles",
+        "store_name": "Sample Smiles",
+        "store_emails": null,
+        "latitude": 30.2601,
+        "longitude": -97.7302,
+        "info_refreshed_at": "2026-12-01T10:00:00Z"
+      },
+      "match_score": 18.5,
+      "match_highlights": [
+        "dentist"
+      ],
+      "cursor": [
+        18.5,
+        "00000000-0000-4000-8000-000000000302"
+      ]
+    }
+  ],
+  "job": [
+    {
+      "name": "Example Dental",
+      "address": "100 Example St",
+      "city": "Austin",
+      "region": "Texas",
+      "postcode": "78701",
+      "country": "US",
+      "phone": "+12025550110",
+      "website": "https://dental.example.com/",
+      "category": "Dentist",
+      "rating": 4.8,
+      "reviews": 210,
+      "latitude": 30.2672,
+      "longitude": -97.7431,
+      "url": "https://maps.example.net/place/1",
+      "id": "00000000-0000-4000-8000-000000000301"
+    },
+    {
+      "name": "Sample Smiles",
+      "address": "200 Sample Ave",
+      "city": "Austin",
+      "region": "Texas",
+      "postcode": "78702",
+      "country": "US",
+      "phone": "+12025550111",
+      "website": "https://sample.test/",
+      "category": "Dentist",
+      "rating": 4.5,
+      "reviews": 95,
+      "latitude": 30.2601,
+      "longitude": -97.7302,
+      "url": "https://maps.example.net/place/2",
+      "id": "00000000-0000-4000-8000-000000000302"
+    }
+  ]
+}

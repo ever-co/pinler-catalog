@@ -1,0 +1,99 @@
+{
+  "input": {
+    "query": "dentist",
+    "location": "Austin, USA",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.getanyapi.com/v1/run/maps.search",
+    "body": {
+      "query": "dentist",
+      "location": "Austin, USA",
+      "limit": 2
+    }
+  },
+  "answer": {
+    "costUsd": 0.00014,
+    "items": 2,
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "name": "Example Dental",
+            "placeId": "ChIJexample0001",
+            "cid": "1234567890123456789",
+            "address": "100 Example St, Austin, TX 78701, United States",
+            "street": "100 Example St",
+            "city": "Austin",
+            "state": "Texas",
+            "postalCode": "78701",
+            "countryCode": "US",
+            "phone": "+12025550101",
+            "website": "https://dental.example.com/",
+            "category": "Dentist",
+            "categories": [
+              "Dentist",
+              "Cosmetic dentist"
+            ],
+            "rating": 4.7,
+            "reviewCount": 212,
+            "latitude": 30.2672,
+            "longitude": -97.7431,
+            "permanentlyClosed": false,
+            "url": "https://maps.example.com/place/ChIJexample0001"
+          },
+          {
+            "name": "Example Smiles",
+            "placeId": "ChIJexample0002",
+            "address": "200 Sample Ave, Austin, TX 78702, United States",
+            "city": "Austin",
+            "countryCode": "US",
+            "category": "Dentist",
+            "rating": 4.2,
+            "reviewCount": 35,
+            "latitude": 30.2611,
+            "longitude": -97.7222,
+            "url": "https://maps.example.com/place/ChIJexample0002"
+          }
+        ]
+      }
+    },
+    "provider": "maps",
+    "replayed": false,
+    "resultId": "res_example0010"
+  },
+  "job": [
+    {
+      "name": "Example Dental",
+      "address": "100 Example St, Austin, TX 78701, United States",
+      "city": "Austin",
+      "region": "Texas",
+      "postcode": "78701",
+      "country": "US",
+      "phone": "+12025550101",
+      "website": "https://dental.example.com/",
+      "category": "Dentist",
+      "rating": 4.7,
+      "reviews": 212,
+      "latitude": 30.2672,
+      "longitude": -97.7431,
+      "url": "https://maps.example.com/place/ChIJexample0001",
+      "id": "ChIJexample0001"
+    },
+    {
+      "name": "Example Smiles",
+      "address": "200 Sample Ave, Austin, TX 78702, United States",
+      "city": "Austin",
+      "country": "US",
+      "category": "Dentist",
+      "rating": 4.2,
+      "reviews": 35,
+      "latitude": 30.2611,
+      "longitude": -97.7222,
+      "url": "https://maps.example.com/place/ChIJexample0002",
+      "id": "ChIJexample0002"
+    }
+  ]
+}

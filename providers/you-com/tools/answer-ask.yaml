@@ -1,0 +1,33 @@
+kind: tool
+version: 1
+id: you-com.answer-ask
+does: answer.ask
+title: Answer a question with sources
+about: Searches the live web once and writes a short Markdown answer with numbered citations, each with the passages it was built on.
+docs: https://you.com/docs/guides/answer
+effect: read
+input:
+  type: object
+  required: [question]
+  properties:
+    question: { type: string, maxLength: 400, examples: [How do small firms choose a CRM?] }
+    engine: { type: string, enum: [you], default: you }
+    country: { type: string, enum: [AR, AU, AT, BE, BR, CA, CL, DK, FI, FR, DE, HK, IN, ID, IT, JP, KR, MY, MX, NL, NZ, NO, CN, PL, PT, PH, RU, SA, ZA, ES, SE, CH, TW, TR, GB, US] }
+    language: { type: string, pattern: "^[a-z]{2}(-[a-z]{2,4})?$", description: "Language code such as en, en-gb or pt-br", examples: [en] }
+request:
+  method: POST
+  origin: https://api.you.com
+  path: /v1/answer
+  atMost: 1m
+  body:
+    query: "${input.question}"
+    country: "${input.country}"
+    language: { $from: input.language, $as: upper }
+answer:
+  form: json
+  job:
+    answer: answer
+    sources: "citations[].{url: source, text: join(' ', excerpts || `[]`)}"
+price: { per: call, amount: 0.005, unit: USD, usd: 0.005, plan: "Pay as you go from prepaid credit, with 10 USD free at sign-up and 90 USD more after verifying the account", source: https://you.com/docs/administration/billing, checked: 2026-12-21, note: "5 USD for 1,000 answers." }
+example: examples/you-com/answer-ask.json
+checked: 2026-12-21

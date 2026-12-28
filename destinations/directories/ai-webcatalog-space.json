@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:ai-webcatalog-space",
+  "kind": "directory",
+  "name": "AI Webcatalog",
+  "url": "https://ai-webcatalog.space/ru/submit",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://ai-webcatalog.space/ru/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free, with paid placements.",
+      "The directory is for AI tools. Say what the product does with AI.",
+      "The directory is in Russian. Write the note in Russian or check the translation.",
+      "The form asks for the address of a page that links back."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    },
+    {
+      "name": "With paid placements"
+    }
+  ],
+  "verifiedAt": "2026-12-20"
+}

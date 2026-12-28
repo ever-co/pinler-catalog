@@ -1,0 +1,86 @@
+{
+  "input": {
+    "business": "https://www.tripadvisor.com/Hotel_Review-g100-d100001-Reviews-Example_Hotel.html",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.getanyapi.com/v1/run/tripadvisor.reviews",
+    "body": {
+      "url": "https://www.tripadvisor.com/Hotel_Review-g100-d100001-Reviews-Example_Hotel.html",
+      "limit": 2
+    }
+  },
+  "answer": {
+    "costUsd": 0.00045,
+    "items": 2,
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "id": "ta-0001",
+            "placeId": "100001",
+            "placeName": "Example Hotel",
+            "author": "Jane R",
+            "authorId": "member-0001",
+            "authorUrl": "https://www.tripadvisor.example/Profile/0001",
+            "authorVerified": false,
+            "rating": 5,
+            "title": "Quiet and clean",
+            "text": "Big rooms and a good breakfast.",
+            "language": "en",
+            "createdUtc": 1766044800,
+            "stayUtc": 1764547200,
+            "tripType": "COUPLES",
+            "helpfulVotes": 1,
+            "ownerResponseText": "Thank you for staying with us.",
+            "ownerResponseUtc": 1766131200,
+            "url": "https://www.tripadvisor.example/ShowUserReviews-ta-0001"
+          },
+          {
+            "id": "ta-0002",
+            "placeId": "100001",
+            "placeName": "Example Hotel",
+            "rating": 3,
+            "title": "Noisy street",
+            "text": "Nice staff, but the street is loud at night.",
+            "language": "en",
+            "createdUtc": 1765958400,
+            "helpfulVotes": 0,
+            "url": "https://www.tripadvisor.example/ShowUserReviews-ta-0002"
+          }
+        ],
+        "nextCursor": "cursor-page-2"
+      }
+    },
+    "provider": "tripadvisor",
+    "replayed": false,
+    "resultId": "res_example0016"
+  },
+  "job": [
+    {
+      "rating": 5,
+      "title": "Quiet and clean",
+      "text": "Big rooms and a good breakfast.",
+      "postedAt": "2025-12-18T08:00:00Z",
+      "url": "https://www.tripadvisor.example/ShowUserReviews-ta-0001",
+      "reply": "Thank you for staying with us.",
+      "helpful": 1,
+      "language": "en",
+      "id": "ta-0001",
+      "source": "tripadvisor"
+    },
+    {
+      "rating": 3,
+      "title": "Noisy street",
+      "text": "Nice staff, but the street is loud at night.",
+      "postedAt": "2025-12-17T08:00:00Z",
+      "url": "https://www.tripadvisor.example/ShowUserReviews-ta-0002",
+      "helpful": 0,
+      "language": "en",
+      "id": "ta-0002",
+      "source": "tripadvisor"
+    }
+  ]
+}

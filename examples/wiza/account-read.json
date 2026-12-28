@@ -1,0 +1,19 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://wiza.co/api/meta/credits"
+  },
+  "answer": {
+    "credits": {
+      "email_credits": "unlimited",
+      "phone_credits": 0,
+      "export_credits": 0,
+      "api_credits": 100
+    }
+  },
+  "job": {
+    "credits": 100,
+    "emailCredits": "unlimited"
+  }
+}

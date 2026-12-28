@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:claudemarketplaces",
+  "kind": "directory",
+  "name": "Claude Marketplaces",
+  "url": "https://claudemarketplaces.com/submit",
+  "topics": [
+    "claude",
+    "mcp servers",
+    "agent skills"
+  ],
+  "accepts": [
+    "mcp-server",
+    "ai-agent",
+    "plugin",
+    "web-app",
+    "saas"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://claudemarketplaces.com/submit"
+  },
+  "signIn": {
+    "required": true,
+    "providers": [
+      "github",
+      "google"
+    ]
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: paid packages, no refunds.",
+      "Sign in with GitHub or Google, then pay. The payment covers the review, not a place."
+    ]
+  },
+  "cost": "paid",
+  "plans": [
+    {
+      "name": "Paid packages"
+    },
+    {
+      "name": "No refunds"
+    }
+  ],
+  "backlink": {
+    "required": "no"
+  },
+  "review": {
+    "days": 1,
+    "source": "https://claudemarketplaces.com/submit",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

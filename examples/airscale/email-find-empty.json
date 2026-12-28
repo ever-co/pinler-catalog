@@ -1,0 +1,20 @@
+{
+  "input": {
+    "firstName": "John",
+    "lastName": "Doe",
+    "domain": "example.org"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.airscale.io/v1/email",
+    "body": {
+      "first_name": "John",
+      "last_name": "Doe",
+      "domain": "example.org"
+    }
+  },
+  "answer": {
+    "status": "not_found",
+    "email": null
+  }
+}

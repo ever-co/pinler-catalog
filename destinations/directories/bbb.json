@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:bbb",
+  "kind": "directory",
+  "name": "BBB Business Profile",
+  "url": "https://www.bbb.org",
+  "description": "Business profiles with reviews and complaints, kept by the Better Business Bureau in the United States and Canada.",
+  "topics": [
+    "local business",
+    "reviews",
+    "united states",
+    "canada"
+  ],
+  "accepts": [
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.bbb.org/get-listed"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Search for the business first. Ask for a new profile only when none exists.",
+      "The profile is free. Accreditation is a separate step, with no price on the page read."
+    ]
+  },
+  "cost": "free",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    }
+  ],
+  "verifiedAt": "2026-12-22"
+}

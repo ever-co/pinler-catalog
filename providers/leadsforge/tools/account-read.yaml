@@ -1,0 +1,20 @@
+kind: tool
+version: 1
+id: leadsforge.account-read
+title: Read the credits left
+about: Shows how many credits are free to use and what one work address costs the account. It costs nothing and proves that a key works.
+docs: https://api.leadsforge.ai/public/swagger/doc.json
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [credits]
+  properties:
+    credits: { type: number, description: Credits free to use }
+    emailPrice: { type: number, description: Credits for one work address found }
+request: { method: GET, path: /v1/balance }
+answer: { form: json, job: { credits: availableCredits, emailPrice: emailEnrichmentPrice } }
+price: { per: free, source: https://api.leadsforge.ai/public/swagger/doc.json, checked: 2026-12-21 }
+example: examples/leadsforge/account-read.json
+checked: 2026-12-21

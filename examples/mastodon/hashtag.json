@@ -1,0 +1,94 @@
+{
+  "input": {
+    "tag": "smallbusiness"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://own-server.example.com/api/v1/timelines/tag/smallbusiness?limit=20"
+  },
+  "answer": [
+    {
+      "id": "113000000000000002",
+      "created_at": "2026-12-15T10:00:00.000Z",
+      "visibility": "public",
+      "language": "en",
+      "uri": "https://mastodon.example/users/examplecorp/statuses/113000000000000002",
+      "url": "https://mastodon.example/@examplecorp/113000000000000002",
+      "replies_count": 3,
+      "reblogs_count": 5,
+      "favourites_count": 21,
+      "content": "<p>Our stall at the winter market <a href=\"https://mastodon.example/tags/smallbusiness\" class=\"mention hashtag\" rel=\"tag\">#<span>smallbusiness</span></a></p>",
+      "account": {
+        "id": "110000000000000001",
+        "username": "examplecorp",
+        "acct": "examplecorp",
+        "display_name": "Example Corp"
+      },
+      "media_attachments": [
+        {
+          "id": "113000000000000901",
+          "type": "image",
+          "url": "https://files.mastodon.example/media_attachments/files/example1.jpg",
+          "preview_url": "https://files.mastodon.example/media_attachments/files/small/example1.jpg"
+        }
+      ],
+      "tags": [
+        {
+          "name": "smallbusiness",
+          "url": "https://mastodon.example/tags/smallbusiness"
+        }
+      ]
+    },
+    {
+      "id": "113000000000000001",
+      "created_at": "2026-12-14T09:00:00.000Z",
+      "visibility": "public",
+      "language": "en",
+      "uri": "https://social.example/users/janeroe/statuses/113000000000000001",
+      "url": "https://social.example/@janeroe/113000000000000001",
+      "replies_count": 0,
+      "reblogs_count": 1,
+      "favourites_count": 4,
+      "content": "<p>Packing orders on a Monday <a href=\"https://social.example/tags/smallbusiness\" class=\"mention hashtag\" rel=\"tag\">#<span>smallbusiness</span></a></p>",
+      "account": {
+        "id": "110000000000000101",
+        "username": "janeroe",
+        "acct": "janeroe@social.example",
+        "display_name": "Jane Roe"
+      },
+      "media_attachments": [],
+      "tags": [
+        {
+          "name": "smallbusiness",
+          "url": "https://mastodon.example/tags/smallbusiness"
+        }
+      ]
+    }
+  ],
+  "job": [
+    {
+      "url": "https://mastodon.example/@examplecorp/113000000000000002",
+      "text": "<p>Our stall at the winter market <a href=\"https://mastodon.example/tags/smallbusiness\" class=\"mention hashtag\" rel=\"tag\">#<span>smallbusiness</span></a></p>",
+      "author": "examplecorp",
+      "postedAt": "2026-12-15T10:00:00Z",
+      "likes": 21,
+      "comments": 3,
+      "shares": 5,
+      "media": [
+        "https://files.mastodon.example/media_attachments/files/example1.jpg"
+      ],
+      "id": "113000000000000002"
+    },
+    {
+      "url": "https://social.example/@janeroe/113000000000000001",
+      "text": "<p>Packing orders on a Monday <a href=\"https://social.example/tags/smallbusiness\" class=\"mention hashtag\" rel=\"tag\">#<span>smallbusiness</span></a></p>",
+      "author": "janeroe@social.example",
+      "postedAt": "2026-12-14T09:00:00Z",
+      "likes": 4,
+      "comments": 0,
+      "shares": 1,
+      "media": [],
+      "id": "113000000000000001"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:kiro-registry",
+  "kind": "directory",
+  "name": "Kiro registry",
+  "url": "https://kiro.dev/registry/submit/",
+  "topics": [
+    "mcp",
+    "ai coding",
+    "kiro"
+  ],
+  "accepts": [
+    "mcp-server",
+    "plugin"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://kiro.dev/registry/submit/"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Publish the resource in a public GitHub repository first.",
+      "The form asks for the type (Power or MCP server), name, email, use case, repository URL and an optional logo.",
+      "Kiro gets in touch if the resource is a good fit."
+    ]
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

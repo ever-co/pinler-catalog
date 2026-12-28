@@ -1,0 +1,50 @@
+{
+  "input": {
+    "domain": "example.com",
+    "search": "pricing",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.getanyapi.com/v1/run/web.map",
+    "body": {
+      "url": "https://example.com",
+      "search": "pricing",
+      "limit": 2
+    }
+  },
+  "answer": {
+    "costUsd": 0.001,
+    "items": 2,
+    "output": {
+      "found": true,
+      "data": {
+        "results": [
+          {
+            "url": "https://example.com/pricing",
+            "title": "Pricing - Example Corp",
+            "description": "Plans for teams of every size."
+          },
+          {
+            "url": "https://example.com/pricing/enterprise",
+            "title": "Enterprise - Example Corp"
+          }
+        ]
+      }
+    },
+    "provider": "web",
+    "replayed": false,
+    "resultId": "res_example0004"
+  },
+  "job": [
+    {
+      "url": "https://example.com/pricing",
+      "title": "Pricing - Example Corp",
+      "description": "Plans for teams of every size."
+    },
+    {
+      "url": "https://example.com/pricing/enterprise",
+      "title": "Enterprise - Example Corp"
+    }
+  ]
+}

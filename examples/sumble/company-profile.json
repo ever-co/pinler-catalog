@@ -1,0 +1,62 @@
+{
+  "input": {
+    "domain": "example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.sumble.com/v9/organizations",
+    "body": {
+      "organizations": [
+        {
+          "url": "example.com"
+        }
+      ],
+      "select": {
+        "attributes": [
+          "id",
+          "name",
+          "url",
+          "linkedin_url",
+          "employee_count",
+          "industry",
+          "headquarters_country"
+        ]
+      }
+    }
+  },
+  "answer": {
+    "id": "req-1",
+    "credits_used": 5,
+    "credits_remaining": 70,
+    "matched_count": 1,
+    "total": 1,
+    "organizations": [
+      {
+        "input": {
+          "url": "example.com"
+        },
+        "attributes": {
+          "id": 1234,
+          "slug": "example-corp",
+          "name": "Example Corp",
+          "url": "example.com",
+          "linkedin_url": "https://www.linkedin.com/company/example",
+          "employee_count": 120,
+          "industry": "Software Development",
+          "headquarters_country": "Portugal",
+          "jobs_count": 7
+        },
+        "entities": []
+      }
+    ]
+  },
+  "job": {
+    "name": "Example Corp",
+    "domain": "example.com",
+    "industry": "Software Development",
+    "employees": 120,
+    "country": "Portugal",
+    "linkedin": "https://www.linkedin.com/company/example",
+    "id": "1234"
+  }
+}

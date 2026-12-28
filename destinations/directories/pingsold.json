@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:pingsold",
+  "kind": "directory",
+  "name": "Pingsold",
+  "url": "https://pingsold.com/submit",
+  "topics": [
+    "saas",
+    "software directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "api",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://pingsold.com/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free after you verify your traffic or vote for 3 startups, or $29 once.",
+      "Their badge or a link to them is optional. Add it only if you want what it brings.",
+      "Their link to your site is followed once your traffic is verified or their badge is up.",
+      "The directory shows verified visitor numbers. Decide whether you want yours public."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free after you verify your traffic or vote for 3 startups",
+      "price": 0
+    },
+    {
+      "name": "$29 once",
+      "price": 29,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "linkKind": "followed-if",
+  "backlink": {
+    "required": "optional",
+    "kind": "either"
+  },
+  "verifiedAt": "2026-12-20"
+}

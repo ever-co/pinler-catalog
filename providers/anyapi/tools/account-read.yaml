@@ -1,0 +1,19 @@
+kind: tool
+version: 1
+id: anyapi.account-read
+title: Read the wallet balance
+about: Shows how many US dollars are left in the wallet behind the key. It costs nothing and proves that a key works.
+docs: https://getanyapi.com/docs
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [balance]
+  properties:
+    balance: { type: number, description: US dollars left in the wallet }
+request: { method: GET, path: /v1/balance }
+answer: { form: json, job: { balance: usd } }
+price: { per: free, source: https://getanyapi.com/docs, checked: 2026-12-20, note: The description of the call says that reading the balance is free. }
+example: examples/anyapi/account-read.json
+checked: 2026-12-20

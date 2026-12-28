@@ -1,0 +1,37 @@
+kind: tool
+version: 1
+id: serpstat.account-read
+title: Read the Serpstat API credits
+about: >-
+  Gives the API credits of the billing period, how many are used and how many are left. It costs nothing and shows that
+  the token works.
+docs: https://api-docs.serpstat.com/api/credits/getStats
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [ creditsLeft ]
+  properties:
+    creditsLimit: { type: integer, description: "Credits of the billing period, usually 30 days" }
+    creditsUsed: { type: integer }
+    creditsLeft: { type: integer }
+request:
+  method: POST
+  path: /v4/
+  body:
+    id: "1"
+    method: SerpstatLimitsProcedure.getStats
+answer:
+  form: json
+  job:
+    creditsLimit: result.data.max_lines
+    creditsUsed: result.data.used_lines
+    creditsLeft: result.data.left_lines
+price:
+  per: free
+  source: https://api-docs.serpstat.com/api/credits/getStats
+  checked: 2026-12-21
+  note: The reference says this call spends no API credits.
+example: examples/serpstat/account-read.json
+checked: 2026-12-21

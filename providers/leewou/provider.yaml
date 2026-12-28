@@ -1,0 +1,27 @@
+kind: provider
+version: 1
+id: leewou
+title: Leewou
+about: Creator data for Instagram, TikTok and YouTube, to find creators for a campaign and judge their numbers. Calls cost credits only for what they return; failed calls and empty pages are free.
+home: https://leewou.com
+docs: https://api.leewou.com/v1/openapi.json
+openapi: https://api.leewou.com/v1/openapi.json
+areas: [creators]
+origin: https://api.leewou.com
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, pattern: "^lw_live_", help: "In Leewou under Settings, API keys; the first key comes with 1,000 credits for 60 days" }
+  send: { header: Authorization, as: "Bearer ${key}" }
+errors:
+  - { status: 401, is: keyRefused, say: "error.message || message" }
+  - { status: 402, is: outOfCredit, say: "error.message || message" }
+  - { status: 429, is: tooManyRequests, say: "error.message || message" }
+  - { status: [400, 422], is: inputRefused, say: "error.message || message" }
+terms:
+  resale: ownKeyOnly
+  source: https://leewou.com/terms
+  checked: 2026-12-21
+  note: For the customer's own business use, so it runs on the customer's own key.
+probe: { tool: leewou.account-read }
+checked: 2026-12-21

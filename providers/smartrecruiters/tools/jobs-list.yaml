@@ -1,0 +1,38 @@
+kind: tool
+version: 1
+id: smartrecruiters.jobs-list
+does: jobs.company
+title: List the open jobs of a SmartRecruiters company
+about: Lists the public job postings of one company on SmartRecruiters, with place, department, kind of contract and the day each was published.
+docs: https://developers.smartrecruiters.com/reference/v1listpostings-1
+effect: read
+input:
+  type: object
+  required: [board]
+  properties:
+    board:
+      type: string
+      description: The company name in the address jobs.smartrecruiters.com/<name>
+      examples: [example]
+request:
+  method: GET
+  path: /v1/companies/${input.board}/postings
+  query: { destination: PUBLIC, limit: 100 }
+answer:
+  form: json
+  rows: content
+  total: totalFound
+  job:
+    title: name
+    company: company.name
+    location: "join(', ', [location.city, location.region][?@])"
+    country: { $from: location.country, $as: upper }
+    remote: location.remote
+    kind: typeOfEmployment.label
+    department: department.label
+    publishedAt: { $from: releasedDate, $as: date }
+    id: id
+price: { per: free, source: https://developers.smartrecruiters.com/docs/posting-api, checked: 2026-12-20 }
+next: { offset: query.offset, step: 100, more: "length(content) == `100`" }
+example: examples/smartrecruiters/jobs-list.json
+checked: 2026-12-20

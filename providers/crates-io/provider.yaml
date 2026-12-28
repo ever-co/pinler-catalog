@@ -1,0 +1,24 @@
+kind: provider
+version: 1
+id: crates-io
+title: crates.io
+about: The free registry of public Rust packages. It gives the facts and download counts of a crate, without a key.
+home: https://crates.io/
+docs: https://crates.io/data-access
+openapi: https://crates.io/api/openapi.json
+areas: [developers]
+origin: https://crates.io
+access: { way: none }
+errors:
+  - { status: [400, 404], is: inputRefused, say: "errors[0].detail" }
+  - { status: 429, is: tooManyRequests, say: "errors[0].detail" }
+pace: { perSecond: 1, note: "The data access policy allows one call a second and asks for a user agent that names the application and a way to reach its makers." }
+terms:
+  resale: unclear
+  source: https://crates.io/policies
+  checked: 2026-12-20
+  note: >-
+    The data access policy allows the API within its pace and user agent rules and points bulk users to the daily
+    database dumps. The policies page could not be read by script, so no licence for the data was found.
+probe: { tool: crates-io.package-read, input: { registry: crates, package: serde } }
+checked: 2026-12-20

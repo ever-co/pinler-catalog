@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "registry:modelcontextprotocol",
+  "kind": "registry",
+  "name": "Official MCP Registry",
+  "url": "https://registry.modelcontextprotocol.io",
+  "description": "The official metadata registry for public MCP servers. Many MCP directories copy their entries from it.",
+  "topics": [
+    "mcp",
+    "model context protocol",
+    "registry"
+  ],
+  "accepts": [
+    "mcp-server"
+  ],
+  "method": "registry-api",
+  "automation": "automatic",
+  "registry": {
+    "api": "mcp-registry"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/modelcontextprotocol/registry/blob/main/docs/modelcontextprotocol-io/quickstart.mdx",
+    "checklist": [
+      "Keep the description to 100 characters.",
+      "Prove the namespace: sign in with GitHub for io.github.<name>/*, or publish a DNS TXT record or an HTTPS well-known file for your domain.",
+      "Ship the ownership marker in the package: mcpName in package.json for npm, mcp-name: in the README for PyPI and NuGet, or a label on the container image.",
+      "Use a new version string for each publication. A published version cannot be changed.",
+      "The registry is still in preview, and data resets may happen before general availability."
+    ]
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

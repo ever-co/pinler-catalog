@@ -1,0 +1,102 @@
+{
+  "input": {
+    "domains": [
+      "example.com"
+    ]
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.prospeo.io/search-company",
+    "body": {
+      "page": 1,
+      "filters": {
+        "company_lookalike": {
+          "domain": "example.com"
+        }
+      }
+    }
+  },
+  "answer": {
+    "error": false,
+    "free": false,
+    "results": [
+      {
+        "company": {
+          "company_id": "cccc0000000000000000003",
+          "name": "Example Labs",
+          "website": "https://example.org",
+          "domain": "example.org",
+          "description": "Example Labs makes software for planning rosters.",
+          "industry": "Software Development",
+          "employee_count": 60,
+          "employee_range": "51-200",
+          "location": {
+            "country": "France",
+            "country_code": "FR",
+            "state": null,
+            "city": "Paris",
+            "raw_address": null
+          },
+          "linkedin_url": null,
+          "founded": 2018,
+          "logo_url": null
+        }
+      },
+      {
+        "company": {
+          "company_id": "cccc0000000000000000004",
+          "name": "Example Works",
+          "website": "https://example.net",
+          "domain": "example.net",
+          "description": null,
+          "industry": "Software Development",
+          "employee_count": 25,
+          "employee_range": "11-20",
+          "location": {
+            "country": "Spain",
+            "country_code": "ES",
+            "state": null,
+            "city": "Valencia",
+            "raw_address": null
+          },
+          "linkedin_url": null,
+          "founded": null,
+          "logo_url": null
+        }
+      }
+    ],
+    "pagination": {
+      "current_page": 1,
+      "per_page": 25,
+      "total_page": 1,
+      "total_count": 2
+    }
+  },
+  "job": [
+    {
+      "name": "Example Labs",
+      "domain": "example.org",
+      "website": "https://example.org",
+      "description": "Example Labs makes software for planning rosters.",
+      "industry": "Software Development",
+      "employees": 60,
+      "employeesRange": "51-200",
+      "founded": 2018,
+      "city": "Paris",
+      "country": "FR",
+      "id": "cccc0000000000000000003"
+    },
+    {
+      "name": "Example Works",
+      "domain": "example.net",
+      "website": "https://example.net",
+      "industry": "Software Development",
+      "employees": 25,
+      "employeesRange": "11-20",
+      "city": "Valencia",
+      "country": "ES",
+      "id": "cccc0000000000000000004"
+    }
+  ],
+  "total": 2
+}

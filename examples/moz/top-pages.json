@@ -1,0 +1,94 @@
+{
+  "input": {
+    "domain": "example.com",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.moz.com/jsonrpc",
+    "body": {
+      "jsonrpc": "2.0",
+      "id": "00000000-0000-4000-8000-000000000000",
+      "method": "data.site.top-page.list",
+      "params": {
+        "data": {
+          "site_query": {
+            "query": "example.com",
+            "scope": "domain"
+          },
+          "options": {
+            "sort": "root_domains_to_page"
+          },
+          "offset": {
+            "limit": 2
+          }
+        }
+      }
+    }
+  },
+  "answer": {
+    "id": "00000000-0000-4000-8000-000000000000",
+    "jsonrpc": "2.0",
+    "result": {
+      "site_query": {
+        "query": "example.com",
+        "scope": "domain"
+      },
+      "offset": {
+        "provided_token": null,
+        "token": "AAAAAQAAAAIAAAADdG9wLXBhZ2VzLTI",
+        "limit": 2
+      },
+      "options": {
+        "filter": "all",
+        "sort": "root_domains_to_page"
+      },
+      "top_pages": [
+        {
+          "page": "example.com/",
+          "subdomain": "example.com",
+          "root_domain": "example.com",
+          "title": "Example Corp - Desks and lamps",
+          "last_crawled": "2026-12-02",
+          "http_code": 200,
+          "external_pages_to_page": 5200,
+          "root_domains_to_page": 640,
+          "page_authority": 47,
+          "domain_authority": 42,
+          "spam_score": 3
+        },
+        {
+          "page": "example.com/guides/standing-desk-setup",
+          "subdomain": "example.com",
+          "root_domain": "example.com",
+          "title": "How to set up a standing desk",
+          "last_crawled": "2026-11-27",
+          "http_code": 200,
+          "external_pages_to_page": 940,
+          "root_domains_to_page": 180,
+          "page_authority": 33,
+          "domain_authority": 42,
+          "spam_score": 3
+        }
+      ]
+    }
+  },
+  "job": [
+    {
+      "url": "example.com/",
+      "title": "Example Corp - Desks and lamps",
+      "links": 5200,
+      "linkingSites": 640,
+      "strength": 47,
+      "status": 200
+    },
+    {
+      "url": "example.com/guides/standing-desk-setup",
+      "title": "How to set up a standing desk",
+      "links": 940,
+      "linkingSites": 180,
+      "strength": 33,
+      "status": 200
+    }
+  ]
+}

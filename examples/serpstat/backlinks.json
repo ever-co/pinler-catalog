@@ -1,0 +1,75 @@
+{
+  "input": {
+    "target": "example.com",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.serpstat.com/v4/",
+    "body": {
+      "id": "1",
+      "method": "SerpstatBacklinksProcedure.getNewBacklinks",
+      "params": {
+        "query": "example.com",
+        "searchType": "domain_with_subdomains",
+        "sort": "add",
+        "order": "desc",
+        "size": 2
+      }
+    }
+  },
+  "answer": {
+    "id": "1",
+    "result": {
+      "data": [
+        {
+          "url_from": "https://blog.example.org/best-desks",
+          "url_to": "https://example.com/desks",
+          "nofollow": "follow",
+          "link_type": "href",
+          "links_ext": 14,
+          "link_text": "oak standing desks",
+          "first_seen": "2026-11-28",
+          "last_visited": "2026-12-15 08:12:40",
+          "domain_rank": 41
+        },
+        {
+          "url_from": "https://forum.example.net/thread/desk-setup",
+          "url_to": "https://example.com/",
+          "nofollow": "nofollow,ugc",
+          "link_type": "href",
+          "links_ext": 52,
+          "link_text": "Example Corp",
+          "first_seen": "2026-11-20",
+          "last_visited": "2026-12-10 17:40:03",
+          "domain_rank": 35
+        }
+      ],
+      "summary_info": {
+        "left_lines": 398720,
+        "page": 1,
+        "count": 2,
+        "total": 18420,
+        "sort": "add",
+        "order": "DESC"
+      }
+    }
+  },
+  "job": [
+    {
+      "page": "https://blog.example.org/best-desks",
+      "target": "https://example.com/desks",
+      "text": "oak standing desks",
+      "followed": true,
+      "strength": 41
+    },
+    {
+      "page": "https://forum.example.net/thread/desk-setup",
+      "target": "https://example.com/",
+      "text": "Example Corp",
+      "followed": false,
+      "strength": 35
+    }
+  ],
+  "total": 18420
+}

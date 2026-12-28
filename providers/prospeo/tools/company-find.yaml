@@ -1,0 +1,79 @@
+kind: tool
+version: 1
+id: prospeo.company-find
+does: company.find
+title: Find companies that match a description
+about: Lists companies by industry, size, founding year, words and the software they use, 25 to a page. One credit for each page that holds at least one company; the same page again within 30 days is free.
+docs: https://prospeo.io/api-docs/search-company
+effect: read
+input:
+  type: object
+  anyOf:
+    - required: [industries]
+    - required: [technologies]
+    - required: [keywords]
+    - required: [employeesMin]
+    - required: [employeesMax]
+    - required: [foundedFrom]
+    - required: [foundedTo]
+  properties:
+    industries:
+      type: array
+      description: Industries as the service names them, such as Software Development
+      items: { type: string }
+      maxItems: 500
+      examples: [[Software Development]]
+    technologies:
+      type: array
+      description: Software the company uses, as the service names it
+      items: { type: string }
+      maxItems: 20
+      examples: [[Shopify]]
+    keywords:
+      type: array
+      description: Words that describe the company, at least three letters each
+      items: { type: string, minLength: 3, maxLength: 100 }
+      maxItems: 20
+      examples: [[dental software]]
+    employeesMin: { type: integer, minimum: 1 }
+    employeesMax: { type: integer, minimum: 1, maximum: 999999 }
+    foundedFrom: { type: integer, minimum: 1900 }
+    foundedTo: { type: integer, minimum: 1900 }
+request:
+  method: POST
+  path: /search-company
+  body:
+    page: 1
+    filters:
+      company_industry: { include: "${input.industries}" }
+      company_technology: { include: "${input.technologies}" }
+      company_keywords: { include: "${input.keywords}" }
+      company_headcount_custom: { min: "${input.employeesMin}", max: "${input.employeesMax}" }
+      company_founded: { min: "${input.foundedFrom}", max: "${input.foundedTo}" }
+answer:
+  form: json
+  rows: results
+  total: pagination.total_count
+  job:
+    name: company.name
+    domain: company.domain
+    website: company.website
+    description: company.description
+    industry: company.industry
+    employees: company.employee_count
+    employeesRange: company.employee_range
+    revenueRange: company.revenue_range_printed
+    founded: company.founded
+    kind: company.type
+    city: company.location.city
+    region: company.location.state
+    country: company.location.country_code
+    phone: company.phone_hq.phone_hq
+    linkedin: company.linkedin_url
+    logo: company.logo_url
+    technologies: company.technology.technology_names
+    id: company.company_id
+next: { page: body.page, first: 1, more: "pagination.current_page < pagination.total_page" }
+price: { per: hit, amount: 1, unit: credit, usd: 0.0245, plan: "Starter, 2,000 credits a month for 49 USD", source: https://prospeo.io/api-docs/search-company, checked: 2026-12-20, note: "One credit for a page of up to 25 companies. Searching by software needs the Starter plan or higher. Dollars from prospeo.io/pricing." }
+example: examples/prospeo/company-find.json
+checked: 2026-12-20

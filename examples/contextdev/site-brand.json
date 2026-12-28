@@ -1,0 +1,138 @@
+{
+  "input": {
+    "domain": "example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.context.dev/v1/brand",
+    "body": {
+      "type": "by_domain",
+      "domain": "example.com"
+    }
+  },
+  "answer": {
+    "partial": false,
+    "brand": {
+      "name": "Example Corp",
+      "domain": "example.com",
+      "description": "Example Corp makes planning tools for small teams.",
+      "slogan": "Plan less, do more",
+      "language": "en",
+      "is_nsfw": false,
+      "logo": {
+        "light": {
+          "url": "https://media.example.net/example.com/logo-light.svg",
+          "width": 320,
+          "height": 80
+        },
+        "dark": {
+          "url": "https://media.example.net/example.com/logo-dark.svg",
+          "width": 320,
+          "height": 80
+        }
+      },
+      "icon": {
+        "light": {
+          "url": "https://media.example.net/example.com/icon.png",
+          "width": 256,
+          "height": 256
+        },
+        "dark": null
+      },
+      "favicon": {
+        "url": "https://media.example.net/example.com/favicon.ico",
+        "width": 32,
+        "height": 32
+      },
+      "colors": {
+        "primary": "#1a4d8f",
+        "background": "#ffffff",
+        "text": "#111111",
+        "palette": [
+          {
+            "hex": "#1a4d8f",
+            "name": "Deep Blue",
+            "source": "logo"
+          },
+          {
+            "hex": "#f2b705",
+            "name": "Amber",
+            "source": "site"
+          }
+        ]
+      },
+      "fonts": [
+        {
+          "family": "Example Sans",
+          "source": "site",
+          "used_for": [
+            "h1",
+            "h2",
+            "p"
+          ]
+        },
+        {
+          "family": "Example Serif",
+          "source": "custom",
+          "used_for": [
+            "h1"
+          ]
+        }
+      ],
+      "socials": {
+        "x": "https://x.example/examplecorp",
+        "github": "https://github.example/examplecorp"
+      },
+      "links": {
+        "pricing": "https://example.com/pricing",
+        "careers": null
+      },
+      "industries": [
+        {
+          "industry": "Technology",
+          "subindustry": "Productivity Software"
+        }
+      ],
+      "employees": {
+        "count": null,
+        "min": 11,
+        "max": 50
+      },
+      "address": {
+        "city": "Springfield",
+        "region": "Illinois",
+        "country": "United States",
+        "country_code": "US"
+      },
+      "stock": null,
+      "email": "hello@example.com",
+      "phone": "+1 202 555 0123"
+    },
+    "key_metadata": {
+      "credits_consumed": 10,
+      "credits_remaining": 796,
+      "burst": false
+    },
+    "request_id": "req_example0007"
+  },
+  "job": {
+    "domain": "example.com",
+    "name": "Example Corp",
+    "description": "Example Corp makes planning tools for small teams.",
+    "slogan": "Plan less, do more",
+    "logo": "https://media.example.net/example.com/logo-light.svg",
+    "icon": "https://media.example.net/example.com/icon.png",
+    "colors": [
+      "#1a4d8f",
+      "#f2b705"
+    ],
+    "fonts": [
+      "Example Sans",
+      "Example Serif"
+    ],
+    "profiles": [
+      "https://x.example/examplecorp",
+      "https://github.example/examplecorp"
+    ]
+  }
+}

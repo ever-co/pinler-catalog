@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:hashgraph-online/awesome-ai-plugins",
+  "kind": "curated-list",
+  "name": "Awesome AI Plugins",
+  "url": "https://github.com/hashgraph-online/awesome-ai-plugins",
+  "topics": [
+    "ai plugins",
+    "mcp",
+    "agent extensions"
+  ],
+  "accepts": [
+    "plugin",
+    "mcp-server"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "hashgraph-online/awesome-ai-plugins",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "alphabetical"
+  },
+  "entry": {
+    "template": "[{{name}}]({{repositoryUrl}}) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/hashgraph-online/awesome-ai-plugins/blob/main/CONTRIBUTING.md",
+    "checklist": [
+      "Write at most one sentence. For an MCP server, start it with \"MCP server: \".",
+      "The project needs a normalized score of at least 75 from the list's scanner before merge.",
+      "The project needs an installable or documented integration.",
+      "Keep alphabetical order within the section. A check runs on it."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 1192,
+    "openPullRequests": 110,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

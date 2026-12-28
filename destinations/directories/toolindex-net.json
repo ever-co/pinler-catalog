@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:toolindex-net",
+  "kind": "directory",
+  "name": "Tool Index",
+  "url": "https://toolindex.net/submit",
+  "topics": [
+    "software directory",
+    "open source"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "mobile-app",
+    "desktop-app",
+    "ai-agent",
+    "developer-tool",
+    "api",
+    "library",
+    "cli",
+    "plugin"
+  ],
+  "method": "agent-api",
+  "automation": "prepared",
+  "form": {
+    "url": "https://toolindex.net/submit"
+  },
+  "agents": [
+    {
+      "kind": "mcp",
+      "docs": "https://toolindex.net/llms.txt"
+    }
+  ],
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free with a link back, or from $29.99.",
+      "Decide first whether you want their badge or a link to them on your site. The free route needs it, and taking it down can end the entry.",
+      "The link back may carry nofollow.",
+      "The tagline can have up to 150 characters.",
+      "State the limits of your free plan. They read your own website.",
+      "An agent can send the address of a tool over MCP.",
+      "The route for agents is described at https://toolindex.net/llms.txt"
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free with a link back",
+      "price": 0
+    },
+    {
+      "name": "From $29.99",
+      "price": 29.99,
+      "currency": "USD",
+      "from": true
+    }
+  ],
+  "backlink": {
+    "required": "free-route",
+    "kind": "either"
+  },
+  "review": {
+    "days": 1,
+    "source": "https://toolindex.net/submit",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

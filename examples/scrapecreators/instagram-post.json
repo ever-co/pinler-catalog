@@ -1,0 +1,68 @@
+{
+  "input": {
+    "url": "https://www.instagram.com/p/EXAMPLE0001/"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/instagram/post?url=https%3A%2F%2Fwww.instagram.com%2Fp%2FEXAMPLE0001%2F"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24986,
+    "credits_charged": 1,
+    "data": {
+      "xdt_shortcode_media": {
+        "id": "3700000000000000001",
+        "shortcode": "EXAMPLE0001",
+        "display_url": "https://scontent.cdninstagram.com/v/example-post-1.jpg",
+        "video_url": "https://scontent.cdninstagram.com/o1/v/example-post-1.mp4",
+        "video_play_count": 5200,
+        "product_type": "clips",
+        "is_video": true,
+        "owner": {
+          "id": "1000000001",
+          "username": "examplecorp",
+          "full_name": "Example Corp",
+          "is_verified": false
+        },
+        "edge_media_to_caption": {
+          "edges": [
+            {
+              "node": {
+                "created_at": "1765800002",
+                "text": "Our new standing desk, now in oak",
+                "id": "17900000000000001"
+              }
+            }
+          ]
+        },
+        "edge_media_to_parent_comment": {
+          "count": 14,
+          "page_info": {
+            "has_next_page": false,
+            "end_cursor": null
+          },
+          "edges": []
+        },
+        "taken_at_timestamp": 1765800000,
+        "edge_media_preview_like": {
+          "count": 310
+        }
+      }
+    }
+  },
+  "job": {
+    "url": "https://www.instagram.com/p/EXAMPLE0001/",
+    "text": "Our new standing desk, now in oak",
+    "author": "examplecorp",
+    "postedAt": "2025-12-15T12:00:00Z",
+    "likes": 310,
+    "comments": 14,
+    "views": 5200,
+    "media": [
+      "https://scontent.cdninstagram.com/v/example-post-1.jpg"
+    ],
+    "kind": "video",
+    "id": "3700000000000000001"
+  }
+}

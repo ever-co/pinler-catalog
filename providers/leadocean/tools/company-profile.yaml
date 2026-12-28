@@ -1,0 +1,45 @@
+kind: tool
+version: 1
+id: leadocean.company-profile
+does: company.profile
+title: Tell what a company is and does
+about: Gives what a company does, its industry, headcount, founding year, head office, links and the software found on its website, from its domain or company page. A company that is not found costs nothing.
+docs: https://leadocean.io/docs/company
+effect: read
+input:
+  type: object
+  anyOf: [ { required: [domain] }, { required: [linkedin] } ]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+    linkedin: { type: string, format: uri, description: Address of the company page, examples: ["https://www.linkedin.com/company/example"] }
+request:
+  method: GET
+  path: /v1/companies/enrich
+  query:
+    domain: "${input.domain}"
+    linkedin_url: "${input.linkedin}"
+answer:
+  form: json
+  emptyStatus: [404]
+  empty: "!data.company_data"
+  job:
+    name: data.company_data.company_name
+    domain: data.company_data.company_domain
+    website: data.company_data.company_web_address
+    description: data.company_data.company_description
+    industry: "data.company_data.company_industries[0].name2"
+    employees: data.company_data.company_employees.number_of_employees
+    employeesRange: data.company_data.company_employees.number_of_employees_code
+    revenueRange: data.company_data.company_revenue_in_usd_code
+    founded: { $from: data.company_data.company_profile.date_founded, $as: integer }
+    kind: data.company_data.company_type
+    city: data.company_data.company_primary_address.city
+    region: data.company_data.company_primary_address.state
+    country: data.company_data.company_primary_address.country_code
+    linkedin: data.company_data.company_social_links.linkedin.url
+    logo: data.company_data.company_logo_url
+    technologies: "data.company_detected_technologies[].technology_product.name"
+    id: { $from: data.company_data.company_id, $as: text }
+price: { per: plan, plan: "Solo, 97 USD a month, with 10,000 enrichments every 5 hours; the free plan has 1,000 records once", source: https://leadocean.io/pricing, checked: 2026-12-21, note: "Each company found counts as one record against the plan's pace." }
+example: examples/leadocean/company-profile.json
+checked: 2026-12-21

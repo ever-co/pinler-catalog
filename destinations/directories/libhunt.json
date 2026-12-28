@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:libhunt",
+  "kind": "directory",
+  "name": "LibHunt",
+  "url": "https://www.libhunt.com/repo/submit",
+  "topics": [
+    "open source"
+  ],
+  "accepts": [
+    "library",
+    "cli",
+    "developer-tool",
+    "web-app",
+    "desktop-app",
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.libhunt.com/repo/submit"
+  },
+  "eligibility": [
+    {
+      "fact": "profile.openSource",
+      "equals": true,
+      "reason": "LibHunt lists open source projects."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free.",
+      "The form takes the address of the repository."
+    ]
+  },
+  "cost": "free",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    }
+  ],
+  "backlink": {
+    "required": "no"
+  },
+  "verifiedAt": "2026-12-20"
+}

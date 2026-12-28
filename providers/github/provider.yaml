@@ -1,0 +1,27 @@
+kind: provider
+version: 1
+id: github
+title: GitHub
+about: The largest home of open source projects. Its REST API reads public repositories, their stars and releases, without a token for light use and with a personal token for more.
+home: https://github.com
+docs: https://docs.github.com/en/rest
+openapi: https://raw.githubusercontent.com/github/rest-api-description/main/descriptions/api.github.com/api.github.com.json
+areas: [developers]
+origin: https://api.github.com
+access:
+  way: key
+  optional: true
+  fields:
+    - { id: key, label: Personal access token, secret: true, help: "Optional. A fine-grained token with read access to public repositories raises the limit from 60 to 5,000 calls an hour" }
+  send: { header: Authorization, as: "Bearer ${key}" }
+headers: { Accept: application/vnd.github+json }
+errors:
+  - { status: [403, 429], when: "contains(message || '', 'rate limit')", is: tooManyRequests, say: message }
+pace: { note: "Without a token 60 calls an hour, with a personal token 5,000. Searches have a lower limit of their own." }
+terms:
+  resale: unclear
+  source: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service
+  checked: 2026-12-20
+  note: Public facts about projects may be used, but not to send unwanted mail or to sell personal data. The terms give no clear yes for passing results on.
+probe: { tool: github.repository-read, input: { repository: github/rest-api-description } }
+checked: 2026-12-20

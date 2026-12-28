@@ -1,0 +1,26 @@
+kind: provider
+version: 1
+id: wiza
+title: Wiza
+about: A contact finder that looks up the work address of a person from a profile address or from name and company. A look-up takes a few seconds and is asked for again until it is done.
+home: https://wiza.co
+docs: https://wiza.co/api/api-docs/v1/openapi.yaml
+openapi: https://wiza.co/api/api-docs/v1/openapi.yaml
+areas: [contacts]
+origin: https://wiza.co
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "In Wiza under Settings, API" }
+  send: { header: Authorization, as: "Bearer ${key}" }
+errors:
+  - { status: 401, is: keyRefused, say: "status.message" }
+  - { status: 429, is: tooManyRequests, say: "status.message" }
+  - { status: [400, 422], is: inputRefused, say: "status.message" }
+terms:
+  resale: ownKeyOnly
+  source: https://wiza.co/tos
+  checked: 2026-12-21
+  note: The data is for the customer's own internal business use; passing it on needs a separate written agreement. So it runs on the customer's own key.
+probe: { tool: wiza.account-read }
+checked: 2026-12-21

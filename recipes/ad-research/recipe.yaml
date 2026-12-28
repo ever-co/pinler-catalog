@@ -1,0 +1,30 @@
+kind: recipe
+version: 1
+id: ad-research
+title: What a company advertises
+about: Reads the running ads of a company in the public ad library of Meta, then takes each ad apart into its promise, hook, proof and call to act.
+words: [ad library, competitor ads, ad creatives]
+input:
+  type: object
+  required: [domain]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+    country: { type: string, description: Two-letter country code, examples: [US] }
+    limit: { type: integer, minimum: 1, maximum: 50, default: 20 }
+steps:
+  - id: ads
+    title: Read the running ads
+    job: adlibrary.meta
+    with: { domain: "${input.domain}", country: "${input.country}", active: true, limit: "${input.limit}" }
+  - id: parts
+    title: Take each ad apart
+    job: ad.breakdown
+    each: ads.rows[?text]
+    most: 50
+    with: { text: "${item.text}" }
+    optional: true
+result:
+  rows: ads.rows
+  key: [id]
+  join: { breakdown: parts }
+schedule: { suggest: weekly }

@@ -1,0 +1,50 @@
+{
+  "input": {
+    "query": "standing desk"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.tavily.com/search",
+    "body": {
+      "query": "standing desk",
+      "search_depth": "basic",
+      "include_images": true,
+      "include_image_descriptions": true
+    }
+  },
+  "answer": {
+    "query": "standing desk",
+    "answer": null,
+    "images": [
+      {
+        "url": "https://shop.example.com/images/desk-oak.jpg",
+        "description": "A standing desk with an oak top raised to full height in a bright office."
+      },
+      {
+        "url": "https://www.example.org/media/desk-white.png",
+        "description": "A white standing desk with two monitors and a lamp."
+      }
+    ],
+    "results": [
+      {
+        "title": "Standing desks",
+        "url": "https://shop.example.com/standing-desks",
+        "content": "Electric standing desks in three widths.",
+        "score": 0.72,
+        "raw_content": null
+      }
+    ],
+    "response_time": 1.31,
+    "request_id": "123e4567-e89b-12d3-a456-000000000003"
+  },
+  "job": [
+    {
+      "image": "https://shop.example.com/images/desk-oak.jpg",
+      "title": "A standing desk with an oak top raised to full height in a bright office."
+    },
+    {
+      "image": "https://www.example.org/media/desk-white.png",
+      "title": "A white standing desk with two monitors and a lamp."
+    }
+  ]
+}

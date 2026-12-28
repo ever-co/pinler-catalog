@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:themicrosaasdir",
+  "kind": "directory",
+  "name": "TheMicroSaaSDir",
+  "url": "https://themicrosaasdir.com/submit/",
+  "topics": [
+    "saas",
+    "software directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "api",
+    "developer-tool"
+  ],
+  "operator": {
+    "id": "shared-form-directory-family",
+    "name": "One maker of directories that share one form and offer"
+  },
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://themicrosaasdir.com/submit/"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free with their badge, $19 a year or $49 once.",
+      "Decide first whether you want their badge or a link to them on your site. The free route needs it, and taking it down can end the entry.",
+      "Their link to your site is followed.",
+      "The entry goes live when the badge is found and is removed after 21 days without it.",
+      "No account is needed.",
+      "The site says that agents may fill in its form for the owner. It has no API.",
+      "Seven or more sister directories use the same form and offer. Send the product only to those that fit it."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free with their badge",
+      "price": 0
+    },
+    {
+      "name": "$19 a year",
+      "price": 19,
+      "currency": "USD",
+      "period": "year"
+    },
+    {
+      "name": "$49 a year",
+      "price": 49,
+      "currency": "USD",
+      "period": "year"
+    }
+  ],
+  "linkKind": "followed",
+  "backlink": {
+    "required": "free-route",
+    "kind": "either"
+  },
+  "verifiedAt": "2026-12-20"
+}

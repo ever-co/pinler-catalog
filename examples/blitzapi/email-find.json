@@ -1,0 +1,40 @@
+{
+  "input": {
+    "profileUrl": "https://www.linkedin.com/in/jane-roe-example"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.blitz-api.ai/v2/enrichment/email",
+    "body": {
+      "person_linkedin_url": "https://www.linkedin.com/in/jane-roe-example"
+    }
+  },
+  "answer": {
+    "found": true,
+    "email": "jane.roe@example.com",
+    "mx": [
+      {
+        "priority": 1,
+        "host": "mx.example.com"
+      }
+    ],
+    "all_emails": [
+      {
+        "email": "jane.roe@example.com",
+        "job_order_in_profile": 1,
+        "company_linkedin_url": "https://www.linkedin.com/company/example",
+        "email_domain": "example.com"
+      }
+    ],
+    "fair_usage": {
+      "records_used": 1,
+      "records_remaining": 199999,
+      "next_reset_at": "2027-01-21T10:25:23.155Z",
+      "request_id": "req-1"
+    }
+  },
+  "job": {
+    "email": "jane.roe@example.com",
+    "domain": "example.com"
+  }
+}

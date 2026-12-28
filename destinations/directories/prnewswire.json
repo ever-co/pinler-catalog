@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:prnewswire",
+  "kind": "directory",
+  "name": "PR Newswire",
+  "url": "https://www.prnewswire.com",
+  "description": "A news wire for press releases with distribution in many countries.",
+  "topics": [
+    "press release",
+    "news wire",
+    "united states",
+    "worldwide"
+  ],
+  "accepts": [
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.prnewswire.com/pricing/"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Prices are given on request through a form. No price is published."
+    ]
+  },
+  "cost": "unknown",
+  "verifiedAt": "2026-12-22"
+}

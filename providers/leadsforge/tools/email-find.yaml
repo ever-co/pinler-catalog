@@ -1,0 +1,41 @@
+kind: tool
+version: 1
+id: leadsforge.email-find
+does: email.find
+title: Find the work address of a person
+about: Finds a person's work address from the first and last name with the company domain or name, or from a profile address. One credit when found; a miss is free.
+docs: https://api.leadsforge.ai/public/swagger/doc.json
+effect: read
+personal: true
+warning: "LinkedIn does not allow its pages to be read by script. This runs at the provider with your own key, and you answer for how it is used."
+input:
+  type: object
+  anyOf:
+    - required: [firstName, lastName, domain]
+    - required: [firstName, lastName, company]
+    - required: [profileUrl]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+    company: { type: string, examples: [Example Corp] }
+    firstName: { type: string, examples: [Jane] }
+    lastName: { type: string, examples: [Roe] }
+    profileUrl: { type: string, format: uri, examples: ["https://www.linkedin.com/in/jane-roe-example"] }
+request:
+  method: POST
+  path: /v1/enrichment/email
+  body:
+    firstName: "${input.firstName}"
+    lastName: "${input.lastName}"
+    companyDomain: "${input.domain}"
+    company: "${input.company}"
+    linkedinURL: "${input.profileUrl}"
+  atMost: 1m
+answer:
+  form: json
+  empty: "status == 'not_found' || !(email)"
+  job:
+    email: email
+price: { per: hit, amount: 1, unit: credit, usd: 0.0245, plan: "Essential, 2,000 credits a month for 49 USD", source: https://www.getleadsforge.ai/pricing, checked: 2026-12-21, note: "A miss is free, and so is an address the account got in the last 30 days. The balance call names the account's own price per address." }
+example: examples/leadsforge/email-find.json
+emptyExample: examples/leadsforge/email-find-empty.json
+checked: 2026-12-21

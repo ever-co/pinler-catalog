@@ -1,0 +1,30 @@
+{
+  "input": {
+    "firstName": "Jane",
+    "lastName": "Roe",
+    "domain": "example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.airscale.io/v1/email",
+    "body": {
+      "first_name": "Jane",
+      "last_name": "Roe",
+      "domain": "example.com"
+    }
+  },
+  "answer": {
+    "status": "success",
+    "email": "jane.roe@example.com",
+    "email_status": "valid",
+    "provider": "example",
+    "verifier": "example",
+    "catch_all": "no",
+    "linkedin_profile_url": "https://www.linkedin.com/in/jane-roe-example"
+  },
+  "job": {
+    "email": "jane.roe@example.com",
+    "status": "valid",
+    "linkedin": "https://www.linkedin.com/in/jane-roe-example"
+  }
+}

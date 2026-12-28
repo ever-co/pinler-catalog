@@ -1,0 +1,125 @@
+{
+  "input": {
+    "company": "example",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://data.brreg.no/enhetsregisteret/api/enheter?navn=example&size=2&page=0"
+  },
+  "answer": {
+    "_embedded": {
+      "enheter": [
+        {
+          "_links": {
+            "self": {
+              "href": "https://data.brreg.no/enhetsregisteret/api/enheter/999000001"
+            }
+          },
+          "organisasjonsnummer": "999000001",
+          "navn": "EXAMPLE CORP AS",
+          "organisasjonsform": {
+            "beskrivelse": "Aksjeselskap",
+            "kode": "AS"
+          },
+          "forretningsadresse": {
+            "adresse": [
+              "Example gate 1"
+            ],
+            "kommune": "OSLO",
+            "kommunenummer": "0301",
+            "land": "Norge",
+            "landkode": "NO",
+            "postnummer": "0150",
+            "poststed": "OSLO"
+          },
+          "naeringskode1": {
+            "beskrivelse": "Utvikling av programvare",
+            "kode": "62.010"
+          },
+          "antallAnsatte": 12,
+          "stiftelsesdato": "2015-03-02",
+          "registreringsdatoEnhetsregisteret": "2015-03-10",
+          "konkurs": false,
+          "underAvvikling": false,
+          "underTvangsavviklingEllerTvangsopplosning": false,
+          "respons_klasse": "Enhet"
+        },
+        {
+          "_links": {
+            "self": {
+              "href": "https://data.brreg.no/enhetsregisteret/api/enheter/999000002"
+            }
+          },
+          "organisasjonsnummer": "999000002",
+          "navn": "EXAMPLE HOLDING AS",
+          "organisasjonsform": {
+            "beskrivelse": "Aksjeselskap",
+            "kode": "AS"
+          },
+          "forretningsadresse": {
+            "adresse": [
+              "Postboks 10"
+            ],
+            "kommune": "BERGEN",
+            "kommunenummer": "4601",
+            "land": "Norge",
+            "landkode": "NO",
+            "postnummer": "5003",
+            "poststed": "BERGEN"
+          },
+          "naeringskode1": {
+            "beskrivelse": "Holdingselskaper",
+            "kode": "64.200"
+          },
+          "stiftelsesdato": "2010-06-01",
+          "konkurs": false,
+          "underAvvikling": true,
+          "underTvangsavviklingEllerTvangsopplosning": false,
+          "respons_klasse": "Enhet"
+        }
+      ]
+    },
+    "_links": {
+      "next": {
+        "href": "https://data.brreg.no/enhetsregisteret/api/enheter?navn=example&page=1&size=2"
+      },
+      "self": {
+        "href": "https://data.brreg.no/enhetsregisteret/api/enheter?navn=example&page=0&size=2"
+      }
+    },
+    "page": {
+      "size": 2,
+      "totalElements": 7,
+      "totalPages": 4,
+      "number": 0
+    }
+  },
+  "job": [
+    {
+      "name": "EXAMPLE CORP AS",
+      "number": "999000001",
+      "status": "registered",
+      "kind": "Aksjeselskap",
+      "address": "Example gate 1",
+      "city": "OSLO",
+      "postcode": "0150",
+      "country": "NO",
+      "registeredAt": "2015-03-02",
+      "industry": "Utvikling av programvare"
+    },
+    {
+      "name": "EXAMPLE HOLDING AS",
+      "number": "999000002",
+      "status": "being wound up",
+      "kind": "Aksjeselskap",
+      "address": "Postboks 10",
+      "city": "BERGEN",
+      "postcode": "5003",
+      "country": "NO",
+      "registeredAt": "2010-06-01",
+      "industry": "Holdingselskaper"
+    }
+  ],
+  "total": 7
+}

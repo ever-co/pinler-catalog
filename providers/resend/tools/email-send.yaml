@@ -1,0 +1,40 @@
+kind: tool
+version: 1
+id: resend.email-send
+does: send.email
+title: Send an email
+about: Sends one email from a domain the customer has set up at Resend, to up to 50 addresses, as plain text, HTML or both. It runs only after the person said yes to the exact message.
+docs: https://resend.com/docs/api-reference/emails/send-email
+effect: write
+personal: true
+input:
+  type: object
+  required: [from, to, subject]
+  anyOf:
+    - required: [text]
+    - required: [html]
+  properties:
+    from: { type: string, format: email, examples: [team@example.com] }
+    to: { type: array, items: { type: string, format: email }, minItems: 1, maxItems: 50, examples: [[jane.roe@example.com]] }
+    subject: { type: string, examples: [Your question] }
+    text: { type: string, examples: ["Hello Jane, thank you for your question."] }
+    html: { type: string }
+    replyTo: { type: string, format: email }
+request:
+  method: POST
+  path: /emails
+  body:
+    from: "${input.from}"
+    to: "${input.to}"
+    subject: "${input.subject}"
+    text: "${input.text}"
+    html: "${input.html}"
+    reply_to: "${input.replyTo}"
+answer:
+  form: json
+  job:
+    id: id
+    state: "'accepted'"
+price: { per: plan, plan: "Free, 3,000 emails a month and 100 a day; Pro, 50,000 a month for 20 USD", source: https://resend.com/pricing, checked: 2026-12-21, note: "Beyond the plan, 0.90 USD for each 1,000 emails on Pro." }
+example: examples/resend/email-send.json
+checked: 2026-12-21

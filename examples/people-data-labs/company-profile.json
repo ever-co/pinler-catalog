@@ -1,0 +1,49 @@
+{
+  "input": {
+    "domain": "example.com"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.peopledatalabs.com/v5/company/enrich?website=example.com"
+  },
+  "answer": {
+    "status": 200,
+    "id": "exAmPLEc0rpId000000000000001",
+    "name": "example corp",
+    "display_name": "Example Corp",
+    "size": "51-200",
+    "employee_count": 120,
+    "founded": 2012,
+    "inferred_revenue": "$10M-$25M",
+    "industry": "computer software",
+    "location": {
+      "name": "springfield, illinois, united states",
+      "locality": "springfield",
+      "region": "illinois",
+      "country": "united states",
+      "continent": "north america"
+    },
+    "linkedin_url": "linkedin.com/company/example-corp",
+    "website": "example.com",
+    "type": "private",
+    "summary": "example corp makes accounting software for small shops.",
+    "likelihood": 8
+  },
+  "job": {
+    "name": "Example Corp",
+    "domain": "example.com",
+    "website": "https://example.com",
+    "description": "example corp makes accounting software for small shops.",
+    "industry": "computer software",
+    "employees": 120,
+    "employeesRange": "51-200",
+    "revenueRange": "$10M-$25M",
+    "founded": 2012,
+    "kind": "private",
+    "city": "springfield",
+    "region": "illinois",
+    "country": "united states",
+    "linkedin": "linkedin.com/company/example-corp",
+    "id": "exAmPLEc0rpId000000000000001"
+  }
+}

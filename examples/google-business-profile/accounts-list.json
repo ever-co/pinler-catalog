@@ -1,0 +1,44 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://mybusinessaccountmanagement.googleapis.com/v1/accounts?pageSize=20"
+  },
+  "answer": {
+    "accounts": [
+      {
+        "name": "accounts/1000",
+        "accountName": "Example Corp",
+        "type": "LOCATION_GROUP",
+        "role": "OWNER",
+        "verificationState": "VERIFIED",
+        "vettedState": "NOT_VETTED",
+        "permissionLevel": "OWNER_LEVEL"
+      },
+      {
+        "name": "accounts/2000",
+        "accountName": "Example Shop",
+        "type": "ORGANIZATION",
+        "role": "MANAGER",
+        "verificationState": "UNVERIFIED",
+        "vettedState": "NOT_VETTED",
+        "permissionLevel": "MEMBER_LEVEL"
+      }
+    ],
+    "nextPageToken": "page-2"
+  },
+  "job": [
+    {
+      "id": "accounts/1000",
+      "kind": "LOCATION_GROUP",
+      "role": "OWNER",
+      "verified": true
+    },
+    {
+      "id": "accounts/2000",
+      "kind": "ORGANIZATION",
+      "role": "MANAGER",
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "platform:go-publicly",
+  "kind": "launch-platform",
+  "name": "Go Publicly",
+  "url": "https://go-publicly.com/login",
+  "topics": [
+    "product launch",
+    "startups"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "mobile-app",
+    "desktop-app",
+    "ai-agent",
+    "developer-tool",
+    "api"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://go-publicly.com/login"
+  },
+  "eligibility": [],
+  "steps": [
+    {
+      "kind": "vote",
+      "count": 5
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free with their badge, $19 or $39.",
+      "Decide first whether you want their badge or a link to them on your site. The free route needs it, and taking it down can end the entry.",
+      "Their link to your site is followed while the badge stays.",
+      "A free launch needs votes on 5 launches of the same week and the badge.",
+      "Sign in with Google, then use Launch a product."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free with their badge",
+      "price": 0
+    },
+    {
+      "name": "$19",
+      "price": 19,
+      "currency": "USD"
+    },
+    {
+      "name": "$39",
+      "price": 39,
+      "currency": "USD"
+    }
+  ],
+  "linkKind": "followed-if",
+  "backlink": {
+    "required": "free-route",
+    "kind": "either"
+  },
+  "verifiedAt": "2026-12-20"
+}

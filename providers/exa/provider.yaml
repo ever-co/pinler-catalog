@@ -1,0 +1,35 @@
+kind: provider
+version: 1
+id: exa
+title: Exa
+about: >-
+  A web search service with its own index, built for agents. It finds pages by meaning, gives passages or the full text
+  of each page, and writes short answers with their sources. Calls are paid from prepaid credit in US dollars.
+home: https://exa.ai/
+docs: https://docs.exa.ai/reference/getting-started
+openapi: https://api.exa.ai/openapi.json
+areas: [search, pages, answers]
+origin: https://api.exa.ai
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Made in the Exa dashboard at dashboard.exa.ai after a free sign-up" }
+  send: { header: x-api-key, as: "${key}" }
+# Every refusal carries a sentence under error and a code under tag.
+errors:
+  - { status: 401, is: keyRefused, say: error }
+  - { status: 402, is: outOfCredit, say: error }
+  - { status: 403, is: keyRefused, say: error }
+  - { status: 400, is: inputRefused, say: error }
+  - { status: 429, is: tooManyRequests, say: error }
+  - { status: 503, is: busy, say: error }
+pace: { perSecond: 10, note: "Search and answers on the free Starter plan; 25 a second when paying as you go. Deep searches allow half as many, page reading 100 a second." }
+terms:
+  resale: unclear
+  source: https://exa.ai/assets/Exa_Labs_Terms_of_Service.pdf
+  checked: 2026-12-20
+  note: >-
+    The results belong to the caller, but the service itself may not be resold or offered to others without the consent
+    of Exa. Use it on the customer's own key, and ask Exa before it runs on Pinler's account.
+probe: { tool: exa.page-read, input: { url: "https://example.com" } }
+checked: 2026-12-20

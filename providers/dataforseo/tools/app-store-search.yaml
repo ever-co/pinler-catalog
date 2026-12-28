@@ -1,0 +1,60 @@
+kind: tool
+version: 1
+id: dataforseo.app-store-search
+does: app.find
+title: Search the App Store for apps
+about: Searches the Apple App Store for some words in one country and lists the apps in the order the store shows them.
+docs: https://docs.dataforseo.com/v3/app_data/apple/app_searches/task_post/
+effect: read
+input:
+  type: object
+  required: [ store, query ]
+  properties:
+    store: { type: string, enum: [ apple ], default: apple }
+    query: { type: string, maxLength: 700, examples: [ time tracking ] }
+    country: { type: string, description: Two-letter country code, default: US, examples: [ US ] }
+    language:
+      type: string
+      description: Two-letter language code
+      default: en
+      examples: [ en ]
+    limit: { type: integer, minimum: 1, maximum: 100, default: 20 }
+request:
+  method: POST
+  path: /app_data/apple/app_searches/task_post
+  body:
+    - keyword: "${input.query}"
+      location_code: { $from: input.country, $words: countries }
+      language_code: "${input.language}"
+      depth: "${input.limit}"
+      priority: 2
+wait:
+  id: "tasks[0].id"
+  every: 5s
+  until: "contains([`20000`, `40102`], tasks[0].status_code)"
+  failed: "!contains([`20000`, `40102`, `40601`, `40602`], tasks[0].status_code)"
+  atMost: 5m
+  poll: "/app_data/apple/app_searches/task_get/advanced/${id}"
+answer:
+  form: json
+  rows: "tasks[0].result[0].items"
+  job:
+    name: title
+    id: app_id
+    url: url
+    rating: rating.value
+    ratings: reviews_count
+    price: price.current
+    currency: price.currency
+    icon: icon
+price:
+  per: call
+  amount: 0.0024
+  unit: USD
+  usd: 0.0024
+  plan: "Pay as you go from a balance, first payment at least 50 USD"
+  note: "High priority, so it is ready within about a minute. One page of up to 100 apps."
+  source: https://dataforseo.com/pricing/app-data/app-store
+  checked: 2026-12-20
+example: examples/dataforseo/app-store-search.json
+checked: 2026-12-20

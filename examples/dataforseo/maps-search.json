@@ -1,0 +1,165 @@
+{
+  "input": {
+    "query": "dentist",
+    "location": "Springfield, Illinois",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.dataforseo.com/v3/serp/google/maps/live/advanced",
+    "body": [
+      {
+        "keyword": "dentist Springfield, Illinois",
+        "location_code": 2840,
+        "language_code": "en",
+        "depth": 2
+      }
+    ]
+  },
+  "answer": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0.002,
+    "tasks": [
+      {
+        "id": "12201226-1535-0139-0000-92a3b4c5d6e7",
+        "status_code": 20000,
+        "status_message": "Ok.",
+        "time": "4.4 sec.",
+        "cost": 0.002,
+        "result_count": 1,
+        "path": [
+          "v3",
+          "serp",
+          "google",
+          "maps",
+          "live",
+          "advanced"
+        ],
+        "data": {
+          "api": "serp",
+          "function": "live",
+          "se": "google",
+          "se_type": "maps",
+          "keyword": "dentist Springfield, Illinois",
+          "location_code": 2840,
+          "language_code": "en",
+          "depth": 2
+        },
+        "result": [
+          {
+            "keyword": "dentist Springfield, Illinois",
+            "type": "maps",
+            "se_domain": "google.com",
+            "location_code": 2840,
+            "language_code": "en",
+            "datetime": "2026-12-20 09:28:00 +00:00",
+            "item_types": [
+              "maps_search"
+            ],
+            "items_count": 2,
+            "items": [
+              {
+                "type": "maps_search",
+                "rank_group": 1,
+                "rank_absolute": 1,
+                "domain": "smile.example.com",
+                "title": "Example Family Dental",
+                "url": "https://smile.example.com/",
+                "rating": {
+                  "rating_type": "Max5",
+                  "value": 4.8,
+                  "votes_count": 212,
+                  "rating_max": null
+                },
+                "address": "100 Example St, Springfield, IL 62701",
+                "address_info": {
+                  "borough": null,
+                  "address": "100 Example St",
+                  "city": "Springfield",
+                  "zip": "62701",
+                  "region": "Illinois",
+                  "country_code": "US"
+                },
+                "place_id": "ChIJexample0001",
+                "phone": "+1 202-555-0142",
+                "category": "Dentist",
+                "cid": "1000000000000000001",
+                "latitude": 39.8017,
+                "longitude": -89.6436,
+                "is_claimed": true
+              },
+              {
+                "type": "maps_search",
+                "rank_group": 2,
+                "rank_absolute": 2,
+                "domain": null,
+                "title": "Example Dental Care",
+                "url": null,
+                "rating": {
+                  "rating_type": "Max5",
+                  "value": 4.5,
+                  "votes_count": 87,
+                  "rating_max": null
+                },
+                "address": "20 Sample Ave, Springfield, IL 62702",
+                "address_info": {
+                  "borough": null,
+                  "address": "20 Sample Ave",
+                  "city": "Springfield",
+                  "zip": "62702",
+                  "region": "Illinois",
+                  "country_code": "US"
+                },
+                "place_id": "ChIJexample0002",
+                "phone": "+1 202-555-0177",
+                "category": "Dentist",
+                "cid": "1000000000000000002",
+                "latitude": 39.8102,
+                "longitude": -89.6519,
+                "is_claimed": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "job": [
+    {
+      "name": "Example Family Dental",
+      "address": "100 Example St, Springfield, IL 62701",
+      "city": "Springfield",
+      "region": "Illinois",
+      "postcode": "62701",
+      "country": "US",
+      "phone": "+1 202-555-0142",
+      "website": "https://smile.example.com/",
+      "category": "Dentist",
+      "rating": 4.8,
+      "reviews": 212,
+      "latitude": 39.8017,
+      "longitude": -89.6436,
+      "id": "ChIJexample0001"
+    },
+    {
+      "name": "Example Dental Care",
+      "address": "20 Sample Ave, Springfield, IL 62702",
+      "city": "Springfield",
+      "region": "Illinois",
+      "postcode": "62702",
+      "country": "US",
+      "phone": "+1 202-555-0177",
+      "category": "Dentist",
+      "rating": 4.5,
+      "reviews": 87,
+      "latitude": 39.8102,
+      "longitude": -89.6519,
+      "id": "ChIJexample0002"
+    }
+  ]
+}

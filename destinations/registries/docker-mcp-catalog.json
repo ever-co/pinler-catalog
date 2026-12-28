@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "registry:docker-mcp-catalog",
+  "revision": 1,
+  "kind": "registry",
+  "name": "Docker MCP Catalog",
+  "url": "https://github.com/docker/mcp-registry",
+  "description": "Docker's catalog of MCP servers. A pull request adds servers/<name>/server.yaml, and the Docker team reviews every pull request.",
+  "topics": [
+    "mcp",
+    "mcp-servers",
+    "docker"
+  ],
+  "accepts": [
+    "mcp-server"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "layout": "file-per-entry",
+    "repository": "docker/mcp-registry",
+    "path": "servers/{{slug}}/server.yaml",
+    "content": "name: {{slug|json}}\nmeta:\n  category: {{category|json}}\nabout:\n  title: {{name|json}}\n  description: {{summary|json}}\nsource:\n  project: {{repositoryUrl|json}}\n"
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://raw.githubusercontent.com/docker/mcp-registry/main/CONTRIBUTING.md",
+    "checklist": [
+      "Generate and check the entry with task wizard or task create (task remote-wizard for a remote server), which also checks that the server lists its tools.",
+      "Complete server.yaml: type (server or remote), tags, icon, the source commit and config.",
+      "Add tools.json next to server.yaml. It is an empty array for a remote server.",
+      "A local server needs a Dockerfile in its source repository.",
+      "MIT or Apache 2 licenses are welcome. GPL is not.",
+      "An approved entry is available within 24 hours."
+    ]
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07",
+  "staleAfterDays": 60
+}

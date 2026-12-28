@@ -1,0 +1,65 @@
+{
+  "input": {
+    "query": "standing desk review"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://google.serper.dev/videos",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "q": "standing desk review"
+    }
+  },
+  "answer": {
+    "searchParameters": {
+      "q": "standing desk review",
+      "type": "videos",
+      "engine": "google"
+    },
+    "videos": [
+      {
+        "title": "Six months with a standing desk",
+        "link": "https://video.example.com/watch?v=abc123",
+        "snippet": "What changed after half a year of standing at work.",
+        "imageUrl": "https://video.example.com/thumbs/abc123.jpg",
+        "duration": "12:41",
+        "source": "Example Video",
+        "channel": "Example Corp Office",
+        "date": "2 weeks ago",
+        "position": 1
+      },
+      {
+        "title": "Standing desks compared",
+        "link": "https://video.example.com/watch?v=def456",
+        "snippet": "Four desks, one test of how steady they are.",
+        "duration": "8:05",
+        "source": "Example Video",
+        "channel": "Desk Lab",
+        "date": "1 month ago",
+        "position": 2
+      }
+    ]
+  },
+  "job": [
+    {
+      "url": "https://video.example.com/watch?v=abc123",
+      "title": "Six months with a standing desk",
+      "source": "Example Video",
+      "channel": "Example Corp Office",
+      "duration": "12:41",
+      "publishedAt": "2 weeks ago",
+      "snippet": "What changed after half a year of standing at work."
+    },
+    {
+      "url": "https://video.example.com/watch?v=def456",
+      "title": "Standing desks compared",
+      "source": "Example Video",
+      "channel": "Desk Lab",
+      "duration": "8:05",
+      "publishedAt": "1 month ago",
+      "snippet": "Four desks, one test of how steady they are."
+    }
+  ]
+}

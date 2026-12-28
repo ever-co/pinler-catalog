@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:ai-findr",
+  "kind": "directory",
+  "name": "AI Findr",
+  "url": "https://ai-findr.com/submit",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://ai-findr.com/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free.",
+      "They ask for a link back. The entry does not depend on it.",
+      "The directory is for AI tools. Say what the product does with AI.",
+      "They ask you to share a link to the directory."
+    ]
+  },
+  "cost": "free",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    }
+  ],
+  "backlink": {
+    "required": "asked",
+    "kind": "link"
+  },
+  "verifiedAt": "2026-12-20"
+}

@@ -1,0 +1,38 @@
+{
+  "input": {
+    "question": "What is the best CRM for a small team?",
+    "country": "DE"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.cloro.dev/v1/monitor/gemini",
+    "body": {
+      "prompt": "What is the best CRM for a small team?",
+      "country": "DE"
+    }
+  },
+  "answer": {
+    "success": true,
+    "result": {
+      "text": "Small teams often choose Example CRM for its simple pipeline.",
+      "sources": [
+        {
+          "position": 1,
+          "label": "CRM for small teams",
+          "url": "https://blog.example.com/crm-for-small-teams",
+          "description": "A comparison of simple CRM tools."
+        }
+      ]
+    }
+  },
+  "job": {
+    "answer": "Small teams often choose Example CRM for its simple pipeline.",
+    "sources": [
+      {
+        "url": "https://blog.example.com/crm-for-small-teams",
+        "title": "CRM for small teams",
+        "text": "A comparison of simple CRM tools."
+      }
+    ]
+  }
+}

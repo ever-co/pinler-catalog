@@ -1,0 +1,27 @@
+kind: provider
+version: 1
+id: keenable
+title: Keenable
+about: A web search and page reader made for agents. Each search or page read is one request; the first 100,000 requests of each month are free.
+home: https://keenable.ai
+docs: https://docs.keenable.ai/api-reference
+openapi: https://docs.keenable.ai/api-reference/openapi.json
+areas: [search, pages]
+origin: https://api.keenable.ai
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "From the Keenable dashboard" }
+  send: { header: X-API-Key, as: "${key}" }
+errors:
+  - { status: [401, 403], is: keyRefused, say: message }
+  - { status: 402, is: outOfCredit, say: message }
+  - { status: 429, is: tooManyRequests, say: message }
+  - { status: [400, 422], is: inputRefused, say: message }
+pace: { perSecond: 10, note: "Ten calls a second for each organization; 25 for 90 days after a top-up of 1,000 USD." }
+terms:
+  resale: ownKeyOnly
+  source: https://keenable.ai/terms
+  checked: 2026-12-21
+  note: The service may not be passed on commercially to others, so it runs on the customer's own key.
+checked: 2026-12-21

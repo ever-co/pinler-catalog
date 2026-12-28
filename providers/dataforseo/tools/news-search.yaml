@@ -1,0 +1,54 @@
+kind: tool
+version: 1
+id: dataforseo.news-search
+does: search.news
+title: Search Google News
+about: Reads the Google News results for some words in one country and language at once.
+docs: https://docs.dataforseo.com/v3/serp/google/news/live/advanced/
+effect: read
+input:
+  type: object
+  required: [ query ]
+  properties:
+    query: { type: string, maxLength: 700, examples: [ electric delivery vans ] }
+    country: { type: string, description: Two-letter country code, default: US, examples: [ US ] }
+    language:
+      type: string
+      description: Two-letter language code
+      default: en
+      examples: [ en ]
+    limit:
+      type: integer
+      description: "In steps of ten, because each ten results are billed as one page"
+      enum: [ 10, 20, 30, 40, 50, 60, 70, 80, 90, 100 ]
+      default: 10
+request:
+  method: POST
+  path: /serp/google/news/live/advanced
+  body:
+    - keyword: "${input.query}"
+      location_code: { $from: input.country, $words: countries }
+      language_code: "${input.language}"
+      depth: "${input.limit}"
+answer:
+  form: json
+  rows: "tasks[0].result[0].items[?type=='news_search']"
+  job:
+    title: title
+    url: url
+    source: domain
+    publishedAt: { $from: timestamp, $as: date }
+    snippet: snippet
+    image: image_url
+price:
+  per: unit
+  amount: 0.0002
+  unit: USD
+  usd: 0.0002
+  most: input.limit
+  plan: "Pay as you go from a balance, first payment at least 50 USD"
+  note: "Live mode bills 0.002 USD for each page of ten results asked for, so the limit goes in steps of ten."
+  source: https://dataforseo.com/pricing/google-serp/google-news-serp-api
+  checked: 2026-12-20
+example: examples/dataforseo/news-search.json
+checked: 2026-12-20

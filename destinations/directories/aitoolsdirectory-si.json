@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:aitoolsdirectory-si",
+  "kind": "directory",
+  "name": "AI Tools Directory (aitoolsdirectory.si)",
+  "url": "https://aitoolsdirectory.si/submit.php",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://aitoolsdirectory.si/submit.php",
+    "fields": [
+      {
+        "name": "tagline",
+        "max": 140
+      },
+      {
+        "name": "description",
+        "max": 2000
+      }
+    ]
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free, or a paid plan with a guaranteed review.",
+      "Their link to your site is not followed on the free route.",
+      "The directory is for AI tools. Say what the product does with AI.",
+      "The form takes a pitch up to 140 characters and a description up to 2,000.",
+      "The free route does not guarantee a review."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0,
+      "linkKind": "not-followed"
+    },
+    {
+      "name": "A paid plan with a guaranteed review"
+    }
+  ],
+  "linkKind": "followed-if",
+  "review": {
+    "days": 21,
+    "source": "https://aitoolsdirectory.si/submit.php",
+    "readAt": "2026-12-20"
+  },
+  "verifiedAt": "2026-12-20"
+}

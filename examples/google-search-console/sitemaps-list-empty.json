@@ -1,0 +1,10 @@
+{
+  "input": {
+    "site": "sc-domain:example.com"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://searchconsole.googleapis.com/webmasters/v3/sites/sc-domain%3Aexample.com/sitemaps"
+  },
+  "answer": {}
+}

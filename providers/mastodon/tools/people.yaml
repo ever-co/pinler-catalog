@@ -1,0 +1,34 @@
+kind: tool
+version: 1
+id: mastodon.people
+does: social.people
+title: Search for Mastodon accounts
+about: "Finds accounts by a name or address on one Mastodon server and the accounts it knows from other servers, with their name, picture and follower count."
+docs: "https://docs.joinmastodon.org/methods/search/#v2"
+effect: read
+personal: true
+input:
+  type: object
+  required: [ query ]
+  properties:
+    network: { type: string, enum: [ mastodon ], default: mastodon }
+    query:
+      type: string
+      description: "A name, or an address such as janeroe@mastodon.example"
+      examples: [ example corp ]
+    limit: { type: integer, minimum: 1, maximum: 40, default: 20 }
+request:
+  method: GET
+  path: /api/v2/search
+  query: { type: accounts, q: "${input.query}", limit: "${input.limit}" }
+answer:
+  form: json
+  rows: accounts
+  job: { handle: acct, name: display_name, url: url, followers: followers_count, image: avatar }
+price:
+  per: free
+  source: https://docs.joinmastodon.org/api/rate-limits/
+  checked: 2026-12-20
+  note: Servers charge nothing for reading their API; each sets its own call limits.
+example: examples/mastodon/people.json
+checked: 2026-12-20

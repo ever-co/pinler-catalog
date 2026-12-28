@@ -1,0 +1,26 @@
+kind: provider
+version: 1
+id: stripe
+title: Stripe
+about: A payment service. Pinler reads the payments of the customer's own account, so sales can be set beside visits, rankings and campaigns. It never creates, changes or refunds a payment.
+home: https://stripe.com
+docs: https://docs.stripe.com/api
+areas: [own]
+origin: https://api.stripe.com
+access:
+  way: key
+  fields:
+    - { id: key, label: Restricted key, secret: true, pattern: "^rk_(live|test)_", help: "Under Developers, API keys, make a restricted key that may only read charges; it starts with rk_live_" }
+  send: { header: Authorization, as: "Bearer ${key}" }
+errors:
+  - { status: 401, is: keyRefused, say: error.message }
+  - { status: 403, is: keyRefused, say: error.message }
+  - { status: 429, is: tooManyRequests, say: error.message }
+  - { status: [400, 404], is: inputRefused, say: error.message }
+terms:
+  resale: ownKeyOnly
+  source: https://stripe.com/legal/ssa
+  checked: 2026-12-21
+  note: Reads only the customer's own account with a key that can do nothing but read. The payments stay the customer's data.
+probe: { tool: stripe.payments-list, input: { limit: 1 } }
+checked: 2026-12-21

@@ -1,0 +1,29 @@
+kind: tool
+version: 1
+id: hirebase.company-technologies
+does: jobs.technologies
+title: List the technologies a company hires for
+about: Lists the technologies that the job posts of one company name, found by its domain, with how strong the evidence is and the last day a post named it.
+docs: https://www.hirebase.org/docs/api-reference/technologies/lookup
+effect: read
+input:
+  type: object
+  required: [domain]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+request:
+  method: POST
+  path: /v2/technologies/lookup
+  body:
+    companies: [{ domain: "${input.domain}" }]
+answer:
+  form: json
+  rows: results[0].technologies
+  job:
+    name: technology.name
+    category: technology.category.name
+    proof: "join('', [tier, ' evidence in ', to_string(postings), ' job posts'])"
+    seenAt: last_seen
+price: { per: call, amount: 0.01, unit: USD, usd: 0.01, plan: "Pay as you go, prepaid balance from 5 USD", actualHeader: Hirebase-Request-Cost-Usd, source: https://www.hirebase.org/docs/api-reference/technologies/lookup, checked: 2026-12-20, note: "One company, 10 USD for 1,000, only when the company is found." }
+example: examples/hirebase/company-technologies.json
+checked: 2026-12-20

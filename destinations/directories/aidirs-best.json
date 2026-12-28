@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:aidirs-best",
+  "kind": "directory",
+  "name": "Aidirs",
+  "url": "https://aidirs.best/submit",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "agent-api",
+  "automation": "prepared",
+  "form": {
+    "url": "https://aidirs.best/submit"
+  },
+  "agents": [
+    {
+      "kind": "rest",
+      "docs": "https://aidirs.best/submit",
+      "auth": "api-key"
+    }
+  ],
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: $16 once.",
+      "Their link to your site is followed.",
+      "The directory is for AI tools. Say what the product does with AI.",
+      "You enter the address, edit the private draft, then send it to their editors.",
+      "The site gives an API key in the dashboard for automatic entries.",
+      "The site also takes entries from agents. The route is described at https://aidirs.best/submit"
+    ]
+  },
+  "cost": "paid",
+  "plans": [
+    {
+      "name": "$16 once",
+      "price": 16,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "linkKind": "followed",
+  "backlink": {
+    "required": "no"
+  },
+  "verifiedAt": "2026-12-20"
+}

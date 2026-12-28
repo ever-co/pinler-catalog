@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:smithery",
+  "kind": "directory",
+  "name": "Smithery",
+  "url": "https://smithery.ai/future",
+  "topics": [
+    "mcp",
+    "mcp servers"
+  ],
+  "accepts": [
+    "mcp-server"
+  ],
+  "method": "none",
+  "automation": "closed",
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Smithery documents no way for authors to submit after 2026-10-31."
+    ]
+  },
+  "cost": "unknown",
+  "verifiedAt": "2026-12-07"
+}

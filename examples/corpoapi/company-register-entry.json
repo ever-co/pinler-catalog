@@ -1,0 +1,72 @@
+{
+  "input": {
+    "number": "EX000001",
+    "country": "gb"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.corpoapi.com/v1/companies/gb/EX000001"
+  },
+  "answer": {
+    "id": "co_example0001",
+    "jurisdiction": "gb",
+    "company_number": "EX000001",
+    "company_number_scheme": "GB-COH",
+    "legal_name": "Example Limited",
+    "legal_form_code": "ltd",
+    "status": "active",
+    "registration_date": "2001-03-15",
+    "dissolution_date": null,
+    "address": {
+      "line1": "1 Example Street",
+      "line2": null,
+      "city": "London",
+      "postcode": "XX1 1XX",
+      "region": null,
+      "country": "GB",
+      "raw": "1 Example Street, London XX1 1XX"
+    },
+    "is_natural_person": false,
+    "restricted": false,
+    "officers_availability": "not_published",
+    "identifiers": [
+      {
+        "scheme": "GB-COH",
+        "value": "EX000001",
+        "is_primary": true,
+        "valid_check": true
+      }
+    ],
+    "activity": [
+      {
+        "scheme": "UK-SIC-2007",
+        "code": "62010",
+        "description": "Business and domestic software development",
+        "is_primary": true
+      }
+    ],
+    "other_names": [],
+    "legal_form": {
+      "id": "gb:ltd",
+      "code": "ltd",
+      "name_local": "Private limited company",
+      "name_en": "Private limited company"
+    },
+    "lei": null,
+    "links": []
+  },
+  "job": [
+    {
+      "name": "Example Limited",
+      "number": "EX000001",
+      "status": "active",
+      "kind": "Private limited company",
+      "address": "1 Example Street",
+      "city": "London",
+      "postcode": "XX1 1XX",
+      "country": "GB",
+      "registeredAt": "2001-03-15",
+      "industry": "Business and domestic software development"
+    }
+  ]
+}

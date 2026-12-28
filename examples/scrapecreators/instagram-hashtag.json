@@ -1,0 +1,81 @@
+{
+  "input": {
+    "tag": "smallbusiness"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/instagram/search/hashtag?hashtag=smallbusiness"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24984,
+    "credits_charged": 1,
+    "hashtag": "smallbusiness",
+    "media_type": "all",
+    "posts": [
+      {
+        "id": "3700000000000000011",
+        "shortcode": "EXAMPLE0011",
+        "url": "https://www.instagram.com/reel/EXAMPLE0011/",
+        "caption": "Packing orders on a Monday #smallbusiness",
+        "display_url": "https://scontent.cdninstagram.com/v/example-post-11.jpg",
+        "is_video": true,
+        "owner": {
+          "id": "1000000101",
+          "username": "janeroe.example",
+          "full_name": "Jane Roe",
+          "follower_count": 2100
+        },
+        "taken_at": "2026-12-14T09:00:00.000Z",
+        "like_count": 420,
+        "comment_count": 18
+      },
+      {
+        "id": "3700000000000000012",
+        "shortcode": "EXAMPLE0012",
+        "url": "https://www.instagram.com/p/EXAMPLE0012/",
+        "caption": "Our stall at the winter market #smallbusiness",
+        "display_url": "https://scontent.cdninstagram.com/v/example-post-12.jpg",
+        "is_video": false,
+        "owner": {
+          "id": "1000000001",
+          "username": "examplecorp",
+          "full_name": "Example Corp",
+          "follower_count": 8400
+        },
+        "taken_at": "2026-12-12T15:30:00.000Z",
+        "like_count": 95,
+        "comment_count": 4
+      }
+    ],
+    "cursor": "2"
+  },
+  "job": [
+    {
+      "url": "https://www.instagram.com/reel/EXAMPLE0011/",
+      "text": "Packing orders on a Monday #smallbusiness",
+      "author": "janeroe.example",
+      "postedAt": "2026-12-14T09:00:00Z",
+      "likes": 420,
+      "comments": 18,
+      "media": [
+        "https://scontent.cdninstagram.com/v/example-post-11.jpg"
+      ],
+      "kind": "video",
+      "id": "3700000000000000011"
+    },
+    {
+      "url": "https://www.instagram.com/p/EXAMPLE0012/",
+      "text": "Our stall at the winter market #smallbusiness",
+      "author": "examplecorp",
+      "postedAt": "2026-12-12T15:30:00Z",
+      "likes": 95,
+      "comments": 4,
+      "media": [
+        "https://scontent.cdninstagram.com/v/example-post-12.jpg"
+      ],
+      "kind": "photo",
+      "id": "3700000000000000012"
+    }
+  ]
+}

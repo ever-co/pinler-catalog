@@ -1,0 +1,88 @@
+{
+  "input": {
+    "search": "standing desk",
+    "country": "DE",
+    "active": true,
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://graph.facebook.com/v27.0/ads_archive?ad_type=ALL&search_terms=standing+desk&ad_reached_countries=%5B%27DE%27%5D&ad_active_status=ACTIVE&limit=2&fields=id%2Cpage_id%2Cpage_name%2Cad_creative_bodies%2Cad_creative_link_titles%2Cad_delivery_start_time%2Cad_delivery_stop_time%2Cpublisher_platforms%2Clanguages%2Ceu_total_reach%2Cspend%2Ccurrency"
+  },
+  "answer": {
+    "data": [
+      {
+        "id": "1300000000000001",
+        "page_id": "100000000000001",
+        "page_name": "Example Corp",
+        "ad_creative_bodies": [
+          "Desks that go up in two seconds."
+        ],
+        "ad_creative_link_titles": [
+          "The new oak desk"
+        ],
+        "ad_delivery_start_time": "2026-11-02",
+        "publisher_platforms": [
+          "FACEBOOK",
+          "INSTAGRAM"
+        ],
+        "languages": [
+          "en"
+        ],
+        "eu_total_reach": 48210
+      },
+      {
+        "id": "1300000000000002",
+        "page_id": "100000000000002",
+        "page_name": "Example Desks",
+        "ad_creative_bodies": [
+          "A standing desk for small rooms."
+        ],
+        "ad_creative_link_titles": [
+          "Small desk, big change"
+        ],
+        "ad_delivery_start_time": "2026-10-14",
+        "ad_delivery_stop_time": "2026-12-01",
+        "publisher_platforms": [
+          "INSTAGRAM"
+        ],
+        "languages": [
+          "de"
+        ],
+        "eu_total_reach": 12900
+      }
+    ],
+    "paging": {
+      "cursors": {
+        "after": "c2Vjb25kLXBhZ2U"
+      },
+      "next": "https://graph.facebook.com/v27.0/ads_archive?ad_type=ALL&search_terms=standing+desk&after=c2Vjb25kLXBhZ2U"
+    }
+  },
+  "job": [
+    {
+      "id": "1300000000000001",
+      "advertiser": "Example Corp",
+      "title": "The new oak desk",
+      "text": "Desks that go up in two seconds.",
+      "startedAt": "2026-11-02T00:00:00Z",
+      "platforms": [
+        "FACEBOOK",
+        "INSTAGRAM"
+      ],
+      "reach": "48210"
+    },
+    {
+      "id": "1300000000000002",
+      "advertiser": "Example Desks",
+      "title": "Small desk, big change",
+      "text": "A standing desk for small rooms.",
+      "startedAt": "2026-10-14T00:00:00Z",
+      "endedAt": "2026-12-01T00:00:00Z",
+      "platforms": [
+        "INSTAGRAM"
+      ],
+      "reach": "12900"
+    }
+  ]
+}

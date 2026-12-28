@@ -1,0 +1,45 @@
+kind: tool
+version: 1
+id: ahrefs.keyword-difficulty
+does: keyword.difficulty
+title: Tell how hard it is to rank for queries
+about: >-
+  Gives for each query a score from 0 to 100 for how hard it is to reach the first ten Google results in a country, with
+  its monthly searches and click price.
+docs: https://docs.ahrefs.com/reference/keywords-explorer.json
+effect: read
+input:
+  type: object
+  required: [ queries ]
+  properties:
+    queries:
+      type: array
+      items: { type: string }
+      minItems: 1
+      maxItems: 100
+      examples: [ [ standing desk, desk lamp ] ]
+    country: { type: string, description: Two-letter country code, default: US, examples: [ US ] }
+request:
+  method: GET
+  path: /keywords-explorer/overview
+  query:
+    keywords: { $from: "join(',', input.queries)" }
+    country: { $from: input.country, $as: lower }
+    select: keyword,difficulty,volume,cpc
+answer:
+  form: json
+  rows: keywords
+  job:
+    query: keyword
+    difficulty: difficulty
+    volume: volume
+    clickPriceUsd: { $from: cpc, $times: 0.01 }
+price:
+  per: plan
+  source: https://ahrefs.com/pricing
+  checked: 2026-12-21
+  note: >-
+    22 API units for each query given and at least 50 a call, from the units of a paid plan with API access; the
+    cheapest, Lite, costs 119 EUR a month.
+example: examples/ahrefs/keyword-difficulty.json
+checked: 2026-12-21

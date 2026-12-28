@@ -1,0 +1,41 @@
+kind: tool
+version: 1
+id: linkup.web-search
+does: search.web
+title: Search the web in one quick pass
+about: Searches the web once and gives up to 20 pages, each with the passage that fits the question best.
+docs: https://docs.linkup.so/pages/documentation/endpoints/search/reference
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    query: { type: string, examples: [how do buyers choose a crm] }
+    limit: { type: integer, minimum: 1, maximum: 20, default: 10 }
+    since: { type: string, format: date, description: Only pages from this day on }
+    until: { type: string, format: date, description: Only pages up to this day }
+    includeDomains: { type: array, maxItems: 100, items: { type: string }, description: Only results from these sites, examples: [[example.com]] }
+    excludeDomains: { type: array, items: { type: string }, description: No results from these sites }
+request:
+  method: POST
+  path: /search
+  body:
+    q: "${input.query}"
+    depth: fast
+    outputType: searchResults
+    maxResults: "${input.limit}"
+    fromDate: "${input.since}"
+    toDate: "${input.until}"
+    includeDomains: "${input.includeDomains}"
+    excludeDomains: "${input.excludeDomains}"
+answer:
+  form: json
+  rows: "results[?type == 'text']"
+  job:
+    url: url
+    title: name
+    text: content
+    publishedAt: publishedAt
+price: { per: hit, amount: 0.005, unit: USD, usd: 0.005, plan: "Prepaid balance, accounts on a work address get 20 USD back each month", source: https://docs.linkup.so/pages/documentation/platform/pricing, checked: 2026-12-20, note: Nothing is taken when the search finds nothing or fails. }
+example: examples/linkup/web-search.json
+checked: 2026-12-20

@@ -1,0 +1,52 @@
+kind: tool
+version: 1
+id: x.search
+does: social.search
+title: Search the recent posts on X
+about: >-
+  Searches the posts of the last seven days with X's search words, such as a phrase, from:name or lang:en, newest or
+  most relevant first, with text, time and counts of likes, replies, reposts and views.
+docs: https://docs.x.com/x-api/posts/search-recent-posts
+effect: read
+personal: true
+input:
+  type: object
+  required: [ query ]
+  properties:
+    network: { type: string, enum: [ x ], default: x }
+    query: { type: string, maxLength: 512, examples: [ standing desk ] }
+    since: { type: string, format: date, description: A day within the last seven days }
+    sort: { type: string, enum: [ newest, best ], default: newest }
+    limit: { type: integer, minimum: 1, maximum: 100, default: 20 }
+request:
+  method: GET
+  path: /2/tweets/search/recent
+  query:
+    query: "${input.query}"
+    start_time: { $from: "input.since && join('', [input.since, 'T00:00:00Z'])" }
+    sort_order: { $from: input.sort, $words: { newest: recency, best: relevancy } }
+    max_results: { $from: "input.limit < `10` && `10` || input.limit" }
+    post.fields: id,text,created_at,public_metrics
+answer:
+  form: json
+  rows: data
+  job:
+    id: id
+    text: text
+    postedAt: created_at
+    likes: public_metrics.like_count
+    comments: public_metrics.reply_count
+    shares: "public_metrics.repost_count || public_metrics.retweet_count"
+    views: public_metrics.impression_count
+price:
+  per: row
+  amount: 0.005
+  unit: USD
+  usd: 0.005
+  plan: Pay per use from prepaid credits, no subscription
+  source: https://docs.x.com/x-api/getting-started/pricing
+  checked: 2026-12-21
+  note: "Each post read is paid; asking for fewer than 10 still reads 10. X may change the rates, which its console always shows."
+next: { cursor: meta.next_token, into: query.next_token }
+example: examples/x/search.json
+checked: 2026-12-21

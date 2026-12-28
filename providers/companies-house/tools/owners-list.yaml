@@ -1,0 +1,34 @@
+kind: tool
+version: 1
+id: companies-house.owners-list
+does: company.owners
+title: List who controls a UK company
+about: Lists the people and firms with significant control over one UK company, with the kind of control and the days it was notified and ended.
+docs: https://developer-specs.company-information.service.gov.uk/companies-house-public-data-api/reference/persons-with-significant-control/list
+effect: read
+personal: true
+input:
+  type: object
+  required: [number]
+  properties:
+    number: { type: string, description: "The company number, eight characters", examples: ["01234567"] }
+    country: { type: string, enum: [GB], default: GB }
+    limit: { type: integer, minimum: 1, maximum: 100, default: 25 }
+request:
+  method: GET
+  path: /company/${input.number}/persons-with-significant-control
+  query: { items_per_page: "${input.limit}" }
+answer:
+  form: json
+  rows: items
+  total: total_results
+  emptyStatus: [404]
+  job:
+    name: name
+    kind: kind
+    share: "join(', ', natures_of_control)"
+    since: { $from: notified_on, $as: day }
+    until: { $from: ceased_on, $as: day }
+price: { per: free, source: https://developer.company-information.service.gov.uk/developer-guidelines, checked: 2026-12-20 }
+example: examples/companies-house/owners-list.json
+checked: 2026-12-20

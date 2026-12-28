@@ -1,0 +1,27 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.jobspipe.dev/v1/account"
+  },
+  "answer": {
+    "user_id": "user_example0001",
+    "email": "jane.roe@example.com",
+    "name": "Jane Roe",
+    "auth_type": "api_key",
+    "plan": "free",
+    "month": "2026-12",
+    "monthly_credits": 1000,
+    "credits_used": 140,
+    "credits_remaining": 860,
+    "extra_credits": 0,
+    "max_results_per_request": 25,
+    "requests_per_second": 2
+  },
+  "job": {
+    "credits": 860,
+    "used": 140,
+    "plan": "free",
+    "pageSize": 25
+  }
+}

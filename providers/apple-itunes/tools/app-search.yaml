@@ -1,0 +1,45 @@
+kind: tool
+version: 1
+id: apple-itunes.app-search
+does: app.find
+title: Find apps in the App Store
+about: Finds iPhone apps in the App Store of one country by words, with maker, rating, number of ratings, price, category, icon and version.
+docs: https://performance-partners.apple.com/search-api
+effect: read
+input:
+  type: object
+  required: [query]
+  properties:
+    store: { type: string, enum: [apple], default: apple }
+    query: { type: string, examples: [time tracking] }
+    country: { type: string, description: Two-letter country code, default: US, examples: [US] }
+    limit: { type: integer, minimum: 1, maximum: 200, default: 20 }
+request:
+  method: GET
+  path: /search
+  query:
+    term: "${input.query}"
+    country: "${input.country}"
+    media: software
+    entity: software
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: results
+  total: resultCount
+  job:
+    name: trackName
+    id: { $from: trackId, $as: text }
+    url: trackViewUrl
+    maker: artistName
+    rating: averageUserRating
+    ratings: userRatingCount
+    price: price
+    currency: currency
+    category: primaryGenreName
+    icon: artworkUrl100
+    description: description
+    version: version
+price: { per: free, source: https://performance-partners.apple.com/search-api, checked: 2026-12-20 }
+example: examples/apple-itunes/app-search.json
+checked: 2026-12-20

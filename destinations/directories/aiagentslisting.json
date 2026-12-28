@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:aiagentslisting",
+  "kind": "directory",
+  "name": "AI Agents Listing",
+  "url": "https://aiagentslisting.com/submit",
+  "topics": [
+    "ai agents",
+    "mcp servers"
+  ],
+  "accepts": [
+    "ai-agent",
+    "mcp-server",
+    "developer-tool",
+    "library",
+    "saas"
+  ],
+  "method": "agent-api",
+  "automation": "prepared",
+  "form": {
+    "url": "https://aiagentslisting.com/submit"
+  },
+  "agents": [
+    {
+      "kind": "mcp",
+      "docs": "https://aiagentslisting.com/mcp",
+      "url": "https://aiagentslisting.com/mcp",
+      "auth": "none"
+    }
+  ],
+  "signIn": {
+    "required": true
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Sign in first. The form opens after that.",
+      "Price: free.",
+      "The same queue takes entries from an agent over MCP, without a key.",
+      "The route for agents is described at https://aiagentslisting.com/mcp"
+    ]
+  },
+  "cost": "free",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    }
+  ],
+  "backlink": {
+    "required": "no"
+  },
+  "verifiedAt": "2026-12-20"
+}

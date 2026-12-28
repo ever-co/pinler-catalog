@@ -1,0 +1,8 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://analyticsadmin.googleapis.com/v1beta/accountSummaries?pageSize=200"
+  },
+  "answer": {}
+}

@@ -1,0 +1,30 @@
+kind: provider
+version: 1
+id: prospeo
+title: Prospeo
+about: A database of business contacts and companies. It finds the checked work address of a person, tells the facts of a person or a company, and searches both by many filters. Credits are spent only when something is found.
+home: https://prospeo.io
+docs: https://prospeo.io/api-docs
+areas: [contacts, people, companies]
+origin: https://api.prospeo.io
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Shown in the API section of the dashboard. The API needs a paid plan." }
+  send: { header: X-KEY, as: "${key}" }
+# Every failed answer has status 400 (or 429), error true and an error_code. NO_MATCH and NO_RESULTS mean that
+# nothing was found, but the format can only name a status for that, so they stay refused inputs for now.
+errors:
+  - { status: 400, when: "error_code == 'INVALID_API_KEY'", is: keyRefused, say: error_code }
+  - { status: 400, when: "error_code == 'INSUFFICIENT_CREDITS'", is: outOfCredit, say: error_code }
+  - { status: 400, when: "error_code == 'SERVICE_TEMPORARILY_UNAVAILABLE'", is: busy, say: error_code }
+  - { status: 400, when: "error_code == 'INTERNAL_ERROR'", is: failed, say: error_code }
+  - { status: 400, is: inputRefused, say: "filter_error || error_code" }
+pace: { perSecond: 5, perMinute: 300, perDay: 2000, note: "Starter plan, for the enrich calls. The search calls allow 1 a second, 30 a minute and 1,000 a day. Higher plans allow more." }
+terms:
+  resale: unclear
+  source: https://prospeo.io/terms-of-service
+  checked: 2026-12-20
+  note: "The results are licensed for the customer's own business use only. They may not be resold, published or handed to anyone outside the customer's own staff and contractors, nor used to build a competing database; a resale or partnership deal needs a talk with the service. The customer answers for following the rules on email and calls."
+probe: { tool: prospeo.account-read }
+checked: 2026-12-20

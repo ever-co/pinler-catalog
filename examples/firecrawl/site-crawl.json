@@ -1,0 +1,73 @@
+{
+  "input": {
+    "url": "https://example.com",
+    "limit": 2,
+    "depth": 1
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.firecrawl.dev/v2/crawl",
+    "body": {
+      "url": "https://example.com",
+      "limit": 2,
+      "maxDiscoveryDepth": 1,
+      "scrapeOptions": {
+        "formats": [
+          {
+            "type": "markdown"
+          }
+        ],
+        "onlyMainContent": true
+      }
+    }
+  },
+  "started": {
+    "success": true,
+    "id": "123e4567-e89b-12d3-a456-426614174000",
+    "url": "https://api.firecrawl.dev/v2/crawl/123e4567-e89b-12d3-a456-426614174000"
+  },
+  "answer": {
+    "status": "completed",
+    "total": 2,
+    "completed": 2,
+    "creditsUsed": 2,
+    "expiresAt": "2026-12-22T10:00:00Z",
+    "next": null,
+    "data": [
+      {
+        "markdown": "# Example Corp\n\nTools for small sales teams.",
+        "metadata": {
+          "title": "Example Corp",
+          "description": "Tools for small sales teams.",
+          "sourceURL": "https://example.com",
+          "url": "https://example.com/",
+          "statusCode": 200
+        }
+      },
+      {
+        "markdown": "# About us\n\nExample Corp was founded by Jane Roe.",
+        "metadata": {
+          "title": "About - Example Corp",
+          "sourceURL": "https://example.com/about",
+          "url": "https://example.com/about",
+          "statusCode": 200
+        }
+      }
+    ]
+  },
+  "job": [
+    {
+      "url": "https://example.com/",
+      "title": "Example Corp",
+      "description": "Tools for small sales teams.",
+      "text": "# Example Corp\n\nTools for small sales teams.",
+      "status": 200
+    },
+    {
+      "url": "https://example.com/about",
+      "title": "About - Example Corp",
+      "text": "# About us\n\nExample Corp was founded by Jane Roe.",
+      "status": 200
+    }
+  ]
+}

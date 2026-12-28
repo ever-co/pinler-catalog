@@ -1,0 +1,132 @@
+{
+  "input": {
+    "url": "https://example.com",
+    "limit": 2,
+    "depth": 1
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://v2-api.scrapegraphai.com/api/crawl",
+    "body": {
+      "url": "https://example.com",
+      "formats": [
+        {
+          "type": "markdown",
+          "mode": "reader"
+        }
+      ],
+      "maxPages": 2,
+      "maxDepth": 1,
+      "fetchConfig": {
+        "mode": "js"
+      }
+    }
+  },
+  "started": {
+    "id": "79694e03-0000-43f2-93cc-000000000005",
+    "status": "running",
+    "total": 2,
+    "finished": 0,
+    "pages": []
+  },
+  "polled": {
+    "id": "79694e03-0000-43f2-93cc-000000000005",
+    "status": "completed",
+    "total": 2,
+    "finished": 2,
+    "pages": [
+      {
+        "url": "https://example.com",
+        "depth": 0,
+        "title": "Example Corp",
+        "status": "completed",
+        "parentUrl": null,
+        "contentType": "text/html",
+        "links": [
+          "https://example.com/about"
+        ],
+        "scrapeRefId": "83a911ed-0000-4c8c-ad62-000000000006"
+      },
+      {
+        "url": "https://example.com/about",
+        "depth": 1,
+        "title": "About - Example Corp",
+        "status": "completed",
+        "parentUrl": "https://example.com",
+        "contentType": "text/html",
+        "links": [],
+        "scrapeRefId": "83a911ed-0000-4c8c-ad62-000000000007"
+      }
+    ]
+  },
+  "answer": {
+    "data": [
+      {
+        "url": "https://example.com",
+        "depth": 0,
+        "title": "Example Corp",
+        "status": "completed",
+        "parentUrl": null,
+        "contentType": "text/html",
+        "links": [
+          "https://example.com/about"
+        ],
+        "scrapeRefId": "83a911ed-0000-4c8c-ad62-000000000006",
+        "scrape": {
+          "results": {
+            "markdown": {
+              "data": [
+                "# Example Corp\n\nTools for small teams."
+              ]
+            }
+          },
+          "metadata": {
+            "contentType": "text/html"
+          }
+        }
+      },
+      {
+        "url": "https://example.com/about",
+        "depth": 1,
+        "title": "About - Example Corp",
+        "status": "completed",
+        "parentUrl": "https://example.com",
+        "contentType": "text/html",
+        "links": [],
+        "scrapeRefId": "83a911ed-0000-4c8c-ad62-000000000007",
+        "scrape": {
+          "results": {
+            "markdown": {
+              "data": [
+                "# About us\n\nFounded in 2020."
+              ]
+            }
+          },
+          "metadata": {
+            "contentType": "text/html"
+          }
+        }
+      }
+    ],
+    "pagination": {
+      "limit": 100,
+      "nextCursor": null
+    }
+  },
+  "job": [
+    {
+      "url": "https://example.com",
+      "title": "Example Corp",
+      "text": "# Example Corp\n\nTools for small teams.",
+      "links": [
+        "https://example.com/about"
+      ]
+    },
+    {
+      "url": "https://example.com/about",
+      "title": "About - Example Corp",
+      "text": "# About us\n\nFounded in 2020.",
+      "links": []
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+kind: tool
+version: 1
+id: fundable.funding-new
+does: company.funding.new
+title: List companies that raised money recently
+about: Lists companies whose latest round was announced between two days, newest first, with the round, amount and source. Stages, places and industries are not offered here, because the service wants its own codes for them. One credit per company returned.
+docs: https://docs.tryfundable.ai/api-reference/companies/list
+effect: read
+input:
+  type: object
+  properties:
+    since: { type: string, format: date }
+    until: { type: string, format: date }
+    amountMin: { type: number, minimum: 0, description: Smallest round in US dollars }
+    limit: { type: integer, minimum: 1, maximum: 500, default: 25 }
+request:
+  method: POST
+  path: /api/v1/companies
+  body:
+    latest_deal:
+      date_start: "${input.since}"
+      date_end: "${input.until}"
+      size_min: "${input.amountMin}"
+    sort_by: most_recent_raise
+    page: 0
+    page_size: "${input.limit}"
+answer:
+  form: json
+  rows: data.companies
+  total: meta.total_count
+  job:
+    company: name
+    domain: domain
+    description: short_description
+    round: latest_deal.type
+    amountUsd: latest_deal.total_round_raised
+    announcedAt: { $from: latest_deal.date, $as: day }
+    country: location.country.name
+    industry: "industries[0].name"
+    source: "(latest_deal.articles[?is_primary] | [0].link) || latest_deal.articles[0].link"
+next: { page: body.page, first: 0, more: "length(data.companies) == meta.page_size" }
+price: { per: row, amount: 1, unit: credit, usd: 0.06, most: input.limit, plan: "Credits bought without a plan, 0.06 USD each", source: https://docs.tryfundable.ai/usage, checked: 2026-12-21 }
+example: examples/fundable/funding-new.json
+checked: 2026-12-21

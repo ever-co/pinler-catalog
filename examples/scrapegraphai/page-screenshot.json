@@ -1,0 +1,42 @@
+{
+  "input": {
+    "url": "https://example.com",
+    "fullPage": true,
+    "width": 1280,
+    "height": 720
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://v2-api.scrapegraphai.com/api/scrape",
+    "body": {
+      "url": "https://example.com",
+      "formats": [
+        {
+          "type": "screenshot",
+          "fullPage": true,
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "fetchConfig": {
+        "mode": "js"
+      }
+    }
+  },
+  "answer": {
+    "id": "201a5efb-0000-474b-9d58-000000000002",
+    "results": {
+      "screenshot": {
+        "data": {
+          "url": "https://files.example.net/screenshots/example-com.jpg?expires=3600"
+        }
+      }
+    },
+    "metadata": {
+      "contentType": "text/html"
+    }
+  },
+  "job": {
+    "image": "https://files.example.net/screenshots/example-com.jpg?expires=3600"
+  }
+}

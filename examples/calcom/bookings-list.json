@@ -1,0 +1,60 @@
+{
+  "input": {
+    "since": "2026-12-01",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.cal.com/v2/bookings?afterCreatedAt=2026-12-01T00%3A00%3A00Z&sortCreated=desc&limit=2",
+    "headers": {
+      "cal-api-version": "2026-05-01"
+    }
+  },
+  "answer": {
+    "status": "success",
+    "data": [
+      {
+        "id": 1201,
+        "uid": "bk_7g2Hq9",
+        "title": "Intro call between Example Corp and Jane Roe",
+        "status": "accepted",
+        "start": "2026-12-22T15:00:00.000Z",
+        "end": "2026-12-22T15:30:00.000Z",
+        "createdAt": "2026-12-20T10:12:00.000Z",
+        "eventTypeId": 50
+      },
+      {
+        "id": 1188,
+        "uid": "bk_4Lm2Xa",
+        "title": "Demo",
+        "status": "cancelled",
+        "start": "2026-12-19T09:00:00.000Z",
+        "end": "2026-12-19T09:45:00.000Z",
+        "createdAt": "2026-12-15T08:40:00.000Z",
+        "eventTypeId": 51
+      }
+    ],
+    "pagination": {
+      "nextCursor": "eyJpZCI6MTE4OH0",
+      "hasMore": true
+    }
+  },
+  "job": [
+    {
+      "id": "bk_7g2Hq9",
+      "kind": "meeting",
+      "title": "Intro call between Example Corp and Jane Roe",
+      "createdAt": "2026-12-20T10:12:00Z",
+      "status": "accepted",
+      "source": "cal.com"
+    },
+    {
+      "id": "bk_4Lm2Xa",
+      "kind": "meeting",
+      "title": "Demo",
+      "createdAt": "2026-12-15T08:40:00Z",
+      "status": "cancelled",
+      "source": "cal.com"
+    }
+  ]
+}

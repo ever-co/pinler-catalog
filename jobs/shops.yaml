@@ -1,0 +1,165 @@
+kind: jobs
+version: 1
+area: shops
+title: Apps and shops
+about: Apps in the stores and products on market places.
+jobs:
+  - id: app.find
+    title: Find apps
+    about: Finds apps in a store by words.
+    words: [ app store search, aso ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ store, query ]
+      properties:
+        store: { type: string, enum: [ apple, google ] }
+        query: { type: string, examples: [ time tracking ] }
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        language: { type: string, description: Two-letter language code, examples: [ en ] }
+        limit: { type: integer, minimum: 1, maximum: 200, default: 20 }
+    output:
+      type: object
+      required: [ name ]
+      properties:
+        name: { type: string }
+        id: { type: string }
+        url: { type: string }
+        maker: { type: string }
+        rating: { type: number }
+        ratings: { type: integer }
+        price: { type: number }
+        currency: { type: string }
+        category: { type: string }
+        icon: { type: string }
+        description: { type: string }
+        version: { type: string }
+  - id: app.profile
+    title: Show one app
+    about: Gives the store page of one app as facts.
+    words: [ app details ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ store, app ]
+      properties:
+        store: { type: string, enum: [ apple, google ] }
+        app:
+          type: string
+          description: The id of the app in the store
+          examples: [ "284882215" ]
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        language: { type: string, description: Two-letter language code, examples: [ en ] }
+    output:
+      type: object
+      required: [ name ]
+      properties:
+        name: { type: string }
+        id: { type: string }
+        url: { type: string }
+        maker: { type: string }
+        makerSite: { type: string }
+        rating: { type: number }
+        ratings: { type: integer }
+        installs: { type: string }
+        price: { type: number }
+        currency: { type: string }
+        category: { type: string }
+        icon: { type: string }
+        description: { type: string }
+        version: { type: string }
+        updatedAt: { type: string }
+  - id: app.top
+    title: Show the app charts
+    about: Lists the top apps of a store by country and category.
+    words: [ top charts, ranking ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ store ]
+      properties:
+        store: { type: string, enum: [ apple, google ] }
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        category: { type: string }
+        kind: { type: string, enum: [ free, paid, grossing ], default: free }
+        limit: { type: integer, minimum: 1, maximum: 200, default: 50 }
+    output:
+      type: object
+      required: [ name ]
+      properties:
+        name: { type: string }
+        position: { type: integer }
+        id: { type: string }
+        url: { type: string }
+        maker: { type: string }
+        icon: { type: string }
+  - id: shop.search
+    title: Find products and prices
+    about: Finds products on a market place or in shopping results.
+    words: [ shopping, price comparison, amazon search ]
+    asks: [ What do others charge for a standing desk? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ query ]
+      properties:
+        query: { type: string, examples: [ standing desk ] }
+        shop:
+          type: string
+          enum: [ google, amazon, ebay, walmart, etsy, aliexpress, tiktok, shopify ]
+          default: google
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        language: { type: string, description: Two-letter language code, examples: [ en ] }
+        limit: { type: integer, minimum: 1, maximum: 200, default: 20 }
+    output:
+      type: object
+      required: [ title ]
+      properties:
+        title: { type: string }
+        price: { type: number }
+        currency: { type: string }
+        seller: { type: string }
+        url: { type: string }
+        rating: { type: number }
+        reviews: { type: integer }
+        image: { type: string }
+        delivery: { type: string }
+        id: { type: string }
+  - id: shop.product
+    title: Show one product
+    about: "Gives price, stock and rating of one product."
+    words: [ product data, asin ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ shop, product ]
+      properties:
+        shop:
+          type: string
+          enum: [ google, amazon, ebay, walmart, etsy, aliexpress, tiktok, shopify ]
+        product:
+          type: string
+          description: Id or address of the product
+          examples: [ B0EXAMPLE1 ]
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+    output:
+      type: object
+      required: [ title ]
+      properties:
+        title: { type: string }
+        price: { type: number }
+        currency: { type: string }
+        inStock: { type: boolean }
+        rating: { type: number }
+        reviews: { type: integer }
+        seller: { type: string }
+        brand: { type: string }
+        description: { type: string }
+        image: { type: string }
+        url: { type: string }
+        id: { type: string }

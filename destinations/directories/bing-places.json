@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:bing-places",
+  "kind": "directory",
+  "name": "Bing Places for Business",
+  "url": "https://www.bing.com/forbusiness",
+  "description": "The listing of a business on Bing search and Bing Maps, kept by its owner.",
+  "topics": [
+    "local business",
+    "maps",
+    "worldwide"
+  ],
+  "accepts": [
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.bing.com/forbusiness"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://www.bing.com/forbusiness/help/frequentlyAskedQuestions",
+    "checklist": [
+      "Search Bing for the business first. Claim the listing if it exists, or create a new one if not.",
+      "The owner is verified by a PIN sent by phone, text, email or post. A postcard takes about a week in the United States.",
+      "A free email address such as one from a webmail service is not accepted to verify by email.",
+      "A business that moved creates a new listing at the new address instead of claiming the old one."
+    ]
+  },
+  "cost": "free",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    }
+  ],
+  "verifiedAt": "2026-12-22"
+}

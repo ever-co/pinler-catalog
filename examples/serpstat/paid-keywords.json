@@ -1,0 +1,99 @@
+{
+  "input": {
+    "domain": "example.com",
+    "country": "US",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.serpstat.com/v4/",
+    "body": {
+      "id": "1",
+      "method": "SerpstatDomainProcedure.getAdKeywords",
+      "params": {
+        "domain": "example.com",
+        "se": "g_us",
+        "sort": {
+          "region_queries_count": "desc"
+        },
+        "size": 2
+      }
+    }
+  },
+  "answer": {
+    "id": "1",
+    "result": {
+      "data": [
+        {
+          "keyword": "desk lamp",
+          "keyword_length": 2,
+          "domain": "example.com",
+          "subdomain": "www.example.com",
+          "url": "https://www.example.com/lamps",
+          "title": "A Lamp For Long Days",
+          "text": "Warm light that follows your work hours.",
+          "position": 2,
+          "type": "1",
+          "cost": 0.71,
+          "concurrency": 64,
+          "found_results": 298000000,
+          "region_queries_count": 33100,
+          "region_queries_count_wide": 0,
+          "types": [
+            "ads_top",
+            "shopping_top"
+          ],
+          "geo_names": [],
+          "difficulty": 41
+        },
+        {
+          "keyword": "standing desk sale",
+          "keyword_length": 3,
+          "domain": "example.com",
+          "subdomain": "www.example.com",
+          "url": "https://www.example.com/desks",
+          "title": "Oak Standing Desks - Free Delivery",
+          "text": "Desks that go up in two seconds. Order today.",
+          "position": 1,
+          "type": "1",
+          "cost": 2.2,
+          "concurrency": 77,
+          "found_results": 86000000,
+          "region_queries_count": 9900,
+          "region_queries_count_wide": 0,
+          "types": [
+            "ads_top"
+          ],
+          "geo_names": [],
+          "difficulty": 48
+        }
+      ],
+      "summary_info": {
+        "page": 1,
+        "total": 412,
+        "left_lines": 398741
+      }
+    }
+  },
+  "job": [
+    {
+      "query": "desk lamp",
+      "position": 2,
+      "url": "https://www.example.com/lamps",
+      "adTitle": "A Lamp For Long Days",
+      "adText": "Warm light that follows your work hours.",
+      "volume": 33100,
+      "clickPriceUsd": 0.71
+    },
+    {
+      "query": "standing desk sale",
+      "position": 1,
+      "url": "https://www.example.com/desks",
+      "adTitle": "Oak Standing Desks - Free Delivery",
+      "adText": "Desks that go up in two seconds. Order today.",
+      "volume": 9900,
+      "clickPriceUsd": 2.2
+    }
+  ],
+  "total": 412
+}

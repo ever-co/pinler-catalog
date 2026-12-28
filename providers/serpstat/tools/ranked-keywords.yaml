@@ -1,0 +1,56 @@
+kind: tool
+version: 1
+id: serpstat.ranked-keywords
+does: keyword.site
+title: List the queries a site ranks for
+about: >-
+  Lists the queries for which a domain stands in the first 100 unpaid Google results of a country, the ones bringing
+  the most visits first, with position, ranking page, searches, click price in dollars, difficulty and visits.
+docs: https://api-docs.serpstat.com/api/domain-analysis/getDomainKeywords
+effect: read
+input:
+  type: object
+  required: [ domain ]
+  properties:
+    domain: { type: string, format: hostname, examples: [ example.com ] }
+    country:
+      type: string
+      description: Two-letter country code
+      default: US
+      examples: [ US ]
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+request:
+  method: POST
+  path: /v4/
+  body:
+    id: "1"
+    method: SerpstatDomainProcedure.getDomainKeywords
+    params:
+      domain: "${input.domain}"
+      se: { $from: "join('', ['g_', input.country == 'GB' && 'uk' || input.country])", $as: lower }
+      sort: { traff: desc }
+      size: "${input.limit}"
+answer:
+  form: json
+  rows: result.data
+  total: result.summary_info.total
+  job:
+    query: keyword
+    position: position
+    url: url
+    volume: region_queries_count
+    clickPriceUsd: cost
+    difficulty: difficulty
+    visits: traff
+price:
+  per: row
+  amount: 1
+  unit: credit
+  usd: 0.0004
+  most: input.limit
+  plan: "API and MCP pack, 50,000 credits for 20 USD, valid 12 months"
+  source: https://serpstat.com/page/pricing-plans/
+  checked: 2026-12-21
+  note: "1 credit for each query given, and 1 credit when nothing is found."
+example: examples/serpstat/ranked-keywords.json
+checked: 2026-12-21

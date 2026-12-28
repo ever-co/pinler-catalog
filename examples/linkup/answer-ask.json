@@ -1,0 +1,35 @@
+{
+  "input": {
+    "question": "What is the best CRM for a small team?"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.linkup.so/v1/search",
+    "body": {
+      "q": "What is the best CRM for a small team?",
+      "depth": "fast",
+      "outputType": "sourcedAnswer"
+    }
+  },
+  "answer": {
+    "answer": "Small teams mostly pick a CRM with a simple pipeline, a low price per seat and a good mail integration.",
+    "sources": [
+      {
+        "name": "Choosing a CRM for a small sales team",
+        "url": "https://blog.example.com/choosing-a-crm",
+        "favicon": "https://blog.example.com/favicon.ico",
+        "snippet": "Most small teams start from the pipeline view and the price per seat."
+      }
+    ]
+  },
+  "job": {
+    "answer": "Small teams mostly pick a CRM with a simple pipeline, a low price per seat and a good mail integration.",
+    "sources": [
+      {
+        "url": "https://blog.example.com/choosing-a-crm",
+        "title": "Choosing a CRM for a small sales team",
+        "text": "Most small teams start from the pipeline view and the price per seat."
+      }
+    ]
+  }
+}

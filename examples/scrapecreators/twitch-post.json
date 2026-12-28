@@ -1,0 +1,42 @@
+{
+  "input": {
+    "url": "https://www.twitch.tv/examplecorp/clip/ExampleClipSlug"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/twitch/clip?url=https%3A%2F%2Fwww.twitch.tv%2Fexamplecorp%2Fclip%2FExampleClipSlug"
+  },
+  "answer": [
+    {
+      "data": {
+        "clip": {
+          "id": "300000001",
+          "slug": "ExampleClipSlug",
+          "url": "https://clips.twitch.tv/ExampleClipSlug",
+          "title": "The desk goes up",
+          "viewCount": 1200,
+          "language": "EN",
+          "broadcaster": {
+            "login": "examplecorp",
+            "displayName": "Example Corp"
+          },
+          "thumbnailURL": "https://clips-media-assets2.twitch.tv/example/thumb.jpg",
+          "createdAt": "2026-12-12T19:10:00Z",
+          "durationSeconds": 27
+        }
+      }
+    }
+  ],
+  "job": {
+    "url": "https://clips.twitch.tv/ExampleClipSlug",
+    "title": "The desk goes up",
+    "author": "examplecorp",
+    "postedAt": "2026-12-12T19:10:00Z",
+    "views": 1200,
+    "media": [
+      "https://clips-media-assets2.twitch.tv/example/thumb.jpg"
+    ],
+    "kind": "clip",
+    "id": "300000001"
+  }
+}

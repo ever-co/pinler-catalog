@@ -1,0 +1,47 @@
+kind: tool
+version: 1
+id: semrush.paid-keywords
+does: keyword.site.paid
+title: List the queries a site buys Google ads for
+about: >-
+  Lists the queries for which a domain showed search ads on Google in a country, with ad position, title, text, landing
+  page, monthly searches, click price, estimated cost and when the ad was last seen.
+docs: https://developer.semrush.com/api/v4/seo/domain-analytics/
+effect: read
+input:
+  type: object
+  required: [ domain ]
+  properties:
+    domain: { type: string, format: hostname, examples: [ example.com ] }
+    country: { type: string, description: Two-letter country code, default: US, examples: [ US ] }
+    device: { type: string, enum: [ desktop, mobile ], default: desktop }
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+request:
+  method: GET
+  path: /domain-analytics/v1/paid-search/keywords/monthly
+  query:
+    url: "${input.domain}"
+    scope: ROOT_DOMAIN
+    country: "${input.country}"
+    device_type: { $from: input.device, $as: upper }
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: data
+  job:
+    query: keyword
+    position: position
+    url: url
+    adTitle: title
+    adText: description
+    volume: volume
+    clickPriceUsd: cpc.value
+    costUsd: traffic_cost.value
+    lastSeen: { $from: crawled_time, $as: date }
+price:
+  per: plan
+  source: https://www.semrush.com/pricing/semrush-api/
+  checked: 2026-12-20
+  note: "20 API units for each query given, from the 1,000,000 units a month of the SEO API plan, which costs 575 EUR a month."
+example: examples/semrush/paid-keywords.json
+checked: 2026-12-20

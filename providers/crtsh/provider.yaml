@@ -1,0 +1,20 @@
+kind: provider
+version: 1
+id: crtsh
+title: crt.sh certificate search
+about: A free search over the public logs of TLS certificates. The names in certificates show which host names below a domain exist, such as shop.example.com. No key; the public server is slow at times and gives up on very large domains.
+home: https://crt.sh
+docs: https://github.com/crtsh/certwatch_db
+areas: [domains]
+origin: https://crt.sh
+access: { way: none }
+errors:
+  - { status: [502, 503, 504], is: busy }
+pace: { perSecond: 1, atOnce: 1, note: "No published limit; a shared public server, so one call at a time and a pause between calls." }
+terms:
+  resale: unclear
+  source: https://crt.sh
+  checked: 2026-12-21
+  note: The certificate logs are public, but the site publishes no terms for its own search; it is run by a certificate authority as a public service.
+probe: { tool: crtsh.names, input: { domain: example.org } }
+checked: 2026-12-21

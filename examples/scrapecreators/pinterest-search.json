@@ -1,0 +1,69 @@
+{
+  "input": {
+    "query": "standing desk"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/pinterest/search?query=standing+desk"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24935,
+    "credits_charged": 1,
+    "pins": [
+      {
+        "id": "800000000000000111",
+        "url": "https://www.pinterest.com/pin/800000000000000111",
+        "description": "#office #desk small standing desk ideas",
+        "created_at": "Wed, 10 Dec 2026 21:45:32 +0000",
+        "pinner": {
+          "username": "janeroe_example"
+        },
+        "images": {
+          "orig": {
+            "url": "https://i.pinimg.com/originals/00/00/11/example11.jpg"
+          }
+        }
+      },
+      {
+        "id": "800000000000000101",
+        "url": "https://www.pinterest.com/pin/800000000000000101",
+        "description": "A small oak desk that goes up in two seconds.",
+        "created_at": "Mon, 15 Dec 2026 10:00:00 +0000",
+        "pinner": {
+          "username": "examplecorp"
+        },
+        "images": {
+          "orig": {
+            "url": "https://i.pinimg.com/originals/00/00/01/example1.jpg"
+          }
+        }
+      }
+    ],
+    "cursor": "example-cursor-2"
+  },
+  "job": [
+    {
+      "url": "https://www.pinterest.com/pin/800000000000000111",
+      "text": "#office #desk small standing desk ideas",
+      "author": "janeroe_example",
+      "postedAt": "2026-12-10T21:45:32Z",
+      "media": [
+        "https://i.pinimg.com/originals/00/00/11/example11.jpg"
+      ],
+      "kind": "pin",
+      "id": "800000000000000111"
+    },
+    {
+      "url": "https://www.pinterest.com/pin/800000000000000101",
+      "text": "A small oak desk that goes up in two seconds.",
+      "author": "examplecorp",
+      "postedAt": "2026-12-15T10:00:00Z",
+      "media": [
+        "https://i.pinimg.com/originals/00/00/01/example1.jpg"
+      ],
+      "kind": "pin",
+      "id": "800000000000000101"
+    }
+  ]
+}

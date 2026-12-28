@@ -1,0 +1,33 @@
+kind: tool
+version: 1
+id: zerobounce.email-verify
+does: email.verify
+title: Check an address
+about: Says whether an address can receive mail, with the reason, and flags domains that accept every address, throwaway and role addresses, free mail services and known traps. The owner's name, gender, place and activity in the answer are not read. One credit per check; unknown results are free.
+docs: https://www.zerobounce.net/docs/email-validation-api-quickstart/v2-validate-emails
+effect: read
+input:
+  type: object
+  required: [email]
+  properties:
+    email: { type: string, format: email, examples: ["jane.roe@example.com"] }
+request:
+  method: GET
+  path: /v2/validate
+  query:
+    email: "${input.email}"
+answer:
+  form: json
+  job:
+    status: { $from: status, $words: { valid: valid, invalid: invalid, spamtrap: invalid, catch-all: risky, abuse: risky, do_not_mail: risky, "*": unknown } }
+    email: address
+    reason: sub_status
+    acceptsAll: catchall_domain
+    disposable: "sub_status == 'disposable'"
+    role: "sub_status == 'role_based' || sub_status == 'role_based_catch_all'"
+    free: free_email
+    mailServer: mx_record
+    suggestion: did_you_mean
+price: { per: hit, amount: 1, unit: credit, usd: 0.0195, plan: "Pay as you go, 2,000 credits for 39 USD", source: https://www.zerobounce.net/pricing, checked: 2026-12-21, note: Unknown results are not charged. Credits do not expire. }
+example: examples/zerobounce/email-verify.json
+checked: 2026-12-21

@@ -1,0 +1,19 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.fetchin.io/api/v1/subscription"
+  },
+  "answer": {
+    "plan": "payg",
+    "active": true,
+    "status": "active",
+    "creditsRemaining": 49880,
+    "renewalDate": null,
+    "rpsLimit": 5
+  },
+  "job": {
+    "plan": "payg",
+    "credits": 49880
+  }
+}

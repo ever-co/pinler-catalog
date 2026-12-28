@@ -1,0 +1,63 @@
+{
+  "input": {
+    "query": "electric delivery vans",
+    "country": "US",
+    "language": "en",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.getanyapi.com/v1/run/google.news",
+    "body": {
+      "query": "electric delivery vans",
+      "gl": "us",
+      "hl": "en",
+      "limit": 2
+    }
+  },
+  "answer": {
+    "costUsd": 0.00053,
+    "items": 2,
+    "output": {
+      "found": true,
+      "data": {
+        "items": [
+          {
+            "title": "Example Corp adds electric vans to its fleet",
+            "source": "Example News",
+            "url": "https://news.example.com/example-corp-vans",
+            "createdUtc": 1766131200,
+            "snippet": "The company plans to replace half of its vans by 2028.",
+            "image": "https://news.example.com/img/vans.jpg?w=200",
+            "authors": null
+          },
+          {
+            "title": "Why delivery vans go electric first",
+            "source": "Example Daily",
+            "url": "https://daily.example.org/vans",
+            "createdUtc": 1766044800
+          }
+        ]
+      }
+    },
+    "provider": "google",
+    "replayed": false,
+    "resultId": "res_example0007"
+  },
+  "job": [
+    {
+      "title": "Example Corp adds electric vans to its fleet",
+      "url": "https://news.example.com/example-corp-vans",
+      "source": "Example News",
+      "publishedAt": "2025-12-19T08:00:00Z",
+      "snippet": "The company plans to replace half of its vans by 2028.",
+      "image": "https://news.example.com/img/vans.jpg?w=200"
+    },
+    {
+      "title": "Why delivery vans go electric first",
+      "url": "https://daily.example.org/vans",
+      "source": "Example Daily",
+      "publishedAt": "2025-12-18T08:00:00Z"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+kind: tool
+version: 1
+id: google-business-profile.locations-list
+does: own.listing
+title: List the own business locations
+about: >-
+  Lists the locations of one Business Profile account with their name, address, phone, website, main category and
+  whether they are open. The id has the form locations/456; the review list takes the part after the slash.
+docs: https://developers.google.com/my-business/reference/businessinformation/rest/v1/accounts.locations/list
+effect: read
+needs: [https://www.googleapis.com/auth/business.manage]
+input:
+  type: object
+  required: [account]
+  properties:
+    account:
+      type: string
+      pattern: "^[^/]+$"
+      description: The account, the part after accounts/ in the account list
+      examples: ["1000"]
+    limit: { type: integer, minimum: 1, maximum: 100, default: 100 }
+request:
+  method: GET
+  path: /v1/accounts/${input.account}/locations
+  query:
+    readMask: name,title,storefrontAddress,phoneNumbers,websiteUri,categories,openInfo
+    pageSize: "${input.limit}"
+answer:
+  form: json
+  rows: locations
+  job:
+    id: name
+    name: title
+    address: >-
+      join(', ', [join(' ', storefrontAddress.addressLines || `[]`), storefrontAddress.postalCode, storefrontAddress.locality,
+      storefrontAddress.regionCode] | [?@])
+    phone: phoneNumbers.primaryPhone
+    website: websiteUri
+    category: categories.primaryCategory.displayName
+    status: openInfo.status
+next: { cursor: nextPageToken, into: query.pageToken }
+price:
+  per: free
+  source: https://developers.google.com/my-business/content/limits
+  checked: 2026-12-20
+  note: Google publishes no price for these APIs. 300 calls a minute once the project is approved.
+example: examples/google-business-profile/locations-list.json
+emptyExample: examples/google-business-profile/locations-list-empty.json
+checked: 2026-12-20

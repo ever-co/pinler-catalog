@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "revision": 2,
+  "id": "platform:twelve-tools",
+  "kind": "launch-platform",
+  "name": "Twelve Tools",
+  "url": "https://twelve.tools/submit-your-tool",
+  "topics": [
+    "product launch",
+    "tools directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "mobile-app",
+    "desktop-app",
+    "ai-agent",
+    "developer-tool",
+    "api"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://twelve.tools/submit-your-tool"
+  },
+  "plans": [
+    {
+      "name": "Free with a link back",
+      "price": 0
+    },
+    {
+      "name": "Paid, from $25.20",
+      "price": 25.2,
+      "currency": "USD",
+      "from": true
+    }
+  ],
+  "backlink": {
+    "required": "free-route"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "The free route needs a link back to Twelve Tools on your homepage or footer.",
+      "Prepare the website URL and a screenshot."
+    ]
+  },
+  "cost": "freemium",
+  "verifiedAt": "2026-12-20"
+}

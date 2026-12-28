@@ -1,0 +1,43 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://predictleads.com/api/v3/api_access"
+  },
+  "answer": {
+    "data": [
+      {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "type": "api_access",
+        "attributes": {
+          "status": "active",
+          "display_name": "Example key",
+          "dataset_names": [
+            "companies",
+            "job_openings"
+          ],
+          "expires_on": null,
+          "meter": {
+            "monthly_credits_user_induced_limit": null,
+            "monthly_credits_used": 12
+          },
+          "subscription": {
+            "plan": "top_up",
+            "monthly_credits_quota": 100000000,
+            "monthly_credits_used": 12,
+            "credit_balance": 488
+          }
+        }
+      }
+    ],
+    "included": [],
+    "meta": {
+      "schema_version": "3.2"
+    }
+  },
+  "job": {
+    "credits": 488,
+    "used": 12,
+    "plan": "top_up"
+  }
+}

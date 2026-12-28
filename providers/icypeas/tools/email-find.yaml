@@ -1,0 +1,44 @@
+kind: tool
+version: 1
+id: icypeas.email-find
+does: email.find
+title: Find the work address of a person
+about: Finds the work address of a person from the first and last name and the company domain or name, and says how sure it is. A search that finds nothing is free.
+docs: https://api-doc.icypeas.com/reference/email-search
+effect: read
+personal: true
+input:
+  type: object
+  anyOf:
+    - required: [firstName, lastName, domain]
+    - required: [firstName, lastName, company]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+    company: { type: string, description: Used when no domain is given, examples: [Example Corp] }
+    firstName: { type: string, examples: [Jane] }
+    lastName: { type: string, examples: [Roe] }
+request:
+  method: POST
+  path: /email-search
+  body:
+    firstname: "${input.firstName}"
+    lastname: "${input.lastName}"
+    domainOrCompany: { $from: "input.domain || input.company" }
+wait:
+  id: item._id
+  poll: { method: POST, path: /bulk-single-searchs/read, body: { id: "${id}" } }
+  every: 3s
+  until: "contains(`[\"NONE\", \"SCHEDULED\", \"IN_PROGRESS\"]`, items[0].status) == `false`"
+  failed: "items[0].status == 'ABORTED'"
+  atMost: 2m
+answer:
+  form: json
+  empty: "items[0].status != 'FOUND' && items[0].status != 'DEBITED'"
+  job:
+    email: items[0].results.emails[0].email
+    status: { $from: "items[0].results.emails[0].certainty | @ == 'ultra_sure' && 'valid' || @ == 'very_sure' && 'valid' || @ == 'probable' && 'risky' || 'unknown'" }
+    fullName: items[0].results.fullname
+price: { per: hit, amount: 1, unit: credit, usd: 0.019, plan: "Basic, 1,000 credits a month for 19 USD", source: https://api-doc.icypeas.com/credits, checked: 2026-12-20, note: Dollars from icypeas.com/pricing. }
+example: examples/icypeas/email-find.json
+emptyExample: examples/icypeas/email-find-empty.json
+checked: 2026-12-20

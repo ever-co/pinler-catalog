@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "platform:launchingnext",
+  "kind": "launch-platform",
+  "name": "Launching Next",
+  "url": "https://www.launchingnext.com/submit/",
+  "topics": [
+    "product launch",
+    "startups"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "mobile-app",
+    "desktop-app",
+    "ai-agent",
+    "developer-tool",
+    "api"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.launchingnext.com/submit/",
+    "fields": [
+      {
+        "name": "name",
+        "max": 100
+      },
+      {
+        "name": "short",
+        "max": 100
+      },
+      {
+        "name": "description",
+        "max": 2500
+      }
+    ]
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free, or $99 for a review within one business day.",
+      "The form takes a name up to 100 characters, a short description up to 100 and a full one up to 2,500.",
+      "The form ends with a small sum to solve, which a person answers.",
+      "They review every day and write only if they publish the startup."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    },
+    {
+      "name": "$99 for a review within one business day",
+      "price": 99,
+      "currency": "USD"
+    }
+  ],
+  "backlink": {
+    "required": "no"
+  },
+  "verifiedAt": "2026-12-20"
+}

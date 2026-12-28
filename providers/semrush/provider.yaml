@@ -1,0 +1,29 @@
+kind: provider
+version: 1
+id: semrush
+title: Semrush
+about: >-
+  A search marketing suite whose API gives keyword figures, the queries and ads a site ranks with, its competitors and its
+  links. Each call takes API units from the monthly allowance of a plan with API access.
+home: https://www.semrush.com/
+docs: https://developer.semrush.com/api/v4/seo/overview/
+areas: [keywords, links, pages]
+origin: https://api.semrush.com/apis/v4
+access:
+  way: key
+  fields:
+    - { id: key, label: API key (version 4), secret: true, help: "In the Semrush profile, under API keys" }
+  send: { header: Authorization, as: "Apikey ${key}" }
+# Failed calls carry the reason under error.message.
+errors:
+  - { status: [401, 403], is: keyRefused, say: error.message }
+  - { status: 429, is: tooManyRequests, say: error.message }
+  - { status: [400, 404, 409], is: inputRefused, say: error.message }
+terms:
+  resale: ownKeyOnly
+  source: https://www.semrush.com/company/legal/terms-of-service/
+  checked: 2026-12-20
+  note: >-
+    The terms forbid reselling Semrush data or making it available to others. It runs only on the customer's own key and
+    for the customer's own work; Semrush offers a separate partner programme for products that pass its data on.
+checked: 2026-12-20

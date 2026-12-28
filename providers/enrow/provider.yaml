@@ -1,0 +1,22 @@
+kind: provider
+version: 1
+id: enrow
+title: Enrow
+about: Finds a person's work address from a name and a company and checks addresses, including those at servers that take every address, with a plain yes or no. Searches cost credits only when an address is found.
+home: https://enrow.io
+docs: https://docs.enrow.io/api-overview
+openapi: https://docs.enrow.io/openapi.json
+areas: [contacts]
+origin: https://api.enrow.io
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "On the API page of the Enrow dashboard; one key per account" }
+  send: { header: x-api-key, as: "${key}" }
+terms:
+  resale: ownKeyOnly
+  source: https://enrow.io/en/legal/terms-and-conditions
+  checked: 2026-12-21
+  note: Passing results on to others needs a written broker agreement, so it runs only on the customer's own key for the customer's own use.
+probe: { tool: enrow.account-read }
+checked: 2026-12-21

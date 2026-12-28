@@ -1,0 +1,27 @@
+kind: provider
+version: 1
+id: leadsforge
+title: Leadsforge
+about: A people and company data service. Pinler uses its work-address search; a miss is free, and an address the account found in the last 30 days comes back free.
+home: https://www.getleadsforge.ai
+docs: https://api.leadsforge.ai/public/swagger/doc.json
+openapi: https://api.leadsforge.ai/public/swagger/doc.json
+areas: [contacts]
+origin: https://api.leadsforge.ai/public
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "In the Leadsforge app under Settings, API & MCP" }
+  send: { header: Authorization, as: "${key}" }
+errors:
+  - { status: 401, is: keyRefused, say: "message || error" }
+  - { status: 402, is: outOfCredit, say: "message || error" }
+  - { status: 429, is: tooManyRequests, say: "message || error" }
+  - { status: [400, 422], is: inputRefused, say: "message || error" }
+terms:
+  resale: ownKeyOnly
+  source: https://www.getleadsforge.ai/terms
+  checked: 2026-12-21
+  note: The data is not for handing on to one's own customers, apart from an agency plan, so it runs on the customer's own key.
+probe: { tool: leadsforge.account-read }
+checked: 2026-12-21

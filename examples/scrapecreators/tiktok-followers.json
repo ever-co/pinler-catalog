@@ -1,0 +1,58 @@
+{
+  "input": {
+    "handle": "examplecorp"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/tiktok/user/followers?handle=examplecorp"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24994,
+    "credits_charged": 1,
+    "followers": [
+      {
+        "create_time": 1700000000,
+        "follower_count": 310,
+        "following_count": 500,
+        "language": "en",
+        "nickname": "Jane Roe",
+        "region": "US",
+        "sec_uid": "MS4wLjABAAAAexample0101",
+        "signature": "Office design fan",
+        "uid": "7000000000000000101",
+        "unique_id": "jane.roe.example"
+      },
+      {
+        "create_time": 1710000000,
+        "follower_count": 42,
+        "following_count": 120,
+        "language": "en",
+        "nickname": "John Doe",
+        "region": "CA",
+        "sec_uid": "MS4wLjABAAAAexample0102",
+        "signature": "",
+        "uid": "7000000000000000102",
+        "unique_id": "john.doe.example"
+      }
+    ],
+    "min_time": 1709990000,
+    "total": 12500
+  },
+  "job": [
+    {
+      "handle": "jane.roe.example",
+      "name": "Jane Roe",
+      "url": "https://www.tiktok.com/@jane.roe.example",
+      "bio": "Office design fan",
+      "followers": 310
+    },
+    {
+      "handle": "john.doe.example",
+      "name": "John Doe",
+      "url": "https://www.tiktok.com/@john.doe.example",
+      "followers": 42
+    }
+  ],
+  "total": 12500
+}

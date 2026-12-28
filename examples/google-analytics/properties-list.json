@@ -1,0 +1,45 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://analyticsadmin.googleapis.com/v1beta/accountSummaries?pageSize=200"
+  },
+  "answer": {
+    "accountSummaries": [
+      {
+        "name": "accountSummaries/1000",
+        "account": "accounts/1000",
+        "displayName": "Example Corp",
+        "propertySummaries": [
+          {
+            "property": "properties/123456789",
+            "displayName": "example.com",
+            "propertyType": "PROPERTY_TYPE_ORDINARY",
+            "parent": "accounts/1000",
+            "canEdit": true
+          },
+          {
+            "property": "properties/987654321",
+            "displayName": "Example Shop",
+            "propertyType": "PROPERTY_TYPE_ORDINARY",
+            "parent": "accounts/1000",
+            "canEdit": false
+          }
+        ]
+      }
+    ],
+    "nextPageToken": "page-2"
+  },
+  "job": [
+    {
+      "id": "properties/123456789",
+      "name": "example.com",
+      "access": "edit"
+    },
+    {
+      "id": "properties/987654321",
+      "name": "Example Shop",
+      "access": "read"
+    }
+  ]
+}

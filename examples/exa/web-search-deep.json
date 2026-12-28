@@ -1,0 +1,68 @@
+{
+  "input": {
+    "query": "how do buyers choose a crm",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.exa.ai/search",
+    "body": {
+      "query": "how do buyers choose a crm",
+      "type": "deep",
+      "numResults": 2,
+      "contents": {
+        "highlights": true
+      }
+    }
+  },
+  "answer": {
+    "requestId": "c1e0f6a8b2d34c5e9f7a1b2c3d4e5f60",
+    "results": [
+      {
+        "title": "How mid-sized firms pick their CRM",
+        "url": "https://research.example.com/crm-buying-study",
+        "publishedDate": "2026-05-14T00:00:00.000Z",
+        "author": "John Doe",
+        "id": "https://research.example.com/crm-buying-study",
+        "highlights": [
+          "Two thirds of the firms asked named the time to import old data as the deciding point."
+        ]
+      },
+      {
+        "title": "CRM buying guide",
+        "url": "https://www.example.org/guides/crm",
+        "publishedDate": "2026-02-11T00:00:00.000Z",
+        "author": null,
+        "id": "https://www.example.org/guides/crm",
+        "highlights": [
+          "Buyers compare data import, reports and how long the setup takes."
+        ]
+      }
+    ],
+    "searchTime": 4120,
+    "costDollars": {
+      "total": 0.014,
+      "search": {
+        "neural": 0.012
+      },
+      "contents": {
+        "highlights": 0.002
+      }
+    }
+  },
+  "job": [
+    {
+      "url": "https://research.example.com/crm-buying-study",
+      "title": "How mid-sized firms pick their CRM",
+      "text": "Two thirds of the firms asked named the time to import old data as the deciding point.",
+      "publishedAt": "2026-05-14T00:00:00.000Z",
+      "author": "John Doe"
+    },
+    {
+      "url": "https://www.example.org/guides/crm",
+      "title": "CRM buying guide",
+      "text": "Buyers compare data import, reports and how long the setup takes.",
+      "publishedAt": "2026-02-11T00:00:00.000Z"
+    }
+  ]
+}

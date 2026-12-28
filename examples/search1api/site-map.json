@@ -1,0 +1,26 @@
+{
+  "input": {
+    "domain": "example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.search1api.com/sitemap",
+    "body": {
+      "url": "https://example.com"
+    }
+  },
+  "answer": {
+    "links": [
+      "https://example.com/",
+      "https://example.com/blog/choosing-a-crm"
+    ]
+  },
+  "job": [
+    {
+      "url": "https://example.com/"
+    },
+    {
+      "url": "https://example.com/blog/choosing-a-crm"
+    }
+  ]
+}

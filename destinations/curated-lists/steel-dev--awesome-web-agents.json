@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:steel-dev/awesome-web-agents",
+  "kind": "curated-list",
+  "name": "Awesome Web Agents",
+  "url": "https://github.com/steel-dev/awesome-web-agents",
+  "topics": [
+    "web agents",
+    "browser automation",
+    "ai agents"
+  ],
+  "accepts": [
+    "ai-agent",
+    "library",
+    "developer-tool",
+    "api",
+    "saas"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "steel-dev/awesome-web-agents",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "append"
+  },
+  "entry": {
+    "template": "[{{name}}]({{url}}) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add: {{name}}"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/steel-dev/awesome-web-agents/blob/main/CONTRIBUTING.md",
+    "checklist": [
+      "The item must directly help build, run, evaluate or operate web agents.",
+      "Start the description with a capital letter and end it with a period.",
+      "Add the entry at the bottom of the section."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 12,
+    "openPullRequests": 116,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

@@ -1,0 +1,110 @@
+{
+  "input": {
+    "query": "standing desk",
+    "language": "en",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://googleads.googleapis.com/v26/customers/example:generateKeywordIdeas",
+    "headers": {
+      "login-customer-id": "example"
+    },
+    "body": {
+      "keywordSeed": {
+        "keywords": [
+          "standing desk"
+        ]
+      },
+      "language": "languageConstants/1000",
+      "keywordPlanNetwork": "GOOGLE_SEARCH",
+      "pageSize": 2
+    }
+  },
+  "answer": {
+    "results": [
+      {
+        "keywordIdeaMetrics": {
+          "monthlySearchVolumes": [
+            {
+              "month": "NOVEMBER",
+              "year": "2026",
+              "monthlySearches": "90500"
+            },
+            {
+              "month": "DECEMBER",
+              "year": "2026",
+              "monthlySearches": "110000"
+            }
+          ],
+          "competition": "HIGH",
+          "avgMonthlySearches": "90500",
+          "competitionIndex": "100",
+          "lowTopOfPageBidMicros": "1050000",
+          "highTopOfPageBidMicros": "3400000"
+        },
+        "text": "standing desk",
+        "closeVariants": [
+          "standing desks"
+        ]
+      },
+      {
+        "keywordIdeaMetrics": {
+          "monthlySearchVolumes": [
+            {
+              "month": "NOVEMBER",
+              "year": "2026",
+              "monthlySearches": "4400"
+            },
+            {
+              "month": "DECEMBER",
+              "year": "2026",
+              "monthlySearches": "5400"
+            }
+          ],
+          "competition": "MEDIUM",
+          "avgMonthlySearches": "4400",
+          "competitionIndex": "58",
+          "lowTopOfPageBidMicros": "820000",
+          "highTopOfPageBidMicros": "2600000"
+        },
+        "text": "oak standing desk"
+      }
+    ],
+    "nextPageToken": "Q0FFU0FnPT0",
+    "totalSize": "1250"
+  },
+  "job": [
+    {
+      "query": "standing desk",
+      "volume": 90500,
+      "competition": 1,
+      "trend": [
+        {
+          "month": "2026-11",
+          "volume": 90500
+        },
+        {
+          "month": "2026-12",
+          "volume": 110000
+        }
+      ]
+    },
+    {
+      "query": "oak standing desk",
+      "volume": 4400,
+      "competition": 0.58,
+      "trend": [
+        {
+          "month": "2026-11",
+          "volume": 4400
+        },
+        {
+          "month": "2026-12",
+          "volume": 5400
+        }
+      ]
+    }
+  ],
+  "total": 1250
+}

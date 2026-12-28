@@ -1,0 +1,53 @@
+{
+  "input": {
+    "linkedin": "https://www.linkedin.com/company/example"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://enrichlayer.com/api/v2/company?url=https%3A%2F%2Fwww.linkedin.com%2Fcompany%2Fexample&use_cache=if-present"
+  },
+  "answer": {
+    "linkedin_internal_id": "1000001",
+    "description": "Example Corp makes accounting software for small shops.",
+    "website": "https://www.example.com",
+    "industry": "Software Development",
+    "company_size": [
+      51,
+      200
+    ],
+    "company_size_on_linkedin": 140,
+    "hq": {
+      "country": "US",
+      "city": "Springfield",
+      "postal_code": "62701",
+      "line_1": "100 Example St",
+      "is_hq": true,
+      "state": "Illinois"
+    },
+    "company_type": "PRIVATELY_HELD",
+    "founded_year": 2012,
+    "specialities": [
+      "accounting"
+    ],
+    "name": "Example Corp",
+    "tagline": "Books made simple",
+    "universal_name_id": "example",
+    "profile_pic_url": "https://logos.example.net/example.png",
+    "follower_count": 2100
+  },
+  "job": {
+    "name": "Example Corp",
+    "website": "https://www.example.com",
+    "domain": "example.com",
+    "description": "Example Corp makes accounting software for small shops.",
+    "industry": "Software Development",
+    "employeesRange": "51-200",
+    "founded": 2012,
+    "kind": "PRIVATELY_HELD",
+    "city": "Springfield",
+    "region": "Illinois",
+    "country": "US",
+    "logo": "https://logos.example.net/example.png",
+    "id": "1000001"
+  }
+}

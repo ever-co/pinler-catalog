@@ -1,0 +1,122 @@
+{
+  "input": {
+    "target": "example.com",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.dataforseo.com/v3/backlinks/backlinks/live",
+    "body": [
+      {
+        "target": "example.com",
+        "limit": 2,
+        "rank_scale": "one_hundred"
+      }
+    ]
+  },
+  "answer": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0.024072,
+    "tasks": [
+      {
+        "id": "12201218-1535-0139-0000-1a2b3c4d5e6f",
+        "status_code": 20000,
+        "status_message": "Ok.",
+        "time": "0.6 sec.",
+        "cost": 0.024072,
+        "result_count": 1,
+        "path": [
+          "v3",
+          "backlinks",
+          "backlinks",
+          "live"
+        ],
+        "data": {
+          "api": "backlinks",
+          "function": "backlinks",
+          "target": "example.com",
+          "limit": 2,
+          "rank_scale": "one_hundred"
+        },
+        "result": [
+          {
+            "target": "example.com",
+            "mode": "as_is",
+            "total_count": 18240,
+            "items_count": 2,
+            "items": [
+              {
+                "type": "backlink",
+                "domain_from": "blog.example.org",
+                "url_from": "https://blog.example.org/tools-we-use",
+                "domain_to": "www.example.com",
+                "url_to": "https://www.example.com/crm",
+                "is_new": false,
+                "is_lost": false,
+                "rank": 18,
+                "page_from_rank": 21,
+                "domain_from_rank": 47,
+                "page_from_title": "Tools we use every day",
+                "first_seen": "2025-04-02 13:20:11 +00:00",
+                "prev_seen": "2026-11-30 08:00:00 +00:00",
+                "last_seen": "2026-12-15 06:42:19 +00:00",
+                "item_type": "anchor",
+                "dofollow": true,
+                "anchor": "Example CRM"
+              },
+              {
+                "type": "backlink",
+                "domain_from": "example.net",
+                "url_from": "https://example.net/links",
+                "domain_to": "www.example.com",
+                "url_to": "https://www.example.com/",
+                "is_new": true,
+                "is_lost": false,
+                "rank": 4,
+                "page_from_rank": 6,
+                "domain_from_rank": 12,
+                "page_from_title": "Useful links",
+                "first_seen": "2026-12-10 17:05:44 +00:00",
+                "prev_seen": null,
+                "last_seen": "2026-12-10 17:05:44 +00:00",
+                "item_type": "anchor",
+                "dofollow": false,
+                "anchor": "example.com"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "job": [
+    {
+      "page": "https://blog.example.org/tools-we-use",
+      "title": "Tools we use every day",
+      "target": "https://www.example.com/crm",
+      "text": "Example CRM",
+      "followed": true,
+      "strength": 18,
+      "firstSeen": "2025-04-02T13:20:11Z",
+      "lastSeen": "2026-12-15T06:42:19Z",
+      "lost": false
+    },
+    {
+      "page": "https://example.net/links",
+      "title": "Useful links",
+      "target": "https://www.example.com/",
+      "text": "example.com",
+      "followed": false,
+      "strength": 4,
+      "firstSeen": "2026-12-10T17:05:44Z",
+      "lastSeen": "2026-12-10T17:05:44Z",
+      "lost": false
+    }
+  ],
+  "total": 18240
+}

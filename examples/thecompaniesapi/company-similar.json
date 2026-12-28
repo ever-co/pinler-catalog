@@ -1,0 +1,97 @@
+{
+  "input": {
+    "domains": [
+      "example.com"
+    ],
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.thecompaniesapi.com/v2/companies/similar?domains=example.com&size=2"
+  },
+  "answer": {
+    "companies": [
+      {
+        "id": "7001",
+        "about": {
+          "name": "Example Books",
+          "industry": "software",
+          "totalEmployees": "10-50",
+          "yearFounded": 2018,
+          "businessType": "privately-held"
+        },
+        "domain": {
+          "domain": "example.org"
+        },
+        "descriptions": {
+          "primary": "Bookkeeping for cafes."
+        },
+        "locations": {
+          "headquarters": {
+            "city": {
+              "name": "Porto"
+            },
+            "country": {
+              "code": "pt"
+            }
+          }
+        },
+        "urls": {
+          "website": "https://example.org"
+        }
+      },
+      {
+        "id": "7002",
+        "about": {
+          "name": "Example Ledger",
+          "industry": "software",
+          "totalEmployees": "50-200"
+        },
+        "domain": {
+          "domain": "example.net"
+        },
+        "locations": {
+          "headquarters": {
+            "country": {
+              "code": "es"
+            }
+          }
+        }
+      }
+    ],
+    "meta": {
+      "cost": 2,
+      "credits": 49870,
+      "currentPage": 1,
+      "firstPage": 1,
+      "freeRequest": false,
+      "lastPage": 40,
+      "perPage": 2,
+      "total": 80
+    }
+  },
+  "job": [
+    {
+      "name": "Example Books",
+      "domain": "example.org",
+      "website": "https://example.org",
+      "description": "Bookkeeping for cafes.",
+      "industry": "software",
+      "employeesRange": "10-50",
+      "founded": 2018,
+      "kind": "privately-held",
+      "city": "Porto",
+      "country": "PT",
+      "id": "7001"
+    },
+    {
+      "name": "Example Ledger",
+      "domain": "example.net",
+      "industry": "software",
+      "employeesRange": "50-200",
+      "country": "ES",
+      "id": "7002"
+    }
+  ],
+  "total": 80
+}

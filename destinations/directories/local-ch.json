@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:local-ch",
+  "kind": "directory",
+  "name": "local.ch",
+  "url": "https://www.local.ch",
+  "description": "The Swiss directory of businesses and phone numbers.",
+  "topics": [
+    "local business",
+    "switzerland"
+  ],
+  "accepts": [
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.localsearch.ch/de/ihr-eintrag",
+    "host": "www.localsearch.ch"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://localsearch.ch/de/nutzungsbedingungen/",
+    "checklist": [
+      "Entries are added and changed through the operator of the directory, on its own site.",
+      "The page read does not say whether the entry is free."
+    ]
+  },
+  "cost": "unknown",
+  "verifiedAt": "2026-12-22"
+}

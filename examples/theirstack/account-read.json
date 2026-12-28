@@ -1,0 +1,19 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.theirstack.com/v1/billing/credit-balance"
+  },
+  "answer": {
+    "credits": 1850,
+    "used_credits": 410,
+    "credits_left": 1440,
+    "earliest_expiration": "2027-11-30T00:00:00Z"
+  },
+  "job": {
+    "credits": 1440,
+    "used": 410,
+    "total": 1850,
+    "expiresAt": "2027-11-30T00:00:00Z"
+  }
+}

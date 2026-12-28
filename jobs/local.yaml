@@ -1,0 +1,163 @@
+kind: jobs
+version: 1
+area: local
+title: Local business
+about: "Businesses on the map: lists, listings and how they rank in a town."
+jobs:
+  - id: place.find
+    title: List businesses in an area
+    about: Lists businesses of a kind in a town or around a point.
+    words: [ google maps, local leads, business directory ]
+    asks: [ All dentists in Valencia with phone and website, Restaurants near this address ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ query ]
+      properties:
+        query: { type: string, description: What kind of business, examples: [ dentist ] }
+        location:
+          type: string
+          description: A city or region in words
+          examples: [ "Berlin, Germany" ]
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        language: { type: string, description: Two-letter language code, examples: [ en ] }
+        latitude: { type: number }
+        longitude: { type: number }
+        radiusKm: { type: number }
+        limit: { type: integer, minimum: 1, maximum: 500, default: 20 }
+    output:
+      type: object
+      required: [ name ]
+      properties:
+        name: { type: string }
+        address: { type: string }
+        city: { type: string }
+        region: { type: string }
+        postcode: { type: string }
+        country: { type: string }
+        phone: { type: string }
+        website: { type: string }
+        category: { type: string }
+        rating: { type: number }
+        reviews: { type: integer }
+        latitude: { type: number }
+        longitude: { type: number }
+        hours: { type: array, items: { type: string } }
+        email: { type: string }
+        status: { type: string }
+        url: { type: string }
+        id:
+          type: string
+          description: "How the service names this place, for further calls"
+  - id: place.profile
+    title: Show the listing of a business
+    about: Gives the facts of one business listing.
+    words: [ business listing, place details ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      anyOf: [ { required: [ id ] }, { required: [ url ] }, { required: [ query ] } ]
+      properties:
+        id: { type: string }
+        url: { type: string, format: uri, examples: [ https://example.com ] }
+        query:
+          type: string
+          description: Name and town
+          examples: [ Example Bakery Berlin ]
+        language: { type: string, description: Two-letter language code, examples: [ en ] }
+    output:
+      type: object
+      required: [ name ]
+      properties:
+        name: { type: string }
+        address: { type: string }
+        city: { type: string }
+        region: { type: string }
+        postcode: { type: string }
+        country: { type: string }
+        phone: { type: string }
+        website: { type: string }
+        category: { type: string }
+        rating: { type: number }
+        reviews: { type: integer }
+        latitude: { type: number }
+        longitude: { type: number }
+        hours: { type: array, items: { type: string } }
+        email: { type: string }
+        status: { type: string }
+        url: { type: string }
+        id: { type: string }
+        description: { type: string }
+        photos: { type: integer }
+        services: { type: array, items: { type: string } }
+  - id: place.rank
+    title: Show where a business ranks on the map
+    about: Shows the position of a business at points across a town.
+    words: [ local rank tracker, map grid, map pack ]
+    asks: [ Where do we rank on Google Maps across Berlin? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ placeId, query, latitude, longitude ]
+      properties:
+        placeId: { type: string, description: How the map names the business }
+        query: { type: string, examples: [ dentist ] }
+        latitude: { type: number }
+        longitude: { type: number }
+        gridSize: { type: integer, minimum: 3, maximum: 25, default: 7 }
+        spacingKm: { type: number, default: 1 }
+    output:
+      type: object
+      required: [ latitude, longitude ]
+      properties:
+        latitude: { type: number }
+        longitude: { type: number }
+        position: { type: integer }
+  - id: place.area
+    title: Find a place by name
+    about: "Gives the kind, centre and country of a town, region or address."
+    words: [ geocoding, coordinates, area code ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ query ]
+      properties:
+        query: { type: string, examples: [ Valencia ] }
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        language: { type: string, description: Two-letter language code, examples: [ en ] }
+        limit: { type: integer, minimum: 1, maximum: 50, default: 5 }
+    output:
+      type: object
+      required: [ name ]
+      properties:
+        name: { type: string }
+        kind: { type: string }
+        latitude: { type: number }
+        longitude: { type: number }
+        country: { type: string }
+        region: { type: string }
+        postcode: { type: string }
+        population: { type: integer }
+        id: { type: string }
+  - id: place.citations
+    title: Compare a business across directories
+    about: "Checks whether name, address and phone agree across directories."
+    words: [ nap check, local citations ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ name ]
+      properties: { name: { type: string }, address: { type: string }, phone: { type: string } }
+    output:
+      type: object
+      required: [ directory, found ]
+      properties:
+        directory: { type: string }
+        url: { type: string }
+        found: { type: boolean }
+        differences: { type: array, items: { type: string } }

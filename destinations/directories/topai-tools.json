@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:topai-tools",
+  "kind": "directory",
+  "name": "TopAI.Tools",
+  "url": "https://topai.tools/submit",
+  "description": "An AI tools directory with use cases, playbooks and a top 100.",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "developer-tool",
+    "mobile-app",
+    "desktop-app"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://topai.tools/submit"
+  },
+  "signIn": {
+    "required": true
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://topai.tools/terms",
+    "checklist": [
+      "Price: $47 once, or $229 once for a featured week. There is no free route.",
+      "Every submission is reviewed by their editors. A tool that is not accepted is refunded automatically.",
+      "The $47 route goes live within 48 hours, permanently, with free edits.",
+      "Sign in first.",
+      "The directory is for AI tools. Say what the product does with AI."
+    ]
+  },
+  "cost": "paid",
+  "plans": [
+    {
+      "name": "Fast track",
+      "price": 47,
+      "currency": "USD",
+      "period": "once"
+    },
+    {
+      "name": "Featured listing, 7 days",
+      "price": 229,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "review": {
+    "days": 2,
+    "source": "https://topai.tools/submit",
+    "readAt": "2026-12-22"
+  },
+  "verifiedAt": "2026-12-22"
+}

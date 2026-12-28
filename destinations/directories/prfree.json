@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:prfree",
+  "kind": "directory",
+  "name": "PRFree",
+  "url": "https://prfree.org",
+  "description": "A free press release site with optional paid distribution.",
+  "topics": [
+    "press release",
+    "worldwide"
+  ],
+  "accepts": [
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://prfree.org/i/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://prfree.org/pages/editorial-guideline",
+    "checklist": [
+      "An editor reads every release before it is public.",
+      "Write 250 to 2000 words with a summary of at most 160 characters.",
+      "Give a valid email and phone number. About one link per 100 words.",
+      "Refused: writing services, alcohol, gambling, e-liquids, payday loans, supplements, stock promotion and explicit content."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free release",
+      "price": 0
+    }
+  ],
+  "verifiedAt": "2026-12-22"
+}

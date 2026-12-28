@@ -1,0 +1,49 @@
+kind: tool
+version: 1
+id: hunter.email-find
+does: email.find
+title: Find the work address of a person
+about: Finds the most likely work address of a person from the name and the company domain or name, with how sure the service is. A search that finds nothing costs nothing. The phone number the service may hold is not read.
+docs: https://hunter.io/api-documentation/v2#email-finder
+effect: read
+personal: true
+input:
+  type: object
+  anyOf:
+    - required: [fullName, domain]
+    - required: [firstName, lastName, domain]
+    - required: [fullName, company]
+    - required: [firstName, lastName, company]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+    company: { type: string, description: Used when no domain is given, examples: [Example Corp] }
+    fullName: { type: string, examples: [Jane Roe] }
+    firstName: { type: string, examples: [Jane] }
+    lastName: { type: string, examples: [Roe] }
+request:
+  method: GET
+  path: /email-finder
+  query:
+    domain: "${input.domain}"
+    company: "${input.company}"
+    full_name: "${input.fullName}"
+    first_name: "${input.firstName}"
+    last_name: "${input.lastName}"
+  atMost: 30s
+answer:
+  form: json
+  emptyStatus: [404]
+  empty: "data.email == null"
+  job:
+    email: data.email
+    status: { $from: data.verification.status, $words: { valid: valid, accept_all: risky, "*": unknown } }
+    confidence: { $from: data.score, $times: 0.01 }
+    fullName: "data.first_name && data.last_name && join(' ', [data.first_name, data.last_name])"
+    title: data.position
+    company: data.company
+    domain: data.domain
+    linkedin: data.linkedin_url
+price: { per: hit, amount: 1, unit: credit, eur: 0.0245, plan: "Starter, 2,000 credits a month for 49 EUR", actualHeader: X-Credits-Used, source: https://hunter.io/pricing, checked: 2026-12-21, note: "No credit when no address is found, and none for the same search again in the same period. The page shows prices in euros only." }
+example: examples/hunter/email-find.json
+emptyExample: examples/hunter/email-find-empty.json
+checked: 2026-12-21

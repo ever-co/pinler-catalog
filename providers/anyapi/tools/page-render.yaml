@@ -1,0 +1,33 @@
+kind: tool
+version: 1
+id: anyapi.page-render
+does: page.render
+title: Read a page after its scripts ran
+about: Opens one page in a browser, waits up to 15 seconds for its scripts to fill it, and gives the whole page as HTML and as Markdown.
+docs: https://getanyapi.com/api/web/scrape
+effect: read
+input:
+  type: object
+  required: [url]
+  properties:
+    url: { type: string, format: uri, examples: [https://example.com] }
+    waitSeconds: { type: number, minimum: 0, maximum: 15, description: How long to wait for the page to finish before it is read, examples: [3] }
+request:
+  method: POST
+  path: /v1/run/web.scrape
+  atMost: 1m
+  body:
+    url: "${input.url}"
+    formats: [markdown, html]
+    waitFor: { $from: input.waitSeconds, $times: 1000 }
+answer:
+  form: json
+  empty: "output.found == `false`"
+  job:
+    url: output.data.url
+    title: output.data.title
+    text: output.data.markdown
+    html: output.data.html
+price: { per: call, amount: 0.00063, unit: USD, usd: 0.00063, plan: "Prepaid wallet in US dollars, no subscription", actual: costUsd, source: https://getanyapi.com/api/web/scrape, checked: 2026-12-20, note: "0.63 USD for 1,000 calls, the same whether the page has text or not." }
+example: examples/anyapi/page-render.json
+checked: 2026-12-20

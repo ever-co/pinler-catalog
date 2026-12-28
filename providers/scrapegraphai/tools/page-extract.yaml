@@ -1,0 +1,32 @@
+kind: tool
+version: 1
+id: scrapegraphai.page-extract
+does: page.extract
+title: Pull facts out of a page
+about: Reads one page and gives the facts asked for in plain words as JSON, in the shape of a JSON Schema when one is given.
+docs: https://docs.scrapegraphai.com/api-reference/endpoint/extract
+effect: read
+input:
+  type: object
+  required: [url, wanted]
+  properties:
+    url: { type: string, format: uri, examples: [https://example.com/pricing] }
+    wanted: { type: string, description: "What to look for, in normal words", examples: [Name and monthly price of each plan] }
+    shape: { type: object, description: The wanted shape as JSON Schema }
+request:
+  method: POST
+  path: /api/extract
+  atMost: 2m
+  body:
+    url: "${input.url}"
+    prompt: "${input.wanted}"
+    schema: { $from: input.shape }
+    fetchConfig: { mode: js }
+answer:
+  form: json
+  empty: "json == null"
+  job:
+    facts: json
+price: { per: call, amount: 5, unit: credit, usd: 0.0085, plan: "Starter, 10,000 credits a month for 17 USD", source: https://docs.scrapegraphai.com/knowledge-base/account/pricing, checked: 2026-12-20, note: "Five credits; failed calls are not charged." }
+example: examples/scrapegraphai/page-extract.json
+checked: 2026-12-20

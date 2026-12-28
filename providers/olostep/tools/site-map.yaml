@@ -1,0 +1,30 @@
+kind: tool
+version: 1
+id: olostep.site-map
+does: site.map
+title: List the pages of a site
+about: Lists the addresses of a site and its subdomains, ordered by a search word when one is given. Large sites come back in parts.
+docs: https://docs.olostep.com/api-reference/maps/create
+effect: read
+input:
+  type: object
+  required: [domain]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+    search: { type: string, description: Pages that fit this word come first, examples: [blog] }
+request:
+  method: POST
+  path: /v1/maps
+  atMost: 3m
+  body:
+    url: "https://${input.domain}"
+    search_query: "${input.search}"
+answer:
+  form: json
+  rows: urls
+  job:
+    url: "@"
+next: { cursor: cursor, into: body.cursor }
+price: { per: call, amount: 1, unit: credit, usd: 0.0016, actual: credits_consumed, plan: "Starter, 5,000 credits a month for 8 USD", source: https://www.olostep.com/pricing, checked: 2026-12-21, note: "One credit for each call and one more for every further 1,000 addresses, priced from the Starter plan." }
+example: examples/olostep/site-map.json
+checked: 2026-12-21

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:chentsulin/awesome-graphql",
+  "kind": "curated-list",
+  "name": "Awesome GraphQL",
+  "url": "https://github.com/chentsulin/awesome-graphql",
+  "topics": [
+    "graphql",
+    "api",
+    "developer tools"
+  ],
+  "accepts": [
+    "library",
+    "developer-tool",
+    "api",
+    "saas"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "chentsulin/awesome-graphql",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "append"
+  },
+  "entry": {
+    "template": "[{{name}}]({{url}}) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/chentsulin/awesome-graphql/blob/master/CONTRIBUTING.md",
+    "checklist": [
+      "The list takes GraphQL tools and resources.",
+      "Add the entry at the bottom of its category, and end the description with a period."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 56,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

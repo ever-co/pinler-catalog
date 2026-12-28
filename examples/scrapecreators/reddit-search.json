@@ -1,0 +1,58 @@
+{
+  "input": {
+    "query": "standing desk",
+    "sort": "newest"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/reddit/search?filter=posts&query=standing+desk&sort=new"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24946,
+    "credits_charged": 1,
+    "posts": [
+      {
+        "id": "1abcdf",
+        "author": "janeroe_example",
+        "subreddit": "example",
+        "title": "Six months with a standing desk",
+        "score": 220,
+        "num_comments": 46,
+        "created_utc": 1765900000,
+        "url": "https://www.reddit.com/r/example/comments/1abcdf/six_months_with_a_standing_desk/"
+      },
+      {
+        "id": "1abcde",
+        "author": "johndoe_example",
+        "subreddit": "example",
+        "title": "Our new desk",
+        "score": 33,
+        "num_comments": 12,
+        "created_utc": 1765800000,
+        "url": "https://www.reddit.com/r/example/comments/1abcde/our_new_desk/"
+      }
+    ],
+    "after": "t3_1abcdd"
+  },
+  "job": [
+    {
+      "url": "https://www.reddit.com/r/example/comments/1abcdf/six_months_with_a_standing_desk/",
+      "title": "Six months with a standing desk",
+      "author": "janeroe_example",
+      "postedAt": "2025-12-16T15:46:40Z",
+      "likes": 220,
+      "comments": 46,
+      "id": "1abcdf"
+    },
+    {
+      "url": "https://www.reddit.com/r/example/comments/1abcde/our_new_desk/",
+      "title": "Our new desk",
+      "author": "johndoe_example",
+      "postedAt": "2025-12-15T12:00:00Z",
+      "likes": 33,
+      "comments": 12,
+      "id": "1abcde"
+    }
+  ]
+}

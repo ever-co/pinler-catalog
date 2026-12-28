@@ -1,0 +1,48 @@
+kind: tool
+version: 1
+id: se-ranking.top-pages
+does: link.pages
+title: List the pages of a site that get the most links
+about: >-
+  Lists the pages of a site that have live links, the ones linked from the most sites first, with their number of
+  links and linking sites.
+docs: https://seranking.com/api/data/backlinks/
+effect: read
+input:
+  type: object
+  required: [ domain ]
+  properties:
+    domain: { type: string, format: hostname, examples: [ example.com ] }
+    scope:
+      type: string
+      enum: [ domain, host ]
+      default: host
+      description: "domain with its subdomains, or this host only"
+    limit: { type: integer, minimum: 1, maximum: 10000, default: 50 }
+request:
+  method: GET
+  path: /v1/backlinks/indexed-pages
+  query:
+    target: "${input.domain}"
+    mode: "${input.scope}"
+    order_by: refdomains
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: pages
+  job:
+    url: url
+    links: backlinks
+    linkingSites: refdomains
+price:
+  per: row
+  amount: 1
+  unit: credit
+  usd: 0.000179
+  most: input.limit
+  plan: "12 million credits a year for 2,148 USD"
+  source: https://seranking.com/api/data/getting-started/
+  checked: 2026-12-21
+  note: "1 credit for each page given. A 14-day trial gives 100,000 credits."
+example: examples/se-ranking/top-pages.json
+checked: 2026-12-21

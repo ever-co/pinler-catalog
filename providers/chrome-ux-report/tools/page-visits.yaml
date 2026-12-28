@@ -1,0 +1,35 @@
+kind: tool
+version: 1
+id: chrome-ux-report.page-visits
+does: page.speed
+title: Show how fast a page is for real visitors
+about: Gives the speed that three in four real Chrome visitors had on a page or better, on phones or desktops, over the latest collection period. Pages with too few visits have no figures.
+docs: https://developer.chrome.com/docs/crux/api
+effect: read
+input:
+  type: object
+  required: [url]
+  properties:
+    url: { type: string, format: uri, examples: ["https://example.com/"] }
+    device: { type: string, enum: [mobile, desktop], default: mobile }
+request:
+  method: POST
+  path: /records:queryRecord
+  body:
+    url: "${input.url}"
+    formFactor: { $from: input.device, $words: { mobile: PHONE, desktop: DESKTOP } }
+answer:
+  form: json
+  emptyStatus: [404]
+  job:
+    url: record.key.url
+    largestPaintMs: record.metrics.largest_contentful_paint.percentiles.p75
+    firstPaintMs: record.metrics.first_contentful_paint.percentiles.p75
+    interactionMs: record.metrics.interaction_to_next_paint.percentiles.p75
+    layoutShift: { $from: record.metrics.cumulative_layout_shift.percentiles.p75, $as: number }
+    firstByteMs: record.metrics.experimental_time_to_first_byte.percentiles.p75
+    fromVisitors: "`true`"
+price: { per: free, source: https://developer.chrome.com/docs/crux/api, checked: 2026-12-20 }
+example: examples/chrome-ux-report/page-visits.json
+emptyExample: examples/chrome-ux-report/page-visits-empty.json
+checked: 2026-12-20

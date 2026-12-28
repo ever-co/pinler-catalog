@@ -1,0 +1,33 @@
+{
+  "input": {
+    "email": "jane.roe@example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.enrow.io/email/verify/single",
+    "body": {
+      "email": "jane.roe@example.com"
+    }
+  },
+  "started": {
+    "message": "Verification started",
+    "id": "verif_51b9d0",
+    "credits_used": 0.25,
+    "credits": {
+      "amount": 0.25,
+      "source": "sub",
+      "split": {
+        "fromSub": 0.25,
+        "fromPaygo": 0
+      }
+    }
+  },
+  "answer": {
+    "email": "jane.roe@example.com",
+    "qualification": "valid"
+  },
+  "job": {
+    "status": "valid",
+    "email": "jane.roe@example.com"
+  }
+}

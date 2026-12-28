@@ -1,0 +1,68 @@
+{
+  "input": {
+    "site": "sc-domain:example.com"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://searchconsole.googleapis.com/webmasters/v3/sites/sc-domain%3Aexample.com/sitemaps"
+  },
+  "answer": {
+    "sitemap": [
+      {
+        "path": "https://example.com/sitemap.xml",
+        "lastSubmitted": "2026-12-01T09:30:00.000Z",
+        "isPending": false,
+        "isSitemapsIndex": false,
+        "type": "sitemap",
+        "lastDownloaded": "2026-12-18T04:10:22.000Z",
+        "warnings": "0",
+        "errors": "0",
+        "contents": [
+          {
+            "type": "web",
+            "submitted": "250",
+            "indexed": "0"
+          }
+        ]
+      },
+      {
+        "path": "https://example.com/blog/sitemap.xml",
+        "lastSubmitted": "2026-12-19T15:00:00.000Z",
+        "isPending": true,
+        "isSitemapsIndex": false,
+        "type": "sitemap",
+        "warnings": "2",
+        "errors": "1",
+        "contents": [
+          {
+            "type": "web",
+            "submitted": "40",
+            "indexed": "0"
+          },
+          {
+            "type": "image",
+            "submitted": "12",
+            "indexed": "0"
+          }
+        ]
+      }
+    ]
+  },
+  "job": [
+    {
+      "url": "https://example.com/sitemap.xml",
+      "pending": false,
+      "errors": 0,
+      "warnings": 0,
+      "pages": 250,
+      "readAt": "2026-12-18T04:10:22Z"
+    },
+    {
+      "url": "https://example.com/blog/sitemap.xml",
+      "pending": true,
+      "errors": 1,
+      "warnings": 2,
+      "pages": 52
+    }
+  ]
+}

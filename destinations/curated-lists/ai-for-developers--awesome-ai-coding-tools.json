@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:ai-for-developers/awesome-ai-coding-tools",
+  "kind": "curated-list",
+  "name": "Awesome AI Coding Tools",
+  "url": "https://github.com/ai-for-developers/awesome-ai-coding-tools",
+  "topics": [
+    "ai coding",
+    "developer tools",
+    "code assistants"
+  ],
+  "accepts": [
+    "developer-tool",
+    "ai-agent",
+    "cli",
+    "plugin",
+    "saas",
+    "web-app",
+    "desktop-app",
+    "mcp-server"
+  ],
+  "method": "github-pull-request",
+  "automation": "automatic",
+  "target": {
+    "repository": "ai-for-developers/awesome-ai-coding-tools",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "append"
+  },
+  "entry": {
+    "template": "**[{{name}}]({{url}})** – {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/ai-for-developers/awesome-ai-coding-tools/blob/main/CONTRIBUTING.md",
+    "checklist": [
+      "The tool must be AI-powered, useful to developers and documented.",
+      "The tool must be publicly accessible and have at least a free tier.",
+      "Add it at the end of the relevant section.",
+      "Write one line that says what it does, ending with a period."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 711,
+    "openPullRequests": 402,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

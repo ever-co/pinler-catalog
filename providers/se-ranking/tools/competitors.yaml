@@ -1,0 +1,47 @@
+kind: tool
+version: 1
+id: se-ranking.competitors
+does: competitor.search
+title: Find the sites that compete for the same queries
+about: >-
+  Lists the domains that rank in the unpaid Google results of a country for the same queries as a domain, with the
+  shared queries, all their queries, their estimated visits and how closely the two overlap.
+docs: https://seranking.com/api/data/domain-analysis/
+effect: read
+input:
+  type: object
+  required: [ domain ]
+  properties:
+    domain: { type: string, format: hostname, examples: [ example.com ] }
+    country:
+      type: string
+      description: Two-letter country code
+      default: US
+      examples: [ US ]
+request:
+  method: GET
+  path: /v1/domain/competitors
+  query:
+    source: { $from: "input.country == 'GB' && 'uk' || input.country", $as: lower }
+    domain: "${input.domain}"
+    type: organic
+answer:
+  form: json
+  rows: "@"
+  job:
+    domain: domain
+    sharedKeywords: common_keywords
+    keywords: total_keywords
+    visits: traffic_sum
+    overlap: domain_relevance
+price:
+  per: call
+  amount: 100
+  unit: credit
+  usd: 0.0179
+  plan: "12 million credits a year for 2,148 USD"
+  source: https://seranking.com/api/data/getting-started/
+  checked: 2026-12-21
+  note: "100 credits a call. A 14-day trial gives 100,000 credits."
+example: examples/se-ranking/competitors.json
+checked: 2026-12-21

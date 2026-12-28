@@ -1,0 +1,111 @@
+{
+  "input": {
+    "business": "Example Bakery Berlin",
+    "country": "DE"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.dataforseo.com/v3/business_data/google/my_business_info/live",
+    "body": [
+      {
+        "keyword": "Example Bakery Berlin",
+        "location_code": 2276,
+        "language_code": "en"
+      }
+    ]
+  },
+  "answer": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0.0054,
+    "tasks": [
+      {
+        "id": "12201228-1535-0139-0000-b4c5d6e7f809",
+        "status_code": 20000,
+        "status_message": "Ok.",
+        "time": "3.5 sec.",
+        "cost": 0.0054,
+        "result_count": 1,
+        "path": [
+          "v3",
+          "business_data",
+          "google",
+          "my_business_info",
+          "live"
+        ],
+        "data": {
+          "api": "business_data",
+          "function": "my_business_info",
+          "se": "google",
+          "keyword": "Example Bakery Berlin",
+          "location_code": 2276,
+          "language_code": "en"
+        },
+        "result": [
+          {
+            "keyword": "Example Bakery Berlin",
+            "type": "business_info",
+            "se_domain": "google.com",
+            "location_code": 2276,
+            "language_code": "en",
+            "datetime": "2026-12-20 09:30:00 +00:00",
+            "items_count": 1,
+            "items": [
+              {
+                "type": "google_business_info",
+                "title": "Example Bakery",
+                "category": "Bakery",
+                "address": "Beispielstrasse 1, 10115 Berlin",
+                "place_id": "ChIJexample0003",
+                "rating": {
+                  "rating_type": "Max5",
+                  "value": 4.6,
+                  "votes_count": 530,
+                  "rating_max": null
+                },
+                "rating_distribution": {
+                  "1": 12,
+                  "2": 8,
+                  "3": 25,
+                  "4": 95,
+                  "5": 390
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "job": {
+    "rating": 4.6,
+    "reviews": 530,
+    "name": "Example Bakery",
+    "split": [
+      {
+        "stars": 5,
+        "count": 390
+      },
+      {
+        "stars": 4,
+        "count": 95
+      },
+      {
+        "stars": 3,
+        "count": 25
+      },
+      {
+        "stars": 2,
+        "count": 8
+      },
+      {
+        "stars": 1,
+        "count": 12
+      }
+    ]
+  }
+}

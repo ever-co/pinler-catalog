@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:opendi",
+  "kind": "directory",
+  "name": "Opendi",
+  "url": "https://www.opendi.co.uk",
+  "description": "A business directory with sites in 36 countries. This playbook is its United Kingdom site.",
+  "topics": [
+    "local business",
+    "united kingdom",
+    "europe"
+  ],
+  "accepts": [
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://service.opendi.co.uk/listings"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Add or change the listing through the service site of the country.",
+      "The page read does not say whether the listing is free."
+    ]
+  },
+  "cost": "unknown",
+  "verifiedAt": "2026-12-22"
+}

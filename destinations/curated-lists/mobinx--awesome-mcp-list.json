@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:mobinx/awesome-mcp-list",
+  "kind": "curated-list",
+  "name": "Awesome MCP List",
+  "url": "https://github.com/MobinX/awesome-mcp-list",
+  "topics": [
+    "mcp",
+    "mcp servers",
+    "model context protocol"
+  ],
+  "accepts": [
+    "mcp-server"
+  ],
+  "method": "github-issue",
+  "automation": "prepared",
+  "issue": {
+    "repository": "MobinX/awesome-mcp-list",
+    "title": "Add {{fullName}}",
+    "form": ".github/ISSUE_TEMPLATE/suggest-a-server.yml",
+    "body": "Server: {{fullName}}\n\nRepository: {{repositoryUrl}}\n\nCategory: {{category}}\n\nDescription: {{summary}}"
+  },
+  "eligibility": [
+    {
+      "fact": "repository.ageDays",
+      "present": true,
+      "reason": "The list accepts servers with a public GitHub repository."
+    },
+    {
+      "fact": "repository.archived",
+      "equals": false,
+      "reason": "The list accepts repositories that are not archived."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/MobinX/awesome-mcp-list/blob/main/CONTRIBUTING.md",
+    "checklist": [
+      "The server needs a public GitHub repository. Hosted endpoints without one are refused.",
+      "The maintainer adds entries in a commit of their own and closes pull requests with \"Added as\", so a closed one can mean accepted."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 254,
+    "openPullRequests": 94,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

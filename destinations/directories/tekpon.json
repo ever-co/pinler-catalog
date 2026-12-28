@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:tekpon",
+  "kind": "directory",
+  "name": "Tekpon",
+  "url": "https://tekpon.com/get-listed/",
+  "topics": [
+    "saas",
+    "software directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "api",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://tekpon.com/get-listed/"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: $249 once.",
+      "The fee is refunded if they refuse the entry."
+    ]
+  },
+  "cost": "paid",
+  "plans": [
+    {
+      "name": "$249 once",
+      "price": 249,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "backlink": {
+    "required": "no"
+  },
+  "verifiedAt": "2026-12-20"
+}

@@ -1,0 +1,39 @@
+{
+  "input": {
+    "domain": "example.com",
+    "search": "blog",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.firecrawl.dev/v2/map",
+    "body": {
+      "url": "https://example.com",
+      "search": "blog",
+      "limit": 2
+    }
+  },
+  "answer": {
+    "success": true,
+    "links": [
+      {
+        "url": "https://example.com/blog",
+        "title": "Blog - Example Corp",
+        "description": "News and guides from Example Corp."
+      },
+      {
+        "url": "https://example.com/blog/choosing-a-crm"
+      }
+    ]
+  },
+  "job": [
+    {
+      "url": "https://example.com/blog",
+      "title": "Blog - Example Corp",
+      "description": "News and guides from Example Corp."
+    },
+    {
+      "url": "https://example.com/blog/choosing-a-crm"
+    }
+  ]
+}

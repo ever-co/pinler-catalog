@@ -1,0 +1,45 @@
+kind: tool
+version: 1
+id: meta-ads.campaigns
+does: adaccount.campaigns
+title: List the campaigns of a Meta ad account
+about: >-
+  Lists the campaigns of one ad account that are not archived or deleted, with state, objective and the first and last
+  moment their ad sets run.
+docs: https://developers.facebook.com/docs/marketing-api/reference/ad-account/campaigns/
+effect: read
+needs: [ads_read]
+input:
+  type: object
+  required: [ account ]
+  properties:
+    account:
+      type: string
+      pattern: "^[0-9]+$"
+      description: Number of the ad account, the digits after act_
+      examples: [ "1234567890" ]
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 100 }
+request:
+  method: GET
+  path: /act_${input.account}/campaigns
+  query:
+    fields: id,name,status,objective,start_time,stop_time
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: data
+  job:
+    id: id
+    name: name
+    status: status
+    objective: objective
+    startsAt: start_time
+    endsAt: stop_time
+price:
+  per: free
+  source: https://developers.facebook.com/docs/marketing-api/reference/ad-account/campaigns/
+  checked: 2026-12-21
+  note: Meta charges nothing for the Marketing API. Too many calls on one ad account are refused for a while.
+next: { url: paging.next }
+example: examples/meta-ads/campaigns.json
+checked: 2026-12-21

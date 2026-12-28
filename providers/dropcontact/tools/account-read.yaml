@@ -1,0 +1,19 @@
+kind: tool
+version: 1
+id: dropcontact.account-read
+title: Read the credits left
+about: Shows how many credits are left, free credits included. It costs nothing and proves that a key works.
+docs: https://developer.dropcontact.com/
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [credits]
+  properties:
+    credits: { type: number, description: Credits left }
+request: { method: GET, path: /v1/account/credits }
+answer: { form: json, job: { credits: credits } }
+price: { per: free, source: https://developer.dropcontact.com/, checked: 2026-12-21 }
+example: examples/dropcontact/account-read.json
+checked: 2026-12-21

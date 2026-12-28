@@ -1,0 +1,31 @@
+kind: tool
+version: 1
+id: scrapecreators.twitch-transcript
+does: video.transcript
+title: Turn the speech of a Twitch clip into text
+about: Gives the captions of one public Twitch clip as text. A clip without captions gives nothing.
+docs: https://docs.scrapecreators.com/v1/twitch/clip/transcript
+effect: read
+input:
+  type: object
+  required: [ url ]
+  properties:
+    network: { type: string, enum: [ twitch ], default: twitch }
+    url:
+      type: string
+      format: uri
+      examples: [ https://www.twitch.tv/examplecorp/clip/ExampleClipSlug ]
+request: { method: GET, path: /v1/twitch/clip/transcript, query: { url: "${input.url}" } }
+answer: { form: json, emptyStatus: [ 404 ], empty: "!transcript", job: { text: transcript } }
+price:
+  per: hit
+  amount: 1
+  unit: credit
+  usd: 0.00188
+  actual: credits_charged
+  plan: "Freelance, 25,000 prepaid credits for 47 USD that do not expire"
+  source: https://scrapecreators.com/pricing
+  checked: 2026-12-20
+  note: One credit when captions come back; no captions or a failed call costs nothing. A speech model for clips without captions is a separate paid choice this tool does not use.
+example: examples/scrapecreators/twitch-transcript.json
+checked: 2026-12-20

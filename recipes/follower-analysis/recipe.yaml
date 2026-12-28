@@ -1,0 +1,26 @@
+kind: recipe
+version: 1
+id: follower-analysis
+title: Who follows an account
+about: Reads a public account and says which kinds of accounts follow it, in counts, from public facts only and without naming anybody.
+words: [audience analysis, follower insight]
+input:
+  type: object
+  required: [network, handle]
+  properties:
+    network: { type: string, enum: [youtube, instagram, facebook, x, tiktok, linkedin, threads, reddit, pinterest, bluesky, mastodon, twitch, github] }
+    handle: { type: string, description: "Name of the account, without @", examples: [example] }
+    sample: { type: integer, description: How many followers to look at, minimum: 100, maximum: 10000, default: 500 }
+steps:
+  - id: profile
+    title: Read the account
+    job: social.profile
+    with: { network: "${input.network}", handle: "${input.handle}" }
+  - id: audience
+    title: Group the followers
+    job: social.audience
+    with: { network: "${input.network}", handle: "${input.handle}", sample: "${input.sample}" }
+result:
+  rows: audience.rows
+  key: [group]
+schedule: { suggest: monthly }

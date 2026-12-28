@@ -1,0 +1,46 @@
+kind: tool
+version: 1
+id: ahrefs.link-gap
+does: link.gap
+title: Find sites that link to competitors but not to us
+about: >-
+  Lists the domains that link to one or more of up to twenty competitors and not to the own site, with their Domain
+  Rating and how many of the competitors each links to. Needs the Enterprise plan.
+docs: https://docs.ahrefs.com/reference/competitive-analysis.json
+effect: read
+input:
+  type: object
+  required: [ competitors, domain ]
+  properties:
+    competitors:
+      type: array
+      items: { type: string }
+      minItems: 1
+      maxItems: 20
+      examples: [ [ example.net, example.org ] ]
+    domain: { type: string, format: hostname, description: The own site, examples: [ example.com ] }
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+request:
+  method: POST
+  path: /competitive-analysis/link-intersect-refdomains
+  body:
+    select: [ domain, domain_rating, intersect ]
+    target: { url: "${input.domain}", mode: subdomains, protocol: both }
+    competitors: { $from: "input.competitors[].{url: @, mode: 'subdomains', protocol: 'both'}" }
+    where: { field: links_to_target, is: [ eq, 0 ] }
+    order_by: [ "intersect:desc" ]
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: '"referring-domains"'
+  job:
+    domain: domain
+    strength: domain_rating
+    matches: intersect
+price:
+  per: contract
+  source: https://ahrefs.com/pricing
+  checked: 2026-12-21
+  note: "Only on the Enterprise plan, priced on request. 4 API units for each site given and at least 50 a call."
+example: examples/ahrefs/link-gap.json
+checked: 2026-12-21

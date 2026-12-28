@@ -1,0 +1,32 @@
+kind: provider
+version: 1
+id: moz
+title: Moz
+about: >-
+  A search marketing company with its own link index, Domain Authority and Page Authority scores and keyword data. Its
+  API takes JSON-RPC calls at one address and counts use in rows from a monthly allowance.
+home: https://moz.com/
+docs: https://moz.com/api/docs
+areas: [keywords, links]
+origin: https://api.moz.com
+access:
+  way: key
+  fields:
+    - { id: key, label: API token, secret: true, help: "On the Moz API dashboard; the API needs its own plan, apart from Moz Pro" }
+  send: { header: x-moz-token, as: "${key}" }
+# Failed calls carry the reason under error.message.
+errors:
+  - { status: 401, is: keyRefused, say: error.message }
+  - { status: 403, is: outOfCredit, say: error.message }
+  - { status: 429, is: tooManyRequests, say: error.message }
+  - { status: [400, 404, 413, 415], is: inputRefused, say: error.message }
+  - { status: 500, is: failed, say: error.message }
+terms:
+  resale: ownKeyOnly
+  source: https://moz.com/terms-of-use
+  checked: 2026-12-21
+  note: >-
+    The terms forbid reselling the service to several unrelated people or sharing an account with them. It runs only on
+    the customer's own token and for the customer's own work.
+probe: { tool: moz.account-read }
+checked: 2026-12-21

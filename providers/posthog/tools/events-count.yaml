@@ -1,0 +1,60 @@
+kind: tool
+version: 1
+id: posthog.events-count
+does: own.events
+title: Count events by day in PostHog
+about: >-
+  Counts the events of an own PostHog project for each event name and day between two days, or only one event when a
+  name is given. Runs a fixed SQL query through the query API; the dates and the event name go in as values, never as
+  SQL text.
+docs: https://posthog.com/docs/api/queries
+effect: read
+input:
+  type: object
+  required: [project, since, until]
+  properties:
+    project:
+      type: string
+      pattern: "^[0-9]+$"
+      description: Number of the project, shown in the project settings and in the address of the app
+      examples: ["12345"]
+    event: { type: string, maxLength: 200, examples: ["$pageview"] }
+    since: { type: string, format: date, examples: ["2026-12-01"] }
+    until: { type: string, format: date, examples: ["2026-12-07"] }
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 100 }
+request:
+  method: POST
+  path: /api/projects/${input.project}/query/
+  body:
+    query:
+      kind: HogQLQuery
+      query:
+        $from: >-
+          input.event && 'SELECT event, toDate(timestamp) AS day, count() AS total FROM events WHERE event = {event}
+          AND toDate(timestamp) >= toDate({since}) AND toDate(timestamp) <= toDate({until}) GROUP BY event, day
+          ORDER BY day, event' || 'SELECT event, toDate(timestamp) AS day, count() AS total FROM events WHERE
+          toDate(timestamp) >= toDate({since}) AND toDate(timestamp) <= toDate({until}) GROUP BY event, day ORDER BY
+          day, total DESC'
+      values:
+        event: "${input.event}"
+        since: "${input.since}"
+        until: "${input.until}"
+      limit: "${input.limit}"
+    name: Pinler event count
+answer:
+  form: json
+  rows: results
+  job:
+    name: "[0]"
+    date: "[1]"
+    count: "[2]"
+price:
+  per: free
+  source: https://posthog.com/docs/sql
+  checked: 2026-12-20
+  note: >-
+    No charge while the SQL API is in public beta; PostHog says it plans to charge for heavy use later. Up to 2,400
+    queries an hour.
+example: examples/posthog/events-count.json
+emptyExample: examples/posthog/events-count-empty.json
+checked: 2026-12-20

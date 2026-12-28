@@ -1,0 +1,82 @@
+{
+  "input": {
+    "target": "example.com",
+    "scope": "domain"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.seranking.com/v1/backlinks/summary?target=example.com&mode=domain"
+  },
+  "answer": {
+    "summary": [
+      {
+        "target": "example.com",
+        "backlinks": 18420,
+        "refdomains": 1210,
+        "subnets": 840,
+        "ips": 1020,
+        "nofollow_backlinks": 2900,
+        "dofollow_backlinks": 15520,
+        "edu_backlinks": 12,
+        "gov_backlinks": 0,
+        "inlink_rank": 31,
+        "domain_inlink_rank": 54,
+        "from_home_page_backlinks": 40,
+        "dofollow_from_home_page_backlinks": 31,
+        "text_backlinks": 17100,
+        "dofollow_refdomains": 870,
+        "from_home_page_refdomains": 28,
+        "edu_refdomains": 3,
+        "gov_refdomains": 0,
+        "anchors": 610,
+        "dofollow_anchors": 450,
+        "pages_with_backlinks": 95,
+        "top_anchors_by_backlinks": [
+          {
+            "anchor": "Example Corp",
+            "backlinks": 2400
+          }
+        ],
+        "top_anchors_by_refdomains": [
+          {
+            "anchor": "Example Corp",
+            "refdomains": 310
+          }
+        ],
+        "top_pages_by_backlinks": [
+          {
+            "url": "https://example.com/",
+            "backlinks": 12600
+          }
+        ],
+        "top_pages_by_refdomains": [
+          {
+            "url": "https://example.com/",
+            "refdomains": 880
+          }
+        ],
+        "top_tlds": [
+          {
+            "tld": "com",
+            "count": 9100
+          }
+        ],
+        "top_countries": [
+          {
+            "country": "us",
+            "count": 7200
+          }
+        ]
+      }
+    ]
+  },
+  "job": {
+    "target": "example.com",
+    "links": 18420,
+    "linkingSites": 1210,
+    "followedLinks": 15520,
+    "strength": 54,
+    "strengthName": "Domain InLink Rank",
+    "pageStrength": 31
+  }
+}

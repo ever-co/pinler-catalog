@@ -1,0 +1,42 @@
+kind: tool
+version: 1
+id: google-business-profile.accounts-list
+title: List the Business Profile accounts
+about: >-
+  Lists the Business Profile accounts the signed-in person can reach, with their kind and the person's role. The id has
+  the form accounts/123; the list of locations takes the part after the slash. Costs nothing and shows that the sign-in
+  works.
+docs: https://developers.google.com/my-business/reference/accountmanagement/rest/v1/accounts/list
+effect: read
+needs: [https://www.googleapis.com/auth/business.manage]
+input: { type: object, properties: {} }
+gives: list
+output:
+  type: object
+  required: [id]
+  properties:
+    id: { type: string, description: "Name of the account at the service, such as accounts/123" }
+    kind: { type: string, description: "PERSONAL, LOCATION_GROUP, USER_GROUP or ORGANIZATION" }
+    role: { type: string, description: "The role of the signed-in person, such as OWNER or MANAGER" }
+    verified: { type: boolean }
+request:
+  method: GET
+  origin: https://mybusinessaccountmanagement.googleapis.com
+  path: /v1/accounts
+  query: { pageSize: 20 }
+answer:
+  form: json
+  rows: accounts
+  job:
+    id: name
+    kind: type
+    role: role
+    verified: "verificationState == 'VERIFIED'"
+next: { cursor: nextPageToken, into: query.pageToken }
+price:
+  per: free
+  source: https://developers.google.com/my-business/content/limits
+  checked: 2026-12-20
+  note: Google publishes no price for these APIs. 300 calls a minute once the project is approved.
+example: examples/google-business-profile/accounts-list.json
+checked: 2026-12-20

@@ -1,0 +1,51 @@
+{
+  "input": {
+    "firstName": "Jane",
+    "lastName": "Roe",
+    "domain": "example.com"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.tomba.io/v1/email-finder?domain=example.com&first_name=Jane&last_name=Roe&enrich_mobile=false"
+  },
+  "answer": {
+    "data": {
+      "accept_all": false,
+      "company": "Example Corp",
+      "country": "US",
+      "department": "marketing",
+      "email": "jane.roe@example.com",
+      "first_name": "Jane",
+      "full_name": "Jane Roe",
+      "gender": "female",
+      "last_name": "Roe",
+      "linkedin": null,
+      "pattern": "{first}.{last}",
+      "phone_number": false,
+      "position": "Head of Marketing",
+      "score": 96,
+      "sources": [
+        {
+          "uri": "https://www.example.com/team",
+          "website_url": "www.example.com",
+          "extracted_on": "2026-01-10T00:00:00Z",
+          "last_seen_on": "2026-12-01T00:00:00Z",
+          "still_on_page": true
+        }
+      ],
+      "twitter": null,
+      "type": "personal",
+      "website_url": "example.com",
+      "phone_data": []
+    }
+  },
+  "job": {
+    "email": "jane.roe@example.com",
+    "confidence": 0.96,
+    "fullName": "Jane Roe",
+    "title": "Head of Marketing",
+    "company": "Example Corp",
+    "domain": "example.com",
+    "source": "https://www.example.com/team"
+  }
+}

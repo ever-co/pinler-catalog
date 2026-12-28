@@ -1,0 +1,20 @@
+kind: tool
+version: 1
+id: blitzapi.account-read
+title: Read the records left
+about: Shows how many records the plan has left this month and when it starts again. It costs nothing and proves that a key works.
+docs: https://docs.blitz-api.ai/
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [credits]
+  properties:
+    credits: { type: number, description: Records left this month }
+    resetsOn: { type: string, format: date-time }
+request: { method: GET, path: /v2/account/key-info }
+answer: { form: json, job: { credits: records_remaining, resetsOn: { $from: next_reset_at, $as: date } } }
+price: { per: free, source: https://www.blitz-api.ai/pricing, checked: 2026-12-21 }
+example: examples/blitzapi/account-read.json
+checked: 2026-12-21

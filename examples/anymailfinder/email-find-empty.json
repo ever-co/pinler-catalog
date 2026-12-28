@@ -1,0 +1,29 @@
+{
+  "input": {
+    "fullName": "John Doe",
+    "domain": "example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.anymailfinder.com/v5.1/find-email/person",
+    "body": {
+      "domain": "example.com",
+      "full_name": "John Doe"
+    }
+  },
+  "answer": {
+    "input": {
+      "full_name": "John Doe",
+      "domain": "example.com"
+    },
+    "credits_charged": 0,
+    "email": null,
+    "email_status": "not_found",
+    "mx_domain": "example.net",
+    "mx_host": "mx1.example.net",
+    "person_company_name": null,
+    "person_full_name": null,
+    "person_job_title": null,
+    "valid_email": null
+  }
+}

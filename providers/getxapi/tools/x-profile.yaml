@@ -1,0 +1,39 @@
+kind: tool
+version: 1
+id: getxapi.x-profile
+does: social.profile
+title: Read a profile on X
+about: Reads a public X profile by its name, with bio, followers, following, number of posts and the picture.
+docs: https://docs.getxapi.com
+effect: read
+personal: true
+input:
+  type: object
+  required: [handle]
+  properties:
+    network: { type: string, enum: [x], default: x }
+    handle: { type: string, description: "Name of the account, without @", examples: [example] }
+request:
+  method: GET
+  path: /twitter/user/info
+  query:
+    userName: "${input.handle}"
+answer:
+  form: json
+  empty: "!(data.userName) || data.unavailable == `true`"
+  job:
+    handle: data.userName
+    name: data.name
+    url: "join('', ['https://x.com/', data.userName])"
+    bio: data.description
+    followers: data.followers
+    following: data.following
+    posts: data.statusesCount
+    likes: data.favouritesCount
+    verified: "data.isVerified || data.isBlueVerified"
+    image: data.profilePicture
+    website: data.url
+    id: data.id
+price: { per: call, amount: 1, unit: call, usd: 0.001, plan: "Pay as you go, 1 USD for 1,000 calls", source: https://www.getxapi.com/pricing, checked: 2026-12-21 }
+example: examples/getxapi/x-profile.json
+checked: 2026-12-21

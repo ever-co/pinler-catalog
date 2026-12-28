@@ -1,0 +1,64 @@
+{
+  "input": {
+    "query": "how do buyers choose a crm",
+    "limit": 2,
+    "language": "en"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.context.dev/v1/search",
+    "body": {
+      "query": "how do buyers choose a crm",
+      "limit": 2,
+      "index": {
+        "id": "web",
+        "languages": [
+          "en"
+        ],
+        "highlights": {}
+      }
+    }
+  },
+  "answer": {
+    "results": [
+      {
+        "url": "https://www.example.com/blog/choose-a-crm",
+        "title": "How to choose a CRM",
+        "description": "A short guide for small teams.",
+        "published_at": "2026-11-02T00:00:00Z",
+        "highlights": [
+          "Most buyers start with price and the tools a CRM connects to.",
+          "Ease of use decides whether the team keeps using it."
+        ],
+        "entities": []
+      },
+      {
+        "url": "https://guide.example.org/crm",
+        "title": "CRM buying guide",
+        "description": "What to compare before you buy.",
+        "published_at": null,
+        "entities": []
+      }
+    ],
+    "next_cursor": null,
+    "key_metadata": {
+      "credits_consumed": 2,
+      "credits_remaining": 784,
+      "burst": false
+    },
+    "request_id": "req_example0009"
+  },
+  "job": [
+    {
+      "url": "https://www.example.com/blog/choose-a-crm",
+      "title": "How to choose a CRM",
+      "text": "Most buyers start with price and the tools a CRM connects to.\n\nEase of use decides whether the team keeps using it.",
+      "publishedAt": "2026-11-02T00:00:00Z"
+    },
+    {
+      "url": "https://guide.example.org/crm",
+      "title": "CRM buying guide",
+      "text": "What to compare before you buy."
+    }
+  ]
+}

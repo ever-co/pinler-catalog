@@ -1,0 +1,52 @@
+kind: tool
+version: 1
+id: dropcontact.email-find
+does: email.find
+title: Find the work address of a person
+about: Finds and checks the work address of a person from the name and the company name or website, and adds the job title. Only work addresses are read; private addresses, the mobile number, the form of address and the place are left out. The answer usually takes under a minute. One credit only when an address is found.
+docs: https://developer.dropcontact.com/
+effect: read
+personal: true
+input:
+  type: object
+  anyOf:
+    - required: [fullName, domain]
+    - required: [firstName, lastName, domain]
+    - required: [fullName, company]
+    - required: [firstName, lastName, company]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+    company: { type: string, examples: [Example Corp] }
+    fullName: { type: string, examples: [Jane Roe] }
+    firstName: { type: string, examples: [Jane] }
+    lastName: { type: string, examples: [Roe] }
+request:
+  method: POST
+  path: /v1/enrich/all
+  body:
+    data:
+      - first_name: "${input.firstName}"
+        last_name: "${input.lastName}"
+        full_name: "${input.fullName}"
+        company: "${input.company}"
+        website: "${input.domain}"
+    language: en
+wait:
+  id: request_id
+  every: 30s
+  until: "success == `true`"
+  atMost: 10m
+  poll: "/v1/enrich/all/${id}"
+answer:
+  form: json
+  empty: "!data[0].email[?qualification == 'nominative@pro' || qualification == 'catch-all@pro'] | [0]"
+  job:
+    email: "data[0].email[?qualification == 'nominative@pro' || qualification == 'catch-all@pro'] | [0].email"
+    status: { $from: "data[0].email[?qualification == 'nominative@pro' || qualification == 'catch-all@pro'] | [0].qualification", $words: { nominative@pro: valid, catch-all@pro: risky } }
+    fullName: data[0].full_name
+    title: data[0].job
+    company: data[0].company
+    domain: { $from: "data[0].website", $as: domain }
+price: { per: hit, amount: 1, unit: credit, eur: 0.158, plan: "Starter, 500 credits a month for 79 EUR", source: https://www.dropcontact.com/pricing, checked: 2026-12-21, note: "A credit is used only when an address is found; the page shows prices in euros only." }
+example: examples/dropcontact/email-find.json
+checked: 2026-12-21

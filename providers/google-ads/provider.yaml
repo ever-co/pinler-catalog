@@ -1,0 +1,68 @@
+kind: provider
+version: 1
+id: google-ads
+title: Google Ads
+about: >-
+  Google's own ad platform. Its API gives the ad accounts a person can reach, their campaigns, spend and results, and
+  Keyword Planner ideas and monthly searches. The person signs in with the Google account that can open the ad account.
+home: https://ads.google.com/
+docs: https://developers.google.com/google-ads/api/docs/start
+areas: [ads, keywords]
+origin: https://googleads.googleapis.com
+access:
+  way: oauth
+  oauth:
+    grant: person
+    authorize: https://accounts.google.com/o/oauth2/v2/auth
+    token: https://oauth2.googleapis.com/token
+    scopes: [https://www.googleapis.com/auth/adwords]
+    pkce: false
+    clientHelp: https://developers.google.com/google-ads/api/docs/oauth/overview
+  fields:
+    - id: customerId
+      label: Google Ads account number
+      secret: false
+      pattern: "^[0-9]{10}$"
+      help: "The ten digits without dashes of the account you sign in to; when you reach the ad accounts through a manager account, the number of the manager account"
+  send: { header: Authorization, as: "Bearer ${token}" }
+# Calls through a manager account must name it; for an account reached directly the header names that account itself.
+headers: { login-customer-id: "${access.customerId}" }
+# Google APIs answer a failed call with an error object that carries the reason under error.message.
+errors:
+  - { status: [401, 403], is: keyRefused, say: error.message }
+  - { status: 429, is: tooManyRequests, say: error.message }
+  - { status: [400, 404], is: inputRefused, say: error.message }
+  - { status: [500, 503], is: busy, say: error.message }
+pace:
+  note: >-
+    Keyword ideas and monthly searches allow one call a second for each account. Each day the app's Google Cloud project
+    may make 2,880 operations on real accounts with Explorer access, 15,000 with Basic access and no limit with Standard
+    access.
+words:
+  # Two-letter language codes to Google's language constants, from the language table of
+  # https://developers.google.com/google-ads/api/data/codes-formats (Hebrew is listed as iw, Filipino as tl).
+  languages: {
+    ar: languageConstants/1019, bg: languageConstants/1020, bn: languageConstants/1056, ca: languageConstants/1038,
+    cs: languageConstants/1021, da: languageConstants/1009, de: languageConstants/1001, el: languageConstants/1022,
+    en: languageConstants/1000, es: languageConstants/1003, et: languageConstants/1043, fa: languageConstants/1064,
+    fi: languageConstants/1011, fr: languageConstants/1002, gu: languageConstants/1072, he: languageConstants/1027,
+    hi: languageConstants/1023, hr: languageConstants/1039, hu: languageConstants/1024, id: languageConstants/1025,
+    is: languageConstants/1026, it: languageConstants/1004, iw: languageConstants/1027, ja: languageConstants/1005,
+    kn: languageConstants/1086, ko: languageConstants/1012, lt: languageConstants/1029, lv: languageConstants/1028,
+    ml: languageConstants/1098, mr: languageConstants/1101, ms: languageConstants/1102, nl: languageConstants/1010,
+    "no": languageConstants/1013, pa: languageConstants/1110, pl: languageConstants/1030, pt: languageConstants/1014,
+    ro: languageConstants/1032, ru: languageConstants/1031, sk: languageConstants/1033, sl: languageConstants/1034,
+    sr: languageConstants/1035, sv: languageConstants/1015, ta: languageConstants/1130, te: languageConstants/1131,
+    th: languageConstants/1044, tl: languageConstants/1042, tr: languageConstants/1037, uk: languageConstants/1036,
+    ur: languageConstants/1041, vi: languageConstants/1040
+  }
+terms:
+  resale: ownKeyOnly
+  source: https://developers.google.com/google-ads/api/docs/api-policy/terms
+  checked: 2026-12-21
+  note: >-
+    Each customer signs in with its own Google Ads account through our app, whose Google Cloud project Google grants an
+    access level and a permitted use such as reporting or keyword research. The rights under the agreement may not be
+    sublicensed or passed on.
+probe: { tool: google-ads.accounts }
+checked: 2026-12-21

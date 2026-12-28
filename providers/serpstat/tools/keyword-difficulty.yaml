@@ -1,0 +1,53 @@
+kind: tool
+version: 1
+id: serpstat.keyword-difficulty
+does: keyword.difficulty
+title: Tell how hard it is to rank for queries
+about: >-
+  Gives for each query a score from 0 to 100 for how hard it is to reach the first ten unpaid Google results in a
+  country, with its searches.
+docs: https://api-docs.serpstat.com/api/keyword-analysis/getKeywordsInfo
+effect: read
+input:
+  type: object
+  required: [ queries ]
+  properties:
+    queries:
+      type: array
+      items: { type: string }
+      minItems: 1
+      maxItems: 1000
+      examples: [ [ heat pump ] ]
+    country:
+      type: string
+      description: Two-letter country code
+      default: US
+      examples: [ GB ]
+request:
+  method: POST
+  path: /v4/
+  body:
+    id: "1"
+    method: SerpstatKeywordProcedure.getKeywordsInfo
+    params:
+      keywords: { $from: input.queries }
+      se: { $from: "join('', ['g_', input.country == 'GB' && 'uk' || input.country])", $as: lower }
+answer:
+  form: json
+  rows: result.data
+  job:
+    query: keyword
+    difficulty: difficulty
+    volume: region_queries_count
+price:
+  per: row
+  amount: 1
+  unit: credit
+  usd: 0.0004
+  most: "length(input.queries)"
+  plan: "API and MCP pack, 50,000 credits for 20 USD, valid 12 months"
+  source: https://serpstat.com/page/pricing-plans/
+  checked: 2026-12-21
+  note: "1 credit for each query given, and 1 credit when nothing is found."
+example: examples/serpstat/keyword-difficulty.json
+checked: 2026-12-21

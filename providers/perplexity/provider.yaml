@@ -1,0 +1,33 @@
+kind: provider
+version: 1
+id: perplexity
+title: Perplexity
+about: >-
+  An answer engine whose API also sells its own web search without a generated answer, ranked pages with the text taken
+  out of each, and the content of known pages. Calls are paid from prepaid credit in US dollars.
+home: https://www.perplexity.ai/
+docs: https://docs.perplexity.ai/docs/getting-started/overview
+openapi: https://docs.perplexity.ai/openapi.json
+areas: [search, pages]
+origin: https://api.perplexity.ai
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Made in the API console at console.perplexity.ai, after buying credit" }
+  send: { header: Authorization, as: "Bearer ${key}" }
+# Refusals carry the sentence under error.message and a kind under error.type.
+errors:
+  - { status: 401, is: keyRefused, say: error.message }
+  - { status: 429, is: tooManyRequests, say: error.message }
+  - { status: 400, is: inputRefused, say: error.message }
+pace: { perSecond: 50, note: "For web search, the same on every account. Page reading depends on the usage tier, which grows with the credit bought." }
+terms:
+  resale: unclear
+  source: https://www.perplexity.ai/hub/legal/perplexity-api-terms-of-service
+  checked: 2026-12-20
+  note: >-
+    The output belongs to the customer and may be shown to the users of the customer's own application. The licence
+    cannot be passed on or sublicensed, and nothing allows offering the service itself to others. Use it on the
+    customer's own key.
+probe: { tool: perplexity.web-search-fast, input: { query: example, limit: 1 } }
+checked: 2026-12-20

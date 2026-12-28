@@ -1,0 +1,22 @@
+kind: provider
+version: 1
+id: chrome-ux-report
+title: Chrome UX Report
+about: Speed figures from real visits by Chrome users, for public pages and sites with enough traffic. A free Google Cloud key is needed.
+home: https://developer.chrome.com/docs/crux
+docs: https://developer.chrome.com/docs/crux/api
+areas: [pages]
+origin: https://chromeuxreport.googleapis.com/v1
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Free: in a Google Cloud project, turn on the Chrome UX Report API and make an API key" }
+  send: { query: key, as: "${key}" }
+pace: { perMinute: 150, note: 150 calls a minute for each Google Cloud project; a higher limit cannot be bought. }
+terms:
+  resale: unclear
+  source: https://developer.chrome.com/docs/crux/api
+  checked: 2026-12-20
+  note: The API is free, but its pages give no licence text for the data. Read the data licence before storing figures in bulk.
+probe: { tool: chrome-ux-report.page-visits, input: { url: "https://developer.chrome.com/" } }
+checked: 2026-12-20

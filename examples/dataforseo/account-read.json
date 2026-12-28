@@ -1,0 +1,49 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.dataforseo.com/v3/appendix/user_data"
+  },
+  "answer": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0,
+    "tasks": [
+      {
+        "id": "12201200-1535-0139-0000-a1b2c3d4e5f6",
+        "status_code": 20000,
+        "status_message": "Ok.",
+        "time": "0.05 sec.",
+        "cost": 0,
+        "result_count": 1,
+        "path": [
+          "v3",
+          "appendix",
+          "user_data"
+        ],
+        "data": {
+          "api": "appendix",
+          "function": "user_data"
+        },
+        "result": [
+          {
+            "login": "jane.roe@example.com",
+            "timezone": "UTC",
+            "money": {
+              "total": 50,
+              "balance": 41.25
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "job": {
+    "balance": 41.25,
+    "login": "jane.roe@example.com"
+  }
+}

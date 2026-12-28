@@ -1,0 +1,18 @@
+kind: provider
+version: 1
+id: apple-itunes
+title: Apple iTunes Search
+about: The public search of Apple's stores. It finds apps in the App Store by words or by id, without a key.
+home: https://performance-partners.apple.com/search-api
+docs: https://performance-partners.apple.com/search-api
+areas: [shops]
+origin: https://itunes.apple.com
+access: { way: none }
+pace: { perMinute: 20, note: "About 20 calls a minute, and Apple may change it. Heavier use belongs on its partner feed." }
+terms:
+  resale: unclear
+  source: https://performance-partners.apple.com/search-api
+  checked: 2026-12-20
+  note: Icons, pictures and texts may only be used to promote the store content, next to a store badge. Keep to facts and links.
+probe: { tool: apple-itunes.app-search, input: { query: notes, limit: 1 } }
+checked: 2026-12-20

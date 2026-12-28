@@ -1,0 +1,45 @@
+{
+  "input": {
+    "target": "example.com",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.semrush.com/apis/v4/backlinks/v1/anchors?url=example.com&scope=ROOT_DOMAIN&order_by=backlinks_count&direction=DESC&limit=2"
+  },
+  "answer": {
+    "meta": {
+      "request_id": "ca2b3c4d5e6f70818293a4b5c6d7e8f9",
+      "status_code": 200,
+      "success": true
+    },
+    "data": [
+      {
+        "anchor": "Example Corp",
+        "backlinks_count": 4120,
+        "domains_count": 610,
+        "first_seen_at": "2019-03-15T10:22:05",
+        "last_seen_at": "2026-12-12T14:10:33"
+      },
+      {
+        "anchor": "standing desk",
+        "backlinks_count": 380,
+        "domains_count": 72,
+        "first_seen_at": "2021-01-10T08:15:22",
+        "last_seen_at": "2026-12-08T09:45:10"
+      }
+    ]
+  },
+  "job": [
+    {
+      "text": "Example Corp",
+      "links": 4120,
+      "linkingSites": 610
+    },
+    {
+      "text": "standing desk",
+      "links": 380,
+      "linkingSites": 72
+    }
+  ]
+}

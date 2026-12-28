@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "revision": 2,
+  "id": "directory:ai-agents-list",
+  "kind": "directory",
+  "name": "AI Agents List",
+  "url": "https://aiagentslist.com",
+  "description": "A paid directory of AI agents that also lists MCP servers.",
+  "topics": [
+    "ai agents",
+    "mcp"
+  ],
+  "accepts": [
+    "ai-agent",
+    "mcp-server"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://aiagentslist.com/submit"
+  },
+  "signIn": {
+    "required": true
+  },
+  "plans": [
+    {
+      "name": "$29 once, published within 48 hours",
+      "price": 29,
+      "currency": "USD",
+      "period": "once"
+    },
+    {
+      "name": "$49 once, published within 24 hours",
+      "price": 49,
+      "currency": "USD",
+      "period": "once",
+      "linkKind": "followed"
+    }
+  ],
+  "backlink": {
+    "required": "no"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://aiagentslist.com/submit",
+    "checklist": [
+      "Enter the website URL for a free check, then sign in and add the product details.",
+      "Listing needs a one-time payment through Stripe: $29 for a lifetime listing published within 48 hours, or $49 for a launch boost published within 24 hours.",
+      "The $49 option adds a followed link and 28 days as featured.",
+      "A submission that fails review is refunded.",
+      "The first check is free and needs no card."
+    ]
+  },
+  "cost": "paid",
+  "verifiedAt": "2026-12-20",
+  "staleAfterDays": 60
+}

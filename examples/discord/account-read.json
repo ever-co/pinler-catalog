@@ -1,0 +1,21 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://discord.com/api/v10/users/@me",
+    "headers": {
+      "User-Agent": "DiscordBot (https://pinler.com, 1)"
+    }
+  },
+  "answer": {
+    "id": "1134567890123456789",
+    "username": "Example Corp Bot",
+    "avatar": null,
+    "bot": true
+  },
+  "job": {
+    "id": "1134567890123456789",
+    "name": "Example Corp Bot",
+    "bot": true
+  }
+}

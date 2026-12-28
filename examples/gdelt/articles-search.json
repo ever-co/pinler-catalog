@@ -1,0 +1,36 @@
+{
+  "input": {
+    "query": "electric delivery vans",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=electric+delivery+vans&mode=ArtList&format=jsonfeed&maxrecords=2"
+  },
+  "answer": {
+    "version": "https://jsonfeed.org/version/1",
+    "title": "GDELT DOC API",
+    "items": [
+      {
+        "id": "https://news.example.com/2026/12/vans",
+        "url": "https://news.example.com/2026/12/vans",
+        "title": "City fleet adds electric delivery vans"
+      },
+      {
+        "id": "https://zeitung.example.org/elektro-transporter",
+        "url": "https://zeitung.example.org/elektro-transporter",
+        "title": "Elektro-Transporter im Test"
+      }
+    ]
+  },
+  "job": [
+    {
+      "title": "City fleet adds electric delivery vans",
+      "url": "https://news.example.com/2026/12/vans"
+    },
+    {
+      "title": "Elektro-Transporter im Test",
+      "url": "https://zeitung.example.org/elektro-transporter"
+    }
+  ]
+}

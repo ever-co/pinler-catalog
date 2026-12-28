@@ -1,0 +1,41 @@
+kind: tool
+version: 1
+id: sixtyfour.email-find
+does: email.find
+title: Find the work address of a person
+about: Finds and checks the work address of a person from the name and the company name or domain. Only work addresses are asked for. Half a credit when an address is found; nothing when none is.
+docs: https://docs.sixtyfour.ai/api-reference/enrichment/find-email-sync
+effect: read
+personal: true
+input:
+  type: object
+  anyOf:
+    - { required: [fullName, domain] }
+    - { required: [firstName, lastName, domain] }
+    - { required: [fullName, company] }
+    - { required: [firstName, lastName, company] }
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+    company: { type: string, examples: [Example Corp] }
+    fullName: { type: string, examples: [Jane Roe] }
+    firstName: { type: string, examples: [Jane] }
+    lastName: { type: string, examples: [Roe] }
+request:
+  method: POST
+  path: /find-email
+  atMost: 2m
+  body:
+    lead:
+      name: { $from: "input.fullName || join(' ', [input.firstName || '', input.lastName || ''])" }
+      company: { $from: "input.company || input.domain" }
+    mode: PROFESSIONAL
+    verify_emails: true
+answer:
+  form: json
+  empty: "!email[0][0]"
+  job:
+    email: "email[0][0]"
+    status: { $from: "email[0][1]", $words: { OK: valid, RISKY: risky, "*": unknown } }
+price: { per: contract, plan: "Credits bought from the service; the docs give 0.5 credits per address found but no public price for a credit", source: https://docs.sixtyfour.ai/guides/credits-and-pricing, checked: 2026-12-21 }
+example: examples/sixtyfour/email-find.json
+checked: 2026-12-21

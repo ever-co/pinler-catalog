@@ -1,0 +1,33 @@
+kind: tool
+version: 1
+id: companies-house.officers-list
+does: company.officers
+title: List the officers of a UK company
+about: Lists the directors, secretaries and members that Companies House shows for one company, with the day each started and left.
+docs: https://developer-specs.company-information.service.gov.uk/companies-house-public-data-api/reference/officers/list
+effect: read
+personal: true
+input:
+  type: object
+  required: [number]
+  properties:
+    number: { type: string, description: "The company number, eight characters", examples: ["01234567"] }
+    country: { type: string, enum: [GB], default: GB }
+    limit: { type: integer, minimum: 1, maximum: 100, default: 35 }
+request:
+  method: GET
+  path: /company/${input.number}/officers
+  query: { items_per_page: "${input.limit}" }
+answer:
+  form: json
+  rows: items
+  total: total_results
+  emptyStatus: [404]
+  job:
+    name: name
+    role: officer_role
+    since: { $from: appointed_on, $as: day }
+    until: { $from: resigned_on, $as: day }
+price: { per: free, source: https://developer.company-information.service.gov.uk/developer-guidelines, checked: 2026-12-20 }
+example: examples/companies-house/officers-list.json
+checked: 2026-12-20

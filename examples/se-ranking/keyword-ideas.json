@@ -1,0 +1,63 @@
+{
+  "input": {
+    "query": "standing desk",
+    "country": "US",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.seranking.com/v1/keywords/similar?source=us&keyword=standing+desk&sort=volume&sort_order=desc&limit=2"
+  },
+  "answer": {
+    "total": 640,
+    "keywords": [
+      {
+        "keyword": "stand up desk",
+        "cpc": 1.7,
+        "difficulty": 52,
+        "volume": 18100,
+        "competition": 0.66,
+        "serp_features": [
+          "images",
+          "related_searches"
+        ],
+        "intents": [
+          "C"
+        ],
+        "history_trend": null
+      },
+      {
+        "keyword": "standing desks",
+        "cpc": 1.85,
+        "difficulty": 61,
+        "volume": 14800,
+        "competition": 0.7,
+        "serp_features": [
+          "shopping"
+        ],
+        "intents": [
+          "C",
+          "T"
+        ],
+        "history_trend": null
+      }
+    ]
+  },
+  "job": [
+    {
+      "query": "stand up desk",
+      "volume": 18100,
+      "competition": 0.66,
+      "difficulty": 52,
+      "intent": "C"
+    },
+    {
+      "query": "standing desks",
+      "volume": 14800,
+      "competition": 0.7,
+      "difficulty": 61,
+      "intent": "C,T"
+    }
+  ],
+  "total": 640
+}

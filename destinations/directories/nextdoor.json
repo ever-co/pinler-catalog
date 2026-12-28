@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:nextdoor",
+  "kind": "directory",
+  "name": "Nextdoor business page",
+  "url": "https://nextdoor.com",
+  "description": "A neighbourhood network in 11 countries where a local business keeps a page that neighbours recommend.",
+  "topics": [
+    "local business",
+    "neighbourhood",
+    "united states",
+    "united kingdom"
+  ],
+  "accepts": [
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://nextdoor.com/create-business"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://nextdoor.com/neighborhood_guidelines/",
+    "checklist": [
+      "Create the business page and follow the neighbourhood guidelines when posting.",
+      "Ads are paid. The pages read give no price for the page itself."
+    ]
+  },
+  "cost": "unknown",
+  "verifiedAt": "2026-12-22"
+}

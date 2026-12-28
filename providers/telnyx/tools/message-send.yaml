@@ -1,0 +1,32 @@
+kind: tool
+version: 1
+id: telnyx.message-send
+does: send.message
+title: Send a text message
+about: Sends one text message from a number of the customer's account to a phone. It runs only after the person said yes to the exact text and the number.
+docs: https://developers.telnyx.com/api-reference/messages/send-a-message
+effect: write
+personal: true
+input:
+  type: object
+  required: [to, text, from]
+  properties:
+    to: { type: string, pattern: "^\\+[1-9][0-9]{6,14}$", description: "The number in international form, with a plus", examples: ["+12025550123"] }
+    text: { type: string, minLength: 1, examples: [Your order is ready.] }
+    from: { type: string, description: "A number of the account in international form", examples: ["+12025550188"] }
+request:
+  method: POST
+  path: /messages
+  body:
+    from: "${input.from}"
+    to: "${input.to}"
+    text: "${input.text}"
+answer:
+  form: json
+  job:
+    id: data.id
+    state: "data.to[0].status"
+    price: { $from: "data.cost.currency == 'USD' && data.cost.amount || `null`", $as: number }
+price: { per: call, amount: 1, unit: message part, usd: 0.004, plan: "Pay as you go; one US message from a local number, plus the fee of the receiving network", source: https://telnyx.com/pricing/messaging, checked: 2026-12-21, note: "The price differs by country. In the US the receiving network adds 0.0035 to 0.005 USD for some networks." }
+example: examples/telnyx/message-send.json
+checked: 2026-12-21

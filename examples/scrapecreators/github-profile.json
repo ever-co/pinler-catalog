@@ -1,0 +1,37 @@
+{
+  "input": {
+    "handle": "examplecorp"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/github/user?handle=examplecorp"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24925,
+    "credits_charged": 1,
+    "id": 9000001,
+    "login": "examplecorp",
+    "name": "Example Corp",
+    "avatar_url": "https://avatars.githubusercontent.com/u/9000001?v=4",
+    "url": "https://github.com/examplecorp",
+    "type": "Organization",
+    "blog": "https://example.com",
+    "bio": "Open tools for furniture makers.",
+    "public_repos": 14,
+    "followers": 320,
+    "following": 0,
+    "created_at": "2019-05-01T10:00:00Z"
+  },
+  "job": {
+    "handle": "examplecorp",
+    "name": "Example Corp",
+    "url": "https://github.com/examplecorp",
+    "bio": "Open tools for furniture makers.",
+    "followers": 320,
+    "following": 0,
+    "image": "https://avatars.githubusercontent.com/u/9000001?v=4",
+    "website": "https://example.com",
+    "id": "9000001"
+  }
+}

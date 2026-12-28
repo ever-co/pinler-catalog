@@ -1,0 +1,45 @@
+kind: tool
+version: 1
+id: scrapecreators.facebook-posts
+does: social.posts
+title: List the posts of a Facebook page
+about: "Lists the newest public posts of one Facebook page or profile, with text, time, video picture and comment count."
+docs: https://docs.scrapecreators.com/v1/facebook/profile/posts
+effect: read
+personal: true
+input:
+  type: object
+  required: [ url ]
+  properties:
+    network: { type: string, enum: [ facebook ], default: facebook }
+    url:
+      type: string
+      description: Address of the page or profile
+      format: uri
+      examples: [ https://www.facebook.com/examplecorp ]
+request: { method: GET, path: /v1/facebook/profile/posts, query: { url: "${input.url}" } }
+answer:
+  form: json
+  emptyStatus: [ 404 ]
+  rows: posts
+  job:
+    url: url
+    text: text
+    author: author.name
+    postedAt: { $from: publishTime, $as: date }
+    comments: commentCount
+    media: "videoDetails.thumbnailUrl && [videoDetails.thumbnailUrl]"
+    id: id
+price:
+  per: call
+  amount: 1
+  unit: credit
+  usd: 0.00188
+  actual: credits_charged
+  plan: "Freelance, 25,000 prepaid credits for 47 USD that do not expire"
+  source: https://scrapecreators.com/pricing
+  checked: 2026-12-20
+  note: "One credit for each call that succeeds, also when it finds nothing. Failed calls cost nothing."
+next: { cursor: cursor, into: query.cursor }
+example: examples/scrapecreators/facebook-posts.json
+checked: 2026-12-20

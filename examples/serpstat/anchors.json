@@ -1,0 +1,61 @@
+{
+  "input": {
+    "target": "example.com",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.serpstat.com/v4/",
+    "body": {
+      "id": "1",
+      "method": "SerpstatBacklinksProcedure.getAnchors",
+      "params": {
+        "query": "example.com",
+        "searchType": "domain_with_subdomains",
+        "sort": "total",
+        "order": "desc",
+        "size": 2
+      }
+    }
+  },
+  "answer": {
+    "id": "1",
+    "result": {
+      "data": [
+        {
+          "anchor": "Example Corp",
+          "refDomains": 310,
+          "total": 2400,
+          "noFollow": 300
+        },
+        {
+          "anchor": "oak standing desks",
+          "refDomains": 42,
+          "total": 380,
+          "noFollow": 20
+        }
+      ],
+      "summary_info": {
+        "left_lines": 398716,
+        "page": 1,
+        "count": 2,
+        "total": 610,
+        "sort": "total",
+        "order": "DESC"
+      }
+    }
+  },
+  "job": [
+    {
+      "text": "Example Corp",
+      "links": 2400,
+      "linkingSites": 310
+    },
+    {
+      "text": "oak standing desks",
+      "links": 380,
+      "linkingSites": 42
+    }
+  ],
+  "total": 610
+}

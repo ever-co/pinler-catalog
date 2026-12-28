@@ -1,0 +1,50 @@
+kind: tool
+version: 1
+id: semrush.keyword-gap
+does: keyword.gap
+title: Find queries where a competitor ranks and we do not
+about: >-
+  Compares two domains in Google's unpaid results in a country and lists the queries the competitor ranks for and the own
+  site does not, with the competitor's position and page, monthly searches, click price and difficulty.
+docs: https://developer.semrush.com/api/v4/seo/domain-analytics/
+effect: read
+input:
+  type: object
+  required: [ domain, competitor ]
+  properties:
+    domain: { type: string, description: Our site, format: hostname, examples: [ example.com ] }
+    competitor: { type: string, format: hostname, examples: [ example.org ] }
+    country: { type: string, description: Two-letter country code, default: US, examples: [ US ] }
+    device: { type: string, enum: [ desktop, mobile ], default: desktop }
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+request:
+  method: GET
+  path: /domain-analytics/v1/keywords/gap/monthly
+  query:
+    channel: ORGANIC
+    target_url: "${input.domain}"
+    target_scope: ROOT_DOMAIN
+    competitor_url: "${input.competitor}"
+    competitor_scope: ROOT_DOMAIN
+    intersection_type: MISSING
+    country: "${input.country}"
+    device_type: { $from: input.device, $as: upper }
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: data
+  job:
+    query: keyword
+    position: target.position
+    competitorPosition: competitor.position
+    volume: volume
+    clickPriceUsd: cpc.value
+    difficulty: keyword_difficulty
+    url: competitor.url
+price:
+  per: plan
+  source: https://www.semrush.com/pricing/semrush-api/
+  checked: 2026-12-20
+  note: "20 API units for each query given, from the 1,000,000 units a month of the SEO API plan, which costs 575 EUR a month."
+example: examples/semrush/keyword-gap.json
+checked: 2026-12-20

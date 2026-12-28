@@ -1,0 +1,40 @@
+{
+  "input": {
+    "target": "example.com",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.ahrefs.com/v3/site-explorer/refdomains?target=example.com&mode=subdomains&select=domain%2Clinks_to_target%2Cdomain_rating%2Cfirst_seen&limit=2"
+  },
+  "answer": {
+    "refdomains": [
+      {
+        "domain": "example.net",
+        "links_to_target": 245,
+        "domain_rating": 61,
+        "first_seen": "2025-03-15T10:22:05Z"
+      },
+      {
+        "domain": "example.org",
+        "links_to_target": 156,
+        "domain_rating": 38.5,
+        "first_seen": "2024-07-22T08:45:12Z"
+      }
+    ]
+  },
+  "job": [
+    {
+      "domain": "example.net",
+      "links": 245,
+      "strength": 61,
+      "firstSeen": "2025-03-15T10:22:05Z"
+    },
+    {
+      "domain": "example.org",
+      "links": 156,
+      "strength": 38.5,
+      "firstSeen": "2024-07-22T08:45:12Z"
+    }
+  ]
+}

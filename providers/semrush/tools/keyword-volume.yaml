@@ -1,0 +1,46 @@
+kind: tool
+version: 1
+id: semrush.keyword-volume
+does: keyword.volume
+title: Give the monthly Google searches of a query
+about: >-
+  Gives for one query its monthly Google searches in a country, the click price, how many advertisers want it, how hard it
+  is to rank and the intent, from the latest monthly snapshot.
+docs: https://developer.semrush.com/api/v4/seo/keyword-reports/
+effect: read
+input:
+  type: object
+  required: [ queries ]
+  properties:
+    queries:
+      type: array
+      description: One query per call
+      items: { type: string }
+      minItems: 1
+      maxItems: 1
+      examples: [ [ standing desk ] ]
+    country: { type: string, description: Two-letter country code, default: US, examples: [ US ] }
+request:
+  method: GET
+  path: /keywords/v1/metrics
+  query:
+    keyword: { $from: "input.queries[0]" }
+    country: "${input.country}"
+answer:
+  form: json
+  rows: "[merge(data, {keyword: meta.keyword})]"
+  empty: "data.search_volume == null"
+  job:
+    query: keyword
+    volume: search_volume
+    clickPriceUsd: { $from: cpc, $times: 0.01 }
+    competition: { $from: competitive_density, $times: 0.01 }
+    difficulty: keyword_difficulty
+    intent: "intents && join(',', intents)"
+price:
+  per: plan
+  source: https://www.semrush.com/pricing/semrush-api/
+  checked: 2026-12-20
+  note: "20 API units per call, from the 1,000,000 units a month of the SEO API plan, which costs 575 EUR a month."
+example: examples/semrush/keyword-volume.json
+checked: 2026-12-20

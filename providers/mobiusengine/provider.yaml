@@ -1,0 +1,26 @@
+kind: provider
+version: 1
+id: mobiusengine
+title: MobiusEngine.ai Jobs Data
+about: Open jobs read every day from the career pages of companies, with skills, pay and how remote they are. A pay-per-job account pays for each job returned; an empty page is free.
+home: https://jobs.mobiusengine.ai
+docs: https://jobs-api.arihaan.ai/v1/openapi.json
+openapi: https://jobs-api.arihaan.ai/v1/openapi.json
+areas: [hiring]
+origin: https://jobs-api.arihaan.ai
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "From the MobiusEngine.ai jobs account" }
+  send: { header: x-api-key, as: "${key}" }
+errors:
+  - { status: 401, is: keyRefused, say: "message || error || detail" }
+  - { status: 402, is: outOfCredit, say: "message || error || detail" }
+  - { status: 429, is: tooManyRequests, say: "message || error || detail" }
+  - { status: 400, is: inputRefused, say: "message || error || detail" }
+terms:
+  resale: ownKeyOnly
+  source: https://jobs.mobiusengine.ai/terms
+  checked: 2026-12-21
+  note: For the customer's own purposes, with no passing on in bulk, so it runs on the customer's own key.
+checked: 2026-12-21

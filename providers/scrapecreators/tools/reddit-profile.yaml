@@ -1,0 +1,45 @@
+kind: tool
+version: 1
+id: scrapecreators.reddit-profile
+does: social.profile
+title: Show a Reddit profile
+about: "Gives the public facts of one Reddit account, with its name, text, picture and karma."
+docs: https://docs.scrapecreators.com/v1/reddit/profile
+effect: read
+personal: true
+warning: "Reddit asks for an agreement before its data is used commercially. This runs at the provider with your own key, and you answer for how it is used."
+input:
+  type: object
+  required: [ network ]
+  anyOf: [ { required: [ handle ] }, { required: [ url ] } ]
+  properties:
+    network: { type: string, enum: [ reddit ], default: reddit }
+    handle: { type: string, description: The user name without u/, examples: [ janeroe_example ] }
+    url: { type: string, format: uri, examples: [ https://www.reddit.com/user/janeroe_example/ ] }
+request:
+  method: GET
+  path: /v1/reddit/profile
+  query: { url: { $from: "input.url || join('', ['https://www.reddit.com/user/', input.handle, '/'])" } }
+answer:
+  form: json
+  emptyStatus: [ 404 ]
+  job:
+    handle: username
+    name: display_name
+    url: url
+    bio: bio
+    likes: total_karma
+    image: avatar_url
+    id: id
+price:
+  per: call
+  amount: 1
+  unit: credit
+  usd: 0.00188
+  actual: credits_charged
+  plan: "Freelance, 25,000 prepaid credits for 47 USD that do not expire"
+  source: https://scrapecreators.com/pricing
+  checked: 2026-12-20
+  note: "One credit for each call that succeeds, also when it finds nothing. Failed calls cost nothing."
+example: examples/scrapecreators/reddit-profile.json
+checked: 2026-12-20

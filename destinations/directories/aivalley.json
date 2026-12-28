@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:aivalley",
+  "kind": "directory",
+  "name": "AI Valley",
+  "url": "https://aivalley.ai/submit-tool/",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://aivalley.ai/submit-tool/"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "The form asks for your name and email, the tool name and the tool URL."
+    ]
+  },
+  "cost": "unknown",
+  "verifiedAt": "2026-12-07"
+}

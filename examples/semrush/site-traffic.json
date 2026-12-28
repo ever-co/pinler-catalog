@@ -1,0 +1,50 @@
+{
+  "input": {
+    "domain": "example.com",
+    "country": "US"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.semrush.com/apis/v4/domain-analytics/v1/domain-summaries/monthly?url=example.com&scope=ROOT_DOMAIN&country=US&device_type=DESKTOP"
+  },
+  "answer": {
+    "data": {
+      "rank": 48210,
+      "month": "2026-11",
+      "database": {
+        "country": "US",
+        "device": "DESKTOP"
+      },
+      "metrics": {
+        "organic_traffic": 4850,
+        "organic_positions": 3120,
+        "organic_traffic_cost": {
+          "value": 6120.5,
+          "currency": "USD"
+        },
+        "adwords_positions": 42,
+        "adwords_traffic": 4120
+      }
+    },
+    "meta": {
+      "request_id": "8a2b3c4d5e6f70818293a4b5c6d7e8f9",
+      "status_code": 200,
+      "success": true,
+      "country": "US",
+      "device_type": "DESKTOP",
+      "month": "2026-11",
+      "scope": "ROOT_DOMAIN",
+      "url": "example.com",
+      "effective_url": "https://example.com"
+    }
+  },
+  "job": {
+    "domain": "example.com",
+    "organicVisits": 4850,
+    "paidVisits": 4120,
+    "rank": 48210,
+    "keywords": 3120,
+    "visitsUsd": 6120.5,
+    "month": "2026-11"
+  }
+}

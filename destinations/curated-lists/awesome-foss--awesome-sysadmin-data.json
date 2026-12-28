@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:awesome-foss/awesome-sysadmin-data",
+  "kind": "curated-list",
+  "name": "Awesome Sysadmin",
+  "url": "https://github.com/awesome-foss/awesome-sysadmin-data",
+  "description": "The data behind the awesome-sysadmin list. Same YAML files as awesome-selfhosted; the README is generated.",
+  "topics": [
+    "sysadmin",
+    "open source",
+    "infrastructure"
+  ],
+  "accepts": [
+    "developer-tool",
+    "cli",
+    "web-app"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "awesome-foss/awesome-sysadmin-data",
+    "layout": "file-per-entry",
+    "path": "software/{{slug}}.yml",
+    "content": "name: {{name|json}}\nwebsite_url: {{url|json}}\nsource_code_url: {{repositoryUrl|json}}\ndescription: {{summary|json}}\nlicenses:\n  - {{license}}\nplatforms: []\ntags:\n  - {{category}}"
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [
+    {
+      "fact": "profile.openSource",
+      "equals": true,
+      "reason": "The list accepts open source projects only."
+    },
+    {
+      "fact": "repository.firstReleaseAgeDays",
+      "min": 365,
+      "reason": "The list accepts software first released more than 12 months ago."
+    },
+    {
+      "fact": "repository.license",
+      "present": true,
+      "reason": "The list accepts projects with a license."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "forbidden",
+    "rulesUrl": "https://github.com/awesome-foss/awesome-sysadmin-data/blob/master/CONTRIBUTING.md",
+    "checklist": [
+      "This list bans machine or LLM written contributions that break its guidelines. Check every line, then open the pull request yourself.",
+      "Your own software is accepted only if it has a healthy set of real contributors.",
+      "Fill in the pull request template, including why it is awesome and how long you have used it. Pull requests that skip it are rejected.",
+      "Fill in platforms with the language or runtime. The profile does not hold it.",
+      "Check that the folder name matches the guide before sending."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 8,
+    "openPullRequests": 22,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

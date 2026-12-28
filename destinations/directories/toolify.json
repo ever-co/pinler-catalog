@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:toolify",
+  "kind": "directory",
+  "name": "Toolify",
+  "url": "https://www.toolify.ai/submit",
+  "description": "A large AI tools directory, translated into several languages.",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "developer-tool",
+    "mobile-app",
+    "desktop-app"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.toolify.ai/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: $99 once. There is no free route.",
+      "The tool is listed within 48 hours with no queue, and stays listed.",
+      "Give the details in English. They translate them.",
+      "A certification badge for your site comes with the listing.",
+      "Their pages refuse automated reads, so a person fills in the form.",
+      "The directory is for AI tools. Say what the product does with AI."
+    ]
+  },
+  "cost": "paid",
+  "plans": [
+    {
+      "name": "Do it myself",
+      "price": 99,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "review": {
+    "days": 2,
+    "source": "https://www.toolify.ai/submit",
+    "readAt": "2026-12-22"
+  },
+  "verifiedAt": "2026-12-22"
+}

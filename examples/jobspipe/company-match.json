@@ -1,0 +1,44 @@
+{
+  "input": {
+    "company": "Example",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.jobspipe.dev/v1/companies/suggest?q=Example&limit=2"
+  },
+  "answer": {
+    "query": "example",
+    "candidates": [
+      {
+        "key": "cmp_example0001",
+        "name": "Example Corp",
+        "domain": "example.com",
+        "jobs": 14,
+        "hq_country": "US",
+        "verified": true
+      },
+      {
+        "key": "cmp_example0002",
+        "name": "Example Labs",
+        "domain": null,
+        "jobs": 3,
+        "hq_country": "GB",
+        "verified": false
+      }
+    ]
+  },
+  "job": [
+    {
+      "name": "Example Corp",
+      "domain": "example.com",
+      "country": "US",
+      "id": "cmp_example0001"
+    },
+    {
+      "name": "Example Labs",
+      "country": "GB",
+      "id": "cmp_example0002"
+    }
+  ]
+}

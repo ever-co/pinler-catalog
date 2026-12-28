@@ -1,0 +1,15 @@
+{
+  "input": {},
+  "call": {
+    "method": "POST",
+    "url": "https://api.hlrlookup.com/apiv2/balance",
+    "body": {}
+  },
+  "answer": {
+    "Status": "OK",
+    "Credits": 2412
+  },
+  "job": {
+    "credits": 2412
+  }
+}

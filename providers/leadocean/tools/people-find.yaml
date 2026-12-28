@@ -1,0 +1,61 @@
+kind: tool
+version: 1
+id: leadocean.people-find
+does: people.find
+title: Find people by role
+about: Lists people by job title, level, employer, employer industry, size and head office. The rows give name, profile address, current role and company and whether a checked work address exists, never the address itself; the person's own place in the answer is not read. Each person returned counts as one record.
+docs: https://leadocean.io/docs/search
+effect: read
+personal: true
+warning: "LinkedIn does not allow its pages to be read by script. This runs at the provider with your own key, and you answer for how it is used."
+input:
+  type: object
+  properties:
+    search: { type: string, description: "Words to look for in the name, title, headline and company", examples: [head of marketing] }
+    titles: { type: array, items: { type: string }, examples: [[Head of Marketing]] }
+    levels:
+      type: array
+      items: { type: string, enum: [owner, founder, c_suite, partner, vp, head, director, manager, senior, entry, intern] }
+      examples: [[director]]
+    countries: { type: array, description: Two-letter codes of the employer's head office country, items: { type: string }, examples: [[DE, FR]] }
+    locations: { type: array, description: Cities of the employer's head office, items: { type: string }, examples: [[Berlin]] }
+    domains: { type: array, items: { type: string }, examples: [[example.com]] }
+    company: { type: string, examples: [Example Corp] }
+    industries: { type: array, description: "Industry labels as the service lists them at /v1/enums/industry", items: { type: string } }
+    employeesMin: { type: integer, minimum: 0 }
+    employeesMax: { type: integer, minimum: 1 }
+    limit: { type: integer, minimum: 1, maximum: 100, default: 25 }
+request:
+  method: POST
+  path: /v1/people/search
+  body:
+    q: "${input.search}"
+    title: "${input.titles}"
+    seniority: "${input.levels}"
+    hqCountry: "${input.countries}"
+    hqCity: "${input.locations}"
+    domain: "${input.domains}"
+    companyName: { $from: "input.company && [input.company] || `null`" }
+    industry: "${input.industries}"
+    minEmployees: "${input.employeesMin}"
+    maxEmployees: "${input.employeesMax}"
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: data
+  total: meta.total
+  job:
+    fullName: profile_data.profile_full_name
+    firstName: profile_data.profile_first_name
+    lastName: profile_data.profile_last_name
+    title: "contact_data.contact_current_experiences[0].job_title"
+    level: "contact_data.contact_current_experiences[0].job_seniority.job_level"
+    company: "contact_data.contact_current_experiences[0].company_name"
+    domain: "contact_data.contact_current_experiences[0].company_domain"
+    linkedin: profile_data.profile_url
+    emailStatus: contact_data.email_status
+    id: { $from: meta.source_ids.person_id, $as: text }
+next: { cursor: meta.nextCursor, into: body.cursor }
+price: { per: plan, plan: "Solo, 97 USD a month, with 25,000 search records every 5 hours; the free plan has 1,000 records once", source: https://leadocean.io/pricing, checked: 2026-12-21, note: "Each person returned counts as one record against the plan's pace." }
+example: examples/leadocean/people-find.json
+checked: 2026-12-21

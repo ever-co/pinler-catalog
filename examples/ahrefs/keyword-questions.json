@@ -1,0 +1,33 @@
+{
+  "input": {
+    "query": "heat pump",
+    "country": "US",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.ahrefs.com/v3/keywords-explorer/matching-terms?keywords=heat+pump&country=us&terms=questions&select=keyword%2Cvolume&order_by=volume%3Adesc&limit=2"
+  },
+  "answer": {
+    "keywords": [
+      {
+        "keyword": "how does a heat pump work",
+        "volume": 23000
+      },
+      {
+        "keyword": "what is a heat pump",
+        "volume": 11000
+      }
+    ]
+  },
+  "job": [
+    {
+      "question": "how does a heat pump work",
+      "volume": 23000
+    },
+    {
+      "question": "what is a heat pump",
+      "volume": 11000
+    }
+  ]
+}

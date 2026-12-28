@@ -1,0 +1,71 @@
+{
+  "input": {
+    "titles": [
+      "Head of Marketing"
+    ],
+    "countries": [
+      "DE",
+      "FR"
+    ]
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.example.com/v1/people/search",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "body": {
+      "filters": {
+        "title": [
+          "Head of Marketing"
+        ],
+        "country": "DE,FR"
+      },
+      "size": 25
+    }
+  },
+  "answer": {
+    "data": {
+      "count": 2,
+      "next": "page-2",
+      "people": [
+        {
+          "first_name": "Jane",
+          "last_name": "Roe",
+          "job": {
+            "title": "Head of Marketing",
+            "company": {
+              "domain": "example.com"
+            }
+          },
+          "address": {
+            "country_code": "DE"
+          }
+        },
+        {
+          "first_name": "John",
+          "last_name": "Doe",
+          "job": {
+            "title": "Head of Marketing",
+            "company": {
+              "domain": null
+            }
+          }
+        }
+      ]
+    }
+  },
+  "job": [
+    {
+      "fullName": "Jane Roe",
+      "title": "Head of Marketing",
+      "domain": "example.com",
+      "country": "DE"
+    },
+    {
+      "fullName": "John Doe",
+      "title": "Head of Marketing"
+    }
+  ],
+  "total": 2
+}

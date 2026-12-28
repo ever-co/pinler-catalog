@@ -1,0 +1,32 @@
+kind: tool
+version: 1
+id: scrapegraphai.page-read
+does: page.read
+title: Read a page as Markdown
+about: Opens one public page or PDF in a browser that runs its scripts and gives the readable part of it as Markdown.
+docs: https://docs.scrapegraphai.com/api-reference/endpoint/scrape
+effect: read
+input:
+  type: object
+  required: [url]
+  properties:
+    url: { type: string, format: uri, examples: [https://example.com] }
+    country: { type: string, description: Two-letter country code to read the page from, examples: [US] }
+request:
+  method: POST
+  path: /api/scrape
+  atMost: 1m
+  body:
+    url: "${input.url}"
+    formats: [{ type: markdown, mode: reader }]
+    fetchConfig:
+      mode: js
+      country: "${input.country}"
+answer:
+  form: json
+  empty: "!(results.markdown.data[0])"
+  job:
+    text: "join('\n\n', results.markdown.data)"
+price: { per: call, amount: 1, unit: credit, usd: 0.0017, plan: "Starter, 10,000 credits a month for 17 USD", source: https://docs.scrapegraphai.com/knowledge-base/account/pricing, checked: 2026-12-20, note: "One credit; reading in a browser adds nothing, and failed calls are not charged. A PDF costs one credit per page read." }
+example: examples/scrapegraphai/page-read.json
+checked: 2026-12-20

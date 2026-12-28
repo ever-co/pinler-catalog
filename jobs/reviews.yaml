@@ -1,0 +1,163 @@
+kind: jobs
+version: 1
+area: reviews
+title: Reviews
+about: "What customers write about a business, a product or an app."
+jobs:
+  - id: review.list
+    title: Collect reviews of a business or product
+    about: Lists public reviews without the names of the reviewers.
+    words: [ customer reviews, ratings, testimonials ]
+    asks: [ What do customers complain about at Example Corp? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ site, business ]
+      properties:
+        site:
+          type: string
+          enum:
+            - google
+            - trustpilot
+            - g2
+            - capterra
+            - yelp
+            - tripadvisor
+            - facebook
+            - amazon
+            - glassdoor
+            - opentable
+            - bbb
+        business:
+          type: string
+          description: "Name, site or id of the business on that site"
+          examples: [ example.com ]
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        language: { type: string, description: Two-letter language code, examples: [ en ] }
+        sort: { type: string, enum: [ newest, best, worst ] }
+        since: { type: string, format: date }
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+    output:
+      type: object
+      required: [ rating ]
+      properties:
+        rating: { type: number }
+        text: { type: string }
+        title: { type: string }
+        postedAt: { type: string }
+        source: { type: string }
+        url: { type: string }
+        reply: { type: string }
+        helpful: { type: integer }
+        language: { type: string }
+        id: { type: string }
+        product: { type: string }
+        version: { type: string }
+        country: { type: string }
+  - id: review.summary
+    title: Show the rating of a business
+    about: Gives the average rating and the number of reviews of a business on one site.
+    words: [ star rating, trust score ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ site, business ]
+      properties:
+        site: { type: string, examples: [ trustpilot ] }
+        business: { type: string, examples: [ example.com ] }
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+    output:
+      type: object
+      required: [ rating ]
+      properties:
+        rating: { type: number }
+        reviews: { type: integer }
+        name: { type: string }
+        url: { type: string }
+        split:
+          type: array
+          items:
+            type: object
+            properties:
+              stars: { type: integer }
+              count: { type: integer }
+  - id: review.app
+    title: Read the reviews of an app
+    about: Lists public reviews of an app in one store and country.
+    words: [ app store reviews, play store reviews ]
+    asks: [ What do users say about this app? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ store, app ]
+      properties:
+        store: { type: string, enum: [ apple, google ] }
+        app:
+          type: string
+          description: The id of the app in the store
+          examples: [ "284882215" ]
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        language: { type: string, description: Two-letter language code, examples: [ en ] }
+        sort: { type: string, enum: [ newest, best ] }
+        limit: { type: integer, minimum: 1, maximum: 500, default: 50 }
+    output:
+      type: object
+      required: [ rating ]
+      properties:
+        rating: { type: number }
+        text: { type: string }
+        title: { type: string }
+        postedAt: { type: string }
+        source: { type: string }
+        url: { type: string }
+        reply: { type: string }
+        helpful: { type: integer }
+        language: { type: string }
+        id: { type: string }
+        product: { type: string }
+        version: { type: string }
+        country: { type: string }
+  - id: review.themes
+    title: Say what customers praise and complain about
+    about: Groups reviews by what they are about and counts each group.
+    words: [ review analysis, sentiment, topics ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ reviews ]
+      properties:
+        reviews:
+          type: array
+          description: The texts of the reviews
+          items: { type: string }
+          minItems: 1
+          maxItems: 5000
+          examples: [ [ "Great bread, long queue." ] ]
+    output:
+      type: object
+      required: [ theme, kind, count ]
+      properties:
+        theme: { type: string }
+        kind: { type: string, enum: [ praise, complaint, wish ] }
+        count: { type: integer }
+        proof: { type: array, items: { type: string } }
+  - id: review.answer
+    title: Answer a review on the own listing
+    about: Posts an answer to a review of a business the signed-in person manages.
+    words: [ reply to review ]
+    effect: write
+    gives: one
+    input:
+      type: object
+      required: [ review, text ]
+      properties:
+        review: { type: string, description: Full name of the review at the service }
+        text: { type: string }
+    output:
+      type: object
+      required: [ state ]
+      properties: { id: { type: string }, url: { type: string }, state: { type: string } }

@@ -1,0 +1,29 @@
+kind: recipe
+version: 1
+id: lead-list
+title: List of people with work emails
+about: Finds people by job title and country, then looks up the work email of each of them.
+input:
+  type: object
+  required: [titles]
+  properties:
+    titles: { type: array, items: { type: string } }
+    countries: { type: array, items: { type: string } }
+    limit: { type: integer, minimum: 1, maximum: 100, default: 25 }
+steps:
+  - id: people
+    title: Find the people
+    job: people.profile.search
+    with: { titles: "${input.titles}", countries: "${input.countries}", limit: "${input.limit}" }
+  - id: emails
+    title: Find their work emails
+    job: people.email.find
+    each: people.rows[?domain]
+    most: 100
+    with: { fullName: "${item.fullName}", domain: "${item.domain}" }
+    optional: true
+result:
+  rows: people.rows
+  key: [fullName, domain]
+  join: { contact: emails }
+schedule: { suggest: monthly }

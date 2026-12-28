@@ -1,0 +1,48 @@
+kind: tool
+version: 1
+id: google-search-console.search-performance
+does: own.search
+title: Show clicks and positions in Google Search
+about: >-
+  Gives the clicks, views, click rate and average position of an own site in Google Search between two days, split by
+  query, page, country, device or day. Days count in Pacific time, and the most recent days may still be incomplete.
+docs: https://developers.google.com/webmaster-tools/v1/searchanalytics/query
+effect: read
+needs: [https://www.googleapis.com/auth/webmasters.readonly]
+input:
+  type: object
+  required: [site, since, until]
+  properties:
+    site:
+      type: string
+      description: The site as Search Console names it, sc-domain:example.com or the full address with a slash at the end
+      examples: [sc-domain:example.com]
+    since: { type: string, format: date, examples: ["2026-11-01"] }
+    until: { type: string, format: date, examples: ["2026-11-30"] }
+    by: { type: string, enum: [query, page, country, device, date], default: query }
+    limit: { type: integer, minimum: 1, maximum: 25000, default: 100 }
+request:
+  method: POST
+  path: /webmasters/v3/sites/${input.site}/searchAnalytics/query
+  body:
+    startDate: "${input.since}"
+    endDate: "${input.until}"
+    dimensions: ["${input.by}"]
+    rowLimit: "${input.limit}"
+answer:
+  form: json
+  rows: rows
+  job:
+    name: "keys[0]"
+    clicks: clicks
+    views: impressions
+    clickRate: ctr
+    position: position
+price:
+  per: free
+  source: https://developers.google.com/webmaster-tools/limits
+  checked: 2026-12-20
+  note: No charge. Up to 1,200 calls a minute per site and per signed-in person.
+example: examples/google-search-console/search-performance.json
+emptyExample: examples/google-search-console/search-performance-empty.json
+checked: 2026-12-20

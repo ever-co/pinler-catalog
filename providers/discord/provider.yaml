@@ -1,0 +1,39 @@
+kind: provider
+version: 1
+id: discord
+title: Discord
+about: >-
+  The chat and community app. A bot that the customer makes in its own Discord application and adds to its own server
+  can post messages into the channels it may see.
+home: https://discord.com/
+docs: https://docs.discord.com/developers/reference
+areas: [outreach]
+origin: https://discord.com/api/v10
+access:
+  way: key
+  fields:
+    - id: key
+      label: Bot token
+      secret: true
+      help: "In the Developer Portal, open your application, then Bot, and copy its token. Add the bot to your server with the Send Messages permission"
+  send: { header: Authorization, as: "Bot ${key}" }
+# Discord asks every bot to name itself in this form; requests without it may be blocked.
+headers: { User-Agent: "DiscordBot (https://pinler.com, 1)" }
+# A failed call carries Discord's own sentence under "message".
+errors:
+  - { status: [401, 403], is: keyRefused, say: message }
+  - { status: 429, is: tooManyRequests, say: message }
+  - { status: [400, 404], is: inputRefused, say: message }
+pace:
+  perSecond: 50
+  note: All bots may make 50 calls a second in total, with smaller limits per route given in the answer headers. 10,000 refused calls in ten minutes block the address for a while.
+terms:
+  resale: ownKeyOnly
+  source: https://support-dev.discord.com/hc/en-us/articles/8562894815383-Discord-Developer-Terms-of-Service
+  checked: 2026-12-20
+  note: >-
+    The bot belongs to the customer and posts only into its own server. Data from the API may serve only what the app
+    is for, may not go to data brokers or advertising services, and access to the API may not be sold. The terms and
+    policy pages refuse automated reading, so this rests on quoted parts of them and should be checked by hand.
+probe: { tool: discord.account-read }
+checked: 2026-12-20

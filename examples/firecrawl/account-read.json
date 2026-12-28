@@ -1,0 +1,21 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.firecrawl.dev/v2/team/credit-usage"
+  },
+  "answer": {
+    "success": true,
+    "data": {
+      "remainingCredits": 4210,
+      "planCredits": 5000,
+      "billingPeriodStart": "2026-12-01T00:00:00Z",
+      "billingPeriodEnd": "2026-12-31T23:59:59Z"
+    }
+  },
+  "job": {
+    "credits": 4210,
+    "planCredits": 5000,
+    "periodEnds": "2026-12-31T23:59:59Z"
+  }
+}

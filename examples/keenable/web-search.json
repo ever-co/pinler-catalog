@@ -1,0 +1,60 @@
+{
+  "input": {
+    "query": "open source crm",
+    "limit": 2,
+    "since": "2026-01-01"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.keenable.ai/v1/search?query=open+source+crm&max_results=2&published_after=2026-01-01"
+  },
+  "answer": {
+    "id": "srch_01",
+    "query": "open source crm",
+    "mode": "pro",
+    "results": [
+      {
+        "id": "r1",
+        "title": "Ten open source CRMs compared",
+        "url": "https://blog.example.com/open-source-crm",
+        "description": "A comparison of self-hosted CRMs.",
+        "snippet": "We installed ten open source CRMs and compared setup, pipelines and mail sync.",
+        "published_at": "2026-03-04T08:00:00Z",
+        "acquired_at": "2026-12-01T00:00:00Z"
+      },
+      {
+        "id": "r2",
+        "title": "Example CRM",
+        "url": "https://example.org/",
+        "description": "A free CRM for small teams.",
+        "published_at": null,
+        "acquired_at": "2026-12-10T00:00:00Z"
+      }
+    ],
+    "usage": {
+      "sku": "search",
+      "amount": 1,
+      "credits": 1,
+      "paid": false,
+      "credits_remaining": 99812,
+      "cost": {
+        "amount": 0,
+        "amount_decimal": "0",
+        "currency": "usd"
+      }
+    }
+  },
+  "job": [
+    {
+      "url": "https://blog.example.com/open-source-crm",
+      "title": "Ten open source CRMs compared",
+      "text": "We installed ten open source CRMs and compared setup, pipelines and mail sync.",
+      "publishedAt": "2026-03-04T08:00:00Z"
+    },
+    {
+      "url": "https://example.org/",
+      "title": "Example CRM",
+      "text": "A free CRM for small teams."
+    }
+  ]
+}

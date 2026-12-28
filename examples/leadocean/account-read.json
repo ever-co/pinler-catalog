@@ -1,0 +1,36 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.leadocean.io/v1/account"
+  },
+  "answer": {
+    "success": true,
+    "data": {
+      "account": {
+        "id": "acc_01",
+        "email": "jane.roe@example.com",
+        "plan": "free",
+        "fairUse": false,
+        "suspended": false
+      },
+      "records": {
+        "ceiling": 1000,
+        "used": 120,
+        "remaining": 880,
+        "addOn": 0,
+        "period": "once",
+        "periodKey": "once",
+        "resetsAt": null,
+        "overLimit": false,
+        "whenOver": "refused"
+      },
+      "pace": null
+    }
+  },
+  "job": {
+    "plan": "free",
+    "recordsUsed": 120,
+    "recordsLeft": 880
+  }
+}

@@ -1,0 +1,40 @@
+kind: tool
+version: 1
+id: google-search-console.sitemaps-list
+does: own.sitemaps
+title: List the sitemaps Google knows for a site
+about: >-
+  Lists the sitemaps handed in for an own site in Search Console, with the number of addresses in each, the errors and
+  warnings Google found, whether it is still waiting to be read, and when Google last read it.
+docs: https://developers.google.com/webmaster-tools/v1/sitemaps/list
+effect: read
+needs: [https://www.googleapis.com/auth/webmasters.readonly]
+input:
+  type: object
+  required: [site]
+  properties:
+    site:
+      type: string
+      description: The site as Search Console names it, sc-domain:example.com or the full address with a slash at the end
+      examples: [sc-domain:example.com]
+request:
+  method: GET
+  path: /webmasters/v3/sites/${input.site}/sitemaps
+answer:
+  form: json
+  rows: sitemap
+  job:
+    url: path
+    pending: isPending
+    errors: { $from: errors, $as: integer }
+    warnings: { $from: warnings, $as: integer }
+    pages: { $from: "sum(contents[].to_number(submitted) || `[]`)", $as: integer }
+    readAt: { $from: lastDownloaded, $as: date }
+price:
+  per: free
+  source: https://developers.google.com/webmaster-tools/limits
+  checked: 2026-12-20
+  note: No charge. Up to 20 calls a second and 200 a minute per signed-in person.
+example: examples/google-search-console/sitemaps-list.json
+emptyExample: examples/google-search-console/sitemaps-list-empty.json
+checked: 2026-12-20

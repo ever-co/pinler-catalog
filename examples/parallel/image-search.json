@@ -1,0 +1,62 @@
+{
+  "input": {
+    "query": "electric delivery van",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.parallel.ai/v1/images/search",
+    "body": {
+      "search_queries": [
+        "electric delivery van"
+      ],
+      "mode": "advanced",
+      "advanced_settings": {
+        "max_results": 2
+      }
+    }
+  },
+  "answer": {
+    "search_id": "search_1b2c3d4e5f60718293a4b5c6d7e8f901",
+    "session_id": "session_0a1b2c3d4e5f",
+    "results": [
+      {
+        "title": "White electric delivery van at a charging depot",
+        "image_url": "https://images.example.com/vans/depot.jpg",
+        "source_page_url": "https://news.example.com/2026/12/example-corp-electric-vans",
+        "width": 1600,
+        "height": 900
+      },
+      {
+        "title": "Delivery van plugged in on a city street",
+        "image_url": "https://cdn.example.net/photos/van-street.png",
+        "source_page_url": "https://www.example.net/logistics/charging-depots",
+        "width": null,
+        "height": null
+      }
+    ],
+    "warnings": null,
+    "usage": [
+      {
+        "name": "sku_image_search",
+        "count": 1
+      }
+    ]
+  },
+  "job": [
+    {
+      "image": "https://images.example.com/vans/depot.jpg",
+      "title": "White electric delivery van at a charging depot",
+      "page": "https://news.example.com/2026/12/example-corp-electric-vans",
+      "source": "news.example.com",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "image": "https://cdn.example.net/photos/van-street.png",
+      "title": "Delivery van plugged in on a city street",
+      "page": "https://www.example.net/logistics/charging-depots",
+      "source": "example.net"
+    }
+  ]
+}

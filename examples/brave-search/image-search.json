@@ -1,0 +1,82 @@
+{
+  "input": {
+    "query": "standing desk",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.search.brave.com/res/v1/images/search?q=standing+desk&count=2",
+    "headers": {
+      "Accept": "application/json"
+    }
+  },
+  "answer": {
+    "type": "images",
+    "query": {
+      "original": "standing desk",
+      "spellcheck_off": false,
+      "show_strict_warning": false
+    },
+    "results": [
+      {
+        "type": "image_result",
+        "title": "Oak standing desk at full height",
+        "url": "https://shop.example.com/standing-desks/oak",
+        "source": "shop.example.com",
+        "page_fetched": "2026-11-02T10:12:00Z",
+        "thumbnail": {
+          "src": "https://imgs.search.brave.com/thumb-desk-oak.jpg",
+          "width": 500,
+          "height": 333
+        },
+        "properties": {
+          "url": "https://shop.example.com/images/desk-oak.jpg",
+          "placeholder": "https://imgs.search.brave.com/placeholder-desk-oak.jpg",
+          "width": 1600,
+          "height": 1067
+        },
+        "meta_url": {
+          "scheme": "https",
+          "netloc": "shop.example.com",
+          "hostname": "shop.example.com",
+          "favicon": "https://imgs.search.brave.com/favicon-shop.png",
+          "path": "› standing-desks › oak"
+        },
+        "confidence": "high"
+      },
+      {
+        "type": "image_result",
+        "title": "White standing desk with two monitors",
+        "url": "https://www.example.org/reviews/desks",
+        "source": "example.org",
+        "properties": {
+          "url": "https://www.example.org/media/desk-white.png",
+          "width": 1200,
+          "height": 800
+        },
+        "confidence": "medium"
+      }
+    ],
+    "extra": {
+      "might_be_offensive": false
+    }
+  },
+  "job": [
+    {
+      "image": "https://shop.example.com/images/desk-oak.jpg",
+      "title": "Oak standing desk at full height",
+      "page": "https://shop.example.com/standing-desks/oak",
+      "source": "shop.example.com",
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "image": "https://www.example.org/media/desk-white.png",
+      "title": "White standing desk with two monitors",
+      "page": "https://www.example.org/reviews/desks",
+      "source": "example.org",
+      "width": 1200,
+      "height": 800
+    }
+  ]
+}

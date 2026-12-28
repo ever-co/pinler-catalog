@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:kyrolabs/awesome-langchain",
+  "kind": "curated-list",
+  "name": "Awesome LangChain",
+  "url": "https://github.com/kyrolabs/awesome-langchain",
+  "topics": [
+    "langchain",
+    "llm",
+    "open source ai"
+  ],
+  "accepts": [
+    "ai-agent",
+    "library",
+    "developer-tool"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "kyrolabs/awesome-langchain",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "append"
+  },
+  "entry": {
+    "template": "[{{name}}]({{repositoryUrl}}): {{summary}} ![GitHub Repo stars](https://img.shields.io/github/stars/{{fullName}}?style=social)",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [
+    {
+      "fact": "profile.openSource",
+      "equals": true,
+      "reason": "The list accepts open source projects only."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/kyrolabs/awesome-langchain/blob/main/contributing.md",
+    "checklist": [
+      "Add the entry at the bottom of the right section. A wrong place gets the pull request closed.",
+      "Brand new repositories without traction are closed automatically.",
+      "Pull requests from brand new GitHub accounts are often closed."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 12,
+    "openPullRequests": 1,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

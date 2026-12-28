@@ -1,0 +1,26 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.ahrefs.com/v3/subscription-info/limits-and-usage"
+  },
+  "answer": {
+    "limits_and_usage": {
+      "subscription": "Lite",
+      "usage_reset_date": "2027-01-05",
+      "units_limit_workspace": 200000,
+      "units_usage_workspace": 18450,
+      "units_limit_api_key": null,
+      "units_usage_api_key": 12300,
+      "api_key_expiration_date": "2027-06-30T00:00:00Z",
+      "api_add_ons": []
+    }
+  },
+  "job": {
+    "plan": "Lite",
+    "keyUnitsUsed": 12300,
+    "workspaceUnitsUsed": 18450,
+    "workspaceUnitsLimit": 200000,
+    "resetsOn": "2027-01-05"
+  }
+}

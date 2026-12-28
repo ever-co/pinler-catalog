@@ -1,0 +1,67 @@
+{
+  "input": {
+    "query": "sales manager",
+    "countries": [
+      "DE"
+    ],
+    "since": "2026-12-01",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://jobs-api.arihaan.ai/v1/jobs?title=sales+manager&countries=DE&posted_since=2026-12-01&limit=2"
+  },
+  "answer": {
+    "jobs": [
+      {
+        "id": "j-1",
+        "title": "Sales Manager DACH",
+        "organization": "Example Corp",
+        "url": "https://jobs.example.com/sales-manager-dach",
+        "apply_url": "https://jobs.example.com/sales-manager-dach/apply",
+        "source": "greenhouse",
+        "date_posted": "2026-12-18",
+        "date_first_seen": "2026-12-18",
+        "locations_derived": [
+          "Berlin, Berlin, Germany"
+        ],
+        "countries_derived": [
+          "DE"
+        ],
+        "remote_friendly": true,
+        "arrangement": "Hybrid",
+        "ai_employment_type": [
+          "FULL_TIME"
+        ],
+        "has_salary": true,
+        "ai_salary_min_value": 70000,
+        "ai_salary_max_value": 90000,
+        "ai_salary_currency": "EUR",
+        "ai_key_skills": [
+          "Salesforce",
+          "Negotiation"
+        ]
+      }
+    ],
+    "count": 1,
+    "next_cursor": "c-2"
+  },
+  "job": [
+    {
+      "id": "j-1",
+      "title": "Sales Manager DACH",
+      "company": "Example Corp",
+      "location": "Berlin, Berlin, Germany",
+      "country": "DE",
+      "remote": true,
+      "kind": "FULL_TIME",
+      "salary": "70000 to 90000 EUR",
+      "url": "https://jobs.example.com/sales-manager-dach",
+      "publishedAt": "2026-12-18T00:00:00Z",
+      "technologies": [
+        "Salesforce",
+        "Negotiation"
+      ]
+    }
+  ]
+}

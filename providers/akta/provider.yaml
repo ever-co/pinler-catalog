@@ -1,0 +1,26 @@
+kind: provider
+version: 1
+id: akta
+title: akta.pro
+about: Company intelligence and news with summaries, sentiment and event tags. Pinler uses its company news; a call costs a tenth of a credit and each article a hundredth. The free plan has 50 credits a month.
+home: https://akta.pro
+docs: https://docs.akta.pro/
+openapi: https://docs.akta.pro/openapi.json
+areas: [signals, companies]
+origin: https://api.akta.pro/api
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "From the akta.pro account; the free plan has 50 credits each month" }
+  send: { header: x-api-key, as: "${key}" }
+errors:
+  - { status: 401, is: keyRefused, say: "message || detail || error" }
+  - { status: 402, is: outOfCredit, say: "message || detail || error" }
+  - { status: 429, is: tooManyRequests, say: "message || detail || error" }
+  - { status: 400, is: inputRefused, say: "message || detail || error" }
+terms:
+  resale: ownKeyOnly
+  source: https://akta.pro/legal
+  checked: 2026-12-21
+  note: Showing the results to one's own customers needs written consent, so it runs on the customer's own key.
+checked: 2026-12-21

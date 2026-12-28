@@ -1,0 +1,54 @@
+{
+  "input": {
+    "query": "how to choose a crm"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.getanyapi.com/v1/run/google.ai_overview",
+    "body": {
+      "prompt": "how to choose a crm"
+    }
+  },
+  "answer": {
+    "costUsd": 0.00045,
+    "items": 1,
+    "output": {
+      "found": true,
+      "data": {
+        "prompt": "how to choose a crm",
+        "answer": "Start with what your team does every day, then compare price, ease of use and the tools it connects to.",
+        "answerMarkdown": "Start with what your team does every day, then compare:\n\n- price\n- ease of use\n- the tools it connects to",
+        "language": "en",
+        "scrapedAt": "2026-12-20T09:00:00Z",
+        "citations": [
+          {
+            "index": 1,
+            "title": "How to pick a CRM - Example Corp",
+            "url": "https://www.example.com/blog/pick-a-crm"
+          },
+          {
+            "index": 2,
+            "title": "CRM buying guide",
+            "url": "https://guide.example.org/crm"
+          }
+        ]
+      }
+    },
+    "provider": "google",
+    "replayed": false,
+    "resultId": "res_example0009"
+  },
+  "job": {
+    "answer": "Start with what your team does every day, then compare:\n\n- price\n- ease of use\n- the tools it connects to",
+    "sources": [
+      {
+        "url": "https://www.example.com/blog/pick-a-crm",
+        "title": "How to pick a CRM - Example Corp"
+      },
+      {
+        "url": "https://guide.example.org/crm",
+        "title": "CRM buying guide"
+      }
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:24-7pressrelease",
+  "kind": "directory",
+  "name": "24-7 Press Release",
+  "url": "https://www.24-7pressrelease.com",
+  "description": "A press release service with plans from a simple post to wide media distribution.",
+  "topics": [
+    "press release",
+    "news wire",
+    "united states"
+  ],
+  "accepts": [
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.24-7pressrelease.com/accountmanager/submit_release.php"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://www.24-7pressrelease.com/pricing",
+    "checklist": [
+      "Pick a plan per release, from a simple post to mass media distribution.",
+      "Follow the content guidelines linked from the pricing page."
+    ]
+  },
+  "cost": "paid",
+  "plans": [
+    {
+      "name": "Simple Post",
+      "price": 29,
+      "currency": "USD",
+      "period": "once"
+    },
+    {
+      "name": "Visibility Boost",
+      "price": 49,
+      "currency": "USD",
+      "period": "once"
+    },
+    {
+      "name": "PR Network Plus",
+      "price": 89,
+      "currency": "USD",
+      "period": "once"
+    },
+    {
+      "name": "Integrated Media Pro",
+      "price": 139,
+      "currency": "USD",
+      "period": "once"
+    },
+    {
+      "name": "Pro+",
+      "price": 199,
+      "currency": "USD",
+      "period": "once"
+    },
+    {
+      "name": "Mass Media Visibility",
+      "price": 479,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "verifiedAt": "2026-12-22"
+}

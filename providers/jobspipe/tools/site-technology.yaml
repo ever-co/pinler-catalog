@@ -1,0 +1,30 @@
+kind: tool
+version: 1
+id: jobspipe.site-technology
+does: site.technology
+title: Tell which software a site runs
+about: Opens the home page of a domain, or uses a reading from the last seven days, and lists the software it runs with a certainty and the traces that gave it away.
+docs: https://docs.jobspipe.dev
+effect: read
+input:
+  type: object
+  required: [domain]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+request:
+  method: POST
+  path: /v1/stack/scan
+  atMost: 1m
+  body: { domain: "${input.domain}" }
+answer:
+  form: json
+  rows: detected
+  job:
+    name: name
+    category: categories[0]
+    version: version
+    certainty: { $from: confidence, $times: 0.01 }
+    proof: "join(', ', signals[].join(': ', [kind, match]))"
+price: { per: call, amount: 5, unit: credit, usd: 0.0098, plan: "Seeker, 10,000 credits a month for 19.60 USD", source: https://jobspipe.dev/openapi.json, checked: 2026-12-20, note: "Five credits for a fresh reading and three for one from the last seven days, and nothing when no software is found." }
+example: examples/jobspipe/site-technology.json
+checked: 2026-12-20

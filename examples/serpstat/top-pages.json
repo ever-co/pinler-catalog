@@ -1,0 +1,61 @@
+{
+  "input": {
+    "domain": "example.com",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.serpstat.com/v4/",
+    "body": {
+      "id": "1",
+      "method": "SerpstatBacklinksProcedure.getTopPages",
+      "params": {
+        "query": "example.com",
+        "searchType": "domain_with_subdomains",
+        "sort": "domains",
+        "order": "desc",
+        "size": 2
+      }
+    }
+  },
+  "answer": {
+    "id": "1",
+    "result": {
+      "data": [
+        {
+          "url": "/",
+          "ref_pages": 12600,
+          "ref_domains": 880,
+          "ips": 820,
+          "urlTo": "https://example.com/"
+        },
+        {
+          "url": "/desks",
+          "ref_pages": 1900,
+          "ref_domains": 210,
+          "ips": 200,
+          "urlTo": "https://example.com/desks"
+        }
+      ],
+      "summary_info": {
+        "left_lines": 398714,
+        "page": 1,
+        "count": 2,
+        "total": 95
+      }
+    }
+  },
+  "job": [
+    {
+      "url": "https://example.com/",
+      "links": 12600,
+      "linkingSites": 880
+    },
+    {
+      "url": "https://example.com/desks",
+      "links": 1900,
+      "linkingSites": 210
+    }
+  ],
+  "total": 95
+}

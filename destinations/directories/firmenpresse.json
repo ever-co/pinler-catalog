@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:firmenpresse",
+  "kind": "directory",
+  "name": "firmenpresse",
+  "url": "https://www.firmenpresse.de",
+  "description": "A German press release portal that publishes releases for free.",
+  "topics": [
+    "press release",
+    "germany"
+  ],
+  "accepts": [
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.firmenpresse.de/pressemitteilung-veroeffentlichen.html"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Publishing is free, with distribution to a press list.",
+      "The site is in German."
+    ]
+  },
+  "cost": "free",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    }
+  ],
+  "verifiedAt": "2026-12-22"
+}

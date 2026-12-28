@@ -1,0 +1,50 @@
+kind: tool
+version: 1
+id: hubspot.contacts-list
+does: list.contacts
+title: List the contacts in HubSpot
+about: >-
+  Lists contacts of the own HubSpot account, newest first, with name, email, company, job title, phone and lifecycle
+  stage. A search word looks in names, email addresses, phone numbers and the company name. A search reaches at most
+  10,000 contacts.
+docs: https://developers.hubspot.com/docs/api-reference/search/guide
+effect: read
+personal: true
+needs: [crm.objects.contacts.read]
+input:
+  type: object
+  properties:
+    search: { type: string, examples: [example.com] }
+    limit: { type: integer, minimum: 1, maximum: 200, default: 100 }
+request:
+  method: POST
+  path: /crm/objects/2026-09/contacts/search
+  body:
+    query: "${input.search}"
+    sorts: [{ propertyName: createdate, direction: DESCENDING }]
+    properties: [email, firstname, lastname, company, jobtitle, phone, createdate, lifecyclestage]
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: results
+  total: total
+  job:
+    id: id
+    email: properties.email
+    fullName: "join(' ', [properties.firstname, properties.lastname] | [?@])"
+    firstName: properties.firstname
+    lastName: properties.lastname
+    company: properties.company
+    title: properties.jobtitle
+    phone: properties.phone
+    createdAt: { $from: createdAt, $as: date }
+    stage: properties.lifecyclestage
+next: { cursor: paging.next.after, into: body.after }
+price:
+  per: free
+  source: https://developers.hubspot.com/docs/developer-tooling/platform/usage-guidelines
+  checked: 2026-12-20
+  note: No price per call; calls count against the limits of the customer's account, free plan included. Searches take five a second.
+example: examples/hubspot/contacts-list.json
+emptyExample: examples/hubspot/contacts-list-empty.json
+checked: 2026-12-20

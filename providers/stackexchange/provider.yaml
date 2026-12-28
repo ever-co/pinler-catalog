@@ -1,0 +1,33 @@
+kind: provider
+version: 1
+id: stackexchange
+title: Stack Exchange
+about: >-
+  The public API of the question and answer sites of the Stack Exchange network, Stack Overflow among them. Reading
+  needs no key; calls without one share a smaller daily quota per address.
+home: https://stackexchange.com/
+docs: https://api.stackexchange.com/docs
+areas: [signals, developers]
+origin: https://api.stackexchange.com/2.3
+access:
+  way: key
+  optional: true
+  fields:
+    - { id: key, label: Request key, secret: true, help: "Optional. The key of an app registered on Stack Apps raises the daily quota of calls." }
+  send: { query: key, as: "${key}" }
+# Every failed call comes back with status 400; error_id tells the kinds apart.
+errors:
+  - { status: 400, when: "error_id == `502`", is: tooManyRequests, say: error_message }
+  - { status: 400, when: "error_id == `503`", is: busy, say: error_message }
+  - { status: 400, when: "error_id == `500`", is: failed, say: error_message }
+pace: { perSecond: 30, note: "Above 30 calls a second from one address, calls are dropped for some minutes. The same call should not be repeated within a minute, and an answer with backoff asks to wait that many seconds before the next call of the same method." }
+terms:
+  resale: allowed
+  source: https://stackoverflow.com/legal/api-terms-of-use
+  checked: 2026-12-20
+  note: >-
+    Posts are under the CC BY-SA licence of their authors. Wherever results are shown, the terms ask to make clear that
+    they come from the Stack Exchange network, to link each post and to name its author.
+  credit: "Content from the Stack Exchange network, under CC BY-SA: link each post and name its author"
+probe: { tool: stackexchange.questions-find, input: { query: example } }
+checked: 2026-12-20

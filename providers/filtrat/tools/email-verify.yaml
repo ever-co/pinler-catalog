@@ -1,0 +1,31 @@
+kind: tool
+version: 1
+id: filtrat.email-verify
+does: email.verify
+title: Check whether an address takes mail
+about: Checks one address against its mail server and says whether it takes mail, whether the server takes every address, and whether it is a throwaway or role address. One credit for a clear answer; an unknown answer and the same check again within 180 days are free.
+docs: https://filtrat.io/v1/docs
+effect: read
+input:
+  type: object
+  required: [email]
+  properties:
+    email: { type: string, format: email, maxLength: 254, examples: [jane.roe@example.com] }
+request:
+  method: POST
+  path: /verify/email
+  body: { email: "${input.email}" }
+  atMost: 3m
+answer:
+  form: json
+  job:
+    status: { $from: status, $words: { verified: valid, invalid: invalid, catchall: risky, risky: risky, "*": unknown } }
+    email: email
+    reason: "diagnosis || status"
+    acceptsAll: domain_intelligence.catch_all
+    disposable: disposable
+    role: role_account
+    mailServer: domain_intelligence.real_provider
+price: { per: hit, amount: 1, unit: credit, usd: 0.0004, plan: "Starter, 25,000 credits a month for 10 USD", actual: credits_used, source: https://filtrat.io/pricing, checked: 2026-12-21, note: "No credit for an unknown answer or a repeat within 180 days. 500 free credits without a card." }
+example: examples/filtrat/email-verify.json
+checked: 2026-12-21

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:sorrycc/awesome-javascript",
+  "kind": "curated-list",
+  "name": "Awesome JavaScript",
+  "url": "https://github.com/sorrycc/awesome-javascript",
+  "topics": [
+    "javascript",
+    "libraries",
+    "frontend"
+  ],
+  "accepts": [
+    "library",
+    "developer-tool",
+    "cli"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "sorrycc/awesome-javascript",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "append"
+  },
+  "entry": {
+    "template": "[{{name}}]({{url}}) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [
+    {
+      "fact": "repository.stars",
+      "min": 100,
+      "reason": "The list accepts projects with at least 100 GitHub stars."
+    },
+    {
+      "fact": "repository.ageDays",
+      "min": 90,
+      "reason": "The list accepts repositories that are at least 90 days old."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/sorrycc/awesome-javascript/blob/master/.github/CONTRIBUTING.md",
+    "checklist": [
+      "Say your relationship to the project in the pull request.",
+      "Add one resource per pull request, at the end of the section.",
+      "Mark a paid product with the list's paid marker.",
+      "A project built with AI also needs a link to one public fix made since launch.",
+      "Fill in the pull request description fully. A workflow labels incomplete ones."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 12,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

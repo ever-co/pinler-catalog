@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:wsvincent/awesome-django",
+  "kind": "curated-list",
+  "name": "Awesome Django",
+  "url": "https://github.com/wsvincent/awesome-django",
+  "topics": [
+    "django",
+    "python",
+    "web development"
+  ],
+  "accepts": [
+    "library",
+    "plugin",
+    "template",
+    "developer-tool",
+    "saas"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "wsvincent/awesome-django",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "append"
+  },
+  "entry": {
+    "template": "[{{name}}]({{url}}) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [
+    {
+      "fact": "repository.ageDays",
+      "min": 183,
+      "reason": "The list accepts repositories that are at least 6 months old."
+    },
+    {
+      "fact": "repository.stars",
+      "min": 100,
+      "reason": "The list accepts projects with at least 100 GitHub stars."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "disclose",
+    "rulesUrl": "https://github.com/wsvincent/awesome-django/blob/main/contributing.md",
+    "checklist": [
+      "Use the pull request template. A workflow closes pull requests that skip it.",
+      "Tick the AI disclosure box if AI helped.",
+      "A commercial product must have been public for 6 months, name your employer and link its pricing page.",
+      "Add the entry at the end of the section, unless the section is alphabetical."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 13,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

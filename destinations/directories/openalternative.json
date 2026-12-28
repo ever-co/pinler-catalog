@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:openalternative",
+  "kind": "directory",
+  "name": "OpenAlternative",
+  "url": "https://openalternative.co/submit",
+  "topics": [
+    "open source",
+    "software alternatives"
+  ],
+  "accepts": [
+    "web-app",
+    "saas",
+    "desktop-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://openalternative.co/submit"
+  },
+  "eligibility": [
+    {
+      "fact": "profile.openSource",
+      "equals": true,
+      "reason": "OpenAlternative accepts open source projects only."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Sign in with Google, GitHub or email. Every submission is reviewed by hand."
+    ]
+  },
+  "cost": "freemium",
+  "verifiedAt": "2026-12-07"
+}

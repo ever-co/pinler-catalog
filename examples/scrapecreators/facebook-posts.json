@@ -1,0 +1,67 @@
+{
+  "input": {
+    "url": "https://www.facebook.com/examplecorp"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.scrapecreators.com/v1/facebook/profile/posts?url=https%3A%2F%2Fwww.facebook.com%2Fexamplecorp"
+  },
+  "answer": {
+    "success": true,
+    "credits_remaining": 24966,
+    "credits_charged": 1,
+    "posts": [
+      {
+        "id": "1200000000000001",
+        "text": "Our new standing desk is out.",
+        "url": "https://www.facebook.com/reel/1200000000000001/",
+        "permalink": "https://www.facebook.com/reel/1200000000000001/",
+        "author": {
+          "name": "Example Corp",
+          "short_name": "Example Corp",
+          "id": "100000000000001"
+        },
+        "videoDetails": {
+          "thumbnailUrl": "https://scontent.xx.fbcdn.net/v/example-thumb-1.jpg"
+        },
+        "commentCount": 12,
+        "publishTime": 1765800000
+      },
+      {
+        "id": "1200000000000002",
+        "text": "We are open on Saturday.",
+        "url": "https://www.facebook.com/examplecorp/posts/1200000000000002",
+        "permalink": "https://www.facebook.com/examplecorp/posts/1200000000000002",
+        "author": {
+          "name": "Example Corp",
+          "short_name": "Example Corp",
+          "id": "100000000000001"
+        },
+        "commentCount": 2,
+        "publishTime": 1765200000
+      }
+    ],
+    "cursor": "example-cursor-2"
+  },
+  "job": [
+    {
+      "url": "https://www.facebook.com/reel/1200000000000001/",
+      "text": "Our new standing desk is out.",
+      "author": "Example Corp",
+      "postedAt": "2025-12-15T12:00:00Z",
+      "comments": 12,
+      "media": [
+        "https://scontent.xx.fbcdn.net/v/example-thumb-1.jpg"
+      ],
+      "id": "1200000000000001"
+    },
+    {
+      "url": "https://www.facebook.com/examplecorp/posts/1200000000000002",
+      "text": "We are open on Saturday.",
+      "author": "Example Corp",
+      "postedAt": "2025-12-08T13:20:00Z",
+      "comments": 2,
+      "id": "1200000000000002"
+    }
+  ]
+}

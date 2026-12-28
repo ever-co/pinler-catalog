@@ -1,0 +1,67 @@
+{
+  "input": {
+    "firstName": "Jane",
+    "lastName": "Roe",
+    "domain": "example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.apollo.io/api/v1/people/match?first_name=Jane&last_name=Roe&domain=example.com&reveal_personal_emails=false&reveal_phone_number=false"
+  },
+  "answer": {
+    "person": {
+      "id": "0000000000000000000000b1",
+      "first_name": "Jane",
+      "last_name": "Roe",
+      "name": "Jane Roe",
+      "linkedin_url": "http://www.linkedin.com/in/example-person",
+      "title": "Head of Sales",
+      "email_status": "verified",
+      "photo_url": "https://photos.example.net/jane.jpg",
+      "headline": "Head of Sales at Example Corp",
+      "email": "jane.roe@example.com",
+      "organization_id": "0000000000000000000000a1",
+      "match_confidence": "high",
+      "employment_history": [
+        {
+          "_id": "h1",
+          "current": true,
+          "end_date": null,
+          "organization_id": "0000000000000000000000a1",
+          "organization_name": "Example Corp",
+          "start_date": "2021-03-01",
+          "title": "Head of Sales"
+        },
+        {
+          "_id": "h2",
+          "current": false,
+          "end_date": "2021-02-01",
+          "organization_id": "0000000000000000000000a2",
+          "organization_name": "Sample Labs",
+          "start_date": "2017-01-01",
+          "title": "Account Executive"
+        }
+      ],
+      "state": "Illinois",
+      "city": "Springfield",
+      "country": "United States",
+      "organization": {
+        "id": "0000000000000000000000a1",
+        "name": "Example Corp",
+        "primary_domain": "example.com"
+      },
+      "departments": [
+        "master_sales"
+      ],
+      "seniority": "head"
+    }
+  },
+  "job": {
+    "email": "jane.roe@example.com",
+    "status": "valid",
+    "fullName": "Jane Roe",
+    "title": "Head of Sales",
+    "company": "Example Corp",
+    "domain": "example.com"
+  }
+}

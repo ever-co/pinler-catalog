@@ -1,0 +1,98 @@
+{
+  "input": {
+    "query": "how to choose a"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.dataforseo.com/v3/serp/google/autocomplete/live/advanced",
+    "body": [
+      {
+        "keyword": "how to choose a",
+        "location_code": 2840,
+        "language_code": "en"
+      }
+    ]
+  },
+  "answer": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0.002,
+    "tasks": [
+      {
+        "id": "12201209-1535-0139-0000-8192a3b4c5d6",
+        "status_code": 20000,
+        "status_message": "Ok.",
+        "time": "1.1 sec.",
+        "cost": 0.002,
+        "result_count": 1,
+        "path": [
+          "v3",
+          "serp",
+          "google",
+          "autocomplete",
+          "live",
+          "advanced"
+        ],
+        "data": {
+          "api": "serp",
+          "function": "live",
+          "se": "google",
+          "se_type": "autocomplete",
+          "keyword": "how to choose a",
+          "location_code": 2840,
+          "language_code": "en"
+        },
+        "result": [
+          {
+            "keyword": "how to choose a",
+            "type": "autocomplete",
+            "se_domain": "google.com",
+            "location_code": 2840,
+            "language_code": "en",
+            "datetime": "2026-12-20 09:20:00 +00:00",
+            "item_types": [
+              "autocomplete"
+            ],
+            "items_count": 2,
+            "items": [
+              {
+                "type": "autocomplete",
+                "rank_group": 1,
+                "rank_absolute": 1,
+                "relevance": null,
+                "suggestion": "how to choose a mattress",
+                "suggestion_type": null,
+                "search_query_url": "https://www.google.com/search?q=how+to+choose+a+mattress",
+                "thumbnail_url": null,
+                "highlighted": null
+              },
+              {
+                "type": "autocomplete",
+                "rank_group": 2,
+                "rank_absolute": 2,
+                "relevance": null,
+                "suggestion": "how to choose a laptop",
+                "suggestion_type": null,
+                "search_query_url": "https://www.google.com/search?q=how+to+choose+a+laptop",
+                "thumbnail_url": null,
+                "highlighted": null
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "job": [
+    {
+      "query": "how to choose a mattress"
+    },
+    {
+      "query": "how to choose a laptop"
+    }
+  ]
+}

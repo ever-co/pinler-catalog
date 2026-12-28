@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:softwaresuggest",
+  "kind": "directory",
+  "name": "SoftwareSuggest",
+  "url": "https://www.softwaresuggest.com/vendors",
+  "description": "A business software comparison site with reviews, where vendors list products for free.",
+  "topics": [
+    "software reviews",
+    "saas"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "desktop-app"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.softwaresuggest.com/vendors"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://www.softwaresuggest.com/vendors/guidelines",
+    "checklist": [
+      "The listing is free through their vendor portal. Leads and promotion are paid.",
+      "They list business software sold off the shelf and publicly available, not B2C-only apps, personal productivity apps, clones or custom builds.",
+      "Only the vendor, or a party the vendor authorised exclusively, may list the product.",
+      "Give the name and logo, a description and real screenshots of the product.",
+      "Write about the product in the third person. Leave out superlatives, calls to action, personal data, symbols and HTML.",
+      "Use the exact product name from your site, without Inc or LLC."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free listing",
+      "price": 0
+    }
+  ],
+  "verifiedAt": "2026-12-22"
+}

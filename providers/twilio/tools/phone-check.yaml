@@ -1,0 +1,29 @@
+kind: tool
+version: 1
+id: twilio.phone-check
+does: phone.check
+title: Check the form of a phone number
+about: Checks whether a number lies in a valid range and gives its standard form and country, for free. It says nothing about who owns the number and does not ask for the line type, which costs extra.
+docs: https://www.twilio.com/docs/lookup/v2-api
+effect: read
+input:
+  type: object
+  required: [phone]
+  properties:
+    phone: { type: string, description: "The number, best in international form with a plus", examples: ["+12025550123"] }
+    country: { type: string, description: "Two-letter country code, for a number written without the country code", examples: [US] }
+request:
+  method: GET
+  origin: https://lookups.twilio.com
+  path: /v2/PhoneNumbers/${input.phone}
+  query:
+    CountryCode: "${input.country}"
+answer:
+  form: json
+  job:
+    valid: valid
+    phone: phone_number
+    country: country_code
+price: { per: free, source: https://www.twilio.com/en-us/user-authentication-identity/pricing/lookup, checked: 2026-12-21 }
+example: examples/twilio/phone-check.json
+checked: 2026-12-21

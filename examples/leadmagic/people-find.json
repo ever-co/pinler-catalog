@@ -1,0 +1,98 @@
+{
+  "input": {
+    "titles": [
+      "Head of Marketing"
+    ],
+    "countries": [
+      "DE"
+    ]
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.leadmagic.io/v3/people/search",
+    "body": {
+      "titles": [
+        "Head of Marketing"
+      ],
+      "people_filters": {
+        "contact_job_country_code": [
+          "DE"
+        ]
+      },
+      "limit": 25
+    }
+  },
+  "answer": {
+    "message": "People found",
+    "credits_consumed": 2,
+    "count": 48,
+    "returned_count": 2,
+    "limit_applied": 25,
+    "has_more": true,
+    "next_cursor": "cursor-2",
+    "people": [
+      {
+        "contact_linkedin_url": "https://www.linkedin.com/in/example-person",
+        "contact_first_name": "Jane",
+        "contact_last_name": "Roe",
+        "contact_full_name": "Jane Roe",
+        "contact_linkedin_headline": "Head of Marketing",
+        "contact_city": "Potsdam",
+        "contact_country_code": "DE",
+        "contact_job_title": "Head of Marketing",
+        "contact_job_function": "Marketing",
+        "contact_job_level": "Director",
+        "contact_job_city": "Berlin",
+        "contact_job_country_code": "DE",
+        "contact_company_name": "Example Corp",
+        "company_domain": "example.com",
+        "seniority_score": 3
+      },
+      {
+        "contact_linkedin_url": null,
+        "contact_first_name": "John",
+        "contact_last_name": "Doe",
+        "contact_full_name": "John Doe",
+        "contact_linkedin_headline": null,
+        "contact_city": null,
+        "contact_country_code": "DE",
+        "contact_job_title": "Head of Marketing DACH",
+        "contact_job_function": "Marketing",
+        "contact_job_level": "Director",
+        "contact_job_city": "Munich",
+        "contact_job_country_code": "DE",
+        "contact_company_name": "Example Labs",
+        "company_domain": "example.org",
+        "seniority_score": 3
+      }
+    ]
+  },
+  "job": [
+    {
+      "fullName": "Jane Roe",
+      "firstName": "Jane",
+      "lastName": "Roe",
+      "title": "Head of Marketing",
+      "level": "Director",
+      "department": "Marketing",
+      "company": "Example Corp",
+      "domain": "example.com",
+      "city": "Berlin",
+      "country": "DE",
+      "linkedin": "https://www.linkedin.com/in/example-person"
+    },
+    {
+      "fullName": "John Doe",
+      "firstName": "John",
+      "lastName": "Doe",
+      "title": "Head of Marketing DACH",
+      "level": "Director",
+      "department": "Marketing",
+      "company": "Example Labs",
+      "domain": "example.org",
+      "city": "Munich",
+      "country": "DE"
+    }
+  ],
+  "total": 48
+}

@@ -1,0 +1,24 @@
+{
+  "input": {
+    "domain": "example.org"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.descovo.com/v1/companies/match",
+    "body": {
+      "companyDomain": {
+        "value": "example.org"
+      },
+      "numCompanies": 1
+    }
+  },
+  "answer": {
+    "data": {
+      "data": []
+    },
+    "credits": {
+      "charged": 2,
+      "available": 496
+    }
+  }
+}

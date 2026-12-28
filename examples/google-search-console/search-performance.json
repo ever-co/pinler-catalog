@@ -1,0 +1,60 @@
+{
+  "input": {
+    "site": "sc-domain:example.com",
+    "since": "2026-11-01",
+    "until": "2026-11-30",
+    "by": "query",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://searchconsole.googleapis.com/webmasters/v3/sites/sc-domain%3Aexample.com/searchAnalytics/query",
+    "body": {
+      "startDate": "2026-11-01",
+      "endDate": "2026-11-30",
+      "dimensions": [
+        "query"
+      ],
+      "rowLimit": 2
+    }
+  },
+  "answer": {
+    "rows": [
+      {
+        "keys": [
+          "example widgets"
+        ],
+        "clicks": 120,
+        "impressions": 2400,
+        "ctr": 0.05,
+        "position": 3.2
+      },
+      {
+        "keys": [
+          "buy example widgets"
+        ],
+        "clicks": 45,
+        "impressions": 1500,
+        "ctr": 0.03,
+        "position": 6.8
+      }
+    ],
+    "responseAggregationType": "byProperty"
+  },
+  "job": [
+    {
+      "name": "example widgets",
+      "clicks": 120,
+      "views": 2400,
+      "clickRate": 0.05,
+      "position": 3.2
+    },
+    {
+      "name": "buy example widgets",
+      "clicks": 45,
+      "views": 1500,
+      "clickRate": 0.03,
+      "position": 6.8
+    }
+  ]
+}

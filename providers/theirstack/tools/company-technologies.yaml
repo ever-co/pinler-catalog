@@ -1,0 +1,33 @@
+kind: tool
+version: 1
+id: theirstack.company-technologies
+does: site.technology
+title: Tell which software a company uses, from its job posts
+about: Names the software a company asks for in its job posts, with how sure the service is and when the software was first and last named. It reads job posts, not the site itself.
+docs: https://theirstack.com/en/docs/api-reference/companies/technographics_v1
+effect: read
+input:
+  type: object
+  required: [domain]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 100 }
+request:
+  method: POST
+  path: /v1/companies/technologies
+  body:
+    company_domain: "${input.domain}"
+    limit: "${input.limit}"
+    page: 0
+answer:
+  form: json
+  rows: data
+  job:
+    name: technology.name
+    category: technology.category
+    firstSeen: first_date_found
+    lastSeen: last_date_found
+price: { per: hit, amount: 3, unit: credit, usd: 0.038, plan: "1,500 credits a month for 19 USD", actualHeader: X-Credits-Charged, source: https://theirstack.com/en/pricing, checked: 2026-12-20, note: One lookup per company. A lookup that finds nothing costs nothing. }
+next: { page: body.page, first: 0 }
+example: examples/theirstack/company-technologies.json
+checked: 2026-12-20

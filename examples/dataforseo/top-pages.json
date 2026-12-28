@@ -1,0 +1,113 @@
+{
+  "input": {
+    "domain": "example.com",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.dataforseo.com/v3/backlinks/domain_pages/live",
+    "body": [
+      {
+        "target": "example.com",
+        "limit": 2,
+        "order_by": [
+          "page_summary.backlinks,desc"
+        ],
+        "rank_scale": "one_hundred"
+      }
+    ]
+  },
+  "answer": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0.024072,
+    "tasks": [
+      {
+        "id": "12201221-1535-0139-0000-4d5e6f708192",
+        "status_code": 20000,
+        "status_message": "Ok.",
+        "time": "0.8 sec.",
+        "cost": 0.024072,
+        "result_count": 1,
+        "path": [
+          "v3",
+          "backlinks",
+          "domain_pages",
+          "live"
+        ],
+        "data": {
+          "api": "backlinks",
+          "function": "domain_pages",
+          "target": "example.com",
+          "limit": 2,
+          "order_by": [
+            "page_summary.backlinks,desc"
+          ],
+          "rank_scale": "one_hundred"
+        },
+        "result": [
+          {
+            "target": "example.com",
+            "total_count": 930,
+            "items_count": 2,
+            "items": [
+              {
+                "type": "backlinks_domain_pages",
+                "main_domain": "example.com",
+                "domain": "www.example.com",
+                "page": "https://www.example.com/",
+                "status_code": 200,
+                "meta": {
+                  "title": "Example Corp - CRM for Small Teams"
+                },
+                "page_summary": {
+                  "rank": 39,
+                  "backlinks": 9100,
+                  "referring_domains": 870
+                }
+              },
+              {
+                "type": "backlinks_domain_pages",
+                "main_domain": "example.com",
+                "domain": "www.example.com",
+                "page": "https://www.example.com/crm",
+                "status_code": 200,
+                "meta": {
+                  "title": "CRM for Small Teams - Example Corp"
+                },
+                "page_summary": {
+                  "rank": 22,
+                  "backlinks": 2600,
+                  "referring_domains": 240
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "job": [
+    {
+      "url": "https://www.example.com/",
+      "title": "Example Corp - CRM for Small Teams",
+      "links": 9100,
+      "linkingSites": 870,
+      "strength": 39,
+      "status": 200
+    },
+    {
+      "url": "https://www.example.com/crm",
+      "title": "CRM for Small Teams - Example Corp",
+      "links": 2600,
+      "linkingSites": 240,
+      "strength": 22,
+      "status": 200
+    }
+  ],
+  "total": 930
+}

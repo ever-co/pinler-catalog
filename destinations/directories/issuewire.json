@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:issuewire",
+  "kind": "directory",
+  "name": "IssueWire",
+  "url": "https://www.issuewire.com",
+  "description": "A press release service whose first release is free.",
+  "topics": [
+    "press release",
+    "worldwide"
+  ],
+  "accepts": [
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.issuewire.com/signup/pricing"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://www.issuewire.com/editorial-guideline",
+    "checklist": [
+      "An editor reads every release.",
+      "Write 250 to 2000 words with a summary of at most 160 characters.",
+      "Give a valid email and phone number, and keep email addresses out of the text.",
+      "At most one link per 100 words.",
+      "Refused: gambling, vaping, alcohol, supplements, short term loans, ghostwriting and explicit content."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "First release",
+      "price": 0
+    },
+    {
+      "name": "Tier 1",
+      "price": 21,
+      "currency": "USD",
+      "period": "once"
+    },
+    {
+      "name": "Tier 2",
+      "price": 45,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "verifiedAt": "2026-12-22"
+}

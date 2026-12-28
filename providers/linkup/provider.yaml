@@ -1,0 +1,28 @@
+kind: provider
+version: 1
+id: linkup
+title: Linkup
+about: A web search service made for AI agents. It gives ranked pages with a passage each, short answers with their sources, and the clean text of one page.
+home: https://www.linkup.so
+docs: https://docs.linkup.so/pages/documentation/get-started/introduction
+openapi: https://api.linkup.so/v1/openapi.json
+areas: [search, pages, answers]
+origin: https://api.linkup.so/v1
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Made in the Linkup app at app.linkup.so after a free sign-up" }
+  send: { header: Authorization, as: "Bearer ${key}" }
+# Every failed answer carries the service's own sentence under error.message.
+errors:
+  - { status: 400, is: inputRefused, say: error.message }
+  - { status: [401, 403], is: keyRefused, say: error.message }
+  - { status: 429, is: tooManyRequests, say: error.message }
+pace: { perSecond: 10, note: "Per organization, for search and page reading. A 429 can also mean that the balance is used up." }
+terms:
+  resale: allowed
+  source: https://www.linkup.so/terms-of-use
+  checked: 2026-12-20
+  note: Answers may be built into our own product and serve the internal needs of our customers. They may not be resold on their own, and the service may not be offered as a thin wrapper or a competing search service. Answers are no longer used once the contract ends.
+probe: { tool: linkup.account-read }
+checked: 2026-12-20

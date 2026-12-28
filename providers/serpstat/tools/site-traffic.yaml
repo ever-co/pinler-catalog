@@ -1,0 +1,47 @@
+kind: tool
+version: 1
+id: serpstat.site-traffic
+does: site.traffic
+title: Estimate the search visits of a site
+about: >-
+  Gives Serpstat's estimate of the visits a domain gets from unpaid Google results in a country and the number of
+  queries it ranks for.
+docs: https://api-docs.serpstat.com/api/domain-analysis/getDomainsInfo
+effect: read
+input:
+  type: object
+  required: [ domain ]
+  properties:
+    domain: { type: string, format: hostname, examples: [ example.com ] }
+    country:
+      type: string
+      description: Two-letter country code
+      default: US
+      examples: [ US ]
+request:
+  method: POST
+  path: /v4/
+  body:
+    id: "1"
+    method: SerpstatDomainProcedure.getDomainsInfo
+    params:
+      domains: { $from: "[input.domain]" }
+      se: { $from: "join('', ['g_', input.country == 'GB' && 'uk' || input.country])", $as: lower }
+answer:
+  form: json
+  empty: "!result.data[0]"
+  job:
+    domain: "result.data[0].domain"
+    organicVisits: "result.data[0].traff"
+    keywords: "result.data[0].keywords"
+price:
+  per: call
+  amount: 5
+  unit: credit
+  usd: 0.002
+  plan: "API and MCP pack, 50,000 credits for 20 USD, valid 12 months"
+  source: https://serpstat.com/page/pricing-plans/
+  checked: 2026-12-21
+  note: "5 credits for each domain given."
+example: examples/serpstat/site-traffic.json
+checked: 2026-12-21

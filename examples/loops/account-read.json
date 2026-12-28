@@ -1,0 +1,14 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://app.loops.so/api/v1/api-key"
+  },
+  "answer": {
+    "success": true,
+    "teamName": "Example Corp"
+  },
+  "job": {
+    "team": "Example Corp"
+  }
+}

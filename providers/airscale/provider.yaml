@@ -1,0 +1,29 @@
+kind: provider
+version: 1
+id: airscale
+title: Airscale
+about: A service that finds and checks a person's work address from a name and a company or a profile address. Pinler uses only its work-address search; it does not use the service's personal-address, phone or reverse searches.
+home: https://www.airscale.io
+docs: https://docs.airscale.io/api-reference/api-overview
+openapi: https://docs.airscale.io/openapi.json
+areas: [contacts]
+origin: https://api.airscale.io
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "A workspace API key from the Airscale settings; API access comes with every paid plan" }
+  send: { header: Authorization, as: "Bearer ${key}" }
+errors:
+  - { status: 401, is: keyRefused, say: "message || error" }
+  - { status: 403, is: outOfCredit, say: "message || error" }
+  - { status: 429, is: tooManyRequests, say: "message || error" }
+  - { status: [400, 413], is: inputRefused, say: "message || error" }
+  - { status: [502, 503], is: busy, say: "message || error" }
+pace: { perMinute: 3000 }
+terms:
+  resale: unclear
+  source: https://airscale.io/terms-of-service
+  checked: 2026-12-21
+  note: The terms say nothing for or against passing results on, so it runs on the customer's own key.
+probe: { tool: airscale.account-read }
+checked: 2026-12-21

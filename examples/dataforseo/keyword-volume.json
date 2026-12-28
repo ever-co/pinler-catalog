@@ -1,0 +1,156 @@
+{
+  "input": {
+    "queries": [
+      "standing desk",
+      "desk lamp"
+    ]
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.dataforseo.com/v3/dataforseo_labs/google/keyword_overview/live",
+    "body": [
+      {
+        "keywords": [
+          "standing desk",
+          "desk lamp"
+        ],
+        "location_code": 2840,
+        "language_code": "en"
+      }
+    ]
+  },
+  "answer": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0.01224,
+    "tasks": [
+      {
+        "id": "12201207-1535-0139-0000-6f708192a3b4",
+        "status_code": 20000,
+        "status_message": "Ok.",
+        "time": "0.9 sec.",
+        "cost": 0.01224,
+        "result_count": 1,
+        "path": [
+          "v3",
+          "dataforseo_labs",
+          "google",
+          "keyword_overview",
+          "live"
+        ],
+        "data": {
+          "api": "dataforseo_labs",
+          "function": "keyword_overview",
+          "se_type": "google",
+          "keywords": [
+            "standing desk",
+            "desk lamp"
+          ],
+          "location_code": 2840,
+          "language_code": "en"
+        },
+        "result": [
+          {
+            "se_type": "google",
+            "location_code": 2840,
+            "language_code": "en",
+            "items_count": 2,
+            "items": [
+              {
+                "keyword": "standing desk",
+                "location_code": 2840,
+                "language_code": "en",
+                "keyword_info": {
+                  "competition": 1,
+                  "competition_level": "HIGH",
+                  "cpc": 1.41,
+                  "search_volume": 110000,
+                  "monthly_searches": [
+                    {
+                      "year": 2026,
+                      "month": 11,
+                      "search_volume": 135000
+                    },
+                    {
+                      "year": 2026,
+                      "month": 10,
+                      "search_volume": 110000
+                    }
+                  ]
+                },
+                "keyword_properties": {
+                  "keyword_difficulty": 72
+                },
+                "search_intent_info": {
+                  "main_intent": "commercial"
+                }
+              },
+              {
+                "keyword": "desk lamp",
+                "location_code": 2840,
+                "language_code": "en",
+                "keyword_info": {
+                  "competition": 1,
+                  "competition_level": "HIGH",
+                  "cpc": 0.62,
+                  "search_volume": 60500,
+                  "monthly_searches": [
+                    {
+                      "year": 2026,
+                      "month": 11,
+                      "search_volume": 74000
+                    }
+                  ]
+                },
+                "keyword_properties": {
+                  "keyword_difficulty": 55
+                },
+                "search_intent_info": {
+                  "main_intent": "transactional"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "job": [
+    {
+      "query": "standing desk",
+      "volume": 110000,
+      "clickPriceUsd": 1.41,
+      "competition": 1,
+      "difficulty": 72,
+      "intent": "commercial",
+      "trend": [
+        {
+          "month": "2026-11",
+          "volume": 135000
+        },
+        {
+          "month": "2026-10",
+          "volume": 110000
+        }
+      ]
+    },
+    {
+      "query": "desk lamp",
+      "volume": 60500,
+      "clickPriceUsd": 0.62,
+      "competition": 1,
+      "difficulty": 55,
+      "intent": "transactional",
+      "trend": [
+        {
+          "month": "2026-11",
+          "volume": 74000
+        }
+      ]
+    }
+  ]
+}

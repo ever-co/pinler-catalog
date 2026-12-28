@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "job.v1.json",
+  "title": "Jobs: what people want done, one file per area",
+  "type": "object",
+  "required": ["kind", "version", "area", "title", "about", "jobs"],
+  "additionalProperties": false,
+  "properties": {
+    "kind": { "const": "jobs" },
+    "version": { "const": 1 },
+    "area": { "type": "string", "pattern": "^[a-z]+$" },
+    "title": { "$ref": "parts.v1.json#/$defs/title" },
+    "about": { "$ref": "parts.v1.json#/$defs/about" },
+    "jobs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "about", "effect", "gives", "input", "output"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "parts.v1.json#/$defs/jobId" },
+          "title": { "$ref": "parts.v1.json#/$defs/title" },
+          "about": { "$ref": "parts.v1.json#/$defs/about" },
+          "words": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 2, "maxLength": 60 } },
+          "asks": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 8, "maxLength": 160 } },
+          "effect": { "enum": ["read", "write", "spend"] },
+          "personal": { "type": "boolean" },
+          "gives": { "enum": ["one", "list"] },
+          "input": { "$ref": "parts.v1.json#/$defs/fields" },
+          "output": { "$ref": "parts.v1.json#/$defs/fields" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+kind: recipe
+version: 1
+id: review-analysis
+title: What customers praise and blame
+about: Reads the recent reviews of a business on one review site, its rating, and the themes people praise or blame, each with the reviews that show it.
+words: [review mining, customer feedback, voice of the customer]
+input:
+  type: object
+  required: [site, business]
+  properties:
+    site: { type: string, enum: [google, trustpilot, g2, capterra, yelp, tripadvisor, facebook, amazon, glassdoor, opentable, bbb], examples: [trustpilot] }
+    business: { type: string, description: The business as the site knows it, examples: [example.com] }
+    country: { type: string, description: Two-letter country code, examples: [US] }
+    since: { type: string, format: date, description: Only reviews on or after this day }
+    limit: { type: integer, minimum: 10, maximum: 1000, default: 200 }
+steps:
+  - id: reviews
+    title: Read the reviews
+    job: review.list
+    with: { site: "${input.site}", business: "${input.business}", country: "${input.country}", since: "${input.since}", sort: newest, limit: "${input.limit}" }
+  - id: summary
+    title: Read the rating
+    job: review.summary
+    with: { site: "${input.site}", business: "${input.business}", country: "${input.country}" }
+    optional: true
+  - id: themes
+    title: Find the themes
+    job: review.themes
+    with: { reviews: { $from: "reviews.rows[?text].text" } }
+result:
+  rows: themes.rows
+  key: [theme, kind]
+schedule: { suggest: monthly }

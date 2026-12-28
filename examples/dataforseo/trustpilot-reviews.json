@@ -1,0 +1,183 @@
+{
+  "input": {
+    "business": "www.example.com",
+    "sort": "newest",
+    "limit": 20
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.dataforseo.com/v3/business_data/trustpilot/reviews/task_post",
+    "body": [
+      {
+        "domain": "www.example.com",
+        "depth": 20,
+        "sort_by": "recency",
+        "priority": 2
+      }
+    ]
+  },
+  "started": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0,
+    "tasks": [
+      {
+        "id": "12201215-1535-0139-0000-5d2e8f0a1b2c",
+        "status_code": 20100,
+        "status_message": "Task Created.",
+        "time": "0.01 sec.",
+        "cost": 0,
+        "result_count": 0,
+        "path": [
+          "v3",
+          "task_post"
+        ],
+        "data": {},
+        "result": null
+      }
+    ]
+  },
+  "answer": {
+    "version": "0.1.20251208",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "2.4 sec.",
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "cost": 0,
+    "tasks": [
+      {
+        "id": "12201215-1535-0139-0000-5d2e8f0a1b2c",
+        "status_code": 20000,
+        "status_message": "Ok.",
+        "time": "0.1 sec.",
+        "cost": 0,
+        "result_count": 1,
+        "path": [
+          "v3",
+          "business_data",
+          "trustpilot",
+          "reviews",
+          "task_get",
+          "12201215-1535-0139-0000-5d2e8f0a1b2c"
+        ],
+        "data": {
+          "api": "business_data",
+          "function": "reviews",
+          "se": "trustpilot",
+          "domain": "www.example.com",
+          "depth": 20,
+          "sort_by": "recency",
+          "priority": 2
+        },
+        "result": [
+          {
+            "domain": "www.example.com",
+            "type": "trustpilot_reviews",
+            "se_domain": "trustpilot.com",
+            "check_url": "https://www.trustpilot.com/review/www.example.com",
+            "datetime": "2026-12-20 09:32:00 +00:00",
+            "title": "Example Corp",
+            "location": null,
+            "reviews_count": 1240,
+            "rating": {
+              "rating_type": "Max5",
+              "value": 4.3,
+              "votes_count": 1240,
+              "rating_max": 5
+            },
+            "items_count": 2,
+            "items": [
+              {
+                "type": "trustpilot_review_search",
+                "rank_group": 1,
+                "rank_absolute": 1,
+                "position": "left",
+                "url": "https://www.trustpilot.com/reviews/0001",
+                "rating": {
+                  "rating_type": "Max5",
+                  "value": 5,
+                  "votes_count": null,
+                  "rating_max": 5
+                },
+                "verified": true,
+                "language": "en",
+                "timestamp": "2026-12-19 18:02:00 +00:00",
+                "title": "Set up in a day",
+                "review_text": "We moved our contacts over in one afternoon.",
+                "review_images": null,
+                "user_profile": {
+                  "name": "Jane Roe",
+                  "url": "https://www.trustpilot.com/users/0001",
+                  "image_url": null,
+                  "location": "US",
+                  "reviews_count": 4
+                },
+                "responses": [
+                  {
+                    "title": "Reply from Example Corp",
+                    "text": "Thanks for the kind words.",
+                    "timestamp": "2026-12-20 08:00:00 +00:00"
+                  }
+                ]
+              },
+              {
+                "type": "trustpilot_review_search",
+                "rank_group": 2,
+                "rank_absolute": 2,
+                "position": "left",
+                "url": "https://www.trustpilot.com/reviews/0002",
+                "rating": {
+                  "rating_type": "Max5",
+                  "value": 2,
+                  "votes_count": null,
+                  "rating_max": 5
+                },
+                "verified": false,
+                "language": "en",
+                "timestamp": "2026-12-18 11:30:00 +00:00",
+                "title": "Slow support",
+                "review_text": "It took three days to get an answer.",
+                "review_images": null,
+                "user_profile": {
+                  "name": "John Doe",
+                  "url": "https://www.trustpilot.com/users/0002",
+                  "image_url": null,
+                  "location": "GB",
+                  "reviews_count": 1
+                },
+                "responses": null
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "job": [
+    {
+      "rating": 5,
+      "text": "We moved our contacts over in one afternoon.",
+      "title": "Set up in a day",
+      "postedAt": "2026-12-19T18:02:00Z",
+      "url": "https://www.trustpilot.com/reviews/0001",
+      "reply": "Thanks for the kind words.",
+      "language": "en",
+      "source": "trustpilot"
+    },
+    {
+      "rating": 2,
+      "text": "It took three days to get an answer.",
+      "title": "Slow support",
+      "postedAt": "2026-12-18T11:30:00Z",
+      "url": "https://www.trustpilot.com/reviews/0002",
+      "language": "en",
+      "source": "trustpilot"
+    }
+  ],
+  "total": 1240
+}

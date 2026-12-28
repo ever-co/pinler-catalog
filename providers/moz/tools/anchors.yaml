@@ -1,0 +1,52 @@
+kind: tool
+version: 1
+id: moz.anchors
+does: link.texts
+title: List the words others use to link to a site
+about: >-
+  Lists the link texts from other sites that point to a domain, subdomain, folder or page, with how many pages and root
+  domains use each. Moz gives the texts in lower case.
+docs: https://moz.com/api/docs/methods/DataSiteAnchorTextListAction
+effect: read
+input:
+  type: object
+  required: [ target ]
+  properties:
+    target: { type: string, description: A domain or the address of a folder or page, examples: [ example.com ] }
+    scope:
+      type: string
+      description: Which part of the target counts
+      enum: [ domain, subdomain, subfolder, url ]
+      default: domain
+    limit: { type: integer, minimum: 1, maximum: 50, default: 50 }
+request:
+  method: POST
+  path: /jsonrpc
+  body:
+    jsonrpc: "2.0"
+    id: 00000000-0000-4000-8000-000000000000
+    method: data.site.anchor-text.list
+    params:
+      data:
+        site_query: { query: "${input.target}", scope: "${input.scope}" }
+        offset: { limit: "${input.limit}" }
+answer:
+  form: json
+  rows: result.anchor_texts
+  job:
+    text: text
+    links: external_pages
+    linkingSites: external_root_domains
+next: { cursor: result.offset.token, into: body.params.data.offset.token }
+price:
+  per: row
+  amount: 1
+  unit: row
+  usd: 0.0067
+  most: input.limit
+  plan: "3,000 rows a month for 20 USD"
+  source: https://moz.com/products/api/pricing
+  checked: 2026-12-21
+  note: One row for each text given.
+example: examples/moz/anchors.json
+checked: 2026-12-21

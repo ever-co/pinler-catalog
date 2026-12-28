@@ -1,0 +1,20 @@
+kind: tool
+version: 1
+id: example.account-read
+title: Read the account
+about: Shows the plan and the credits that are left. It costs nothing and proves that a key works.
+docs: https://docs.example.com/account
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [credits]
+  properties:
+    credits: { type: number }
+    plan: { type: string }
+request: { method: GET, path: /account }
+answer: { form: json, job: { credits: credits_left, plan: plan } }
+price: { per: free, source: https://example.com/pricing, checked: 2026-12-20 }
+example: examples/example/account-read.json
+checked: 2026-12-20

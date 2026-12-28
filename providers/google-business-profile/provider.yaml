@@ -1,0 +1,46 @@
+kind: provider
+version: 1
+id: google-business-profile
+title: Google Business Profile
+about: >-
+  Google's listing of a business on Search and Maps. Its APIs read the locations a person manages and the reviews they
+  received. The person signs in with the Google account that manages the profile, and Google must first approve the
+  app's project for these APIs.
+home: https://business.google.com/us/business-profile/
+docs: https://developers.google.com/my-business
+areas: [own]
+origin: https://mybusinessbusinessinformation.googleapis.com
+# Accounts and reviews are served by their own APIs on separate hosts.
+extraOrigins: [https://mybusinessaccountmanagement.googleapis.com, https://businessprofilereviews.googleapis.com]
+access:
+  way: oauth
+  oauth:
+    grant: person
+    authorize: https://accounts.google.com/o/oauth2/v2/auth
+    token: https://oauth2.googleapis.com/token
+    scopes: [https://www.googleapis.com/auth/business.manage]
+    pkce: false
+    clientHelp: https://developers.google.com/my-business/content/basic-setup
+  send: { header: Authorization, as: "Bearer ${token}" }
+# Google APIs answer a failed call with an error object that carries the reason under error.message.
+errors:
+  - { status: [401, 403], is: keyRefused, say: error.message }
+  - { status: 429, is: tooManyRequests, say: error.message }
+  - { status: [400, 404], is: inputRefused, say: error.message }
+pace:
+  perMinute: 300
+  note: >-
+    300 calls a minute for each of these APIs once Google has approved the project; a project that is not approved has
+    a quota of 0. A profile takes at most ten edits a minute.
+terms:
+  resale: ownKeyOnly
+  source: https://developers.google.com/my-business/content/policies
+  checked: 2026-12-20
+  keepDays: 30
+  note: >-
+    Only for profiles the customer owns or may manage. Customers must not get a raw or automatic way into the API through
+    our project: each person signs in by hand, and Pinler offers only its own named actions, also in the command line and
+    MCP. Content may be kept for at most 30 days, only to make our app faster, and not combined or changed. Replies to
+    reviews never go out without the person's prior and specific yes.
+probe: { tool: google-business-profile.accounts-list }
+checked: 2026-12-20

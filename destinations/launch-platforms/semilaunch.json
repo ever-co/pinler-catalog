@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "platform:semilaunch",
+  "kind": "launch-platform",
+  "name": "SemiLaunch",
+  "url": "https://semilaunch.com/launch",
+  "topics": [
+    "product launch",
+    "startups"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "mobile-app",
+    "desktop-app",
+    "ai-agent",
+    "developer-tool",
+    "api"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://semilaunch.com/launch"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free for the first launch of a product, or $15.",
+      "Their badge or a link to them is optional. Add it only if you want what it brings.",
+      "The free launch asks for their badge or a post about the launch on social media, and for a follow of their account there.",
+      "The product name can have up to 100 characters."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free for the first launch of a product",
+      "price": 0
+    },
+    {
+      "name": "$15",
+      "price": 15,
+      "currency": "USD"
+    }
+  ],
+  "backlink": {
+    "required": "optional",
+    "kind": "either"
+  },
+  "verifiedAt": "2026-12-20"
+}

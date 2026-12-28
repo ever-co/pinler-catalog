@@ -1,0 +1,13 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.getanyapi.com/v1/balance"
+  },
+  "answer": {
+    "usd": 4.215
+  },
+  "job": {
+    "balance": 4.215
+  }
+}

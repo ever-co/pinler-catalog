@@ -1,0 +1,40 @@
+kind: tool
+version: 1
+id: example.email-find
+does: people.email.find
+title: Find a work email
+about: Finds the work email of a person from a full name and a company domain, and says how sure it is.
+docs: https://docs.example.com/email-find
+effect: read
+personal: true
+input:
+  type: object
+  required: [domain]
+  anyOf:
+    - required: [fullName]
+    - required: [firstName, lastName]
+  properties:
+    domain: { type: string, examples: [example.com] }
+    fullName: { type: string, examples: [Jane Roe] }
+    firstName: { type: string }
+    lastName: { type: string }
+request:
+  method: GET
+  path: /companies/${input.domain}/email
+  atMost: 20s
+  query:
+    # The service wants one name, so a first and a last name are put together.
+    name: { $from: "input.fullName || join(' ', [input.firstName, input.lastName])" }
+answer:
+  form: json
+  emptyStatus: [404]
+  empty: "email == null"
+  job:
+    email: email
+    status: { $from: check, $words: { ok: valid, accept_all: risky, "*": unknown } }
+    confidence: { $from: score, $times: 0.01 }
+    checkedAt: { $from: checked_at, $as: date }
+price: { per: hit, amount: 1, unit: credit, usd: 0.01, plan: "Starter, 5,000 credits for 50 USD", actualHeader: X-Credits-Used, source: https://example.com/pricing, checked: 2026-12-20 }
+example: examples/example/email-find.json
+emptyExample: examples/example/email-find-empty.json
+checked: 2026-12-20

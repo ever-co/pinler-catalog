@@ -1,0 +1,29 @@
+kind: tool
+version: 1
+id: leadmagic.email-verify
+does: email.verify
+title: Check an address
+about: Says whether an address can receive mail, whether it is a role address such as info@, and which mail service the domain uses. A quarter credit for a clear yes or no; an answer that stays unknown is free.
+docs: https://leadmagic.io/docs/api-reference/email-validation
+effect: read
+input:
+  type: object
+  required: [email]
+  properties:
+    email: { type: string, format: email, examples: ["jane.roe@example.com"] }
+request:
+  method: POST
+  path: /v1/people/email-validation
+  body:
+    email: "${input.email}"
+answer:
+  form: json
+  job:
+    status: { $from: email_status, $words: { valid: valid, invalid: invalid, "*": unknown } }
+    email: email
+    reason: message
+    role: is_role_based
+    mailServer: mx_record
+price: { per: hit, amount: 0.25, unit: credit, usd: 0.00495, plan: "Essential, 5,000 credits a month for 99 USD", source: https://leadmagic.io/docs/v1/credits, checked: 2026-12-20, note: "Charged for valid and invalid answers only." }
+example: examples/leadmagic/email-verify.json
+checked: 2026-12-20

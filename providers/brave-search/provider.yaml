@@ -1,0 +1,37 @@
+kind: provider
+version: 1
+id: brave-search
+title: Brave Search
+about: >-
+  A web search service with its own independent index of the web. It gives web, news, picture and video results and
+  long passages for agents, paid per thousand requests from a prepaid plan with a small free amount each month.
+home: https://brave.com/search/api/
+docs: https://api-dashboard.search.brave.com/documentation
+openapi: https://api-dashboard.search.brave.com/openapi.json
+areas: [search]
+origin: https://api.search.brave.com/res
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Made in the Brave Search API dashboard at api-dashboard.search.brave.com, after choosing a plan" }
+  send: { header: X-Subscription-Token, as: "${key}" }
+headers: { Accept: application/json }
+# Refusals carry a code and a sentence under error. A wrong key is a 422, a missing plan a 404 and an empty budget a 402.
+errors:
+  - { status: 422, when: "error.code == 'SUBSCRIPTION_TOKEN_INVALID'", is: keyRefused, say: error.detail }
+  - { status: 404, when: "error.code == 'SUBSCRIPTION_NOT_FOUND'", is: keyRefused, say: error.detail }
+  - { status: 400, when: "error.code == 'OPTION_NOT_IN_PLAN'", is: keyRefused, say: error.detail }
+  - { status: 402, is: outOfCredit, say: error.detail }
+  - { status: 429, when: "error.code == 'QUOTA_LIMITED'", is: outOfCredit, say: error.detail }
+  - { status: 429, is: tooManyRequests, say: error.detail }
+  - { status: [400, 422], is: inputRefused, say: error.detail }
+pace: { perSecond: 50, note: On the Search plan. }
+terms:
+  resale: ownKeyOnly
+  source: https://api-dashboard.search.brave.com/terms-of-service
+  checked: 2026-12-20
+  note: >-
+    Search results may not be passed on or resold as such, and their use with AI models is limited; a partner plan is
+    needed for anything beyond that. Each customer uses the service with an own key.
+probe: { tool: brave-search.web-search, input: { query: example, limit: 1 } }
+checked: 2026-12-20

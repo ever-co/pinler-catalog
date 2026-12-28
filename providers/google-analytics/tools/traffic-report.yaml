@@ -1,0 +1,56 @@
+kind: tool
+version: 1
+id: google-analytics.traffic-report
+does: own.traffic
+title: Show visits and key events from Analytics
+about: >-
+  Gives sessions, users, key events, revenue and the share of engaged sessions of an own Analytics property between two
+  days, split by source, page, country, device, campaign or day, the biggest first. A split by day names each day as
+  YYYYMMDD.
+docs: https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta/properties/runReport
+effect: read
+needs: [https://www.googleapis.com/auth/analytics.readonly]
+input:
+  type: object
+  required: [property, since, until]
+  properties:
+    property:
+      type: string
+      pattern: "^[0-9]+$"
+      description: Number of the property, the digits after properties/
+      examples: ["123456789"]
+    since: { type: string, format: date, examples: ["2026-11-01"] }
+    until: { type: string, format: date, examples: ["2026-11-30"] }
+    by: { type: string, enum: [source, page, country, device, campaign, date], default: source }
+    limit: { type: integer, minimum: 1, maximum: 10000, default: 100 }
+request:
+  method: POST
+  path: /v1beta/properties/${input.property}:runReport
+  body:
+    dateRanges: [{ startDate: "${input.since}", endDate: "${input.until}" }]
+    dimensions:
+      - name:
+          $from: input.by
+          $words: { source: sessionSource, page: pagePath, country: country, device: deviceCategory, campaign: sessionCampaignName, date: date }
+    metrics: [{ name: sessions }, { name: totalUsers }, { name: keyEvents }, { name: totalRevenue }, { name: engagementRate }]
+    orderBys: [{ metric: { metricName: sessions }, desc: true }]
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: rows
+  total: rowCount
+  job:
+    name: "dimensionValues[0].value"
+    visits: { $from: "metricValues[0].value", $as: number }
+    visitors: { $from: "metricValues[1].value", $as: number }
+    conversions: { $from: "metricValues[2].value", $as: number }
+    revenue: { $from: "metricValues[3].value", $as: number }
+    engagedShare: { $from: "metricValues[4].value", $as: number }
+price:
+  per: free
+  source: https://developers.google.com/analytics/devguides/reporting/data/v1/quotas
+  checked: 2026-12-20
+  note: No charge. A standard property may use 200,000 tokens a day; most reports use fewer than ten.
+example: examples/google-analytics/traffic-report.json
+emptyExample: examples/google-analytics/traffic-report-empty.json
+checked: 2026-12-20

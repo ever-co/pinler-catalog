@@ -1,0 +1,26 @@
+kind: tool
+version: 1
+id: hunter.account-read
+title: Read the plan and the credits left
+about: Shows the plan and how many credits are left in this period. It costs nothing and proves that a key works.
+docs: https://hunter.io/api-documentation/v2#account
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [plan]
+  properties:
+    plan: { type: string, description: Name of the plan }
+    credits: { type: number, description: Credits left in this period }
+    resetsOn: { type: string, format: date, description: Day the credits start again }
+request: { method: GET, path: /account }
+answer:
+  form: json
+  job:
+    plan: data.plan_name
+    credits: data.requests.credits.remaining
+    resetsOn: data.reset_date
+price: { per: free, source: https://hunter.io/api-documentation/v2, checked: 2026-12-21 }
+example: examples/hunter/account-read.json
+checked: 2026-12-21

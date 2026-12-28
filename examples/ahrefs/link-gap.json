@@ -1,0 +1,75 @@
+{
+  "input": {
+    "competitors": [
+      "example.net",
+      "example.org"
+    ],
+    "domain": "example.com",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.ahrefs.com/v3/competitive-analysis/link-intersect-refdomains",
+    "body": {
+      "select": [
+        "domain",
+        "domain_rating",
+        "intersect"
+      ],
+      "target": {
+        "url": "example.com",
+        "mode": "subdomains",
+        "protocol": "both"
+      },
+      "competitors": [
+        {
+          "url": "example.net",
+          "mode": "subdomains",
+          "protocol": "both"
+        },
+        {
+          "url": "example.org",
+          "mode": "subdomains",
+          "protocol": "both"
+        }
+      ],
+      "where": {
+        "field": "links_to_target",
+        "is": [
+          "eq",
+          0
+        ]
+      },
+      "order_by": [
+        "intersect:desc"
+      ],
+      "limit": 2
+    }
+  },
+  "answer": {
+    "referring-domains": [
+      {
+        "domain": "news.example",
+        "domain_rating": 72,
+        "intersect": 2
+      },
+      {
+        "domain": "desks.test",
+        "domain_rating": 35.5,
+        "intersect": 1
+      }
+    ]
+  },
+  "job": [
+    {
+      "domain": "news.example",
+      "strength": 72,
+      "matches": 2
+    },
+    {
+      "domain": "desks.test",
+      "strength": 35.5,
+      "matches": 1
+    }
+  ]
+}

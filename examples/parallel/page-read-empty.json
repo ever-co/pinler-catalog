@@ -1,0 +1,35 @@
+{
+  "input": {
+    "url": "https://example.com/gone"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.parallel.ai/v1/extract",
+    "body": {
+      "urls": [
+        "https://example.com/gone"
+      ],
+      "mode": "fast",
+      "advanced_settings": {
+        "full_content": true,
+        "links": true
+      }
+    }
+  },
+  "status": 200,
+  "answer": {
+    "extract_id": "extract_1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d",
+    "results": [],
+    "errors": [
+      {
+        "url": "https://example.com/gone",
+        "error_type": "http_error",
+        "http_status_code": 404,
+        "content": null
+      }
+    ],
+    "warnings": null,
+    "usage": null,
+    "session_id": "session_0a1b2c3d4e5f"
+  }
+}

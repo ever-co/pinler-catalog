@@ -1,0 +1,578 @@
+kind: jobs
+version: 1
+area: social
+title: Social networks
+about: "Public profiles, posts and comments on social networks."
+jobs:
+  - id: social.profile
+    title: Show a social profile
+    about: "Gives the public facts of one profile: name, text, followers and links."
+    words: [ followers, account info, channel stats ]
+    asks: [ How many followers does this TikTok account have? ]
+    effect: read
+    personal: true
+    gives: one
+    input:
+      type: object
+      required: [ network ]
+      properties:
+        network:
+          type: string
+          enum:
+            - youtube
+            - instagram
+            - facebook
+            - x
+            - tiktok
+            - linkedin
+            - threads
+            - reddit
+            - pinterest
+            - bluesky
+            - mastodon
+            - snapchat
+            - twitch
+            - telegram
+            - xiaohongshu
+            - douyin
+            - weibo
+            - github
+        handle:
+          type: string
+          description: "Name of the account, without @"
+          examples: [ example ]
+        url: { type: string, format: uri, examples: [ https://example.com ] }
+    output:
+      type: object
+      required: [ handle ]
+      properties:
+        handle: { type: string }
+        name: { type: string }
+        url: { type: string }
+        bio: { type: string }
+        followers: { type: integer }
+        following: { type: integer }
+        posts: { type: integer }
+        likes: { type: integer }
+        verified: { type: boolean }
+        image: { type: string }
+        website: { type: string }
+        country: { type: string }
+        id: { type: string }
+  - id: social.posts
+    title: List the posts of a profile
+    about: Lists the newest public posts of one profile.
+    words: [ recent posts, timeline, videos of a channel ]
+    asks: [ What did Example Corp post on YouTube this month? ]
+    effect: read
+    personal: true
+    gives: list
+    input:
+      type: object
+      required: [ network ]
+      properties:
+        network:
+          type: string
+          enum:
+            - youtube
+            - instagram
+            - facebook
+            - x
+            - tiktok
+            - linkedin
+            - threads
+            - reddit
+            - pinterest
+            - bluesky
+            - mastodon
+            - snapchat
+            - twitch
+            - telegram
+            - xiaohongshu
+            - douyin
+            - weibo
+            - github
+        handle:
+          type: string
+          description: "Name of the account, without @"
+          examples: [ example ]
+        url: { type: string, format: uri, examples: [ https://example.com ] }
+        limit: { type: integer, minimum: 1, maximum: 200, default: 20 }
+    output:
+      type: object
+      required: [ id ]
+      properties:
+        url: { type: string }
+        text: { type: string }
+        title: { type: string }
+        author: { type: string }
+        postedAt: { type: string }
+        likes: { type: integer }
+        comments: { type: integer }
+        shares: { type: integer }
+        views: { type: integer }
+        media: { type: array, items: { type: string } }
+        kind: { type: string }
+        id: { type: string }
+  - id: social.post
+    title: Show one post
+    about: "Gives the text, pictures and counts of one public post."
+    words: [ post details, video stats ]
+    effect: read
+    personal: true
+    gives: one
+    input:
+      type: object
+      required: [ network, url ]
+      properties:
+        network:
+          type: string
+          enum:
+            - youtube
+            - instagram
+            - facebook
+            - x
+            - tiktok
+            - linkedin
+            - threads
+            - reddit
+            - pinterest
+            - bluesky
+            - mastodon
+            - snapchat
+            - twitch
+            - telegram
+            - xiaohongshu
+            - douyin
+            - weibo
+            - github
+        url: { type: string, format: uri, examples: [ https://example.com ] }
+    output:
+      type: object
+      required: [ id ]
+      properties:
+        url: { type: string }
+        text: { type: string }
+        title: { type: string }
+        author: { type: string }
+        postedAt: { type: string }
+        likes: { type: integer }
+        comments: { type: integer }
+        shares: { type: integer }
+        views: { type: integer }
+        media: { type: array, items: { type: string } }
+        kind: { type: string }
+        id: { type: string }
+  - id: social.comments
+    title: Read the comments under a post
+    about: "Lists the public comments under one post, without the names of the writers."
+    words: [ replies, feedback ]
+    asks: [ What do people say under this video? ]
+    effect: read
+    personal: true
+    gives: list
+    input:
+      type: object
+      required: [ network, url ]
+      properties:
+        network:
+          type: string
+          enum:
+            - youtube
+            - instagram
+            - facebook
+            - x
+            - tiktok
+            - linkedin
+            - threads
+            - reddit
+            - pinterest
+            - bluesky
+            - mastodon
+            - snapchat
+            - twitch
+            - telegram
+            - xiaohongshu
+            - douyin
+            - weibo
+            - github
+        url: { type: string, format: uri, examples: [ https://example.com ] }
+        limit: { type: integer, minimum: 1, maximum: 500, default: 50 }
+    output:
+      type: object
+      required: [ text ]
+      properties:
+        text: { type: string }
+        postedAt: { type: string }
+        likes: { type: integer }
+        replies: { type: integer }
+        id: { type: string }
+  - id: social.search
+    title: Search for posts
+    about: Finds public posts about a topic on one network.
+    words: [ social listening, mentions, posts about ]
+    asks: [ Find TikTok videos about standing desks ]
+    effect: read
+    personal: true
+    gives: list
+    input:
+      type: object
+      required: [ network, query ]
+      properties:
+        network:
+          type: string
+          enum:
+            - youtube
+            - instagram
+            - facebook
+            - x
+            - tiktok
+            - linkedin
+            - threads
+            - reddit
+            - pinterest
+            - bluesky
+            - mastodon
+            - snapchat
+            - twitch
+            - telegram
+            - xiaohongshu
+            - douyin
+            - weibo
+            - github
+        query: { type: string, examples: [ standing desk ] }
+        since: { type: string, format: date }
+        sort: { type: string, enum: [ newest, best ] }
+        limit: { type: integer, minimum: 1, maximum: 200, default: 20 }
+    output:
+      type: object
+      required: [ id ]
+      properties:
+        url: { type: string }
+        text: { type: string }
+        title: { type: string }
+        author: { type: string }
+        postedAt: { type: string }
+        likes: { type: integer }
+        comments: { type: integer }
+        shares: { type: integer }
+        views: { type: integer }
+        media: { type: array, items: { type: string } }
+        kind: { type: string }
+        id: { type: string }
+  - id: social.hashtag
+    title: Show posts with a tag
+    about: Lists public posts with one hashtag.
+    words: [ hashtag, tag search ]
+    effect: read
+    personal: true
+    gives: list
+    input:
+      type: object
+      required: [ network, tag ]
+      properties:
+        network:
+          type: string
+          enum:
+            - youtube
+            - instagram
+            - facebook
+            - x
+            - tiktok
+            - linkedin
+            - threads
+            - reddit
+            - pinterest
+            - bluesky
+            - mastodon
+            - snapchat
+            - twitch
+            - telegram
+            - xiaohongshu
+            - douyin
+            - weibo
+            - github
+        tag: { type: string, description: "Without #", examples: [ smallbusiness ] }
+        limit: { type: integer, minimum: 1, maximum: 200, default: 20 }
+    output:
+      type: object
+      required: [ id ]
+      properties:
+        url: { type: string }
+        text: { type: string }
+        title: { type: string }
+        author: { type: string }
+        postedAt: { type: string }
+        likes: { type: integer }
+        comments: { type: integer }
+        shares: { type: integer }
+        views: { type: integer }
+        media: { type: array, items: { type: string } }
+        kind: { type: string }
+        id: { type: string }
+  - id: social.people
+    title: Search for profiles
+    about: Finds profiles on one network by words.
+    words: [ find accounts, channel search ]
+    effect: read
+    personal: true
+    gives: list
+    input:
+      type: object
+      required: [ network, query ]
+      properties:
+        network:
+          type: string
+          enum:
+            - youtube
+            - instagram
+            - facebook
+            - x
+            - tiktok
+            - linkedin
+            - threads
+            - reddit
+            - pinterest
+            - bluesky
+            - mastodon
+            - snapchat
+            - twitch
+            - telegram
+            - xiaohongshu
+            - douyin
+            - weibo
+            - github
+        query: { type: string, examples: [ coffee roaster ] }
+        limit: { type: integer, minimum: 1, maximum: 200, default: 20 }
+    output:
+      type: object
+      required: [ handle ]
+      properties:
+        handle: { type: string }
+        name: { type: string }
+        url: { type: string }
+        bio: { type: string }
+        followers: { type: integer }
+        verified: { type: boolean }
+        image: { type: string }
+  - id: social.followers
+    title: Read who follows a public profile
+    about: "Reads the accounts that follow a brand, to count and group an audience. Not a contact list."
+    words: [ audience, follower analysis ]
+    effect: read
+    personal: true
+    gives: list
+    input:
+      type: object
+      required: [ network, handle ]
+      properties:
+        network:
+          type: string
+          enum:
+            - youtube
+            - instagram
+            - facebook
+            - x
+            - tiktok
+            - linkedin
+            - threads
+            - reddit
+            - pinterest
+            - bluesky
+            - mastodon
+            - snapchat
+            - twitch
+            - telegram
+            - xiaohongshu
+            - douyin
+            - weibo
+            - github
+        handle:
+          type: string
+          description: "Name of the account, without @"
+          examples: [ example ]
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 100 }
+    output:
+      type: object
+      required: [ handle ]
+      properties:
+        handle: { type: string }
+        name: { type: string }
+        url: { type: string }
+        bio: { type: string }
+        followers: { type: integer }
+        verified: { type: boolean }
+        location: { type: string }
+  - id: social.audience
+    title: Describe an audience in numbers
+    about: "Says which kinds of accounts follow a profile, in counts, from public facts only."
+    words: [ audience analysis, follower report ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ network, handle ]
+      properties:
+        network:
+          type: string
+          enum:
+            - youtube
+            - instagram
+            - facebook
+            - x
+            - tiktok
+            - linkedin
+            - threads
+            - reddit
+            - pinterest
+            - bluesky
+            - mastodon
+            - snapchat
+            - twitch
+            - telegram
+            - xiaohongshu
+            - douyin
+            - weibo
+            - github
+        handle:
+          type: string
+          description: "Name of the account, without @"
+          examples: [ example ]
+        sample:
+          type: integer
+          description: How many followers to look at
+          minimum: 100
+          maximum: 10000
+          default: 500
+    output:
+      type: object
+      required: [ group, count ]
+      properties:
+        group: { type: string }
+        count: { type: integer }
+        share: { type: number }
+        examples:
+          type: array
+          description: "Public wording that is typical for the group, without names"
+          items: { type: string }
+  - id: linkedin.public
+    title: Show the LinkedIn page of a company
+    about: Gives the public facts of a company page on LinkedIn.
+    words: [ linkedin company page, company about ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      anyOf: [ { required: [ handle ] }, { required: [ url ] } ]
+      properties:
+        handle:
+          type: string
+          description: Last part of the page address
+          examples: [ example ]
+        url: { type: string, format: uri, examples: [ https://example.com ] }
+    output:
+      type: object
+      required: [ name ]
+      properties:
+        name: { type: string }
+        url: { type: string }
+        about: { type: string }
+        industry: { type: string }
+        employeesRange: { type: string }
+        employees: { type: integer }
+        followers: { type: integer }
+        website: { type: string }
+        city: { type: string }
+        country: { type: string }
+        founded: { type: integer }
+        specialities: { type: array, items: { type: string } }
+        logo: { type: string }
+        id: { type: string }
+  - id: video.transcript
+    title: Turn the speech of a video into text
+    about: Gives the words spoken in a public video.
+    words: [ transcript, captions, subtitles ]
+    asks: [ What is said in this YouTube video? ]
+    effect: read
+    gives: one
+    input:
+      type: object
+      required: [ url ]
+      properties:
+        url: { type: string, format: uri, examples: [ https://example.com ] }
+        network:
+          type: string
+          enum:
+            - youtube
+            - instagram
+            - facebook
+            - x
+            - tiktok
+            - linkedin
+            - threads
+            - reddit
+            - pinterest
+            - bluesky
+            - mastodon
+            - snapchat
+            - twitch
+            - telegram
+            - xiaohongshu
+            - douyin
+            - weibo
+            - github
+        language: { type: string, description: Two-letter language code, examples: [ en ] }
+    output:
+      type: object
+      required: [ text ]
+      properties:
+        text: { type: string }
+        language: { type: string }
+        parts:
+          type: array
+          items:
+            type: object
+            properties: { start: { type: number }, text: { type: string } }
+  - id: social.trending
+    title: See what is popular on a network now
+    about: "Lists posts, sounds or tags that are popular on a network right now."
+    words: [ trends, viral ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ network ]
+      properties:
+        network:
+          type: string
+          enum:
+            - youtube
+            - instagram
+            - facebook
+            - x
+            - tiktok
+            - linkedin
+            - threads
+            - reddit
+            - pinterest
+            - bluesky
+            - mastodon
+            - snapchat
+            - twitch
+            - telegram
+            - xiaohongshu
+            - douyin
+            - weibo
+            - github
+        country: { type: string, description: Two-letter country code, examples: [ US ] }
+        limit: { type: integer, minimum: 1, maximum: 200, default: 20 }
+    output:
+      type: object
+      required: [ title ]
+      properties:
+        title: { type: string }
+        url: { type: string }
+        kind: { type: string }
+        uses: { type: integer }
+        views: { type: integer }
+        author: { type: string }

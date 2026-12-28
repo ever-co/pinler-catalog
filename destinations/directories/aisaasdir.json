@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:aisaasdir",
+  "kind": "directory",
+  "name": "AI SaaS Dir",
+  "url": "https://aisaasdir.com/submit",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "agent-api",
+  "automation": "prepared",
+  "form": {
+    "url": "https://aisaasdir.com/submit"
+  },
+  "agents": [
+    {
+      "kind": "rest",
+      "docs": "https://aisaasdir.com/submit.md"
+    }
+  ],
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free.",
+      "Their badge or a link to them is optional. Add it only if you want what it brings.",
+      "Their link to your site is followed with their badge.",
+      "The directory is for AI tools. Say what the product does with AI.",
+      "The site publishes one API call for agents that needs only the address and an email. Send it only after the person approved the text.",
+      "A name can have up to 60 characters.",
+      "The route for agents is described at https://aisaasdir.com/submit.md"
+    ]
+  },
+  "cost": "free",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    }
+  ],
+  "linkKind": "followed-if",
+  "backlink": {
+    "required": "optional",
+    "kind": "either"
+  },
+  "verifiedAt": "2026-12-20"
+}

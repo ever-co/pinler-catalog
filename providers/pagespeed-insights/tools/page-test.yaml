@@ -1,0 +1,35 @@
+kind: tool
+version: 1
+id: pagespeed-insights.page-test
+does: page.speed
+title: Test how fast a page loads
+about: Loads a page once in a test browser on a phone or desktop profile and gives the performance score, the time to the first and largest paint, the blocking time and the layout shift.
+docs: https://developers.google.com/speed/docs/insights/rest/v5/pagespeedapi/runpagespeed
+effect: read
+input:
+  type: object
+  required: [url]
+  properties:
+    url: { type: string, format: uri, examples: ["https://example.com"] }
+    device: { type: string, enum: [mobile, desktop], default: mobile }
+request:
+  method: GET
+  path: /runPagespeed
+  atMost: 90s
+  query:
+    url: "${input.url}"
+    strategy: { $from: input.device, $words: { mobile: MOBILE, desktop: DESKTOP } }
+    category: PERFORMANCE
+answer:
+  form: json
+  job:
+    url: lighthouseResult.finalUrl || id
+    score: { $from: lighthouseResult.categories.performance.score, $times: 100 }
+    largestPaintMs: lighthouseResult.audits."largest-contentful-paint".numericValue
+    firstPaintMs: lighthouseResult.audits."first-contentful-paint".numericValue
+    layoutShift: lighthouseResult.audits."cumulative-layout-shift".numericValue
+    blockingMs: lighthouseResult.audits."total-blocking-time".numericValue
+    fromVisitors: "`false`"
+price: { per: free, source: https://developers.google.com/speed/docs/insights/v5/get-started, checked: 2026-12-20 }
+example: examples/pagespeed-insights/page-test.json
+checked: 2026-12-20

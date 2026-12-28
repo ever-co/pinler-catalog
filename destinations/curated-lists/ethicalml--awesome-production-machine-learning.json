@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:ethicalml/awesome-production-machine-learning",
+  "kind": "curated-list",
+  "name": "Awesome Production Machine Learning",
+  "url": "https://github.com/EthicalML/awesome-production-machine-learning",
+  "topics": [
+    "machine learning",
+    "mlops",
+    "production ml"
+  ],
+  "accepts": [
+    "library",
+    "developer-tool",
+    "cli"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "EthicalML/awesome-production-machine-learning",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "alphabetical"
+  },
+  "entry": {
+    "template": "[{{name}}]({{repositoryUrl}}) ![](https://img.shields.io/github/stars/{{fullName}}.svg?cacheSeconds=172800) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [
+    {
+      "fact": "repository.stars",
+      "min": 500,
+      "reason": "The list accepts projects with at least 500 GitHub stars."
+    },
+    {
+      "fact": "repository.archived",
+      "equals": false,
+      "reason": "The list accepts repositories that are not archived."
+    },
+    {
+      "fact": "repository.lastPushDays",
+      "max": 365,
+      "reason": "The list accepts projects with a commit in the last 12 months."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/EthicalML/awesome-production-machine-learning/blob/master/CONTRIBUTING.md",
+    "checklist": [
+      "The guide asks for 500 stars, but the pull request template asks for 1,000.",
+      "List the tool in one section only.",
+      "Open an issue before proposing a new section.",
+      "Listed tools are checked every month and removed when they stop meeting the rules."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 21,
+    "openPullRequests": 31,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

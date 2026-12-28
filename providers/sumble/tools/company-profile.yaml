@@ -1,0 +1,40 @@
+kind: tool
+version: 1
+id: sumble.company-profile
+does: company.profile
+title: Read a company's profile
+about: Matches a company by domain or name and gives its size, industry, country and LinkedIn page. Four credits for a match; no match costs nothing.
+docs: https://docs.sumble.com/api/core-data/organizations
+effect: read
+input:
+  type: object
+  anyOf:
+    - required: [domain]
+    - required: [company]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+    company: { type: string, description: Name of the company, examples: [Example Corp] }
+request:
+  method: POST
+  path: /v9/organizations
+  body:
+    organizations:
+      - url: "${input.domain}"
+        name: "${input.company}"
+    select:
+      attributes: [id, name, url, linkedin_url, employee_count, industry, headquarters_country]
+answer:
+  form: json
+  empty: "!(organizations[0].attributes.name)"
+  job:
+    name: "organizations[0].attributes.name"
+    domain: { $from: "organizations[0].attributes.url", $as: domain }
+    industry: "organizations[0].attributes.industry"
+    employees: "organizations[0].attributes.employee_count"
+    country: "organizations[0].attributes.headquarters_country"
+    linkedin: "organizations[0].attributes.linkedin_url"
+    id: "to_string(organizations[0].attributes.id)"
+price: { per: hit, amount: 4, unit: credit, usd: 0.066, plan: "Pro, 6,000 credits a month for 99 USD", actual: credits_used, source: https://docs.sumble.com/api/core-data/organizations, checked: 2026-12-21, note: "One credit for the match and one for each of the three paid fields (size, industry, country); no match costs nothing. The free plan has 75 credits a day." }
+example: examples/sumble/company-profile.json
+emptyExample: examples/sumble/company-profile-empty.json
+checked: 2026-12-21

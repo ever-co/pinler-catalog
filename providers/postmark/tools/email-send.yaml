@@ -1,0 +1,40 @@
+kind: tool
+version: 1
+id: postmark.email-send
+does: send.email
+title: Send an email
+about: Sends one email from a sender address confirmed at Postmark, to up to 50 addresses, as plain text, HTML or both. It runs only after the person said yes to the exact message.
+docs: https://postmarkapp.com/developer/api/email-api
+effect: write
+personal: true
+input:
+  type: object
+  required: [from, to, subject]
+  anyOf:
+    - required: [text]
+    - required: [html]
+  properties:
+    from: { type: string, format: email, examples: [team@example.com] }
+    to: { type: array, items: { type: string, format: email }, minItems: 1, maxItems: 50, examples: [[jane.roe@example.com]] }
+    subject: { type: string, maxLength: 2000, examples: [Your question] }
+    text: { type: string, examples: ["Hello Jane, thank you for your question."] }
+    html: { type: string }
+    replyTo: { type: string, format: email }
+request:
+  method: POST
+  path: /email
+  body:
+    From: "${input.from}"
+    To: { $from: "join(',', input.to)" }
+    Subject: "${input.subject}"
+    TextBody: "${input.text}"
+    HtmlBody: "${input.html}"
+    ReplyTo: "${input.replyTo}"
+answer:
+  form: json
+  job:
+    id: MessageID
+    state: "ErrorCode == `0` && 'accepted' || Message"
+price: { per: plan, plan: "Basic, 10,000 emails a month for 15 USD", source: https://postmarkapp.com/pricing, checked: 2026-12-21, note: "Beyond the plan, 1.80 USD for each 1,000 emails on Basic. A free account sends 100 emails a month." }
+example: examples/postmark/email-send.json
+checked: 2026-12-21

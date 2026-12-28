@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:pulsemcp",
+  "kind": "directory",
+  "name": "PulseMCP",
+  "url": "https://www.pulsemcp.com/submit",
+  "topics": [
+    "mcp",
+    "mcp servers"
+  ],
+  "accepts": [
+    "mcp-server"
+  ],
+  "method": "none",
+  "automation": "closed",
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "PulseMCP takes no new servers and no listing changes now. Publish to the official MCP Registry; PulseMCP says it will pick servers up from there when it reopens."
+    ]
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

@@ -1,0 +1,43 @@
+{
+  "input": {
+    "domain": "example.org"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.sumble.com/v9/organizations",
+    "body": {
+      "organizations": [
+        {
+          "url": "example.org"
+        }
+      ],
+      "select": {
+        "attributes": [
+          "id",
+          "name",
+          "url",
+          "linkedin_url",
+          "employee_count",
+          "industry",
+          "headquarters_country"
+        ]
+      }
+    }
+  },
+  "answer": {
+    "id": "req-2",
+    "credits_used": 0,
+    "credits_remaining": 75,
+    "matched_count": 0,
+    "total": 1,
+    "organizations": [
+      {
+        "input": {
+          "url": "example.org"
+        },
+        "attributes": null,
+        "entities": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+kind: tool
+version: 1
+id: theirstack.company-find
+does: company.find
+title: Find companies by industry, place, size and software
+about: Lists companies seen in job posts by industry, head office country, head count, the software they named and words that describe them.
+docs: https://theirstack.com/en/docs/api-reference/companies/search_companies_v1
+effect: read
+input:
+  type: object
+  properties:
+    industries: { type: array, items: { type: string }, description: Industry names as the service lists them, examples: [[Software Development]] }
+    countries: { type: array, items: { type: string }, description: Two-letter country codes of the head office, examples: [[DE, FR]] }
+    employeesMin: { type: integer, minimum: 0 }
+    employeesMax: { type: integer, minimum: 1 }
+    technologies: { type: array, items: { type: string }, description: "Technology slugs from the TheirStack catalog, as the tool theirstack.technology-find gives them" }
+    keywords: { type: array, items: { type: string }, description: Words that describe what the company does }
+    limit: { type: integer, minimum: 1, maximum: 500, default: 25, description: The free plan gives at most 25 }
+request:
+  method: POST
+  path: /v1/companies/search
+  body:
+    industry_or: "${input.industries}"
+    company_country_code_or: "${input.countries}"
+    min_employee_count: "${input.employeesMin}"
+    max_employee_count: "${input.employeesMax}"
+    company_technology_slug_or: "${input.technologies}"
+    company_tags_or: "${input.keywords}"
+    limit: "${input.limit}"
+    page: 0
+answer:
+  form: json
+  rows: data
+  job:
+    name: name
+    domain: domain
+    website: url
+    description: "long_description || seo_description"
+    industry: industry
+    employees: employee_count
+    employeesRange: employee_count_range
+    revenueRange: annual_revenue_usd_readable
+    founded: founded_year
+    city: city
+    country: country_code
+    linkedin: linkedin_url
+    logo: logo
+    technologies: technology_names
+    id: id
+price: { per: row, amount: 3, unit: credit, usd: 0.038, plan: "1,500 credits a month for 19 USD", most: input.limit, actualHeader: X-Credits-Charged, source: https://theirstack.com/en/pricing, checked: 2026-12-20, note: A search that finds nothing costs nothing. }
+next: { page: body.page, first: 0 }
+example: examples/theirstack/company-find.json
+checked: 2026-12-20

@@ -1,0 +1,85 @@
+{
+  "input": {
+    "search": "Example",
+    "limit": 2
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.hubapi.com/crm/objects/2026-09/companies/search",
+    "body": {
+      "query": "Example",
+      "sorts": [
+        {
+          "propertyName": "createdate",
+          "direction": "DESCENDING"
+        }
+      ],
+      "properties": [
+        "name",
+        "domain",
+        "industry",
+        "phone",
+        "city",
+        "createdate"
+      ],
+      "limit": 2
+    }
+  },
+  "answer": {
+    "total": 9,
+    "results": [
+      {
+        "id": "5281499282",
+        "properties": {
+          "city": "Washington",
+          "createdate": "2026-12-12T21:17:12.285Z",
+          "domain": "example.com",
+          "hs_lastmodifieddate": "2026-12-13T20:23:03.066Z",
+          "hs_object_id": "5281499282",
+          "industry": "Technology",
+          "name": "Example Corp",
+          "phone": "+1 202 555 0110"
+        },
+        "createdAt": "2026-12-12T21:17:12.285Z",
+        "updatedAt": "2026-12-13T20:23:03.066Z",
+        "archived": false
+      },
+      {
+        "id": "5281499283",
+        "properties": {
+          "createdate": "2026-12-02T09:00:00.000Z",
+          "domain": "shop.example",
+          "hs_lastmodifieddate": "2026-12-02T09:00:00.000Z",
+          "hs_object_id": "5281499283",
+          "name": "Example Shop"
+        },
+        "createdAt": "2026-12-02T09:00:00.000Z",
+        "updatedAt": "2026-12-02T09:00:00.000Z",
+        "archived": false
+      }
+    ],
+    "paging": {
+      "next": {
+        "after": "2"
+      }
+    }
+  },
+  "job": [
+    {
+      "id": "5281499282",
+      "name": "Example Corp",
+      "domain": "example.com",
+      "industry": "Technology",
+      "phone": "+1 202 555 0110",
+      "city": "Washington",
+      "createdAt": "2026-12-12T21:17:12Z"
+    },
+    {
+      "id": "5281499283",
+      "name": "Example Shop",
+      "domain": "shop.example",
+      "createdAt": "2026-12-02T09:00:00Z"
+    }
+  ],
+  "total": 9
+}

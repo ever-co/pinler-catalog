@@ -1,0 +1,34 @@
+kind: provider
+version: 1
+id: valyu
+title: Valyu
+about: >-
+  A paid search service for AI tools over the web, news and specialist sources, with clean text of pages, facts pulled
+  out by an AI model and long research reports. Calls are paid in credits, with a free monthly amount.
+home: https://www.valyu.ai/
+docs: https://docs.valyu.ai/home
+openapi: https://docs.valyu.ai/api-reference/openapi.json
+areas: [search, pages]
+origin: https://api.valyu.ai
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Made on platform.valyu.ai after a free sign-up" }
+  send: { header: X-API-Key, as: "${key}" }
+# Refusals have success false and a sentence under error.
+errors:
+  - { status: 401, is: keyRefused, say: error }
+  - { status: 403, is: keyRefused, say: error }
+  - { status: 402, is: outOfCredit, say: error }
+  - { status: 429, is: tooManyRequests, say: error }
+  - { status: [400, 422], is: inputRefused, say: error }
+  - { status: [500, 503], is: busy, say: error }
+terms:
+  resale: unclear
+  source: https://www.valyu.ai/terms
+  checked: 2026-12-21
+  note: >-
+    The use of the API falls under a separate customer contract that is not public, so passing results on to other
+    people is not settled. Use it on the customer's own key.
+probe: { tool: valyu.page-read, input: { url: "https://example.com" } }
+checked: 2026-12-21

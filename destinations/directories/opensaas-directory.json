@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:opensaas-directory",
+  "kind": "directory",
+  "name": "Open SaaS Directory",
+  "url": "https://opensaas.directory/projects/new",
+  "topics": [
+    "open source"
+  ],
+  "accepts": [
+    "saas",
+    "library",
+    "cli",
+    "developer-tool",
+    "web-app",
+    "desktop-app",
+    "other"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://opensaas.directory/projects/new"
+  },
+  "eligibility": [
+    {
+      "fact": "profile.openSource",
+      "equals": true,
+      "reason": "The directory lists open source projects only."
+    },
+    {
+      "fact": "repository.stars",
+      "min": 50,
+      "reason": "The directory asks for at least 50 GitHub stars."
+    },
+    {
+      "fact": "repository.lastPushDays",
+      "max": 365,
+      "reason": "The directory asks for commits or releases within about the last year."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free.",
+      "The project must be open source SaaS or a self-hosted alternative that people can install today.",
+      "Licence and any paid cloud plan have to be stated clearly.",
+      "There is no paid placement."
+    ]
+  },
+  "cost": "free",
+  "plans": [
+    {
+      "name": "Free",
+      "price": 0
+    }
+  ],
+  "backlink": {
+    "required": "no"
+  },
+  "verifiedAt": "2026-12-20"
+}

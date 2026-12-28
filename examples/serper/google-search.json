@@ -1,0 +1,76 @@
+{
+  "input": {
+    "query": "project management software",
+    "country": "US",
+    "location": "Austin, Texas, United States",
+    "language": "en"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://google.serper.dev/search",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "q": "project management software",
+      "location": "Austin, Texas, United States",
+      "gl": "us",
+      "hl": "en"
+    }
+  },
+  "answer": {
+    "searchParameters": {
+      "q": "project management software",
+      "gl": "us",
+      "hl": "en",
+      "location": "Austin, Texas, United States",
+      "type": "search",
+      "engine": "google"
+    },
+    "organic": [
+      {
+        "title": "Project management for small teams - Example Corp",
+        "link": "https://www.example.com/project-management",
+        "snippet": "Plan work, share files and track time in one place. Free for up to five people.",
+        "sitelinks": [
+          {
+            "title": "Pricing",
+            "link": "https://www.example.com/pricing"
+          }
+        ],
+        "position": 1
+      },
+      {
+        "title": "The best project management tools this year",
+        "link": "https://reviews.example.org/project-management",
+        "snippet": "We compared twelve tools on price, reports and ease of use.",
+        "date": "Nov 14, 2026",
+        "position": 2
+      }
+    ],
+    "relatedSearches": [
+      {
+        "query": "free project management software"
+      }
+    ]
+  },
+  "job": [
+    {
+      "url": "https://www.example.com/project-management",
+      "position": 1,
+      "title": "Project management for small teams - Example Corp",
+      "domain": "example.com",
+      "snippet": "Plan work, share files and track time in one place. Free for up to five people.",
+      "kind": "organic"
+    },
+    {
+      "url": "https://reviews.example.org/project-management",
+      "position": 2,
+      "title": "The best project management tools this year",
+      "domain": "reviews.example.org",
+      "snippet": "We compared twelve tools on price, reports and ease of use.",
+      "publishedAt": "Nov 14, 2026",
+      "kind": "organic"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+kind: tool
+version: 1
+id: typeform.answers-list
+does: own.forms
+title: List the answers of a form
+about: Lists the finished answers of one form of the customer's account, newest first, each question named by the reference the form maker set. Answers from the last half hour may still be missing.
+docs: https://www.typeform.com/developers/responses/reference/retrieve-responses/
+effect: read
+personal: true
+input:
+  type: object
+  required: [form]
+  properties:
+    form: { type: string, description: "Id of the form, the end of its address, such as u6nXL7", examples: [u6nXL7] }
+    since: { type: string, format: date, examples: ["2026-12-01"] }
+    until: { type: string, format: date, examples: ["2026-12-21"] }
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 100 }
+request:
+  method: GET
+  path: /forms/${input.form}/responses
+  query:
+    page_size: "${input.limit}"
+    since: { $from: input.since, $as: seconds }
+    until: { $from: input.until, $as: seconds }
+answer:
+  form: json
+  rows: items
+  total: total_items
+  job:
+    id: response_id
+    submittedAt: { $from: submitted_at, $as: date }
+    answers: "answers[].{question: field.ref || field.id, answer: text || email || url || phone_number || date || file_url || choice.label || choice.other || (choices.labels && join(', ', choices.labels)) || (number != `null` && to_string(number)) || (boolean != `null` && to_string(boolean))}"
+next: { cursor: "page_count > `1` && items[-1].token", into: query.before }
+price: { per: plan, plan: "Any Typeform plan; reading answers costs nothing extra", source: https://www.typeform.com/developers/get-started/, checked: 2026-12-21 }
+example: examples/typeform/answers-list.json
+checked: 2026-12-21

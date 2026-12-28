@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:neura-market",
+  "kind": "directory",
+  "name": "Neura Market AI tools",
+  "url": "https://www.neura.market/directories/ai-tools/submit",
+  "description": "A directory of about 25,000 AI tools in 15 categories.",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "developer-tool",
+    "mobile-app",
+    "desktop-app"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.neura.market/directories/ai-tools/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Pick a package in the form. The paid package carries a permanent followed link.",
+      "To list for free, add their badge to your site and pick the free package at the package step.",
+      "The site has sign in and sign up. The package prices show inside the form only.",
+      "The directory is for AI tools. Say what the product does with AI."
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free with their badge",
+      "price": 0
+    },
+    {
+      "name": "Paid package, price shown in the form"
+    }
+  ],
+  "backlink": {
+    "required": "free-route",
+    "kind": "badge"
+  },
+  "verifiedAt": "2026-12-22"
+}

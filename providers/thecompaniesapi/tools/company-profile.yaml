@@ -1,0 +1,41 @@
+kind: tool
+version: 1
+id: thecompaniesapi.company-profile
+does: company.profile
+title: Read a company by its domain
+about: Gives the profile of a company from its domain, with name, description, industry, size, revenue range, founding year, headquarters, public address, social pages and technologies. One credit, and nothing when the company is unknown.
+docs: https://www.thecompaniesapi.com/api/enrich-company-from-domain
+effect: read
+input:
+  type: object
+  required: [domain]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+request:
+  method: GET
+  path: /v2/companies/${input.domain}
+answer:
+  form: json
+  empty: "!(about.name)"
+  job:
+    name: about.name
+    domain: domain.domain
+    website: urls.website
+    description: "descriptions.primary || descriptions.tagline"
+    industry: about.industry
+    employees: about.totalEmployeesExact
+    employeesRange: about.totalEmployees
+    revenueRange: finances.revenue
+    founded: about.yearFounded
+    kind: about.businessType
+    city: locations.headquarters.city.name
+    region: locations.headquarters.state.name
+    country: { $from: locations.headquarters.country.code, $as: upper }
+    email: "contacts.emails[?category == 'general'].value | [0]"
+    linkedin: socials.linkedin.url
+    logo: assets.logoSquare.src
+    technologies: technologies.active
+    id: id
+price: { per: hit, amount: 1, unit: credit, usd: 0.0019, plan: "Startup, 50,000 credits a month for 95 USD", source: https://www.thecompaniesapi.com/api/enrich-company-from-domain, checked: 2026-12-21, note: "Nothing when the company is unknown. Dollars from thecompaniesapi.com/pricing." }
+example: examples/thecompaniesapi/company-profile.json
+checked: 2026-12-21

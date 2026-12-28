@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:submitby-ai",
+  "kind": "directory",
+  "name": "submitby.ai",
+  "url": "https://submitby.ai/for-agents",
+  "topics": [
+    "software directory",
+    "saas"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "mobile-app",
+    "desktop-app",
+    "ai-agent",
+    "developer-tool",
+    "api"
+  ],
+  "method": "agent-api",
+  "automation": "prepared",
+  "form": {
+    "url": "https://submitby.ai/for-agents"
+  },
+  "agents": [
+    {
+      "kind": "rest",
+      "docs": "https://submitby.ai/llms.txt",
+      "auth": "token"
+    },
+    {
+      "kind": "mcp",
+      "docs": "https://submitby.ai/llms.txt",
+      "auth": "token"
+    }
+  ],
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "Price: free with their badge, or $4.99 once.",
+      "Decide first whether you want their badge or a link to them on your site. The free route needs it, and taking it down can end the entry.",
+      "Their link to your site is followed after review.",
+      "There is no sign-up. An agent sends the entry over MCP or the API and keeps the control token it gets back.",
+      "The route for agents is described at https://submitby.ai/llms.txt"
+    ]
+  },
+  "cost": "freemium",
+  "plans": [
+    {
+      "name": "Free with their badge",
+      "price": 0
+    },
+    {
+      "name": "$4.99 once",
+      "price": 4.99,
+      "currency": "USD",
+      "period": "once"
+    }
+  ],
+  "linkKind": "followed-if",
+  "backlink": {
+    "required": "free-route",
+    "kind": "either"
+  },
+  "verifiedAt": "2026-12-20"
+}

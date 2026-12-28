@@ -1,0 +1,33 @@
+kind: provider
+version: 1
+id: x
+title: X API
+about: >-
+  The social network formerly called Twitter. Its official API gives public profiles and searches the posts of the last
+  seven days. It runs on the customer's own developer account, which pays X for each post and profile read.
+home: https://x.com/
+docs: https://docs.x.com/x-api/introduction
+areas: [social]
+origin: https://api.x.com
+access:
+  way: key
+  fields:
+    - { id: key, label: Bearer token, secret: true, help: "The app's bearer token from the X Developer Console; reads are paid from that account's prepaid credits" }
+  send: { header: Authorization, as: "Bearer ${key}" }
+# Failed calls carry a title and a detail sentence; 429 also covers a used-up usage cap.
+errors:
+  - { status: 401, is: keyRefused, say: detail }
+  - { status: 429, is: tooManyRequests, say: detail }
+  - { status: 400, is: inputRefused, say: detail }
+  - { status: [500, 502, 503, 504], is: busy, say: detail }
+pace:
+  note: For the whole app, 300 profile lookups and 450 recent searches every 15 minutes.
+terms:
+  resale: ownKeyOnly
+  source: https://docs.x.com/developer-terms/agreement
+  checked: 2026-12-21
+  note: >-
+    The agreement forbids selling, sublicensing or passing on the data and offering the API as a service bureau, and
+    asks that tokens are not shared with third parties. Each customer brings the token of its own developer account,
+    pays X for its reads and answers for how the data is used.
+checked: 2026-12-21

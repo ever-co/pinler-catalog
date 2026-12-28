@@ -1,0 +1,14 @@
+{
+  "input": {},
+  "call": {
+    "method": "GET",
+    "url": "https://api.enrow.io/account/info"
+  },
+  "answer": {
+    "credits": 9875.5,
+    "webhooks": []
+  },
+  "job": {
+    "credits": 9875.5
+  }
+}

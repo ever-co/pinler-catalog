@@ -1,0 +1,67 @@
+{
+  "input": {
+    "number": "00000001",
+    "country": "gb"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://api.corpoapi.com/v1/companies/gb/00000001/shareholders"
+  },
+  "answer": {
+    "datapoint_status": "ok",
+    "data": [
+      {
+        "id": "c1",
+        "type": "person",
+        "name": "Jane Roe",
+        "person": {
+          "party_id": "p1",
+          "name": "Jane Roe"
+        },
+        "ownership": {
+          "band": "50-75",
+          "lower_percentage": 50,
+          "upper_percentage": 75
+        },
+        "natures_of_control": [
+          "ownership-of-shares-50-to-75-percent"
+        ],
+        "start_date": "2019-04-01",
+        "end_date": null,
+        "is_current": true
+      },
+      {
+        "id": "c2",
+        "type": "company",
+        "name": "Example Holdings Limited",
+        "ownership": {
+          "band": "25-50",
+          "lower_percentage": 25,
+          "upper_percentage": 50
+        },
+        "natures_of_control": [
+          "ownership-of-shares-25-to-50-percent"
+        ],
+        "start_date": "2020-01-10",
+        "end_date": null,
+        "is_current": true
+      }
+    ],
+    "declared_ubo": [],
+    "calculated_ubo": null
+  },
+  "job": [
+    {
+      "name": "Jane Roe",
+      "kind": "person",
+      "share": "50-75",
+      "since": "2019-04-01"
+    },
+    {
+      "name": "Example Holdings Limited",
+      "kind": "company",
+      "share": "25-50",
+      "since": "2020-01-10"
+    }
+  ]
+}

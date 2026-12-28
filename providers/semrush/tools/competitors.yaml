@@ -1,0 +1,41 @@
+kind: tool
+version: 1
+id: semrush.competitors
+does: competitor.search
+title: Find the sites that compete on Google for the same queries
+about: >-
+  Lists the domains that rank in Google's unpaid results for many of the same queries as a given domain in a country,
+  with the number of shared queries, their own number of ranked queries and their estimated monthly visits.
+docs: https://developer.semrush.com/api/v4/seo/domain-analytics/
+effect: read
+input:
+  type: object
+  required: [ domain ]
+  properties:
+    domain: { type: string, format: hostname, examples: [ example.com ] }
+    country: { type: string, description: Two-letter country code, default: US, examples: [ US ] }
+    device: { type: string, enum: [ desktop, mobile ], default: desktop }
+    limit: { type: integer, minimum: 1, maximum: 1000, default: 20 }
+request:
+  method: GET
+  path: /domain-analytics/v1/organic-search/competitors/monthly
+  query:
+    domain: "${input.domain}"
+    country: "${input.country}"
+    device_type: { $from: input.device, $as: upper }
+    limit: "${input.limit}"
+answer:
+  form: json
+  rows: data
+  job:
+    domain: domain
+    sharedKeywords: common_keywords
+    keywords: organic_positions
+    visits: organic_traffic
+price:
+  per: plan
+  source: https://www.semrush.com/pricing/semrush-api/
+  checked: 2026-12-20
+  note: "40 API units for each competitor given, from the 1,000,000 units a month of the SEO API plan, which costs 575 EUR a month."
+example: examples/semrush/competitors.json
+checked: 2026-12-20

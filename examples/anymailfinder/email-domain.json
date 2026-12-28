@@ -1,0 +1,39 @@
+{
+  "input": {
+    "domain": "example.com"
+  },
+  "call": {
+    "method": "POST",
+    "url": "https://api.anymailfinder.com/v5.1/find-email/company",
+    "body": {
+      "domain": "example.com",
+      "email_type": "any"
+    }
+  },
+  "answer": {
+    "input": {
+      "domain": "example.com",
+      "email_type": "any"
+    },
+    "credits_charged": 1,
+    "email_status": "valid",
+    "emails": [
+      "jane.roe@example.com",
+      "info@example.com"
+    ],
+    "mx_domain": "example.net",
+    "mx_host": "mx1.example.net",
+    "valid_emails": [
+      "jane.roe@example.com",
+      "info@example.com"
+    ]
+  },
+  "job": [
+    {
+      "email": "jane.roe@example.com"
+    },
+    {
+      "email": "info@example.com"
+    }
+  ]
+}

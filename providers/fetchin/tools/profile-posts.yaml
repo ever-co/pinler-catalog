@@ -1,0 +1,40 @@
+kind: tool
+version: 1
+id: fetchin.profile-posts
+does: social.posts
+title: Read the posts of a LinkedIn profile
+about: Reads the latest public posts of a LinkedIn profile or company page, with text, day, reactions, comments and shares. One credit for up to 100 posts.
+docs: https://docs.fetchin.io/
+effect: read
+personal: true
+warning: "LinkedIn does not allow its pages to be read by script. This runs at the provider with your own key, and you answer for how it is used."
+input:
+  type: object
+  required: [url]
+  properties:
+    network: { type: string, enum: [linkedin], default: linkedin }
+    url: { type: string, format: uri, description: Address of the profile or company page, examples: ["https://www.linkedin.com/in/jane-roe-example"] }
+    limit: { type: integer, minimum: 1, maximum: 100, default: 20 }
+request:
+  method: GET
+  path: /api/v1/posts
+  query:
+    profileUrlOrUrn: "${input.url}"
+    count: "${input.limit}"
+answer:
+  form: json
+  rows: posts
+  job:
+    id: id
+    url: shareUrl
+    text: content
+    author: "author.name || profile.name"
+    postedAt: { $from: date, $as: date }
+    likes: reactionCount
+    comments: commentCount
+    shares: sharesCount
+    media: "[imageUrl, videoUrl][?@]"
+    kind: postType
+price: { per: call, amount: 1, unit: credit, usd: 0.0015, plan: "Pay as you go, 50,000 credits for 75 USD", source: https://fetchin.io/pricing, checked: 2026-12-21 }
+example: examples/fetchin/profile-posts.json
+checked: 2026-12-21

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:saashub",
+  "kind": "directory",
+  "name": "SaaSHub",
+  "url": "https://www.saashub.com/services/submit",
+  "topics": [
+    "software alternatives",
+    "saas"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool",
+    "api"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.saashub.com/services/submit"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "SaaSHub asks that you submit the product yourself, not through an automated tool.",
+      "Name the product's competitors. Submissions without them are slower.",
+      "An email on the product's own domain gets priority.",
+      "Unreleased products, free subdomains and products not in English are refused."
+    ]
+  },
+  "cost": "freemium",
+  "verifiedAt": "2026-12-07"
+}

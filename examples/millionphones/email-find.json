@@ -1,0 +1,20 @@
+{
+  "input": {
+    "profileUrl": "https://www.linkedin.com/in/jane-roe-example"
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://millionphones.com/v1/email?social_url=https%3A%2F%2Fwww.linkedin.com%2Fin%2Fjane-roe-example"
+  },
+  "answer": {
+    "found": true,
+    "email": "jane.roe@example.com",
+    "status": "verified",
+    "match_confidence": 0.94
+  },
+  "job": {
+    "email": "jane.roe@example.com",
+    "status": "valid",
+    "confidence": 0.94
+  }
+}

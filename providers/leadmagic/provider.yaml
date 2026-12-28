@@ -1,0 +1,28 @@
+kind: provider
+version: 1
+id: leadmagic
+title: LeadMagic
+about: Finds and checks work addresses, tells the facts of people and companies, and searches people, companies, local businesses and job posts. Most lookups cost credits only when something is found.
+home: https://leadmagic.io
+docs: https://leadmagic.io/docs/v1/introduction
+openapi: https://docs.leadmagic.io/openapi.json
+areas: [contacts, people, companies, hiring, local]
+origin: https://api.leadmagic.io
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Shown in the API settings of the LeadMagic app; it starts with lm_" }
+  send: { header: X-API-Key, as: "${key}" }
+# Failed answers carry a message and often a code, such as insufficient_credits with status 402.
+errors:
+  - { status: 400, is: inputRefused, say: "message || code" }
+  - { status: 401, is: keyRefused, say: "message || code" }
+  - { status: 402, is: outOfCredit, say: "message || code" }
+pace: { perMinute: 300, note: "Email finder and email check each allow 300 calls a minute on the Essential plan, more on higher plans. The local business search allows 5 calls a second." }
+terms:
+  resale: unclear
+  source: https://leadmagic.io/legal/terms
+  checked: 2026-12-20
+  note: "Passing results on is done at our own risk, and reselling raw search access or copying the database is forbidden. The terms do not say clearly whether results may be shown to our customers, so it runs on the customer's own key."
+probe: { tool: leadmagic.account-read }
+checked: 2026-12-20

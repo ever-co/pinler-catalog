@@ -1,0 +1,23 @@
+kind: tool
+version: 1
+id: adyntel.account-read
+title: Read the Adyntel credits
+about: Gives the credits left on the account. It costs nothing and shows that the key and email work together.
+docs: https://docs.adyntel.com/checking-your-credit-balance
+effect: read
+input: { type: object, properties: {} }
+gives: one
+output:
+  type: object
+  required: [ credits ]
+  properties:
+    credits: { type: number }
+request: { method: POST, path: /credits_check, body: {} }
+answer: { form: json, job: { credits: current_credits } }
+price:
+  per: free
+  source: https://docs.adyntel.com/checking-your-credit-balance
+  checked: 2026-12-20
+  note: Reading the balance never takes a credit.
+example: examples/adyntel/account-read.json
+checked: 2026-12-20

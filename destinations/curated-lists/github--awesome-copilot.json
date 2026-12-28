@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:github/awesome-copilot",
+  "kind": "curated-list",
+  "name": "Awesome Copilot (external plugins)",
+  "url": "https://github.com/github/awesome-copilot",
+  "description": "Community content for GitHub Copilot. Outside plugins are proposed through an issue form; after approval, automation opens the pull request.",
+  "topics": [
+    "github copilot",
+    "plugins",
+    "ai coding"
+  ],
+  "accepts": [
+    "plugin"
+  ],
+  "method": "github-issue",
+  "automation": "prepared",
+  "issue": {
+    "repository": "github/awesome-copilot",
+    "title": "[External Plugin]: {{name}}",
+    "form": ".github/ISSUE_TEMPLATE/external-plugin.yml",
+    "body": "Plugin: {{name}}\n\nRepository: {{repositoryUrl}}\n\nLicense: {{license}}\n\nDescription: {{summary}}"
+  },
+  "eligibility": [
+    {
+      "fact": "repository.license",
+      "present": true,
+      "reason": "The list accepts projects with a license."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "disclose",
+    "rulesUrl": "https://github.com/github/awesome-copilot/blob/main/CONTRIBUTING.md",
+    "checklist": [
+      "The plugin must live in a public GitHub repository.",
+      "Give a license and a fixed source: a tag, a commit SHA or both.",
+      "Do not open a pull request that edits plugins/external.json.",
+      "Plugins that only repeat what the model already does well are refused."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 450,
+    "openPullRequests": 62,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

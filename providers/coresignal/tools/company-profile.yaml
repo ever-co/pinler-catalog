@@ -1,0 +1,44 @@
+kind: tool
+version: 1
+id: coresignal.company-profile
+does: company.profile
+title: Read a company's profile
+about: Looks a company up by its website and gives its description, industry, size, founding year, headquarters, general phone and address, and LinkedIn page. Ten credits when a company is found.
+docs: https://docs.coresignal.com/company-data/api/enrich
+effect: read
+input:
+  type: object
+  required: [domain]
+  properties:
+    domain: { type: string, format: hostname, examples: [example.com] }
+request:
+  method: GET
+  path: /cdapi/v2/company_multi_source/enrich
+  query:
+    website: "${input.domain}"
+    bundle: core_company_data
+answer:
+  form: json
+  emptyStatus: [404]
+  empty: "!(company_name)"
+  job:
+    name: company_name
+    domain: website_domain
+    website: website
+    description: "description || description_enriched"
+    industry: industry
+    employees: employees_count
+    employeesRange: size_range
+    founded: { $from: founded_year, $as: integer }
+    kind: type
+    city: hq_city
+    region: hq_state
+    country: hq_country
+    phone: "company_phone_numbers[0]"
+    email: "company_emails[0]"
+    linkedin: professional_network_url
+    logo: company_logo_url
+    id: "to_string(company_id)"
+price: { per: hit, amount: 10, unit: credit, usd: 0.196, plan: "Mini, 2,500 credits a month for 49 USD", source: https://docs.coresignal.com/pricing/pricing, checked: 2026-12-21, note: "Only a 200 answer is charged. Each extra bundle of fields costs more; this tool asks for the core one only." }
+example: examples/coresignal/company-profile.json
+checked: 2026-12-21

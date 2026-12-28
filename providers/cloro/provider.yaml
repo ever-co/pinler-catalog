@@ -1,0 +1,28 @@
+kind: provider
+version: 1
+id: cloro
+title: cloro
+about: Records what AI assistants and Google answer to a question, as a visitor without an account sees it, with the sources they cite. Each request runs in a real browser in the chosen country.
+home: https://cloro.com
+docs: https://cloro.com/docs/api-reference/introduction
+openapi: https://cloro.com/docs/api-reference/openapi.json
+areas: [answers]
+origin: https://api.cloro.dev/v1
+access:
+  way: key
+  fields:
+    - { id: key, label: API key, secret: true, help: "Dashboard at dashboard.cloro.com, page API keys" }
+  send: { header: Authorization, as: "Bearer ${key}" }
+# Failed answers carry error.code and error.message. A 403 is either an empty balance or a suspended account.
+errors:
+  - { status: 403, when: "error.code == 'INSUFFICIENT_CREDITS'", is: outOfCredit, say: error.message }
+  - { status: [401, 403], is: keyRefused, say: error.message }
+  - { status: 422, is: inputRefused, say: error.message }
+pace: { perSecond: 1000, atOnce: 1, note: "One request at a time on the free plan, 10 on Lite and more on larger plans. An answer takes 15 to 40 seconds." }
+terms:
+  resale: allowed
+  source: https://cloro.com/terms/
+  checked: 2026-12-20
+  note: The output may be used inside our own commercial product. Access to the service itself, and the key, may not be resold, sublicensed or shared with others.
+probe: { tool: cloro.account-read }
+checked: 2026-12-20

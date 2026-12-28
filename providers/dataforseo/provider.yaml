@@ -1,0 +1,62 @@
+kind: provider
+version: 1
+id: dataforseo
+title: DataForSEO
+about: >-
+  A paid data service for search marketing. It reads live search result pages, keyword and link figures, map listings,
+  reviews, app stores and the answers of AI assistants, and takes the cost of each call from a balance paid in advance.
+home: https://dataforseo.com/
+docs: https://docs.dataforseo.com/v3/
+openapi: https://raw.githubusercontent.com/dataforseo/OpenApiDocumentation/master/openapi_specification.yaml
+areas: [search, keywords, links, answers, local, reviews, pages, shops]
+origin: https://api.dataforseo.com/v3
+access:
+  way: basic
+  fields:
+    - { id: login, label: API login, secret: false, help: "The login shown on the API access page of the DataForSEO account" }
+    - { id: password, label: API password, secret: true, help: "The API password shown on the same page" }
+  send: { user: "${login}", password: "${password}" }
+# Most failures come back with status 200 and a code of the service, per task and for the whole call.
+# 40102 means no results and is read as nothing found; 40601 and 40602 mean a task still waits.
+errors:
+  - when: "contains([`40100`, `40104`, `40201`, `40204`, `40207`, `40208`], tasks[0].status_code || status_code)"
+    is: keyRefused
+    say: "tasks[0].status_message || status_message"
+  - when: "contains([`40200`, `40203`, `40210`], tasks[0].status_code || status_code)"
+    is: outOfCredit
+    say: "tasks[0].status_message || status_message"
+  - when: "contains([`40202`, `40205`, `40206`, `40209`], tasks[0].status_code || status_code)"
+    is: tooManyRequests
+    say: "tasks[0].status_message || status_message"
+  - when: "contains([`40000`, `40006`, `40400`, `40402`, `40408`, `40501`, `40502`, `40503`, `40506`, `40507`], tasks[0].status_code || status_code)"
+    is: inputRefused
+    say: "tasks[0].status_message || status_message"
+  - when: "contains([`50301`, `50302`, `50303`, `50304`, `50401`], tasks[0].status_code || status_code)"
+    is: busy
+    say: "tasks[0].status_message || status_message"
+  - when: "(tasks[0].status_code || status_code) >= `40000` && !contains([`40102`, `40106`, `40601`, `40602`], tasks[0].status_code || status_code)"
+    is: failed
+    say: "tasks[0].status_message || status_message"
+words:
+  # Two-letter country codes to the location codes of the service, from its list of DataForSEO Labs locations
+  # (https://cdn.dataforseo.com/v3/locations/locations_and_languages_dataforseo_labs_2026_11_02.csv).
+  countries: {
+    AE: 2784, AL: 2008, AM: 2051, AO: 2024, AR: 2032, AT: 2040, AU: 2036, AZ: 2031, BA: 2070, BD: 2050, BE: 2056, BF: 2854,
+    BG: 2100, BH: 2048, BO: 2068, BR: 2076, CA: 2124, CH: 2756, CI: 2384, CL: 2152, CM: 2120, CO: 2170, CR: 2188, CY: 2196,
+    CZ: 2203, DE: 2276, DK: 2208, DZ: 2012, EC: 2218, EE: 2233, EG: 2818, ES: 2724, FI: 2246, FR: 2250, GB: 2826, GH: 2288,
+    GR: 2300, GT: 2320, HK: 2344, HR: 2191, HU: 2348, ID: 2360, IE: 2372, IL: 2376, IN: 2356, IT: 2380, JO: 2400, JP: 2392,
+    KE: 2404, KH: 2116, KR: 2410, KZ: 2398, LK: 2144, LT: 2440, LV: 2428, MA: 2504, MC: 2492, MD: 2498, MK: 2807, MM: 2104,
+    MT: 2470, MX: 2484, MY: 2458, NG: 2566, NI: 2558, NL: 2528, "NO": 2578, NZ: 2554, PA: 2591, PE: 2604, PH: 2608, PK: 2586,
+    PL: 2616, PT: 2620, PY: 2600, RO: 2642, RS: 2688, SA: 2682, SE: 2752, SG: 2702, SI: 2705, SK: 2703, SN: 2686, SV: 2222,
+    TH: 2764, TN: 2788, TR: 2792, TW: 2158, UA: 2804, US: 2840, UY: 2858, VE: 2862, VN: 2704, ZA: 2710
+  }
+terms:
+  resale: unclear
+  source: https://dataforseo.com/terms-of-service
+  checked: 2026-12-20
+  note: >-
+    The terms neither allow nor forbid showing results to our own customers and say nothing about customers passing data
+    on. Search result data may not be used to compete with or harm the search engines. A written yes from DataForSEO is
+    needed before Pinler's own account may use it; until then it runs only on the customer's own login.
+probe: { tool: dataforseo.account-read }
+checked: 2026-12-20

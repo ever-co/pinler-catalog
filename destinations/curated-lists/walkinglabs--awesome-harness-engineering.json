@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:walkinglabs/awesome-harness-engineering",
+  "kind": "curated-list",
+  "name": "Awesome Harness Engineering (walkinglabs)",
+  "url": "https://github.com/walkinglabs/awesome-harness-engineering",
+  "topics": [
+    "harness engineering",
+    "ai agents",
+    "llm evaluation"
+  ],
+  "accepts": [
+    "developer-tool",
+    "library",
+    "ai-agent",
+    "cli"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "walkinglabs/awesome-harness-engineering",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "append"
+  },
+  "entry": {
+    "template": "[{{name}}]({{url}}) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/walkinglabs/awesome-harness-engineering/blob/main/CONTRIBUTING.md",
+    "checklist": [
+      "Say in the pull request whether you create, maintain, work for or are affiliated with the project.",
+      "The list takes open source projects and original technical write-ups.",
+      "Write why it matters for harness engineering.",
+      "Put it in the most specific section.",
+      "Links are checked, and a broken link fails the check."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 39,
+    "openPullRequests": 76,
+    "measuredAt": "2026-12-07"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-07"
+}

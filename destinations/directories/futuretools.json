@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "directory:futuretools",
+  "kind": "directory",
+  "name": "Future Tools",
+  "url": "https://www.futuretools.io/submit-a-tool",
+  "topics": [
+    "ai tools",
+    "ai directory"
+  ],
+  "accepts": [
+    "saas",
+    "web-app",
+    "ai-agent",
+    "api",
+    "desktop-app",
+    "mobile-app",
+    "developer-tool"
+  ],
+  "method": "web-form",
+  "automation": "prepared",
+  "form": {
+    "url": "https://www.futuretools.io/submit-a-tool"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "checklist": [
+      "The form asks for the tool name, URL, a short description, category, pricing and an email.",
+      "The form has a CAPTCHA, so you fill it in yourself.",
+      "A 2026 audit reports that most submissions are rejected."
+    ]
+  },
+  "cost": "unknown",
+  "verifiedAt": "2026-12-07"
+}

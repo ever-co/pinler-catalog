@@ -1,0 +1,52 @@
+kind: tool
+version: 1
+id: serpstat.competitors
+does: competitor.search
+title: Find the sites that compete for the same queries
+about: >-
+  Lists the domains that share queries with a domain in the first 20 unpaid Google results of a country, the closest
+  first, with shared queries, all their queries and a relevance score. The domain itself comes first in the list.
+docs: https://api-docs.serpstat.com/api/domain-analysis/getOrganicCompetitorsPage
+effect: read
+input:
+  type: object
+  required: [ domain ]
+  properties:
+    domain: { type: string, format: hostname, examples: [ example.com ] }
+    country:
+      type: string
+      description: Two-letter country code
+      default: US
+      examples: [ US ]
+    limit: { type: integer, minimum: 10, maximum: 500, default: 20 }
+request:
+  method: POST
+  path: /v4/
+  body:
+    id: "1"
+    method: SerpstatDomainProcedure.getOrganicCompetitorsPage
+    params:
+      domain: "${input.domain}"
+      se: { $from: "join('', ['g_', input.country == 'GB' && 'uk' || input.country])", $as: lower }
+      sort: { relevance: desc }
+      size: "${input.limit}"
+answer:
+  form: json
+  rows: result.data
+  job:
+    domain: domain
+    sharedKeywords: common.currentValue
+    keywords: all.currentValue
+    overlap: relevance
+price:
+  per: row
+  amount: 1
+  unit: credit
+  usd: 0.0004
+  most: input.limit
+  plan: "API and MCP pack, 50,000 credits for 20 USD, valid 12 months"
+  source: https://serpstat.com/page/pricing-plans/
+  checked: 2026-12-21
+  note: "1 credit for each domain given, and 1 credit when nothing is found."
+example: examples/serpstat/competitors.json
+checked: 2026-12-21
