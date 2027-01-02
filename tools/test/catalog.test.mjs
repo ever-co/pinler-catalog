@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
 import { makeBundle } from '../lib/bundle.mjs';
+import { withoutSource } from '../lib/counts.mjs';
 import { loadCatalog } from '../lib/load.mjs';
 import { checkCatalog } from '../lib/rules.mjs';
 
@@ -53,6 +54,8 @@ const mistakes = [
   ['an answer that no longer fits', emailExample, swap('"score": 97', '"score": 50'), /"job" differ/],
   ['a missing price', emailTool, swap('usd: 0.01, ', ''), /must have required property 'usd'/],
   ['a host outside the provider', emailTool, swap('method: GET', 'method: GET\n  origin: https://api.example.org'), /outside origin/],
+  ['a source of addresses the format does not know', provider, swap('from: [publicPages]', 'from: [somewhere]'), /must be equal to one of the allowed values/],
+  ['a source of addresses without the day it was read', provider, swap('privacy\n  checked: 2026-12-20\n', 'privacy\n'), /must have required property 'checked'/],
   ['a missing mark for personal data', emailTool, swap('personal: true\n', ''), /personal: true/],
   ['a secret in a request', provider, swap('secret: true', 'secret: false'), /^$/],
   ['a field named like the token of a sign-in', provider, swap('{ id: key,', '{ id: token,'), /"token" is taken/],
@@ -137,4 +140,11 @@ test('the bundle has the same hash for the same content', () => {
   assert.equal(first.tools[0].id, 'example.account-read');
   assert.match(first.recipes[0].skill, /^---\nname: lead-list/);
   assert.equal(first.examples['examples/example/email-find.json'].job.status, 'risky');
+});
+
+test('a service that finds persons and does not say where their addresses are from is named', () => {
+  const catalog = loadCatalog(worked);
+  assert.deepEqual(withoutSource(catalog), []);
+  delete catalog.providers[0].data.people;
+  assert.deepEqual(withoutSource(catalog), ['example']);
 });

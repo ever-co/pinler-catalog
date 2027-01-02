@@ -1,0 +1,37 @@
+kind: tool
+version: 1
+id: crates-io.dependents-list
+does: code.dependents
+title: List the Rust crates that depend on a crate
+about: Lists the crates on crates.io whose latest version names a crate among its dependencies, with description, home page, repository and downloads of that version.
+docs: https://crates.io/api/openapi.json
+effect: read
+input:
+  type: object
+  required: [registry, package]
+  properties:
+    registry: { type: string, enum: [crates], default: crates }
+    package: { type: string, examples: [example-crate] }
+    limit: { type: integer, minimum: 1, maximum: 100, default: 50 }
+request:
+  method: GET
+  path: /api/v1/crates/${input.package}/reverse_dependencies
+  query: { per_page: "${input.limit}" }
+# Each version also names the person who published it. That is left out.
+answer:
+  form: json
+  emptyStatus: [404]
+  rows: versions
+  total: meta.total
+  job:
+    name: crate
+    description: description
+    url: homepage
+    repository: repository
+    version: num
+    downloads: downloads
+    updatedAt: updated_at
+next: { page: query.page, first: 1 }
+price: { per: free, source: https://crates.io/data-access, checked: 2026-12-20 }
+example: examples/crates-io/dependents-list.json
+checked: 2026-12-23

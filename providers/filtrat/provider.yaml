@@ -21,4 +21,12 @@ terms:
   note: >-
     The study found that only reselling the service on its own is forbidden; nothing clear about showing results inside
     another product, so it runs on the customer's own key until Filtrat says yes in writing.
+people:
+  from: [patterns]
+  mail: unsaid
+  source: https://filtrat.io/privacy
+  checked: 2026-12-23
+  note: >-
+    An address is built from the usual pattern of the domain and then checked at its mail server. The terms forbid mass
+    mail nobody asked for.
 checked: 2026-12-21

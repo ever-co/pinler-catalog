@@ -26,5 +26,12 @@ terms:
   source: https://prospeo.io/terms-of-service
   checked: 2026-12-20
   note: "The results are licensed for the customer's own business use only. They may not be resold, published or handed to anyone outside the customer's own staff and contractors, nor used to build a competing database; a resale or partnership deal needs a talk with the service. The customer answers for following the rules on email and calls."
+people:
+  from: [publicPages, partners, customers]
+  mail: allowed
+  source: https://prospeo.io/privacy-policy
+  checked: 2026-12-23
+  note: >-
+    The names of the partners are not told. Customers who write to a person give their own notice and a way to say no.
 probe: { tool: prospeo.account-read }
 checked: 2026-12-20

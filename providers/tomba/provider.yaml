@@ -30,5 +30,13 @@ terms:
   source: https://tomba.io/legal/terms-of-service
   checked: 2026-12-21
   note: "Use is for the customer's own business and the data may not be passed on, so it runs only on the customer's own key."
+people:
+  from: [publicPages]
+  mail: allowed
+  source: https://tomba.io/legal/privacy-policy
+  checked: 2026-12-23
+  note: >-
+    The page of each address is kept with it. No private addresses and nothing behind a login. The customer answers for a
+    lawful basis, a way to unsubscribe and the notice to the person.
 probe: { tool: tomba.account-read }
 checked: 2026-12-21

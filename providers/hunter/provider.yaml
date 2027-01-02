@@ -28,5 +28,13 @@ terms:
     The terms forbid building a competing service without Hunter's consent and say nothing clear about showing results to
     one's own customers, so the service runs on the customer's own key until Hunter says yes in writing. A person may ask
     Hunter not to process their data; such a search then answers 451.
+people:
+  from: [publicPages, patterns]
+  mail: allowed
+  source: https://hunter.io/our-data
+  checked: 2026-12-23
+  note: >-
+    The search by domain names the public page of each address and the day it was seen. The search for one person may
+    answer with a guess and marks it. Hunter offers the data for cold email that keeps to data protection law.
 probe: { tool: hunter.account-read }
 checked: 2026-12-21

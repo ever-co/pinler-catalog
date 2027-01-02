@@ -1,0 +1,88 @@
+{
+  "input": {
+    "registry": "crates",
+    "package": "example-crate",
+    "limit": 2
+  },
+  "call": {
+    "method": "GET",
+    "url": "https://crates.io/api/v1/crates/example-crate/reverse_dependencies?per_page=2"
+  },
+  "answer": {
+    "dependencies": [
+      {
+        "id": 501,
+        "version_id": 1000101,
+        "crate_id": "example-crate",
+        "req": "^1.4",
+        "optional": false,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 52000
+      },
+      {
+        "id": 502,
+        "version_id": 1000102,
+        "crate_id": "example-crate",
+        "req": "^1.2",
+        "optional": true,
+        "default_features": true,
+        "features": [],
+        "target": null,
+        "kind": "normal",
+        "downloads": 1800
+      }
+    ],
+    "versions": [
+      {
+        "id": 1000101,
+        "crate": "example-server",
+        "num": "2.1.0",
+        "updated_at": "2026-11-18T09:15:00.000000Z",
+        "downloads": 52000,
+        "yanked": false,
+        "license": "MIT",
+        "description": "A small server that reads example files",
+        "homepage": "https://server.example.com",
+        "repository": "https://git.example.com/example-server"
+      },
+      {
+        "id": 1000102,
+        "crate": "example-tools",
+        "num": "0.7.3",
+        "updated_at": "2026-08-02T16:40:00.000000Z",
+        "downloads": 1800,
+        "yanked": false,
+        "license": "Apache-2.0",
+        "description": "Tools for example files on the command line",
+        "homepage": null,
+        "repository": "https://git.example.com/example-tools"
+      }
+    ],
+    "meta": {
+      "total": 37
+    }
+  },
+  "job": [
+    {
+      "name": "example-server",
+      "description": "A small server that reads example files",
+      "url": "https://server.example.com",
+      "repository": "https://git.example.com/example-server",
+      "version": "2.1.0",
+      "downloads": 52000,
+      "updatedAt": "2026-11-18T09:15:00.000000Z"
+    },
+    {
+      "name": "example-tools",
+      "description": "Tools for example files on the command line",
+      "repository": "https://git.example.com/example-tools",
+      "version": "0.7.3",
+      "downloads": 1800,
+      "updatedAt": "2026-08-02T16:40:00.000000Z"
+    }
+  ],
+  "total": 37
+}

@@ -22,5 +22,11 @@ terms:
   source: https://example.com/terms
   checked: 2026-12-20
   note: Results are for the account holder and may not be sold on.
+people:
+  from: [publicPages]
+  mail: allowed
+  source: https://example.com/privacy
+  checked: 2026-12-20
+  note: Each address comes with the page it was read from.
 probe: { tool: example.account-read }
 checked: 2026-12-20

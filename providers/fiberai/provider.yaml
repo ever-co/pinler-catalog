@@ -25,4 +25,12 @@ terms:
   source: https://www.fiber.ai/terms
   checked: 2026-12-21
   note: Contact data may not go into the customer's own products, so it runs on the customer's own key.
+people:
+  from: [publicPages, partners, customers]
+  mail: allowed
+  source: https://www.fiber.ai/privacy
+  checked: 2026-12-23
+  note: >-
+    Data brokers, public profiles and what customers share are named as groups, not beside each person. Customers may use
+    the data for their own sales and marketing outreach.
 checked: 2026-12-21

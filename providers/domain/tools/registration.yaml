@@ -1,0 +1,18 @@
+kind: tool
+version: 1
+id: domain.registration
+does: domain.registration
+title: See when a domain was registered
+about: Reads the registrar, the dates, the states and the name servers of a domain from its registry. Whatever the registry says about persons is left out.
+docs: https://www.rfc-editor.org/rfc/rfc9083
+words: [rdap, whois, domain age]
+effect: read
+runs: native
+input:
+  type: object
+  required: [domain]
+  properties:
+    domain: { type: string, format: hostname, description: "The registered name, such as example.com", examples: [example.com] }
+answer: { form: json }
+price: { per: free, source: https://www.rfc-editor.org/rfc/rfc9224, checked: 2026-12-20 }
+checked: 2026-12-20

@@ -1,0 +1,43 @@
+kind: provider
+version: 1
+id: email
+title: Address checks
+about: Our own checks of email addresses. They read the form of an address and ask the name servers whether its domain exists, without any key and without contacting a mailbox.
+home: https://www.rfc-editor.org/rfc/rfc5321
+docs: https://www.rfc-editor.org/rfc/rfc5322
+areas: [contacts]
+origin: https://www.rfc-editor.org
+access: { way: none }
+words:
+  roles:
+    abuse: true
+    accounts: true
+    admin: true
+    billing: true
+    careers: true
+    contact: true
+    enquiries: true
+    hello: true
+    help: true
+    hr: true
+    info: true
+    jobs: true
+    marketing: true
+    media: true
+    no-reply: true
+    noreply: true
+    office: true
+    postmaster: true
+    press: true
+    privacy: true
+    sales: true
+    security: true
+    support: true
+    team: true
+    webmaster: true
+terms:
+  resale: allowed
+  source: https://www.rfc-editor.org/rfc/rfc5321
+  checked: 2026-12-20
+  note: No account and no outside service is used; only public name servers are asked.
+checked: 2026-12-20

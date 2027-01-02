@@ -25,4 +25,11 @@ terms:
   source: https://privacy.peopledatalabs.com/policies?name=services-subscription-agreement
   checked: 2026-12-21
   note: "The data is licensed for the customer's internal business use and may be shown to the customer's own clients only within set limits; reselling or passing on access is not allowed, so it runs on the customer's own key and anything wider needs a contract."
+people:
+  from: [publicPages, registers, partners]
+  mail: unsaid
+  source: https://docs.peopledatalabs.com/docs/data-sources
+  checked: 2026-12-23
+  note: >-
+    The sources are named as groups, not beside each person. The page does not speak of mail.
 checked: 2026-12-21

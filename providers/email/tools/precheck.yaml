@@ -1,0 +1,24 @@
+kind: tool
+version: 1
+id: email.precheck
+does: email.precheck
+title: Drop addresses that cannot work
+about: "Drops addresses with a wrong form, a domain that does not exist, a domain on the list of throwaway domains, or that stand twice, and names role addresses such as info@. It contacts no mailbox; mail servers are not checked yet."
+docs: https://www.rfc-editor.org/rfc/rfc5321
+words: [email syntax check, list cleaning]
+effect: read
+personal: true
+runs: native
+input:
+  type: object
+  required: [emails]
+  properties:
+    emails:
+      type: array
+      items: { type: string }
+      minItems: 1
+      maxItems: 10000
+      examples: [["jane.roe@example.com"]]
+answer: { form: json }
+price: { per: free, source: https://www.rfc-editor.org/rfc/rfc5321, checked: 2026-12-20 }
+checked: 2026-12-20

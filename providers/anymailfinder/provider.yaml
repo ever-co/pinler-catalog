@@ -23,5 +23,13 @@ terms:
   source: https://anymailfinder.com/legal/terms-of-service
   checked: 2026-12-20
   note: "Results may be used and resold as part of our own product, and kept after the plan ends, but not sold as a data product of their own. A key may not be shared with another business. Use is for business contact only, within data protection and anti-spam law, and the customer answers for that. The service may tell a person who looked up their address."
+people:
+  from: [publicPages, customers, patterns]
+  mail: allowed
+  source: https://anymailfinder.com/legal/privacy-policy
+  checked: 2026-12-23
+  note: >-
+    The pattern of a company's addresses is used and the mail server is asked whether the mailbox exists. The source of
+    one record is told on request. A customer may write to the person for their own business.
 probe: { tool: anymailfinder.account-read }
 checked: 2026-12-20

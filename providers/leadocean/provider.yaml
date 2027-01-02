@@ -27,5 +27,13 @@ terms:
   source: https://leadocean.io/legal/terms
   checked: 2026-12-21
   note: "Building products on the data is named as allowed, but not passing on raw records as a list. The plan table gives own use on Free and Solo, work for clients on Agency and embedding on Platform."
+people:
+  from: [publicPages, partners]
+  mail: unsaid
+  source: https://leadocean.io/legal/privacy
+  checked: 2026-12-23
+  note: >-
+    The sources are named as groups, not beside each person. Marketing to consumers is forbidden; mail to business
+    contacts is not spoken of.
 probe: { tool: leadocean.account-read }
 checked: 2026-12-21

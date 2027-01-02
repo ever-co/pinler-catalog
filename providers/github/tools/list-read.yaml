@@ -1,0 +1,20 @@
+kind: tool
+version: 1
+id: github.list-read
+does: code.list
+title: Read a curated list on GitHub
+about: Gives the sites and projects a curated list links to, each with its heading and description. Links to the accounts of people are left out.
+docs: https://docs.github.com/en/rest/repos/contents
+words: [curated list, awesome list, list of links]
+effect: read
+runs: native
+input:
+  type: object
+  required: [repository]
+  properties:
+    repository: { type: string, description: "Owner and name, or the address of its page", examples: [example/awesome-examples] }
+    file: { type: string, description: "The file of the list, the front page of the repository when empty", examples: [docs/list.md] }
+    limit: { type: integer, minimum: 1, maximum: 5000, default: 500 }
+answer: { form: json }
+price: { per: free, source: https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api, checked: 2026-12-23, note: "One call of the hourly limit of GitHub for each list." }
+checked: 2026-12-23

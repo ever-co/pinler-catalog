@@ -25,5 +25,13 @@ terms:
   source: https://enrichlayer.com/terms-of-use
   checked: 2026-12-21
   note: "The terms do not say plainly whether results may be shown to our own customers, so it runs on the customer's own key until that is asked."
+people:
+  from: [publicPages, registers, partners]
+  mail: unsaid
+  source: https://enrichlayer.com/privacy-policy
+  checked: 2026-12-23
+  note: >-
+    The sources are named as groups, not beside each person. The data is for sales, marketing and hiring; mail is not
+    spoken of.
 probe: { tool: enrichlayer.account-read }
 checked: 2026-12-21

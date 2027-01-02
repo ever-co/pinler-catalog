@@ -110,6 +110,82 @@ jobs:
         repository: { type: string }
         license: { type: string }
         updatedAt: { type: string }
+  - id: code.technologies
+    title: Tell which technologies a project uses
+    about: "Reads the package files of a public repository and names the technologies in them, each with its file."
+    words: [ tech stack, dependencies, package files ]
+    asks: [ Which database does this project use? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ repository ]
+      properties:
+        repository:
+          type: string
+          description: Owner and name
+          examples: [ example/project ]
+    output:
+      type: object
+      required: [ technology, file ]
+      properties:
+        technology: { type: string }
+        package: { type: string, description: The name of the package that shows it }
+        version: { type: string, description: As it stands in the file }
+        file: { type: string, description: The path of the file in the repository }
+        url: { type: string }
+  - id: code.dependents
+    title: Find the projects that depend on a package
+    about: Lists the packages and projects that name a public package among their dependencies.
+    words: [ used by, reverse dependencies, who uses this library ]
+    asks: [ Which projects use our library? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ registry, package ]
+      properties:
+        registry:
+          type: string
+          enum: [ npm, pypi, crates, docker, rubygems, packagist, nuget ]
+        package: { type: string, examples: [ example-package ] }
+        limit: { type: integer, minimum: 1, maximum: 1000, default: 50 }
+    output:
+      type: object
+      required: [ name ]
+      properties:
+        name: { type: string }
+        description: { type: string }
+        url: { type: string }
+        repository: { type: string }
+        version: { type: string }
+        downloads: { type: integer }
+        updatedAt: { type: string }
+  - id: code.list
+    title: Read a curated list of links
+    about: "Gives the entries of a public list on a source-control host: name, address and the heading each stands under. Sites and projects only."
+    words: [ curated list, awesome list, list of links ]
+    asks: [ Which projects stand on this list? ]
+    effect: read
+    gives: list
+    input:
+      type: object
+      required: [ repository ]
+      properties:
+        repository:
+          type: string
+          description: Owner and name
+          examples: [ example/awesome-examples ]
+        file: { type: string, description: "The file of the list, the first page of the repository when empty", examples: [ README.md ] }
+        limit: { type: integer, minimum: 1, maximum: 5000, default: 500 }
+    output:
+      type: object
+      required: [ name, url ]
+      properties:
+        name: { type: string }
+        url: { type: string }
+        heading: { type: string }
+        description: { type: string }
   - id: code.interest
     title: Show companies that take an interest in a project
     about: Counts the companies named on the public profiles of people who star or follow a project. Companies only.
