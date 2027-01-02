@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:tmcw/awesome-geojson",
+  "kind": "curated-list",
+  "name": "Awesome GeoJSON",
+  "url": "https://github.com/tmcw/awesome-geojson",
+  "topics": [
+    "geojson",
+    "maps",
+    "geospatial"
+  ],
+  "accepts": [
+    "library",
+    "cli",
+    "developer-tool",
+    "web-app",
+    "dataset"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "tmcw/awesome-geojson",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "append"
+  },
+  "entry": {
+    "template": "[{{name}}]({{repositoryUrl}}) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "forbidden",
+    "rulesUrl": "https://github.com/tmcw/awesome-geojson/blob/main/CONTRIBUTING.md",
+    "checklist": [
+      "This list does not accept pull requests written by an LLM. Write the line and the pull request yourself.",
+      "A project that looks generated from start to end is refused too.",
+      "A dataset needs a known source and a known license.",
+      "Add one project per pull request, and give it a title that says what is added."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 3,
+    "openPullRequests": 3,
+    "measuredAt": "2026-12-22"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-22"
+}

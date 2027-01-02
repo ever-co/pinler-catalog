@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:igorbarinov/awesome-data-engineering",
+  "kind": "curated-list",
+  "name": "Awesome Data Engineering",
+  "url": "https://github.com/igorbarinov/awesome-data-engineering",
+  "topics": [
+    "data engineering",
+    "databases",
+    "data pipelines"
+  ],
+  "accepts": [
+    "developer-tool",
+    "library",
+    "saas",
+    "cli",
+    "dataset"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "igorbarinov/awesome-data-engineering",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "append"
+  },
+  "entry": {
+    "template": "[{{name}}]({{url}}) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [
+    {
+      "fact": "repository.ageDays",
+      "min": 30,
+      "reason": "The list accepts repositories that are at least 30 days old."
+    },
+    {
+      "fact": "repository.license",
+      "present": true,
+      "reason": "The list accepts projects with a license."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/igorbarinov/awesome-data-engineering/blob/master/contributing.md",
+    "checklist": [
+      "Show in the pull request that somebody other than the author uses it: stars, forks, outside contributors, packages or tagged releases.",
+      "Send it from an established GitHub account. A new account made for the submission is closed without a review.",
+      "Say in one sentence what the tool does. Claims nobody can check, such as \"fastest\", are refused.",
+      "Learning sites, interview preparation and general online services are off topic.",
+      "Add one project per pull request, at the bottom of its section, without emojis or images."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 14,
+    "openPullRequests": 53,
+    "measuredAt": "2026-12-22"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-22"
+}

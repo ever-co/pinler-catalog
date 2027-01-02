@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:thejambo/awesome-testing",
+  "kind": "curated-list",
+  "name": "Awesome Testing",
+  "url": "https://github.com/TheJambo/awesome-testing",
+  "topics": [
+    "software testing",
+    "test automation",
+    "quality assurance"
+  ],
+  "accepts": [
+    "developer-tool",
+    "library",
+    "cli",
+    "saas",
+    "ai-agent"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "TheJambo/awesome-testing",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "append"
+  },
+  "entry": {
+    "template": "[{{name}}]({{url}}) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/TheJambo/awesome-testing/blob/master/CONTRIBUTING.md",
+    "checklist": [
+      "By sending the entry you give its text to the public domain.",
+      "Search earlier pull requests first, and add one project per pull request.",
+      "Keep the description short and end it with a period.",
+      "The order of the entries is not written. Look at the section before sending."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 155,
+    "openPullRequests": 0,
+    "measuredAt": "2026-12-22"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-22"
+}
