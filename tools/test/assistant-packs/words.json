@@ -1,0 +1,87 @@
+{
+  "without-does": [
+    "does: Say what it does."
+  ],
+  "without-cannot": [
+    "cannot: Say what it cannot do."
+  ],
+  "empty-cannot": [
+    "cannot: Say what it cannot do."
+  ],
+  "long-does": [
+    "does: Say it in one sentence of up to 200 characters."
+  ],
+  "without-job": [
+    "job: This field is missing."
+  ],
+  "other-format": [
+    "schema: This Pinler reads packs of the format 1."
+  ],
+  "id-with-capitals": [
+    "id: Name it with small letters, digits and hyphens, such as weekly-look."
+  ],
+  "name-of-two-lines": [
+    "name: Give it a name of up to 60 characters."
+  ],
+  "version-of-two-parts": [
+    "version: This value does not fit here."
+  ],
+  "a-yes": [
+    "approved: A pack has no such field."
+  ],
+  "a-tool": [
+    "plan.0.tool: A pack has no such field."
+  ],
+  "no-ability": [
+    "looks: Name 1 to 30 abilities under looks and does-with."
+  ],
+  "ability-twice": [
+    "does-with: Name each ability once."
+  ],
+  "ability-without-dot": [
+    "looks.0: This value does not fit here."
+  ],
+  "step-with-unlisted-ability": [
+    "plan.2: Step 3 names shelf.orders, which stands neither in looks nor in does-with."
+  ],
+  "question-without-ability": [
+    "ask-for.counters: counter.names stands neither in looks nor in does-with."
+  ],
+  "free-run": [
+    "most.run-usd: Say how much one run may cost at most, more than 0."
+  ],
+  "too-much-money": [
+    "most.run-usd: This value does not fit here."
+  ],
+  "unknown-day": [
+    "starts.days: This value does not fit here."
+  ],
+  "time-without-zero": [
+    "starts.at: This value does not fit here."
+  ],
+  "no-steps": [
+    "plan: A plan needs at least one step."
+  ],
+  "twenty-one-steps": [
+    "plan: A plan has up to 20 steps. This one has 21."
+  ],
+  "two-steps-of-one-name": [
+    "plan.1: Step 2 has the same short name as step 1: stock."
+  ],
+  "step-that-does-two-things": [
+    "plan.0: Step 1 has to use one ability, or think, or wait for a person."
+  ],
+  "step-from-later": [
+    "plan.0: Step 1 needs what step 3 finds, and that comes no earlier."
+  ],
+  "step-for-a-person-without-page": [
+    "plan.4: Step 5 is for a person, so it has to name the ability whose page opens."
+  ],
+  "topics-from-nowhere": [
+    "plan.1: Step 2 keeps topics, so it has to name the steps they come from."
+  ],
+  "address-and-key": [
+    "job: A pack holds no address. Describe what to look for instead.",
+    "job: This looks like a key. A pack holds none."
+  ]
+}

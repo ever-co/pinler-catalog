@@ -2,15 +2,17 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseDocument } from 'yaml';
+import { largestPack } from './assistantPacks.mjs';
 
 // Both readers of the catalog refuse larger files.
 const largest = 256 * 1024;
 
-/** Gives { jobs, providers, tools, examples, destinations, recipes, skills, problems }, each a list of { path, data }. */
+/** Gives { jobs, providers, tools, examples, destinations, recipes, skills, assistantPacks, problems }, each a list of { path, data }. */
 export function loadCatalog(root) {
   const problems = [];
   const readYaml = path => readFile(root, path, problems, parseYaml);
   const readJson = path => readFile(root, path, problems, JSON.parse);
+  const readPack = id => readFile(root, `assistant-packs/${id}/pack.yaml`, problems, parseYaml, largestPack);
   const recipes = folders(root, 'recipes');
   return {
     jobs: files(root, 'jobs', '.yaml').map(readYaml).filter(Boolean),
@@ -20,25 +22,26 @@ export function loadCatalog(root) {
     destinations: folders(root, 'destinations').flatMap(group => files(root, `destinations/${group}`, '.json')).map(readJson).filter(Boolean),
     recipes: recipes.map(id => readYaml(`recipes/${id}/recipe.yaml`)).filter(Boolean),
     recipeSkills: recipes.map(id => readText(root, `recipes/${id}/SKILL.md`, problems)).filter(Boolean),
+    assistantPacks: folders(root, 'assistant-packs').map(readPack).filter(Boolean),
     skills: folders(root, 'skills').map(id => readText(root, `skills/${id}/SKILL.md`, problems)).filter(Boolean),
     problems,
   };
 }
 
-function parseYaml(text) {
+export function parseYaml(text) {
   const document = parseDocument(text, { version: '1.2', schema: 'core', uniqueKeys: true });
   if (document.errors.length > 0) throw document.errors[0];
   return document.toJS({ maxAliasCount: 200 });
 }
 
-function readFile(root, path, problems, parse) {
+function readFile(root, path, problems, parse, most = largest) {
   if (!existsSync(join(root, path))) {
     problems.push({ path, message: 'the file is missing' });
     return undefined;
   }
   const text = readFileSync(join(root, path), 'utf8');
-  if (Buffer.byteLength(text) > largest) {
-    problems.push({ path, message: 'the file is larger than 256 KB, split it' });
+  if (Buffer.byteLength(text) > most) {
+    problems.push({ path, message: `the file is larger than ${most / 1024} KB, split it` });
     return undefined;
   }
   try {
