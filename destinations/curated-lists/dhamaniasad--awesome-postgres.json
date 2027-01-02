@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:dhamaniasad/awesome-postgres",
+  "kind": "curated-list",
+  "name": "Awesome Postgres",
+  "url": "https://github.com/dhamaniasad/awesome-postgres",
+  "topics": [
+    "postgresql",
+    "databases",
+    "sql"
+  ],
+  "accepts": [
+    "developer-tool",
+    "library",
+    "cli",
+    "saas",
+    "desktop-app"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "dhamaniasad/awesome-postgres",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "append"
+  },
+  "entry": {
+    "template": "[{{name}}]({{url}}) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}}",
+    "body": "Adds {{name}}: {{url}}"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/dhamaniasad/awesome-postgres/blob/master/CONTRIBUTING.md",
+    "checklist": [
+      "Write (Commercial Software) after the description unless the software has a recognized open source license.",
+      "The software must already run in production somewhere and be known to others. New, untested scripts are refused.",
+      "Do not link to documentation, slides, videos or single blog posts.",
+      "Use one link per entry and one entry per pull request. Repeat the link in the pull request text.",
+      "Avoid superlatives, and write in English."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 13,
+    "openPullRequests": 185,
+    "measuredAt": "2026-12-22"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-22"
+}

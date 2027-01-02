@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 
-const kinds = ['provider', 'tool', 'job', 'recipe', 'destination'];
+const kinds = ['provider', 'tool', 'job', 'recipe', 'destination', 'assistant-pack'];
 
 function readSchema(name) {
   return JSON.parse(readFileSync(new URL(`../../schema/${name}.v1.json`, import.meta.url), 'utf8'));
@@ -12,6 +12,8 @@ function readSchema(name) {
 function makeAjv() {
   const ajv = new Ajv2020({ allErrors: true, strict: true, strictRequired: false, strictTypes: false, strictTuples: false });
   addFormats(ajv);
+  // The schema of the packs comes from a type of the server, which also says how large a number may be.
+  ajv.addFormat('uint32', { type: 'number', validate: number => number <= 0xffff_ffff });
   ajv.addSchema(readSchema('parts'));
   return ajv;
 }
@@ -21,9 +23,14 @@ const validators = new Map(kinds.map(kind => [kind, ajv.compile(readSchema(kind)
 
 /** Gives a list of messages, empty when the data fits. */
 export function schemaProblems(kind, data) {
+  const errors = schemaErrors(kind, data);
+  return errors.length > 0 ? describe(errors) : [];
+}
+
+/** Gives what the validator found, for a check with sentences of its own. */
+export function schemaErrors(kind, data) {
   const validate = validators.get(kind);
-  if (validate(data)) return [];
-  return describe(validate.errors);
+  return validate(data) ? [] : validate.errors;
 }
 
 const fieldsAjv = makeAjv();

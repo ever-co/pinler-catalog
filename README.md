@@ -15,6 +15,7 @@ When a price changes or a directory closes, somebody corrects one line, and ever
 | `destinations/` | Curated lists, registries, directories and launch sites, with the rules each of them publishes. |
 | `recipes/` | Several steps for one result, such as "local businesses with their emails". |
 | `skills/` | Texts that teach an agent how to work with Pinler. |
+| `assistant-packs/` | Ready assistants for Pinler: what each one does, what it cannot do, and its plan step by step. |
 | `worked-example/` | A small complete catalog around a service that does not exist. Start here. |
 | `schema/` | The exact form of each kind of file, as JSON Schema. |
 | `tools/` | Four small scripts: check, bundle, try and import. |

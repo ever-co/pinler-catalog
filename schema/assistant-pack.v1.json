@@ -1,0 +1,418 @@
+{
+  "$defs": {
+    "DeclName": {
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*\\.[a-z0-9]+(-[a-z0-9]+)*$",
+      "type": "string"
+    },
+    "Keep": {
+      "description": "What a step keeps of the results it gets.",
+      "oneOf": [
+        {
+          "const": "topics",
+          "description": "A short list of topics without names, addresses and numbers. With it a step may open pages of the site of the\nproject after data of people was read, and it needs to say so.",
+          "type": "string"
+        }
+      ]
+    },
+    "ModuleId": {
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      "type": "string"
+    },
+    "PackMost": {
+      "additionalProperties": false,
+      "description": "The limits a pack brings.",
+      "properties": {
+        "run-usd": {
+          "$ref": "#/$defs/Usd",
+          "description": "The most one run may cost."
+        }
+      },
+      "required": [
+        "run-usd"
+      ],
+      "type": "object"
+    },
+    "PackQuestion": {
+      "additionalProperties": false,
+      "description": "One question to whoever uses a pack: what an ability is narrowed to.",
+      "properties": {
+        "ability": {
+          "$ref": "#/$defs/DeclName",
+          "description": "The ability."
+        },
+        "words": {
+          "description": "What a person reads, such as \"Which mailbox?\".",
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "ability",
+        "words"
+      ],
+      "type": "object"
+    },
+    "PlanStep": {
+      "additionalProperties": false,
+      "description": "One step. It uses an ability, or thinks, or waits for a person: one of the three.",
+      "properties": {
+        "at-most": {
+          "description": "How often it uses its ability at most. Left out, once.",
+          "format": "uint32",
+          "maximum": 100,
+          "minimum": 1,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "do": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DeclName"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The ability it uses."
+        },
+        "from": {
+          "description": "The earlier steps whose results it gets. It sees nothing of the others.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "description": "Its short name, by which later steps call it.",
+          "maxLength": 40,
+          "minLength": 1,
+          "type": "string"
+        },
+        "keep": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Keep"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "What it keeps of those results. Left out, it gets them whole."
+        },
+        "most-usd": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Usd"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "How much money its tools cost at most, for a step that asks a paid service."
+        },
+        "opens": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DeclName"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "For a step of a person: the ability whose page opens."
+        },
+        "think": {
+          "description": "Whether it only thinks about what earlier steps found. It reads and changes nothing.",
+          "type": "boolean"
+        },
+        "waits-for": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Whom"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Who does it, when it is not the assistant."
+        },
+        "with": {
+          "additionalProperties": true,
+          "description": "Settings that stay the same for each call, such as `state: unanswered`. What a person chose for an ability is not\namong them.",
+          "type": "object"
+        },
+        "words": {
+          "description": "What it does, in a sentence for a person.",
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "words"
+      ],
+      "type": "object"
+    },
+    "ReadBy": {
+      "additionalProperties": false,
+      "description": "Who read a pack before it came into the catalog.",
+      "properties": {
+        "name": {
+          "description": "How they are called in the catalog.",
+          "maxLength": 60,
+          "minLength": 1,
+          "type": "string"
+        },
+        "on": {
+          "description": "On which day.",
+          "format": "date",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "on"
+      ],
+      "type": "object"
+    },
+    "SemVer": {
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$",
+      "type": "string"
+    },
+    "StartDays": {
+      "description": "The days of a rhythm.",
+      "oneOf": [
+        {
+          "const": "every-day",
+          "description": "Every day.",
+          "type": "string"
+        },
+        {
+          "const": "weekdays",
+          "description": "Monday to Friday.",
+          "type": "string"
+        },
+        {
+          "const": "mondays",
+          "description": "Mondays.",
+          "type": "string"
+        },
+        {
+          "const": "tuesdays",
+          "description": "Tuesdays.",
+          "type": "string"
+        },
+        {
+          "const": "wednesdays",
+          "description": "Wednesdays.",
+          "type": "string"
+        },
+        {
+          "const": "thursdays",
+          "description": "Thursdays.",
+          "type": "string"
+        },
+        {
+          "const": "fridays",
+          "description": "Fridays.",
+          "type": "string"
+        },
+        {
+          "const": "saturdays",
+          "description": "Saturdays.",
+          "type": "string"
+        },
+        {
+          "const": "sundays",
+          "description": "Sundays.",
+          "type": "string"
+        },
+        {
+          "const": "first-of-month",
+          "description": "The first of each month.",
+          "type": "string"
+        },
+        {
+          "const": "first-monday",
+          "description": "The first Monday of each month.",
+          "type": "string"
+        }
+      ]
+    },
+    "StartTime": {
+      "description": "A time of a day, written `08:00`.",
+      "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+      "type": "string"
+    },
+    "Starts": {
+      "additionalProperties": false,
+      "description": "When an assistant starts by itself, in the time zone of its project.",
+      "properties": {
+        "at": {
+          "$ref": "#/$defs/StartTime",
+          "description": "At what time."
+        },
+        "days": {
+          "$ref": "#/$defs/StartDays",
+          "description": "On which days."
+        }
+      },
+      "required": [
+        "days",
+        "at"
+      ],
+      "type": "object"
+    },
+    "Usd": {
+      "description": "An amount in US dollars as somebody writes it into a file: `0.30`. It is counted in millionths of a dollar, so that\nsums are exact.",
+      "format": "double",
+      "maximum": 1000,
+      "minimum": 0,
+      "type": "number"
+    },
+    "Whom": {
+      "description": "Who does a step that is not for the assistant.",
+      "oneOf": [
+        {
+          "const": "person",
+          "description": "The person the run works for.",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One ready assistant.",
+  "properties": {
+    "ask-for": {
+      "additionalProperties": {
+        "$ref": "#/$defs/PackQuestion"
+      },
+      "description": "What whoever uses it is asked, by the name of the question.",
+      "type": "object"
+    },
+    "cannot": {
+      "default": "",
+      "description": "What it cannot do, in one sentence.",
+      "maxLength": 200,
+      "minLength": 1,
+      "type": "string"
+    },
+    "does": {
+      "default": "",
+      "description": "What it does, in one sentence.",
+      "maxLength": 200,
+      "minLength": 1,
+      "type": "string"
+    },
+    "does-with": {
+      "description": "The abilities it does something with.",
+      "items": {
+        "$ref": "#/$defs/DeclName"
+      },
+      "type": "array"
+    },
+    "done-when": {
+      "description": "When a run is done.",
+      "maxLength": 200,
+      "minLength": 1,
+      "type": "string"
+    },
+    "id": {
+      "description": "Its name in the catalog, the same as its folder.",
+      "maxLength": 40,
+      "minLength": 1,
+      "type": "string"
+    },
+    "job": {
+      "description": "What it is told, in the words of whoever wrote the pack.",
+      "maxLength": 4000,
+      "minLength": 1,
+      "type": "string"
+    },
+    "looks": {
+      "description": "The abilities it looks with.",
+      "items": {
+        "$ref": "#/$defs/DeclName"
+      },
+      "type": "array"
+    },
+    "most": {
+      "$ref": "#/$defs/PackMost",
+      "description": "The limits it brings."
+    },
+    "name": {
+      "description": "What people call it.",
+      "maxLength": 60,
+      "minLength": 1,
+      "type": "string"
+    },
+    "needs": {
+      "description": "The parts of Pinler without which it makes no sense.",
+      "items": {
+        "$ref": "#/$defs/ModuleId"
+      },
+      "type": "array"
+    },
+    "plan": {
+      "description": "The steps of its plan.",
+      "items": {
+        "$ref": "#/$defs/PlanStep"
+      },
+      "maxItems": 20,
+      "minItems": 1,
+      "type": "array"
+    },
+    "read-by": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReadBy"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Who read it for the catalog."
+    },
+    "schema": {
+      "description": "The version of the format, always 1.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "starts": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Starts"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "When it starts by itself. Left out, a person starts it."
+    },
+    "version": {
+      "$ref": "#/$defs/SemVer",
+      "description": "Its version. A newer one never changes an assistant by itself."
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "version",
+    "name",
+    "job",
+    "most",
+    "plan",
+    "done-when",
+    "does",
+    "cannot"
+  ],
+  "title": "AssistantPack",
+  "type": "object"
+}

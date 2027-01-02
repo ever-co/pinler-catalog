@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:adrientorris/awesome-blazor",
+  "kind": "curated-list",
+  "name": "Awesome Blazor",
+  "url": "https://github.com/AdrienTorris/awesome-blazor",
+  "topics": [
+    "blazor",
+    ".net",
+    "web components"
+  ],
+  "accepts": [
+    "library",
+    "template",
+    "developer-tool",
+    "web-app"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "AdrienTorris/awesome-blazor",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "alphabetical"
+  },
+  "entry": {
+    "template": "[{{name}}]({{repositoryUrl}}) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/AdrienTorris/awesome-blazor/blob/master/CONTRIBUTING.md",
+    "checklist": [
+      "The list is not for advertising your own project. Explain in the pull request why it deserves its place.",
+      "The project should be documented and maintained, and it helps when others already use it.",
+      "Free and open source projects come before paid ones that do the same.",
+      "Many entries carry badges for stars and last commit. Copy that form from a neighbour if you want them.",
+      "The rules ask for alphabetical order, and for one commit in the pull request."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 10,
+    "openPullRequests": 35,
+    "measuredAt": "2026-12-22"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-22"
+}

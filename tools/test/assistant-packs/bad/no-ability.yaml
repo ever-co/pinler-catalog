@@ -1,0 +1,12 @@
+# Wrong: It may do nothing at all.
+schema: 1
+id: shelf-check
+version: 1.0.0
+name: Shelf check
+does: Reads the list of the shelf and names what runs low.
+cannot: It orders nothing.
+job: Read the list. Name each thing that lasts less than a week, with its number.
+most: { run-usd: 0.10 }
+plan:
+  - { id: low, think: true, words: Name what runs low }
+done-when: The note names what runs low, or says that nothing does.

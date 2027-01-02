@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:sacridini/awesome-geospatial",
+  "kind": "curated-list",
+  "name": "Awesome Geospatial",
+  "url": "https://github.com/sacridini/Awesome-Geospatial",
+  "topics": [
+    "geospatial",
+    "gis",
+    "maps"
+  ],
+  "accepts": [
+    "library",
+    "developer-tool",
+    "cli",
+    "desktop-app",
+    "dataset",
+    "saas"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "sacridini/Awesome-Geospatial",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "alphabetical"
+  },
+  "entry": {
+    "template": "[{{name}}]({{repositoryUrl}}) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [
+    {
+      "fact": "repository.ageDays",
+      "min": 183,
+      "reason": "The list accepts repositories that are at least 6 months old."
+    },
+    {
+      "fact": "repository.archived",
+      "equals": false,
+      "reason": "The list does not accept archived repositories."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/sacridini/Awesome-Geospatial/blob/master/CONTRIBUTING.md",
+    "checklist": [
+      "The project must be in use by others: stars, forks, other contributors, downloads or citations.",
+      "A hosted service must be open source. Link the repository with the code of the service, not an SDK or a product page.",
+      "It must be useful beyond one city, region or country.",
+      "A map of one topic, a game, a travel app or a demo page is refused.",
+      "Add one project per pull request, in alphabetical order, on one line, with one or two factual sentences."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 49,
+    "openPullRequests": 16,
+    "measuredAt": "2026-12-22"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-22"
+}

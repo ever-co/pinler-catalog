@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:patrickjs/awesome-angular",
+  "kind": "curated-list",
+  "name": "Awesome Angular",
+  "url": "https://github.com/PatrickJS/awesome-angular",
+  "topics": [
+    "angular",
+    "typescript",
+    "web components"
+  ],
+  "accepts": [
+    "library",
+    "developer-tool",
+    "template",
+    "plugin"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "PatrickJS/awesome-angular",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "append"
+  },
+  "entry": {
+    "template": "[{{name}}]({{repositoryUrl}}) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/PatrickJS/awesome-angular/blob/master/contributing.md",
+    "checklist": [
+      "Search earlier pull requests first, and add one project per pull request.",
+      "Write the title of the entry in title case.",
+      "Add it at the bottom of its section.",
+      "Give the pull request and the commit a title that says what is added."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 241,
+    "openPullRequests": 0,
+    "measuredAt": "2026-12-22"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-22"
+}

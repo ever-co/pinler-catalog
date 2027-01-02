@@ -6,5 +6,6 @@ export function countCatalog(catalog) {
     destinations: catalog.destinations.length,
     recipes: catalog.recipes.length,
     skills: catalog.skills.length,
+    assistantPacks: catalog.assistantPacks.length,
   };
 }

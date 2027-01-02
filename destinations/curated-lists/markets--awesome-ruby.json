@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:markets/awesome-ruby",
+  "kind": "curated-list",
+  "name": "Awesome Ruby",
+  "url": "https://github.com/markets/awesome-ruby",
+  "topics": [
+    "ruby",
+    "gems",
+    "libraries"
+  ],
+  "accepts": [
+    "library",
+    "cli",
+    "developer-tool"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "markets/awesome-ruby",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "alphabetical"
+  },
+  "entry": {
+    "template": "[{{name}}]({{repositoryUrl}}) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/markets/awesome-ruby/blob/master/CONTRIBUTING.md",
+    "checklist": [
+      "The gem needs about 30,000 downloads or more to stay on the list.",
+      "It must be stable, documented, tested, and kept working with current Ruby versions.",
+      "Answer the questions of the pull request template: what it does and how it differs from similar gems.",
+      "Add one link per pull request, in alphabetical order, and end the description with a period."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 15,
+    "openPullRequests": 18,
+    "measuredAt": "2026-12-22"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-22"
+}

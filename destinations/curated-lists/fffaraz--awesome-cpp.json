@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:fffaraz/awesome-cpp",
+  "kind": "curated-list",
+  "name": "Awesome C++",
+  "url": "https://github.com/fffaraz/awesome-cpp",
+  "topics": [
+    "c++",
+    "c",
+    "libraries"
+  ],
+  "accepts": [
+    "library",
+    "developer-tool"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "fffaraz/awesome-cpp",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "alphabetical"
+  },
+  "entry": {
+    "template": "[{{name}}]({{repositoryUrl}}) - {{summary}} [{{license}}]",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [
+    {
+      "fact": "repository.ageDays",
+      "min": 721,
+      "reason": "The list blocks accounts that add a repository created after 2024."
+    },
+    {
+      "fact": "repository.license",
+      "present": true,
+      "reason": "The list accepts projects with a license."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/fffaraz/awesome-cpp/blob/master/CONTRIBUTING.md",
+    "checklist": [
+      "The list blocks and reports the account when the GitHub account or the repository was created after 2024. Check both dates before sending.",
+      "It holds libraries for use in C++ code, not programs that happen to be written in C++.",
+      "The license stands in brackets after the description. Shorten it the way the other entries do, and add a website link behind it if there is one.",
+      "Add one project per pull request, in alphabetical order, and end the description with a period."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 26,
+    "openPullRequests": 74,
+    "measuredAt": "2026-12-22"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-22"
+}

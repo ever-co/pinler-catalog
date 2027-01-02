@@ -1,0 +1,32 @@
+# As many steps as a plan can have.
+schema: 1
+id: shelf-check
+version: 1.0.0
+name: Shelf check
+does: Reads the list of the shelf and names what runs low.
+cannot: It orders nothing.
+job: Read the list. Name each thing that lasts less than a week, with its number.
+looks: [shelf.stock]
+most: { run-usd: 0.10 }
+plan:
+  - { id: part-1, do: shelf.stock, words: Read part 1 of the shelf }
+  - { id: part-2, do: shelf.stock, words: Read part 2 of the shelf }
+  - { id: part-3, do: shelf.stock, words: Read part 3 of the shelf }
+  - { id: part-4, do: shelf.stock, words: Read part 4 of the shelf }
+  - { id: part-5, do: shelf.stock, words: Read part 5 of the shelf }
+  - { id: part-6, do: shelf.stock, words: Read part 6 of the shelf }
+  - { id: part-7, do: shelf.stock, words: Read part 7 of the shelf }
+  - { id: part-8, do: shelf.stock, words: Read part 8 of the shelf }
+  - { id: part-9, do: shelf.stock, words: Read part 9 of the shelf }
+  - { id: part-10, do: shelf.stock, words: Read part 10 of the shelf }
+  - { id: part-11, do: shelf.stock, words: Read part 11 of the shelf }
+  - { id: part-12, do: shelf.stock, words: Read part 12 of the shelf }
+  - { id: part-13, do: shelf.stock, words: Read part 13 of the shelf }
+  - { id: part-14, do: shelf.stock, words: Read part 14 of the shelf }
+  - { id: part-15, do: shelf.stock, words: Read part 15 of the shelf }
+  - { id: part-16, do: shelf.stock, words: Read part 16 of the shelf }
+  - { id: part-17, do: shelf.stock, words: Read part 17 of the shelf }
+  - { id: part-18, do: shelf.stock, words: Read part 18 of the shelf }
+  - { id: part-19, do: shelf.stock, words: Read part 19 of the shelf }
+  - { id: part-20, do: shelf.stock, words: Read part 20 of the shelf }
+done-when: The note names what runs low, or says that nothing does.

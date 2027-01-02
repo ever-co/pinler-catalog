@@ -238,6 +238,36 @@ A recipe is `recipes/<id>/recipe.yaml` with a `SKILL.md` beside it that teaches 
 
 `skills/pinler/SKILL.md` teaches an agent the whole of Pinler through its MCP server.
 
+## Assistant packs
+
+A pack is a ready assistant as a file, `assistant-packs/<id>/pack.yaml`. Whoever uses it reads its plan and says yes in
+Pinler; the file itself never carries a yes. `worked-example/assistant-packs/` shows every field.
+
+- `does` and `cannot` are one sentence each, and both are needed. Write `cannot` for somebody who wonders what could go wrong.
+- `job` is what the assistant is told. Never ask for a fixed number of results: it would fill the list. Ask for "up to 5", and
+  say what to answer when there is nothing worth a line.
+- `looks` and `does-with` name abilities, such as `content.articles`, and never a single tool. What an installation does not have
+  is left out there, and the page says so.
+- `plan` has 1 to 20 steps. A step uses one ability (`do`), or thinks (`think: true`), or waits for a person
+  (`waits-for: person` with `opens`, the ability whose page opens). `from` names the earlier steps it gets results of, and
+  `at-most` says how often it may use its ability.
+- After a step that read data of people, a step that opens pages of the own site says `keep: topics`. Then only a short list of
+  topics goes on, without names, addresses and numbers.
+- `most.run-usd` is the most one run may cost. Take what the longest run needs and not more.
+- One run asks a model at most 40 times and uses abilities at most 100 times. A step with `at-most: 20` counts 20 uses and 5 questions.
+  Pinler refuses a plan that needs more when somebody uses the pack; this check does not count.
+- A step that searches or asks a paid service never comes behind a step that read about people, also not with `keep: topics`. That way
+  leads only to pages of the own site.
+- `starts` says when it begins by itself, such as `{ days: mondays, at: "07:00" }`, in the time zone of the project. Leave it
+  out when a person should start it.
+- `read-by` is written by the person who read the pack for the catalog, not by its author.
+- A pack holds no address, no key, no name of a person and no fact about a company. It never finds strangers and writes to them.
+- Raise `version` with every change. An assistant somebody already uses stays as it is until they take the newer one.
+
+The check says what is wrong in the same words as the server. `tools/test/assistant-packs/` holds 40 files that prove it; a new
+sentence in one reader needs a file there and the same sentence in the other. `schema/assistant-pack.v1.json` is printed from the type
+of the server, and a test there says when the two no longer fit.
+
 ## Before you open a pull request
 
 - `pnpm check` and `pnpm test` pass.
