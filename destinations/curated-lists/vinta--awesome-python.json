@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:vinta/awesome-python",
+  "kind": "curated-list",
+  "name": "Awesome Python",
+  "url": "https://github.com/vinta/awesome-python",
+  "topics": [
+    "python",
+    "libraries",
+    "developer tools"
+  ],
+  "accepts": [
+    "library",
+    "cli",
+    "developer-tool"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "vinta/awesome-python",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "append"
+  },
+  "entry": {
+    "template": "[{{name}}]({{repositoryUrl}}) - {{summary}}",
+    "summaryMaxLength": 90
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [
+    {
+      "fact": "repository.ageDays",
+      "min": 30,
+      "reason": "The list accepts repositories that are at least 1 month old."
+    },
+    {
+      "fact": "repository.lastPushDays",
+      "max": 365,
+      "reason": "The list accepts projects with a commit in the last 12 months."
+    },
+    {
+      "fact": "repository.archived",
+      "equals": false,
+      "reason": "The list does not accept archived repositories."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/vinta/awesome-python/blob/master/CONTRIBUTING.md",
+    "checklist": [
+      "This is a shortlist: each use case holds at most 5 entries. When it is full, name the entry your project replaces and say why it does that job better.",
+      "Say in the pull request whether the project is an obvious choice or a challenger. A challenger needs evidence of growing use, such as PyPI downloads.",
+      "Use the PyPI package name as the link text and the GitHub address as the link.",
+      "Put it in a use case the list already has. New sections are made by the maintainer only.",
+      "Entries are ordered by monthly PyPI downloads. Move the line to its place before sending.",
+      "Add one project per pull request. Several projects of one maker are closed as promotion.",
+      "The project must be stable, and its README needs examples."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 27,
+    "openPullRequests": 8,
+    "measuredAt": "2026-12-22"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-22"
+}

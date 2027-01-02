@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:oxnr/awesome-bigdata",
+  "kind": "curated-list",
+  "name": "Awesome Big Data",
+  "url": "https://github.com/oxnr/awesome-bigdata",
+  "topics": [
+    "big data",
+    "data engineering",
+    "databases"
+  ],
+  "accepts": [
+    "developer-tool",
+    "library",
+    "saas",
+    "cli",
+    "dataset"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "oxnr/awesome-bigdata",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "append"
+  },
+  "entry": {
+    "template": "[{{name}}]({{url}}) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/oxnr/awesome-bigdata/blob/master/README.md",
+    "checklist": [
+      "The list has no written rules beyond an invitation to contribute. Copy the form of the entries around yours.",
+      "The descriptions start in lower case and say what the project does.",
+      "Many sections are in alphabetical order. Look at the section before sending."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 30,
+    "openPullRequests": 8,
+    "measuredAt": "2026-12-22"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-22"
+}

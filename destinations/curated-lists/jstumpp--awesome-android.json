@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:jstumpp/awesome-android",
+  "kind": "curated-list",
+  "name": "Awesome Android",
+  "url": "https://github.com/JStumpp/awesome-android",
+  "topics": [
+    "android",
+    "kotlin",
+    "mobile development"
+  ],
+  "accepts": [
+    "library",
+    "developer-tool",
+    "cli"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "JStumpp/awesome-android",
+    "layout": "markdown-list",
+    "file": "readme.md",
+    "sections": "by-heading",
+    "ordering": "append"
+  },
+  "entry": {
+    "template": "[{{name}}]({{repositoryUrl}}) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [
+    {
+      "fact": "repository.stars",
+      "min": 100,
+      "reason": "The list accepts projects with at least 100 GitHub stars."
+    },
+    {
+      "fact": "repository.ageDays",
+      "min": 60,
+      "reason": "The list accepts repositories that are at least 2 months old."
+    },
+    {
+      "fact": "repository.lastPushDays",
+      "max": 365,
+      "reason": "The list accepts projects with a commit in the last 12 months."
+    },
+    {
+      "fact": "repository.archived",
+      "equals": false,
+      "reason": "The list does not accept archived repositories."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/JStumpp/awesome-android/blob/main/contributing.md",
+    "checklist": [
+      "The list takes tools and libraries for developers, not apps for end users.",
+      "Say in the pull request that the project is yours. That is welcome when it meets the criteria.",
+      "A commercial tool needs an open source SDK with 100 stars and a free tier. Mark it as commercial and put it last in its section.",
+      "Leave out star counts, install commands and praise. End the description with a period.",
+      "Some sections are in alphabetical order. Follow the one you add to.",
+      "Tick the boxes of the pull request template that are true."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 17,
+    "openPullRequests": 6,
+    "measuredAt": "2026-12-22"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-22"
+}

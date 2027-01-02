@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:rockerboo/awesome-neovim",
+  "kind": "curated-list",
+  "name": "Awesome Neovim",
+  "url": "https://github.com/rockerBOO/awesome-neovim",
+  "topics": [
+    "neovim",
+    "editor plugins",
+    "lua"
+  ],
+  "accepts": [
+    "plugin"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "rockerBOO/awesome-neovim",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "append"
+  },
+  "entry": {
+    "template": "[{{fullName}}]({{repositoryUrl}}) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add `{{fullName}}`",
+    "body": "### Repo URL:\n\n{{repositoryUrl}}"
+  },
+  "eligibility": [
+    {
+      "fact": "repository.ageDays",
+      "min": 7,
+      "reason": "The list accepts repositories that are at least 1 week old."
+    },
+    {
+      "fact": "repository.license",
+      "present": true,
+      "reason": "The list accepts projects with a license."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/rockerBOO/awesome-neovim/blob/main/CONTRIBUTING.md",
+    "checklist": [
+      "The plugin must be made for Neovim, work, and have a README with install and usage steps.",
+      "Leave the words plugin and Neovim out of the description, and use no emojis.",
+      "Write acronyms such as LSP and YAML in capitals, and end the line with a period.",
+      "A color scheme carries tags before its description. The rules list them.",
+      "Keep the pull request template and its title form. Do not ask for a plugin through an issue.",
+      "Answer a review within a week, or the pull request is closed."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 124,
+    "openPullRequests": 13,
+    "measuredAt": "2026-12-22"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-22"
+}

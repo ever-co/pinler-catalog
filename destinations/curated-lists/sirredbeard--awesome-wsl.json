@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:sirredbeard/awesome-wsl",
+  "kind": "curated-list",
+  "name": "Awesome WSL",
+  "url": "https://github.com/sirredbeard/Awesome-WSL",
+  "topics": [
+    "windows subsystem for linux",
+    "linux",
+    "windows"
+  ],
+  "accepts": [
+    "developer-tool",
+    "cli",
+    "desktop-app"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "sirredbeard/Awesome-WSL",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "append"
+  },
+  "entry": {
+    "template": "[{{name}}]({{repositoryUrl}}) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/sirredbeard/Awesome-WSL/blob/main/CONTRIBUTING.md",
+    "checklist": [
+      "The project must have to do with the Windows Subsystem for Linux.",
+      "It should be under active development or have paid support or an active community.",
+      "Say what makes it notable or unique.",
+      "Put the marks and notices beside a trademarked name you mention in the pull request."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 5,
+    "openPullRequests": 19,
+    "measuredAt": "2026-12-22"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-22"
+}

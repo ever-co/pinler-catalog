@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:thecomputerm/awesome-svelte",
+  "kind": "curated-list",
+  "name": "Awesome Svelte",
+  "url": "https://github.com/TheComputerM/awesome-svelte",
+  "topics": [
+    "svelte",
+    "sveltekit",
+    "web components"
+  ],
+  "accepts": [
+    "library",
+    "developer-tool",
+    "template",
+    "plugin"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "TheComputerM/awesome-svelte",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "append"
+  },
+  "entry": {
+    "template": "[{{name}}]({{repositoryUrl}}) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/TheComputerM/awesome-svelte/blob/main/CONTRIBUTING.md",
+    "checklist": [
+      "Name the commit \"Add\" and the project name.",
+      "Say in at least one sentence of the pull request why the project belongs on the list.",
+      "The description starts with a capital, ends with a period and says what sets the project apart.",
+      "If no section fits, open an issue first."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 7,
+    "openPullRequests": 97,
+    "measuredAt": "2026-12-22"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-22"
+}

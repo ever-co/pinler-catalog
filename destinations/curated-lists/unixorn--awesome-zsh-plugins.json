@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:unixorn/awesome-zsh-plugins",
+  "kind": "curated-list",
+  "name": "Awesome ZSH Plugins",
+  "url": "https://github.com/unixorn/awesome-zsh-plugins",
+  "topics": [
+    "zsh",
+    "shell",
+    "terminal"
+  ],
+  "accepts": [
+    "plugin",
+    "cli"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "unixorn/awesome-zsh-plugins",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "alphabetical"
+  },
+  "entry": {
+    "template": "[{{repo}}]({{repositoryUrl}}) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{repo}}"
+  },
+  "eligibility": [
+    {
+      "fact": "repository.license",
+      "present": true,
+      "reason": "The list accepts projects with a license."
+    }
+  ],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/unixorn/awesome-zsh-plugins/blob/main/Contributing.md",
+    "checklist": [
+      "Plugins, themes and completions each have their own section. A plugin that also completes commands goes under plugins.",
+      "Take zsh-, .zshplugin and similar parts out of the link text, so that zsh-foo reads foo.",
+      "Write ZSH in capitals in the description.",
+      "The repository needs a license file and a README. A theme also needs a screenshot in the README.",
+      "The entry is one line with one link, in alphabetical order, and ends with a period."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 58,
+    "openPullRequests": 2,
+    "measuredAt": "2026-12-22"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-22"
+}
