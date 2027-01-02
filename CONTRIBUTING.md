@@ -45,6 +45,22 @@ checked: 2026-12-20
 a clear sentence, write `unclear`. `credit` holds a text that must stand beside the results, `keepDays` the longest time they may
 be stored.
 
+A service that finds persons says where it has their addresses from. Read it on its own pages, usually the privacy policy:
+
+```yaml
+people:
+  from: [publicPages, partners]   # publicPages, registers, partners, customers, patterns, sourceControl
+  mail: allowed                   # allowed, forbidden or unsaid
+  source: https://example.com/privacy
+  checked: 2026-12-20
+  note: What the page says, in your own words.
+```
+
+`partners` sold or licensed the data, `customers` handed it in, `patterns` means that an address was concluded from the way a company
+builds its addresses, and `sourceControl` that it was taken from a host of source code. Write `allowed` only when the service says
+its customers may write to these people. When its pages do not say where the addresses are from, leave the block out: Pinler then
+takes no address from that service. `node tools/check.mjs` lists the services that have no block yet.
+
 A field of `access.fields` is never named `token`: `${token}` is the token of an account the person signed in with. Name a
 second key `apiToken` or after what the service calls it.
 

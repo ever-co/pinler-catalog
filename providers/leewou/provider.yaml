@@ -23,5 +23,12 @@ terms:
   source: https://leewou.com/terms
   checked: 2026-12-21
   note: For the customer's own business use, so it runs on the customer's own key.
+people:
+  from: [publicPages, partners]
+  mail: unsaid
+  source: https://leewou.com/privacy
+  checked: 2026-12-23
+  note: >-
+    Only addresses a creator shows in public. The customer has to tell creators and to keep to their no.
 probe: { tool: leewou.account-read }
 checked: 2026-12-21

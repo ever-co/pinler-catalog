@@ -1,0 +1,16 @@
+kind: provider
+version: 1
+id: domain
+title: Domain records
+about: Our own tools about domains. They read the public registration data of a name from its registry and the text records of its name servers, without any key.
+home: https://www.iana.org/assignments/rdap-dns/rdap-dns.xhtml
+docs: https://www.rfc-editor.org/rfc/rfc9224
+areas: [domains]
+origin: https://data.iana.org
+access: { way: none }
+terms:
+  resale: allowed
+  source: https://www.iana.org/assignments/rdap-dns/rdap-dns.xhtml
+  checked: 2026-12-20
+  note: No account is used. Each registry answers in public under its own terms, which allow single look-ups and refuse bulk collection; the tool asks for one name at a time.
+checked: 2026-12-20

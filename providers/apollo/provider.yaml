@@ -25,4 +25,12 @@ terms:
   source: https://www.apollo.io/terms
   checked: 2026-12-21
   note: "Passing on the database or access to the API is not allowed, so it runs only on the customer's own key for the customer's own work."
+people:
+  from: [publicPages, registers, partners, customers]
+  mail: allowed
+  source: https://www.apollo.io/privacy-policy
+  checked: 2026-12-23
+  note: >-
+    The sources are named as groups, not beside each person. The terms let a customer write to a person about their work
+    and forbid mail that breaks the laws on marketing.
 checked: 2026-12-21

@@ -1,0 +1,18 @@
+kind: tool
+version: 1
+id: github.technologies-read
+does: code.technologies
+title: Tell which technologies a repository uses
+about: Reads up to 25 package files of a public repository, those near its root first, and names the technologies in them, each once with the package and the file that show it.
+docs: https://docs.github.com/en/rest/git/trees
+words: [tech stack, dependencies, package files]
+effect: read
+runs: native
+input:
+  type: object
+  required: [repository]
+  properties:
+    repository: { type: string, description: "Owner and name, or the address of its page", examples: [example/project] }
+answer: { form: json }
+price: { per: free, source: https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api, checked: 2026-12-23, note: "One call of the hourly limit of GitHub for each repository; the package files do not count." }
+checked: 2026-12-23

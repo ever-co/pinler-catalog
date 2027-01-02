@@ -26,5 +26,13 @@ terms:
   source: https://www.blitz-api.ai/legal/terms
   checked: 2026-12-21
   note: Passing the data on is forbidden; an agency may use it for its own clients. So it runs on the customer's own key.
+people:
+  from: [publicPages, partners]
+  mail: unsaid
+  source: https://www.blitz-api.ai/legal/privacy
+  checked: 2026-12-23
+  note: >-
+    The page speaks of public and other professional sources and names none. A customer must stop marketing to a person
+    who objects.
 probe: { tool: blitzapi.account-read }
 checked: 2026-12-21

@@ -59,6 +59,9 @@ jobs:
         email: { type: string }
         emailStatus: { type: string }
         phone: { type: string }
+        source:
+          type: string
+          description: "Where the service has the address from, such as the page that shows it"
         id:
           type: string
           description: "How the service names this person, for further calls"

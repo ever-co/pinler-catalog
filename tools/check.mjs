@@ -7,7 +7,7 @@ import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { loadCatalog } from './lib/load.mjs';
 import { checkCatalog } from './lib/rules.mjs';
-import { countCatalog } from './lib/counts.mjs';
+import { countCatalog, withoutSource } from './lib/counts.mjs';
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -33,6 +33,8 @@ if (result.problems.length > 0) {
 } else {
   const counts = Object.entries(countCatalog(catalog)).map(([name, count]) => `${count} ${name}`);
   console.log(`Everything fits: ${counts.join(', ')}.`);
+  const silent = withoutSource(catalog);
+  if (silent.length > 0) console.log(`No word on where the addresses are from, so none is taken: ${silent.join(', ')}.`);
   if (names.length === 0) console.log('Product names were not checked, no list was given.');
 }
 

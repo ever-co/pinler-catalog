@@ -52,6 +52,24 @@
         "keepDays": { "type": "integer", "minimum": 0, "maximum": 3650 }
       }
     },
+    "people": {
+      "title": "Where a service that finds persons has their addresses from, and whether its customers may write to them",
+      "type": "object",
+      "required": ["from", "mail", "source", "checked"],
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["publicPages", "registers", "partners", "customers", "patterns", "sourceControl"] }
+        },
+        "mail": { "enum": ["allowed", "forbidden", "unsaid"] },
+        "source": { "$ref": "parts.v1.json#/$defs/page" },
+        "checked": { "$ref": "parts.v1.json#/$defs/day" },
+        "note": { "$ref": "parts.v1.json#/$defs/note" }
+      }
+    },
     "probe": {
       "type": "object",
       "required": ["tool"],

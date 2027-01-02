@@ -24,5 +24,12 @@ terms:
   source: https://leadmagic.io/legal/terms
   checked: 2026-12-20
   note: "Passing results on is done at our own risk, and reselling raw search access or copying the database is forbidden. The terms do not say clearly whether results may be shown to our customers, so it runs on the customer's own key."
+people:
+  from: [publicPages, registers, partners]
+  mail: allowed
+  source: https://leadmagic.io/legal/privacy
+  checked: 2026-12-23
+  note: >-
+    The sources are named as groups, not beside each person. The customer answers for outreach, stop lists and the law.
 probe: { tool: leadmagic.account-read }
 checked: 2026-12-20

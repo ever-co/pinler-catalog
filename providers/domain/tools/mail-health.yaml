@@ -1,0 +1,19 @@
+kind: tool
+version: 1
+id: domain.mail-health
+does: domain.mail.health
+title: Check the mail records of a domain
+about: Reads the SPF and DMARC records of a domain, and its DKIM key for a given selector, and says what to fix. It sends nothing to any mail server; mail servers and block lists are not checked yet.
+docs: https://www.rfc-editor.org/rfc/rfc7489
+words: [spf check, dmarc check, dkim check]
+effect: read
+runs: native
+input:
+  type: object
+  required: [domain]
+  properties:
+    domain: { type: string, format: hostname, description: The domain that sends the mail, examples: [example.com] }
+    selector: { type: string, pattern: "^[A-Za-z0-9._-]{1,63}$", description: The DKIM selector of the sending service, examples: [mail] }
+answer: { form: json }
+price: { per: free, source: https://www.rfc-editor.org/rfc/rfc7208, checked: 2026-12-20 }
+checked: 2026-12-20
