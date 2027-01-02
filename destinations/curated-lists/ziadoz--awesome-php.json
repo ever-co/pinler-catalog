@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:ziadoz/awesome-php",
+  "kind": "curated-list",
+  "name": "Awesome PHP",
+  "url": "https://github.com/ziadoz/awesome-php",
+  "topics": [
+    "php",
+    "libraries",
+    "composer"
+  ],
+  "accepts": [
+    "library",
+    "cli",
+    "developer-tool"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "ziadoz/awesome-php",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "alphabetical"
+  },
+  "entry": {
+    "template": "[{{name}}]({{repositoryUrl}}) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}}",
+    "body": "Adds {{name}}: {{summary}}\n\nProject: {{repositoryUrl}}"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/ziadoz/awesome-php/blob/master/CONTRIBUTING.md",
+    "checklist": [
+      "The package should be known in the PHP community, mature, or fill a gap that nothing on the list fills.",
+      "It should install with Composer, follow semantic versions, be tested, and have English documentation.",
+      "A pull request made only to promote a package is refused. Explain the background and how it differs from the others.",
+      "Put the vendor before the name when another entry has the same name.",
+      "Entries are in alphabetical order, and the description ends with a period."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 4,
+    "openPullRequests": 100,
+    "measuredAt": "2026-12-22"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-22"
+}

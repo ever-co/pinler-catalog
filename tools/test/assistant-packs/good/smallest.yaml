@@ -1,0 +1,16 @@
+# The least a pack can say.
+schema: 1
+id: shelf-check
+version: 1.0.0
+name: Shelf check
+does: Reads the list of the shelf and names what runs low.
+cannot: It orders nothing.
+job: Read the list. Name each thing that lasts less than a week, with its number.
+looks: [shelf.stock]
+does-with: [shelf.notes]
+most: { run-usd: 0.10 }
+plan:
+  - { id: stock, do: shelf.stock, words: Read what is on the shelf, at-most: 2 }
+  - { id: low, think: true, words: Name what runs low, from: [stock] }
+  - { id: note, do: shelf.notes, words: Write one note about it, from: [low] }
+done-when: The note names what runs low, or says that nothing does.

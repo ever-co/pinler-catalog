@@ -18,6 +18,7 @@ export function makeBundle(catalog, version) {
     destinations: sorted(catalog.destinations.map(file => file.data)),
     recipes: sorted(catalog.recipes.map(({ data }) => ({ ...data, skill: skillOf.get(data.id) }))),
     skills: sorted(catalog.skills.map(file => ({ id: file.path.split('/')[1], text: file.data }))),
+    assistantPacks: sorted(catalog.assistantPacks.map(file => file.data)),
     packs: [],
   };
   const { format: kept, ...rest } = content;

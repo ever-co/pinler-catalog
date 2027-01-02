@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:academic/awesome-datascience",
+  "kind": "curated-list",
+  "name": "Awesome Data Science",
+  "url": "https://github.com/academic/awesome-datascience",
+  "topics": [
+    "data science",
+    "machine learning",
+    "statistics"
+  ],
+  "accepts": [
+    "library",
+    "developer-tool",
+    "dataset",
+    "web-app",
+    "saas"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "academic/awesome-datascience",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "append"
+  },
+  "entry": {
+    "template": "[{{name}}]({{url}}) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}}"
+  },
+  "plans": [
+    {
+      "name": "Open source without a paid offer",
+      "price": 0,
+      "currency": "USD",
+      "period": "once"
+    },
+    {
+      "name": "Listing that earns money, by month",
+      "price": 1,
+      "currency": "USD",
+      "period": "month"
+    },
+    {
+      "name": "Listing that earns money, by year",
+      "price": 12,
+      "currency": "USD",
+      "period": "year"
+    }
+  ],
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/academic/awesome-datascience/blob/master/CONTRIBUTING.md",
+    "checklist": [
+      "Free only for open source without marketing and without a paid offer. A paid plan, a hosted version or paid support makes the listing cost 1 USD a month or 12 USD a year.",
+      "Fill in every required part of the template: the disclosure, the payment choice, the license and your relationship to the project. An incomplete one is closed automatically.",
+      "A listing that turns out to earn money without a disclosure is removed.",
+      "Put the entry near similar ones, and keep the order of a sorted section.",
+      "Use the original address without a shortener, and no marketing language."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 45,
+    "openPullRequests": 2,
+    "measuredAt": "2026-12-22"
+  },
+  "cost": "freemium",
+  "verifiedAt": "2026-12-22"
+}

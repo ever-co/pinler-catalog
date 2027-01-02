@@ -1,5 +1,6 @@
 // What files must follow beyond their schema, mostly about other files.
 import { isDeepStrictEqual } from 'node:util';
+import { asLine, assistantPackProblems } from './assistantPacks.mjs';
 import { destinationProblems } from './destinations.mjs';
 import { playExample } from './examples.mjs';
 import { schemaProblems } from './schemas.mjs';
@@ -28,6 +29,7 @@ export function checkCatalog(catalog, { today = new Date(), names = [] } = {}) {
   for (const file of sound.tools) report(file, guarded(() => toolProblems(file, index, filled)));
   for (const file of sound.recipes) report(file, guarded(() => recipeProblems(file, index)));
   for (const file of sound.destinations) report(file, guarded(() => destinationProblems(file, sound.destinations)));
+  for (const file of catalog.assistantPacks) report(file, packFileProblems(file));
   for (const file of catalog.examples) {
     report(file, personProblems(file.data));
     if (!index.usedExamples.has(file.path)) report(file, ['no tool names this example']);
@@ -386,6 +388,14 @@ function stepProblems(step, job, recipe, earlier) {
   const names = Object.keys(step.with);
   problems.push(...names.filter(name => !job.input.properties[name]).map(name => `step "${step.id}" gives "${name}", which ${step.job ?? step.tool} does not take`));
   problems.push(...(job.input.required ?? []).filter(name => !names.includes(name)).map(name => `step "${step.id}" does not give "${name}", which ${step.job ?? step.tool} needs`));
+  return problems;
+}
+
+function packFileProblems(file) {
+  const { data } = file;
+  const problems = assistantPackProblems(data).map(asLine);
+  const home = `assistant-packs/${data?.id}/pack.yaml`;
+  if (data?.id && file.path !== home) problems.push(`${data.id} belongs in ${home}`);
   return problems;
 }
 

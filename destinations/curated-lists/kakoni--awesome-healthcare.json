@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "github:kakoni/awesome-healthcare",
+  "kind": "curated-list",
+  "name": "Awesome Healthcare",
+  "url": "https://github.com/kakoni/awesome-healthcare",
+  "topics": [
+    "healthcare",
+    "medical software",
+    "open source"
+  ],
+  "accepts": [
+    "web-app",
+    "library",
+    "developer-tool",
+    "desktop-app",
+    "mobile-app"
+  ],
+  "method": "github-pull-request",
+  "automation": "prepared",
+  "target": {
+    "repository": "kakoni/awesome-healthcare",
+    "layout": "markdown-list",
+    "file": "README.md",
+    "sections": "by-heading",
+    "ordering": "append"
+  },
+  "entry": {
+    "template": "[{{name}}]({{url}}) - {{summary}}",
+    "summaryMaxLength": 120
+  },
+  "pullRequest": {
+    "title": "Add {{name}}",
+    "body": "Adds {{name}}: {{url}}"
+  },
+  "eligibility": [],
+  "requires": [],
+  "policy": {
+    "generatedText": "allowed",
+    "rulesUrl": "https://github.com/kakoni/awesome-healthcare/blob/master/CONTRIBUTING.md",
+    "checklist": [
+      "Write (Commercial Software) after the description unless the software has a recognized open source license.",
+      "The software must already run in production somewhere and be known to others.",
+      "Do not link to documentation, and use one link per entry.",
+      "Add one project per pull request, and repeat the link in its text.",
+      "Avoid superlatives, and write in English."
+    ]
+  },
+  "throughput": {
+    "mergedPullRequests90d": 15,
+    "openPullRequests": 52,
+    "measuredAt": "2026-12-22"
+  },
+  "cost": "free",
+  "verifiedAt": "2026-12-22"
+}

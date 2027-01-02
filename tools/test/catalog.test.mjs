@@ -133,7 +133,8 @@ test('the bundle has the same hash for the same content', () => {
   const first = makeBundle(loadCatalog(worked), '2026.12.20.1');
   const second = makeBundle(loadCatalog(worked), '2026.12.21.1');
   assert.equal(first.hash, second.hash);
-  assert.deepEqual(first.counts, { providers: 1, tools: 4, jobs: 2, destinations: 1, recipes: 1, skills: 0 });
+  assert.deepEqual(first.counts, { providers: 1, tools: 4, jobs: 2, destinations: 1, recipes: 1, skills: 0, assistantPacks: 1 });
+  assert.equal(first.assistantPacks[0].id, 'answers-for-the-counter');
   assert.equal(first.tools[0].id, 'example.account-read');
   assert.match(first.recipes[0].skill, /^---\nname: lead-list/);
   assert.equal(first.examples['examples/example/email-find.json'].job.status, 'risky');

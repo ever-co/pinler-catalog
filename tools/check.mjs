@@ -31,9 +31,14 @@ if (result.problems.length > 0) {
   console.error(`\n${result.problems.length} problems.`);
   process.exitCode = 1;
 } else {
-  const counts = Object.entries(countCatalog(catalog)).map(([name, count]) => `${count} ${name}`);
+  const counts = Object.entries(countCatalog(catalog)).map(([name, count]) => `${count} ${inWords(name)}`);
   console.log(`Everything fits: ${counts.join(', ')}.`);
   if (names.length === 0) console.log('Product names were not checked, no list was given.');
+}
+
+/** assistantPacks as a person writes it. */
+function inWords(name) {
+  return name.replaceAll(/[A-Z]/g, letter => ` ${letter.toLowerCase()}`);
 }
 
 function fillExamples(filled) {

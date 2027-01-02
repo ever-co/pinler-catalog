@@ -1,0 +1,26 @@
+# Wrong: A day nobody knows.
+schema: 1
+id: answers-for-the-counter
+version: 2.3.1
+name: Answers for the counter
+does: Writes a draft with sources for each question at the counter that nobody answered.
+cannot: It sends nothing and promises nothing the pages do not say.
+job: |
+  Look at the questions that wait for an answer.
+  Answer only from the pages of this project.
+  When the pages do not hold the answer, write no draft and name what is missing.
+needs: [counter]
+looks: [counter.questions, shop.pages]
+does-with: [counter.drafts]
+ask-for:
+  counters: { ability: counter.questions, words: Which counter? }
+starts: { days: daily, at: "08:00" }
+most: { run-usd: 1.00 }
+plan:
+  - { id: questions, do: counter.questions, words: Read what waits for an answer, with: { state: unanswered }, at-most: 20 }
+  - { id: pages, do: shop.pages, words: Read the pages that could hold the answer, from: [questions], keep: topics, at-most: 10 }
+  - { id: drafts, do: counter.drafts, words: Write a draft for each, from: [questions, pages], at-most: 12 }
+  - { id: gaps, think: true, words: Say what the pages do not answer, from: [questions, pages] }
+  - { id: read, waits-for: person, words: You read and send the drafts, opens: counter.drafts }
+done-when: Every question has a draft or a reason why not.
+read-by: { name: reviewer, on: 2026-12-23 }
