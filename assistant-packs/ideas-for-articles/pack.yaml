@@ -1,0 +1,30 @@
+schema: 1
+id: ideas-for-articles
+version: 1.0.0
+name: Ideas for articles
+does: Collects questions from searches and from answer engines, and lists up to 10 articles nobody wrote yet, with the source of each.
+cannot: It puts nothing into your content plan and does not write the articles.
+
+job: |
+  Collect questions that people ask about what this project offers: from searches that lead to the site, from checks of search
+  results and from the questions kept for answer engines.
+  Put questions that mean the same together.
+  Leave out what an article of the project answers already, and what is planned already.
+  List up to 10 articles, the ones most people ask about first. Give each a working title in the language of the project, the
+  question it answers, and where the question is from.
+  An idea without a source is left out. Fewer good ones are better than 10.
+  When every question is answered already, say so and list nothing.
+
+needs: [content]
+looks: [content.articles, content.headlines, site-data.search, research.results, visibility.questions]
+most: { run-usd: 0.50 }
+
+plan:
+  - { id: written, do: content.articles, words: Read which articles you have, at-most: 5 }
+  - { id: planned, do: content.headlines, words: Read which articles you planned, at-most: 4 }
+  - { id: searches, do: site-data.search, words: Read what people searched before they came, at-most: 5 }
+  - { id: results, do: research.results, words: Read the questions in the results of your checks, at-most: 5 }
+  - { id: asked, do: visibility.questions, words: Read the questions you keep for answer engines, at-most: 4 }
+  - { id: ideas, think: true, words: Pick up to 10 questions that nothing of yours answers, from: [written, planned, searches, results, asked] }
+  - { id: list, think: true, words: "Write a title, the question and its source for each", from: [ideas] }
+done-when: Each idea on the list has a question and the place it is from.

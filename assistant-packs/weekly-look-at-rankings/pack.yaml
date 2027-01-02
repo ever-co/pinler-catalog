@@ -1,0 +1,27 @@
+schema: 1
+id: weekly-look-at-rankings
+version: 1.0.0
+name: Weekly look at rankings
+does: Reads how your places in search and in answer engines moved since last week, and names up to 5 pages worth work, each with the figure that says so.
+cannot: It changes no page and does not know why a place moved. It says so when the figures do not tell.
+
+job: |
+  Compare this week with the week before, page by page.
+  Name up to 5 pages that are worth work, the most urgent first. For each one give the figure of both weeks and where it is from.
+  A page is worth work when it lost places or clicks, when it stands just below the first results, or when an answer engine names
+  others and not this site.
+  A small move is no move. Leave it out instead of filling the list.
+  Never say why something moved unless a figure shows it. Say that the figures do not tell.
+  When nothing moved, say that there is nothing worth doing, and what you looked at.
+
+looks: [site-data.search, research.results, visibility.answers]
+starts: { days: mondays, at: "07:00" }
+most: { run-usd: 0.30 }
+
+plan:
+  - { id: search, do: site-data.search, words: Read how your pages did in search this week and last week, at-most: 4 }
+  - { id: checks, do: research.results, words: Read the places that your own checks found, at-most: 4 }
+  - { id: answers, do: visibility.answers, words: Read which answer engines named you in both weeks, at-most: 4 }
+  - { id: moves, think: true, words: Compare both weeks and pick up to 5 pages, from: [search, checks, answers] }
+  - { id: list, think: true, words: Write one line for each page with its figures, from: [moves] }
+done-when: Each page on the list has a figure of both weeks, or the answer says that nothing moved.

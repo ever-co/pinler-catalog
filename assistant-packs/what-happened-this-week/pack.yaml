@@ -1,0 +1,25 @@
+schema: 1
+id: what-happened-this-week
+version: 1.0.0
+name: What happened this week
+does: Writes one page about the week, with what changed in search, in visits and in the answers of answer engines, and which alerts are open.
+cannot: It judges nothing and compares you with nobody.
+
+job: |
+  Write one page about the last seven days, in four parts: search, visits, answer engines, alerts.
+  Give at most 5 lines to a part, the most important first. Each line says one thing, with its figure and its day.
+  Take every figure as it stands. Do not round it, do not add it up with others and do not explain it.
+  Leave out a part when nothing belongs into it, and say so in one line at the end.
+  Praise nothing and blame nobody.
+
+looks: [site-data.search, site-data.visits, visibility.answers, alerts.alerts]
+starts: { days: fridays, at: "16:00" }
+most: { run-usd: 0.25 }
+
+plan:
+  - { id: search, do: site-data.search, words: Read what changed in search this week, at-most: 3 }
+  - { id: visits, do: site-data.visits, words: Read how many people came and from where, at-most: 3 }
+  - { id: answers, do: visibility.answers, words: Read what changed in the answers of answer engines, at-most: 3 }
+  - { id: alerts, do: alerts.alerts, words: Read which alerts are open, at-most: 2 }
+  - { id: page, think: true, words: Write the page, from: [search, visits, answers, alerts] }
+done-when: The page has a line for everything that changed, or says that nothing did.

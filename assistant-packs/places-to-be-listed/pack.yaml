@@ -1,0 +1,29 @@
+schema: 1
+id: places-to-be-listed
+version: 1.1.0
+name: Places to be listed
+does: Looks through directories and lists once a month, and prepares entries for up to 5 that fit and do not list you yet, each with the reason.
+cannot: It approves and submits no entry, and pays for none.
+
+job: |
+  Find directories and lists that fit what this project says about itself.
+  Leave out every place where the project has an entry already or was turned down.
+  Leave out places that ask for money, for a link in return or for an account on behalf of somebody else.
+  Pick up to 5, the best fit first. For each one say in one sentence why it fits, and what it asks for.
+  Prepare an entry for each of them. When Pinler says that a place lists the project already, name it and prepare no other in its place.
+  When a place asks for something the project does not say about itself, name what is missing.
+  When no place fits, name none and say so.
+
+needs: [submissions]
+looks: [projects.profile, submissions.entries, submissions.destinations]
+does-with: [submissions.prepare]
+starts: { days: first-monday, at: "09:00" }
+most: { run-usd: 0.40 }
+
+plan:
+  - { id: profile, do: projects.profile, words: Read what this project says about itself, at-most: 1 }
+  - { id: known, do: submissions.entries, words: Read where you are listed or were turned down, at-most: 4 }
+  - { id: places, do: submissions.destinations, words: Read the places that could fit, from: [profile], at-most: 8 }
+  - { id: choice, think: true, words: Pick up to 5 places and say why each fits, from: [profile, known, places] }
+  - { id: entries, do: submissions.prepare, words: Prepare an entry for each place, from: [choice], at-most: 5 }
+done-when: Each place on the list has a reason and a prepared entry, and none of them had an entry before.
